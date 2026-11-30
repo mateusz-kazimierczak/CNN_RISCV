@@ -24,7 +24,16 @@ synthesis evidence have separate directories and configurations. Per-node joins
 use logical graph identity, never linked addresses.
 The preserved [full-model RTL results](results/cvw/full-x5/README.md) cover A0 (stored as B0),
 accepted B1 and X1–X5. The [synthesis status](results/synthesis/baseline/README.md)
-records the DC startup failure; mapped area and physical Fmax are unavailable.
+records completed baseline cell-area and pre-layout timing estimates with
+zero electrical/timing violations after DRC repair. The [X1 comparison](results/synthesis/x1/README.md)
+also passes matched reports at +0.183544% area. The [X2 comparison](results/synthesis/x2/README.md)
+passes at +0.352262% over B0, including verified independent checkpoint reload.
+The [X3 comparison](results/synthesis/x3/README.md) passes at +0.487617% over B0
+and +0.134879% over X2, including verified checkpoint reload. Setup slack is
+only +0.00702286 ns. The [X4 comparison](results/synthesis/x4/README.md)
+passes all four references and independent checkpoint reload at +0.737625%
+over B0 and +0.248795% over X3, with +0.510475 ns slack. Physical Fmax remains
+unavailable.
 
 SALT prepares the graph, integer parameters and static memory offline. B1.1 keeps
 reference kernels; B1.2–B1.7 progressively specialize arithmetic and traversal until

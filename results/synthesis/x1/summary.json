@@ -1,0 +1,222 @@
+{
+  "acceptance_scope": "Mapped-cell area and electrical/timing-clean constrained pre-layout estimate; matched baseline comparison and independent final-DDC reload passed.",
+  "accepted_measurement": true,
+  "access_groups_at_launch": [
+    "course",
+    "ee6455"
+  ],
+  "access_verified_at_utc": "2026-11-17T03:31:41Z",
+  "area": 4346765.210746,
+  "area_delta_library_units": 7963.602227999829,
+  "area_delta_percent": 0.18354382031124938,
+  "area_label": "pre-placement standard-cell area (library area units; see library.rpt)",
+  "arrival_delta_ns": -1.028500000000001,
+  "arrival_ns": 23.8401,
+  "baseline_area": 4338801.608518,
+  "baseline_job_id": "20261117T024602Z-de7378a9bd08",
+  "blackbox_count": 0,
+  "cell_count_including_intrinsic_constants": 1161103,
+  "checkpoint_policy": {
+    "binaries_fetched_by_default": false,
+    "directory": "checkpoints/",
+    "explicit_stages": [
+      "00-constrained",
+      "10-mapped",
+      "15-drc",
+      "20-final"
+    ],
+    "native_pre_delay_checkpoint": true
+  },
+  "checkpoint_reload_note": "Existing verification completed successfully despite SSH disconnect; fetched and independently checked outputs now confirm closure, area, timing, SDC identity and unchanged final DDC.",
+  "checkpoint_reload_status": "PASSED",
+  "checkpoints": {
+    "checkpoints/00-constrained.ddc": {
+      "bytes": 19869952,
+      "sha256": "92a134cfe8979cd3c3998f7ba55f9b1c5760f99e9848e31d263eefb594f6101c"
+    },
+    "checkpoints/10-mapped.ddc": {
+      "bytes": 60391424,
+      "sha256": "1adbeb8d4438ce859082ad9b61495f92edee1dc0805413357eec38dd0a664b31"
+    },
+    "checkpoints/15-drc.ddc": {
+      "bytes": 60440576,
+      "sha256": "708a4758065a95b20daf6feb06f0a9c29feb90c4117f3b94a25506effa4555cc"
+    },
+    "checkpoints/20-final.ddc": {
+      "bytes": 60497920,
+      "sha256": "19d20f8287f15c1748e602e8c478a0082c0f580b104a140ec24a7d227be2c999"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DELAY.ddc": {
+      "bytes": 56369152,
+      "sha256": "fccd13cf23f0fdbe3dbb2f77ae0a43d493c3f9715f7b172a00693b6663063789"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DRC1.ddc": {
+      "bytes": 60375040,
+      "sha256": "cc955d13eebb3a54c6b075d5b69f5a2a1e8168675dc600ec20c0e8eb590448d2"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DRC2.ddc": {
+      "bytes": 56156160,
+      "sha256": "54be934369390592db9c48c9d6bb2bd881ea3a780bbce8680ac83ca54e415fc4"
+    }
+  },
+  "clock_target_ns": 25.0,
+  "combinational_cell_count": 792678,
+  "configuration_sha256": "316dd32fd7507a46d5ad95de59fc7aed4ebb85a8e9c67669e0af0fdaabb9e51d",
+  "connection_note": "Foreground SSH connection dropped, but existing worker/DC process and advancing log were verified live. No restart or duplicate job launched.",
+  "constraints_identical_to_baseline": true,
+  "critical_path": {
+    "arrival_ns": 23.840086,
+    "endpoint": "dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[16][63]",
+    "logic_levels": 157,
+    "required_ns": 24.868624,
+    "slack_ns": 1.02854,
+    "startpoint": "dut/ieu/c/RdMReg/q_reg[0]",
+    "type": "register-to-register"
+  },
+  "design_rule_clean": true,
+  "design_rule_violations": {
+    "all_electrical_timing": 0,
+    "max_capacitance": 0,
+    "max_transition": 0
+  },
+  "drc_policy": "incremental_only_design_rule_v2_electrical_timing",
+  "elapsed_wall_seconds": 8582,
+  "electrical_timing_violations": 0,
+  "ended_at_utc": "2026-11-17T05:54:58Z",
+  "evidence_sha256": {
+    "checkpoints.json": "60bd0477872d1b10076de13560c4aa78779f9475d00e3c3c29046a869ba45566",
+    "diagnostics/review/area_hierarchy.rpt": "1499db9b410486b9e7d3eca033700da75e7f3d80a3b2a02d6a6ef115065b795e",
+    "diagnostics/review/check_design.rpt": "5428f4fd45b10527e79c3152e1f2f93af688cac37fa92f0753aa09ac2e697457",
+    "diagnostics/review/check_timing.rpt": "94bf7675a38cf2f7e109edbc8dc51e1112bf6d2b3427362c2e14197d434eaf38",
+    "diagnostics/review/checkpoint-after.log": "4141135bc45c2e8ab21c10b56af8fae941a3043fee68ac811f279b69cc1731e5",
+    "diagnostics/review/checkpoint-before.sha256": "b82906a90b63f005bb8c5591091ce95d6863fe12c62d675601cf3ae39f623616",
+    "diagnostics/review/constraints.rpt": "132190d818878d65d197b57409273eca52f94c09e38058f5bdcba392f0e33d49",
+    "diagnostics/review/constraints_all.rpt": "f9a5846dc65992d3a220f6470a564305501d6b3856a19f0e7d71519c6b387504",
+    "diagnostics/review/dc.log": "7c98242cd03460b369efffc26daa72e601974afc52bd8b062d04863c184dc9e8",
+    "diagnostics/review/logs/tool-limits.log": "89b46dc425c73ac07775569486e63f02a9ce5e473dbcfb0e036f106f5879170a",
+    "diagnostics/review/logs/version.log": "cc6131a8d556c8c377c569542ed3b1a72b9987f00471feed6938849d5842f15b",
+    "diagnostics/review/qor.rpt": "57e9da631c4140b6830088a279c3d7da364ef6f43cd5d23076dd9c10e2e103ac",
+    "diagnostics/review/reloaded.sdc": "8b9b062e943abbc05f8f29c20f3187cf9394fa1de13abae3da68abcb495502fa",
+    "diagnostics/review/scripts/environment.csh": "f0a449ca9cf5e643c756ec221dee046cba892941efb983d211533a45fcd71f17",
+    "diagnostics/review/scripts/run_dc.tcl": "78ca708816ad064d63d72605141a0b2302b350525e6027b4a090b316b7d7cacf",
+    "diagnostics/review/timing_max.rpt": "b75914dd90894df5239886174844ac022e26323aaa0baf23df9b49fc1e97ba27",
+    "logs/dc.log": "a7a7edd323d72d586974638bd9ffde1fdee4e59a1ba52e471334eb015c98759b",
+    "logs/input_hashes.log": "a50a68e7daaea5ae9ec6c21ae54eb2c0e3237dd2f543c70a5eb5e9baa9885bb6",
+    "logs/launcher.log": "415553893fc89130b1308f07391239398d65911f4ecdafdc4259a92f30fc9527",
+    "logs/resources.log": "655b0538b1e7edbe0e888beeff838946f91646eb7e53c977ed5a1eebbd66ee98",
+    "logs/tool-limits.log": "89b46dc425c73ac07775569486e63f02a9ce5e473dbcfb0e036f106f5879170a",
+    "logs/validation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/version.log": "cc6131a8d556c8c377c569542ed3b1a72b9987f00471feed6938849d5842f15b",
+    "manifest.json": "1d32f2e3e385eb0547f682bd66a88138053878099d777a2590dd47d77213f349",
+    "outputs/flow_complete": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
+    "outputs/mapped.sdc": "b43741c60103024483927582cc9b37515f1a8c1e078eb49948de8e7d50313549",
+    "outputs/mapped.svf": "30860274e25645d4e88c31da03095076fa8bdf3c83e4abad9fbbe8aa13c15bed",
+    "outputs/mapped.v": "7183d544bd945dd71944dfa28de917c49f1aef53589e0e0759245a84fe497d8d",
+    "reports/area.rpt": "742d797b530efa5de38e57da7e43c8abf9395da9645ed96e6997e12e9560335e",
+    "reports/cells.tsv": "73559e3af705b4e2afc0b31918a80c0caad5d3ebc0e31939ea25264615b076bc",
+    "reports/check_design.rpt": "8e8283ab2e5e740794dc33d6c8b099758b9983b797bfd7243230241dc0155f99",
+    "reports/check_timing.rpt": "4e4ee45b428bd14d6d4d2ccd8b75334ff4d53f7940d78f7c5d518a349caa091a",
+    "reports/checkpoints.tsv": "1945a2e5c3c4ac27ff6a753635961f11a761c49d841a32e85a2310617b00c927",
+    "reports/constraints.rpt": "b2f7467855e21f6cdd27c697a3b563179a926af674cffafce64c74a8be72bad1",
+    "reports/constraints_all.rpt": "d113b95f8bbc082982d1ba9218796b370f319a3f18e669c899d9011ecfd60d9e",
+    "reports/constraints_before_cleanup.rpt": "5d01d2f0e5047c56f30d741806120ad39b324ca5035b739e4a2de566e10e8d5a",
+    "reports/library.rpt": "6448a29f06f6a14eae19de07dac276e72259999ffa3988c7d48e42abd3867a5e",
+    "reports/metrics.tsv": "b646be307ff4c586377227b6f11ce84d60b212227df87302863235a83037b28c",
+    "reports/qor.rpt": "23a62e4678054bda72ed1d24c2c1d914fb2d1203ac271fd81ff4083f2804fc19",
+    "reports/reference.rpt": "684937db29c7a71b76ae6d817a869cefee15c658324a2f1471bc41ae361ee745",
+    "reports/timing.rpt": "3a87ae365ffc2419ec587e945935771f721594c852749b145ef2845729a69817",
+    "summary.json": "b149918fc9a0eb7bc410fee644c2a355da78ad1f6f42c0a2666a28fce4cc5acd"
+  },
+  "exit_code": 0,
+  "final_checkpoint_reload_verified": true,
+  "flow_sha256": "fba0746f61ef4824467fbb2ad2cd31ae840b0a87c0e576a242474eb2c063f866",
+  "fmax_mhz": null,
+  "hierarchical_cell_count": 459,
+  "hold_violating_paths": 0,
+  "instruction_history_note": "B0 repair remains accepted with zero electrical/timing violations; this is a new X1 access blocker.",
+  "intrinsic_constant_cells": {
+    "**logic_0**": 55,
+    "**logic_1**": 37
+  },
+  "job_id": "20261117T033243Z-36e67bbc04cd",
+  "last_checked_at_utc": "2026-11-17T06:40:58.786142+00:00",
+  "last_verified_phase": "Final mapped netlist/reports/checkpoints complete; strict closure and matching baseline comparison passed.",
+  "next_step": "B0 through X4 matched DC comparisons and independent checkpoint reviews are complete. X5 shares X4 hardware.",
+  "normalized_sdc_sha256": "8eb0ae814509faa1791d3fe3d947acdee207230387a755180461ee938b59f3a3",
+  "ordered_source_count": 207,
+  "qualified_smoke_job_id": "20261117T024425Z-1e9292648f9a",
+  "required_ns": 24.8686,
+  "resource_limits": {
+    "core_dump_bytes": 0,
+    "cpu_seconds_per_process": 57600,
+    "dc_max_cores": 1,
+    "file_blocks_per_process": 2097152,
+    "nice": 10,
+    "virtual_memory_kib_per_process": 16777216,
+    "wall_seconds": 86400
+  },
+  "review_notes": [
+    "Same complete setup as accepted B0; all 701 normalized SDC commands match exactly.",
+    "Xqmac8 appears in mapped reference report with positive area; no unexpected blackboxes/unresolved references.",
+    "Whole-core cell area includes standard-cell caches and predictor memories; module area is not the entire incremental cost.",
+    "The improved reported critical path is an observation of separate whole-core resynthesis, not measured physical Fmax or an isolated causal effect of Xqmac8.",
+    "B0 uses its accepted DRC-only continuation; X1 is a fresh compile with the same final cleanup policy. Comparator flags B0 resume lineage.",
+    "Warning totals include fresh elaboration in X1 versus repair-only B0; warning classes match B0 history, with additional signed-conversion messages in intended integration.",
+    "TIM-134 high-fanout approximation, ideal clocks and wire-load timing remain pre-layout limitations. Full report retains implicit zero-leakage optimization goal; no power claim.",
+    "Foreground connection dropped during compilation, but the original worker continued and completed successfully; no duplicate CAD job was launched.",
+    "X2 has not been launched."
+  ],
+  "review_status": "PASS_ELECTRICAL_AND_TIMING",
+  "schema_version": 1,
+  "scope": "wallypipelinedcore with 16KiB I-cache and 16KiB D-cache, USE_SRAM=0; external AHB boundary",
+  "sdc_command_count": 701,
+  "sequential_cell_count": 368333,
+  "sequential_cell_count_delta": 65,
+  "setup_matches_baseline": true,
+  "setup_violating_paths": 0,
+  "slack_delta_ns": 1.0284713354,
+  "slack_ns": 1.02854,
+  "source_differences_vs_baseline": {
+    "added": [
+      "src/ieu/xqmac8.sv"
+    ],
+    "changed": [
+      "config/shared/parameter-defs.vh",
+      "src/cvw.sv",
+      "src/ieu/controller.sv",
+      "src/ieu/datapath.sv",
+      "src/ieu/ieu.sv",
+      "src/ieu/regfile.sv",
+      "synthDC/config.vh"
+    ],
+    "removed": []
+  },
+  "stage": "X1",
+  "standard_cell_count": 1161011,
+  "standard_cell_count_delta": 2892,
+  "started_at_utc": "2026-11-17T03:31:56Z",
+  "state": "SUCCEEDED",
+  "submitted_at_utc": "2026-11-17T03:32:45.202724+00:00",
+  "timing_model_warnings": [
+    "Warning: Design 'wallypipelinedcorewrapper' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)"
+  ],
+  "tns_ns": 0.0,
+  "tool_cpu_seconds": 8296,
+  "unresolved_references": 0,
+  "warning_codes": {
+    "OPT-133": 2,
+    "TIM-134": 2,
+    "UID-401": 136,
+    "UIO-78": 1,
+    "VER-209": 2,
+    "VER-274": 1,
+    "VER-281": 1,
+    "VER-318": 25,
+    "VER-61": 28,
+    "VO-11": 24,
+    "VO-4": 1
+  },
+  "wns_ns": 0.0,
+  "xqmac8_module_area_library_units": 3812.922395,
+  "xqmac8_present_in_mapped_design": true
+}

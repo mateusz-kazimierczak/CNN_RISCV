@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible NTHU Design Compiler jobs. Local Python 3 stdlib; remote sh/tcsh."""
+"""Professor-based SAED32/DC jobs on ws24. Local Python stdlib; remote sh/tcsh."""
 from __future__ import annotations
 
 import argparse
@@ -25,10 +25,21 @@ SITE_EXAMPLE = ROOT / "synth/configs/nthu.example.json"
 JOB_RE = re.compile(r"[0-9]{8}T[0-9]{6}Z-[a-f0-9]{12}")
 IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 REMOTE = ("synth/scripts/worker.sh", "synth/tcl/run_dc.tcl")
-RESOURCE_LIMITS = {"dc_max_cores": 1, "nice": 10, "wall_seconds": 21600,
-                   "cpu_seconds_per_process": 14400, "virtual_memory_kib_per_process": 16777216,
+RESOURCE_LIMITS = {"dc_max_cores": 1, "nice": 10, "wall_seconds": 86400,
+                   "cpu_seconds_per_process": 57600, "virtual_memory_kib_per_process": 16777216,
                    "file_blocks_per_process": 2097152, "core_dump_bytes": 0}
 Q = shlex.quote
+DC_VERSION_PATTERNS = {
+    "2025.06": r"\bX-2025[.]06(?=\s|$)",
+    # Read historical evidence without silently accepting an old tool for new jobs.
+    "2020.09-sp5": r"\bR-2020[.]09-SP5(?=\s|$)",
+}
+PROFESSOR_SCRIPTS = (".synopsys_dc.setup", ".synopsys_rtl_arch.setup", "synth.tcl",
+                     "synth_rtlarch.tcl", "build_saed32_stdcell_ndm.tcl", "build_saed32_sram_ndm.tcl")
+
+
+def professor_sources():
+    return {name: (ROOT / "cad_scripts" / name).read_bytes() for name in PROFESSOR_SCRIPTS}
 
 
 def dump(value):
@@ -65,19 +76,19 @@ def load_site(path=None):
     expected = json.loads(SITE_EXAMPLE.read_text())
     if set(site) != set(expected):
         raise ValueError(f"site keys must match example (no credentials): {sorted(expected)}")
-    for key in ("user", "host", "jump_host", "tool_version"):
+    for key in ("user", "host", "jump_host", "tool_version", "rtlarch_version"):
         if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", site[key]):
             raise ValueError(f"invalid {key}")
     for key in ("port", "jump_port"):
         if type(site[key]) is not int or not 1 <= site[key] <= 65535:
             raise ValueError(f"invalid {key}")
     site["remote_root"] = relative(site["remote_root"])
-    for key in ("library", "setup"):
+    for key in ("library", "setup", "saed32_root", "rtlarch_setup", "lc_root"):
         value = site[key]
         if not value.startswith("/") or not re.fullmatch(r"[/A-Za-z0-9_.+ -]+", value) or ".." in Path(value).parts:
             raise ValueError(f"invalid remote absolute {key} path")
     for key, choices in {"transport": ("jump", "nested"),
-                         "execution": ("unconfigured", "nohup", "sge", "slurm"),
+                         "execution": ("unconfigured", "foreground", "nohup", "sge", "slurm"),
                          "compile_mode": ("compile", "compile_ultra"),
                          "transfer": ("auto", "tar", "rsync")}.items():
         if site[key] not in choices:
@@ -85,8 +96,8 @@ def load_site(path=None):
     for key in ("cell_family", "corner"):
         if not isinstance(site[key], str) or not re.fullmatch(r"[A-Za-z0-9_.+ -]+", site[key]):
             raise ValueError(f"invalid {key}")
-    if site["tool_version"] != "2020.09-sp5":
-        raise ValueError("only pinned site release 2020.09-sp5 is enabled; qualify a new release before changing this guard")
+    if site["tool_version"] != "2025.06":
+        raise ValueError("new jobs require the qualified ws24 DC release 2025.06")
     for key in ("library_use_confirmed", "execution_policy_confirmed"):
         if type(site[key]) is not bool:
             raise ValueError(f"{key} must be boolean")
@@ -151,7 +162,11 @@ def config_tcl(config, site):
               "compile_mode": site["compile_mode"], "clock_port": clock["port"],
               "clock_period": clock["period_ns"], "clock_uncertainty": clock["uncertainty_ns"],
               "reset_port": config.get("reset") or "", "input_delay": config["input_delay_ns"],
-              "output_delay": config["output_delay_ns"]}
+              "output_delay": config["output_delay_ns"],
+              "maxopt": config.get("maxopt", 0),
+              "reset_false_path": int(config.get("reset_false_path", True)),
+              "resume_checkpoint": "checkpoints/resume.ddc" if config.get("resume") else "",
+              "drc_only_resume": int(config.get("resume", {}).get("mode") == "drc_only")}
     lines = [f"set {key} {tcl(value)}" for key, value in values.items()]
     lists = {key: ["inputs/" + p for p in config[key]]
              for key in ("sources", "include_dirs", "constraints")}
@@ -164,23 +179,28 @@ def config_tcl(config, site):
 def environment(site):
     # Restrict setup/version path characters in load_site; no user Tcl in this file.
     return ("set synth_job = \"$cwd\"\n"
+            f"setenv SAED32 {Q(site['saed32_root'])}\n"
             f"source {Q(site['setup'])} {Q(site['tool_version'])}\n"
             "if ( $status != 0 ) exit 70\n"
+            f"setenv SYNOPSYS_LC_ROOT {Q(site['lc_root'])}\n"
+            "set path = ($SYNOPSYS_LC_ROOT/bin $path)\n"
             "if ( \"$cwd\" != \"$synth_job\" ) exit 64\nrehash\nwhich dc_shell\n"
             # Reassert job-local paths after sourcing the site environment.
             "setenv TMPDIR \"$cwd/tmp\"\nsetenv TMP \"$cwd/tmp\"\nsetenv TEMP \"$cwd/tmp\"\n"
             "setenv XDG_CACHE_HOME \"$cwd/cache\"\nsetenv LC_ALL C\nsetenv LANG C\n"
             "setenv OMP_NUM_THREADS 1\n"
+            "limit > logs/tool-limits.log\n"
             "dc_shell -version > logs/version.log\n"
-            # Observed R-2020.09-SP5 returns 1 for -version even on success.
-            # Require the actual version banner rather than its help-mode exit.
-            "grep -i -E '2020[.]09.*SP5' logs/version.log\n"
+            # Check the actual banner; version-only exit codes vary by release.
+            "grep -E 'X-2025[.]06([[:space:]]|$)' logs/version.log\n"
             "if ( $status != 0 ) exit 70\n"
             "dc_shell -no_home_init -f scripts/run_dc.tcl\nexit $status\n").encode()
 
 
 def read_config(path):
     config = json.loads(path.read_text())
+    if "resume" in config:
+        raise ValueError("resume metadata is generated by submit --resume-job, not the design JSON")
     if config.get("blocked_reason"):
         raise ValueError(config["blocked_reason"])
     for key in ("top",):
@@ -217,6 +237,10 @@ def read_config(path):
         raise ValueError("clock period must be positive")
     if config.get("reset") and not IDENT.fullmatch(config["reset"]):
         raise ValueError("reset must be a port name")
+    if type(config.get("maxopt", 0)) is not int or config.get("maxopt", 0) not in (0, 1):
+        raise ValueError("maxopt must be 0 or 1")
+    if type(config.get("reset_false_path", True)) is not bool:
+        raise ValueError("reset_false_path must be boolean")
     return config
 
 
@@ -245,6 +269,10 @@ def package(config, site, *, root=ROOT):
         files["scripts/" + name] = (ROOT / "synth/scripts" / name).read_bytes()
     files["scripts/config.tcl"] = config_tcl(config, site)
     files["scripts/environment.csh"] = environment(site)
+    # Retain the instructor inputs verbatim for provenance. The job-local adapter
+    # applies their library/driver/mapping settings without their home cache path.
+    for name, data in professor_sources().items():
+        files["scripts/professor/" + name] = data
     if sum(map(len, files.values())) > 256 * 1024 * 1024:
         raise ValueError("package exceeds 256 MiB; use a minimal explicit source list")
     return files
@@ -263,8 +291,13 @@ def comparison_setup(config, site, files):
     setup = {k: site[k] for k in keys}
     for k in ("scope", "top", "clock", "reset", "input_delay_ns", "output_delay_ns", "allowed_blackboxes"):
         setup[k] = config[k]
+    setup.update(maxopt=config.get("maxopt", 0), reset_false_path=config.get("reset_false_path", True),
+                 input_driver="DFFX1_RVT/Q", output_load="saed32rvt_tt1p05v25c/DFFX1_RVT/D",
+                 saed32_root=site["saed32_root"], lc_root=site["lc_root"],
+                 professor_sources_sha256={name: sha(data) for name, data in professor_sources().items()})
     setup["constraints"] = [{"path": p, "sha256": sha(files["inputs/" + p])} for p in config["constraints"]]
     setup["flow_sha256"] = sha(files["scripts/run_dc.tcl"])
+    setup["drc_policy"] = "incremental_only_design_rule_v2_electrical_timing"
     setup["setup_script"] = site["setup"]
     return setup
 
@@ -291,6 +324,8 @@ def launch_script(ssh, job):
     mode = ssh.site["execution"]
     preamble = f"set -eu; umask 077; cd {path}; . scripts/home_guard.sh; mkdir status/.launch-claimed; "
     # launch-claimed prevents duplicate execution after ambiguous network failures.
+    if mode == "foreground":
+        return preamble + "\n/bin/sh scripts/worker.sh >logs/launcher.log 2>&1\ncat status/state\n"
     if mode == "nohup":
         launch = "nohup /bin/sh scripts/worker.sh </dev/null >logs/launcher.log 2>&1 &\npid=$!\nprintf '%s\\n' \"$pid\" >status/launcher_pid\n"
     elif mode == "slurm":
@@ -322,6 +357,17 @@ def submit(args, site):
     job = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:12]
     ssh = SSH(site)
     setup = comparison_setup(config, site, files)
+    resume_job = getattr(args, "resume_job", None)
+    resume_path = getattr(args, "resume_checkpoint", None)
+    drc_only = getattr(args, "drc_only", False)
+    if bool(resume_job) != bool(resume_path):
+        raise ValueError("--resume-job and --resume-checkpoint must be provided together")
+    if drc_only and not resume_job:
+        raise ValueError("--drc-only requires --resume-job and --resume-checkpoint")
+    if resume_job:
+        config["resume"] = prepare_resume(resume_job, resume_path, site, setup, files, args.dry_run,
+                                           drc_only=drc_only)
+        files = package(config, site)
     repositories = {}
     for source in config["sources"] + config["headers"]:
         directory = (ROOT / source).resolve().parent
@@ -337,6 +383,10 @@ def submit(args, site):
             raise ValueError("CV-Wally checkout does not match expected_wally_revision")
     manifest = {"schema": 1, "job_id": job, "config": config, "setup": setup,
                 "git": git_info(), "source_repositories": repositories, "resource_limits": RESOURCE_LIMITS,
+                "design_rule_closure_required": True,
+                "checkpoint_policy": {"native_pre_delay_checkpoint": not drc_only,
+                                      "explicit_stages": ["00-constrained", "10-mapped", "15-drc", "20-final"],
+                                      "directory": "checkpoints/", "binaries_fetched_by_default": False},
                 "submitted_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "files": {p: {"sha256": sha(v), "bytes": len(v)} for p, v in sorted(files.items())},
                 "command": sys.argv, "site": site,
@@ -357,7 +407,7 @@ def submit(args, site):
                     "tar_stage_argv": ssh.argv(stage),
                     "tar_stage_script": stage,
                     "launch_argv": ssh.argv(launch_script(ssh, job)) if site["execution"] != "unconfigured" else None,
-                    "blocked_until": ["site library/execution attestations", "configured scheduler or approved nohup"],
+                    "blocked_until": ["site library/execution attestations", "foreground connection or approved detached/scheduler mode"],
                     "dc_command": "/usr/bin/tcsh -f scripts/environment.csh"}))
         return
     policy(site)
@@ -369,7 +419,8 @@ def submit(args, site):
         summary = json.loads((RESULTS / args.smoke_job / "summary.json").read_text())
         if prior["config"]["kind"] != "smoke" or summary["state"] != "SUCCEEDED":
             raise ValueError("smoke must be a successfully fetched mapped run")
-        for key in ("library", "tool_version", "compile_mode", "corner", "cell_family", "flow_sha256", "setup_script"):
+        for key in ("library", "tool_version", "compile_mode", "corner", "cell_family", "flow_sha256", "setup_script",
+                    "saed32_root", "lc_root", "professor_sources_sha256"):
             if prior["setup"][key] != setup[key]:
                 raise ValueError(f"smoke setup differs: {key}")
     local = RESULTS / job
@@ -397,7 +448,16 @@ def submit(args, site):
             ssh.call(f"set -eu; cd {staging}; mkdir logs reports outputs status; echo STAGED >status/state; cd ..; mv {Q(job + '.upload')} {Q(job)}")
         else:
             ssh.call(stage, data=archive(files), timeout=120)
-        print(ssh.call(launch_script(ssh, job)).stdout.decode().strip())
+        if config.get("resume"):
+            origin = config["resume"]
+            source = ssh.job_path(origin["job_id"]) + "/" + Q(origin["path"])
+            copy = (f"set -eu; cd {ssh.job_path(job)}; mkdir -p checkpoints; "
+                    f"test ! -L {source}; cp {source} checkpoints/resume.ddc.tmp; "
+                    f"printf '%s\\n' {Q(origin['sha256'] + '  checkpoints/resume.ddc.tmp')} | sha256sum -c -; "
+                    "mv checkpoints/resume.ddc.tmp checkpoints/resume.ddc")
+            ssh.call(copy, timeout=300)
+        timeout = RESOURCE_LIMITS["wall_seconds"] + 60 if site["execution"] == "foreground" else 30
+        print(ssh.call(launch_script(ssh, job), timeout=timeout).stdout.decode().strip())
     except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
         (local / "submission_error.txt").write_text(str(exc) + "\n")
         raise ValueError(f"submission incomplete/uncertain for {job}; preserve directory and inspect status/logs. Never relaunch this ID blindly. {exc}") from exc
@@ -407,6 +467,65 @@ def job_ssh(job):
     validate_job(job)
     manifest = json.loads((RESULTS / job / "manifest.json").read_text())
     return SSH(manifest["site"])
+
+
+def checkpoints(ssh, job):
+    """Fetch checkpoint hashes/metadata only; large design binaries stay on ws24."""
+    script = (f"set -eu; cd {ssh.job_path(job)}; printf 'STATE='; cat status/state; "
+              "if test -d checkpoints; then find checkpoints -type f -name '*.ddc' | sort | "
+              "while IFS= read -r checkpoint; do "
+              "hash=$(sha256sum \"$checkpoint\"); hash=${hash%% *}; "
+              "bytes=$(wc -c < \"$checkpoint\"); "
+              "printf '%s\\t%s\\t%s\\n' \"$checkpoint\" \"$bytes\" \"$hash\"; done; fi")
+    output = ssh.call(script, timeout=300).stdout.decode()
+    lines = output.splitlines()
+    if not lines or not lines[0].startswith("STATE="):
+        raise ValueError("checkpoint listing missing source job state")
+    records = {}
+    for line in lines[1:]:
+        path, size, digest = line.split("\t")
+        relative(path)
+        if not path.startswith("checkpoints/") or not re.fullmatch("[a-f0-9]{64}", digest):
+            raise ValueError("invalid checkpoint metadata")
+        records[path] = {"sha256": digest, "bytes": int(size)}
+    listing = {"job_id": job, "state": lines[0][6:], "checkpoints": records}
+    (RESULTS / job / "checkpoints.json").write_text(dump(listing))
+    return listing
+
+
+def prepare_resume(job, path, site, setup, files, dry_run=False, *, drc_only=False):
+    validate_job(job)
+    path = relative(path)
+    if not path.startswith("checkpoints/") or not path.endswith(".ddc"):
+        raise ValueError("resume requires a DDC under the source job's checkpoints/")
+    parent = json.loads((RESULTS / job / "manifest.json").read_text())
+    for key in ("user", "host", "port", "jump_host", "jump_port", "remote_root"):
+        if parent["site"][key] != site[key]:
+            raise ValueError(f"resume host/account differs: {key}")
+    # A deliberate DRC-only migration preserves the saved design constraints;
+    # only the repair policy/flow may change. Ordinary resume remains exact.
+    excluded = {"flow_sha256", "drc_policy"} if drc_only else set()
+    comparable = lambda value: {k: v for k, v in value.items() if k not in excluded}
+    if comparable(parent["setup"]) != comparable(setup):
+        raise ValueError("resume requires identical tool, library, constraints, scope and synthesis flow")
+    if drc_only and (setup["compile_mode"] != "compile_ultra" or setup["maxopt"] != 0):
+        raise ValueError("DRC-only migration requires compile_ultra and maxopt=0")
+    inputs = lambda inventory: {p: data["sha256"] for p, data in inventory.items() if p.startswith("inputs/")}
+    if inputs(parent["files"]) != {p: sha(data) for p, data in files.items() if p.startswith("inputs/")}:
+        raise ValueError("resume RTL/header inputs differ from source job")
+    if dry_run:
+        listing = json.loads((RESULTS / job / "checkpoints.json").read_text())
+    else:
+        listing = checkpoints(SSH(site), job)
+    if listing["state"] not in ("FAILED", "SUCCEEDED"):
+        raise ValueError("source job must be terminal before resuming a checkpoint")
+    if path not in listing["checkpoints"] or listing["checkpoints"][path]["bytes"] <= 0:
+        raise ValueError("selected checkpoint is missing or empty")
+    result = {"job_id": job, "path": path, **listing["checkpoints"][path]}
+    if drc_only:
+        result.update(mode="drc_only", inherited_constraints=True,
+                      source_flow_sha256=parent["setup"]["flow_sha256"])
+    return result
 
 
 def status(ssh, job):
@@ -428,7 +547,7 @@ def status(ssh, job):
     return values
 
 
-def parse_reports(directory):
+def parse_reports(directory, expected_version="2025.06"):
     metrics = {}
     for line in (directory / "reports/metrics.tsv").read_text().splitlines():
         key, value = line.split("\t")
@@ -444,9 +563,25 @@ def parse_reports(directory):
     for key in ("cell_count", "blackbox_count"):
         if metrics[key] < 0 or not metrics[key].is_integer():
             raise ValueError(f"invalid integer count: {key}")
+    if "drc_checked" in metrics:
+        if metrics["drc_checked"] != 1 or metrics.get("constraint_violations") != 0:
+            raise ValueError("design-rule closure metrics failed")
+        report = (directory / "reports/constraints.rpt").read_text()
+        if not re.search(r"Report\s*:\s*constraint", report) or re.search(r"\(VIOLATED\)|^Error:", report, re.M):
+            raise ValueError("constraint report missing or contains violations")
     for name in ("reference", "check_design", "check_timing", "qor", "library"):
         if not (directory / f"reports/{name}.rpt").stat().st_size:
             raise ValueError(f"missing report: {name}")
+    for name in ("check_design", "check_timing", "library"):
+        report = (directory / f"reports/{name}.rpt").read_text()
+        if re.search(r"^Error:", report, re.M):
+            raise ValueError(f"{name} report contains tool errors")
+    timing_model_warnings = []
+    for line in (directory / "reports/check_timing.rpt").read_text().splitlines():
+        if line.lstrip().startswith("Warning:"):
+            if not re.search(r"\(TIM-134\)\s*$", line):
+                raise ValueError("check_timing contains a constraint warning: " + line)
+            timing_model_warnings.append(line)
     area_report = (directory / "reports/area.rpt").read_text()
     match = re.search(r"Total cell area:\s*([0-9.eE+\-]+)", area_report)
     if not match or not math.isclose(float(match[1]), metrics["area"], rel_tol=0.01):
@@ -459,13 +594,14 @@ def parse_reports(directory):
     if re.search(r"(^|\s)Error:|^SYNTH_FATAL", log, re.M):
         raise ValueError("DC log contains errors")
     version = (directory / "logs/version.log").read_text()
-    if not re.search(r"2020[.]09.*SP5", version, re.I):
+    if expected_version not in DC_VERSION_PATTERNS or not re.search(DC_VERSION_PATTERNS[expected_version], version):
         raise ValueError("unexpected DC version in fetched record")
     counts = dict(collections.Counter((directory / "reports/cells.tsv").read_text().splitlines()))
     if sum(counts.values()) != int(metrics["cell_count"]):
         raise ValueError("cell breakdown/count mismatch")
     metrics.update(cell_breakdown=counts, dc_version=version.strip(),
-                   warnings=[line for line in log.splitlines() if "Warning:" in line],
+                   warnings=[line for line in log.splitlines() if line.lstrip().startswith("Warning:")],
+                   timing_model_warnings=timing_model_warnings,
                    unresolved_references=0,
                    area_label="pre-placement standard-cell area (library area units; see library.rpt)",
                    timing_label="pre-layout constrained max-delay path; arrival includes I/O delay where applicable",
@@ -485,7 +621,27 @@ def safe_extract(data, destination):
         tar.extractall(destination, filter="data") if sys.version_info >= (3, 12) else tar.extractall(destination)
 
 
+def parse_checkpoints(path, required=("00-constrained", "10-mapped", "20-final")):
+    records = {}
+    for line in path.read_text().splitlines():
+        stage, filename, size, digest = line.split("\t")
+        if filename != f"checkpoints/{stage}.ddc" or not re.fullmatch(r"[a-f0-9]{64}", digest) or int(size) <= 0:
+            raise ValueError("invalid checkpoint index")
+        records[stage] = {"path": filename, "bytes": int(size), "sha256": digest}
+    if not set(required).issubset(records):
+        raise ValueError("missing required synthesis checkpoints")
+    return records
+
+
 def failure_reason(log):
+    # DC echoes Tcl source, including error strings that were never emitted.
+    # Classify actual diagnostics first, rather than matching that source text.
+    diagnostics = [line for line in log.splitlines()
+                   if re.match(r"^\s*(Error:|Fatal:|SYNTH_FATAL:)", line)]
+    if diagnostics:
+        log = "\n".join(diagnostics)
+    elif re.search(r"^\s*Killed\s*$", log, re.M):
+        return "resource/signal termination"
     for category, pattern in (
         ("license/entitlement", r"license.*(fail|denied|unavailable)|checkout.*fail|LIC-|DCSH-1\b|Design Compiler is not enabled"),
         ("library", r"library.*(not readable|not found|cannot|failed)|read_db|DB-"),
@@ -513,6 +669,8 @@ def fetch(ssh, job):
                 raise ValueError(f"fetched script differs from submitted hash: {name}")
         state = (snapshot / "status/state").read_text().strip()
         summary = {"job_id": job, "state": state, "clock_target_ns": original["config"]["clock"]["period_ns"]}
+        if original["config"].get("resume"):
+            summary["resume"] = original["config"]["resume"]
         if state == "FAILED":
             summary["failure_reason"] = failure_reason("\n".join(p.read_text(errors="replace") for p in (snapshot / "logs").glob("*.log")))
         if state == "SUCCEEDED":
@@ -521,7 +679,12 @@ def fetch(ssh, job):
             for path in ("outputs/flow_complete", "outputs/mapped.v", "outputs/mapped.sdc"):
                 if not (snapshot / path).stat().st_size:
                     raise ValueError(f"missing artifact: {path}")
-            summary.update(parse_reports(snapshot))
+            summary.update(parse_reports(snapshot, original["site"]["tool_version"]))
+            if original.get("design_rule_closure_required") and summary.get("drc_checked") != 1:
+                raise ValueError("required design-rule closure evidence missing")
+            if original.get("checkpoint_policy"):
+                summary["checkpoints"] = parse_checkpoints(snapshot / "reports/checkpoints.tsv",
+                    original["checkpoint_policy"]["explicit_stages"])
         for name in ("status", "logs", "reports", "outputs", "scripts"):
             shutil.copytree(snapshot / name, local / name, dirs_exist_ok=True)
         (local / "summary.json").write_text(dump(summary))
@@ -538,7 +701,12 @@ def compare(baseline, variant):
         if summary["state"] != "SUCCEEDED" or (directory / "status/exit_code").read_text().strip() != "0":
             raise ValueError(f"{job} is not a successfully fetched run")
         # Revalidate reports instead of trusting an old summary.
-        metrics = parse_reports(directory)
+        metrics = parse_reports(directory, manifest.get("site", {}).get("tool_version", "2025.06"))
+        if manifest.get("design_rule_closure_required") and metrics.get("drc_checked") != 1:
+            raise ValueError("required design-rule closure evidence missing")
+        if manifest.get("checkpoint_policy"):
+            parse_checkpoints(directory / "reports/checkpoints.tsv",
+                              manifest["checkpoint_policy"]["explicit_stages"])
         records.append((manifest, metrics))
     differences = [key for key in records[0][0]["setup"]
                    if records[0][0]["setup"][key] != records[1][0]["setup"].get(key)]
@@ -559,6 +727,8 @@ def compare(baseline, variant):
                                           if records[0][0].get("config", {}).get(key) != records[1][0].get("config", {}).get(key)],
             "review_note": "Review source/config manifests for identical cache/memory sizes and unrelated hardware choices.",
             "warning_counts": [len(a["warnings"]), len(b["warnings"])],
+            "resumed_jobs": [job for job, (manifest, _) in zip((baseline, variant), records)
+                             if manifest.get("config", {}).get("resume")],
             "fmax_mhz": None}
 
 
@@ -570,8 +740,12 @@ def doctor(site, smoke=False):
     ssh = SSH(site)
     setup_probe = (f"source {Q(site['setup'])} {Q(site['tool_version'])}\n"
                    "if ( $status != 0 ) exit 70\nrehash\nwhich dc_shell\ndc_shell -version\nexit 0\n")
+    suite_probe = (f"source {Q(site['rtlarch_setup'])} {Q(site['rtlarch_version'])}\n"
+                   "if ( $status != 0 ) exit 70\nrehash\nwhich rtl_shell\nwhich icc2_lm_shell\n")
     script = f'''set -eu
 printf 'HOST='; hostname
+printf 'GROUPS='; id -nG
+case " $(id -nG) " in *" ee6455 "*) echo PASS_GROUP_ee6455;; *) echo FAIL_GROUP_ee6455;; esac
 printf 'HOME=%s\\nSHELL=%s\\n' "$HOME" "$SHELL"
 printf 'REMOTE_SH='; /bin/sh -c 'echo NONINTERACTIVE_OK'
 df -Pk "$HOME"
@@ -585,6 +759,10 @@ done
 for tool in nohup rsync scp qsub sbatch; do command -v "$tool" || echo "WARN_TOOL_$tool"; done
 if test -r {Q(site['library'])}; then echo PASS_LIBRARY_READABLE; else echo FAIL_LIBRARY_READABLE; fi
 /usr/bin/tcsh -f -c {Q(setup_probe)}
+/usr/bin/tcsh -f -c {Q(suite_probe)} || echo WARN_RTLARCH_ENVIRONMENT
+for path in {Q(site['saed32_root'] + '/lib/stdcell_rvt/lef/saed32nm_rvt_1p9m.lef')} {Q(site['saed32_root'] + '/tech/milkyway/saed32nm_1p9m_mw.tf')} {Q(site['saed32_root'] + '/tech/star_rcxt/saed32nm_1p9m_Cmax.tluplus')}; do
+    if test -r "$path"; then printf 'PASS_PHYSICAL_INPUT=%s\\n' "$path"; else printf 'WARN_PHYSICAL_INPUT=%s\\n' "$path"; fi
+done
 '''
     try:
         result = ssh.call(script, timeout=50, check=False)
@@ -600,7 +778,7 @@ if test -r {Q(site['library'])}; then echo PASS_LIBRARY_READABLE; else echo FAIL
             elif "Permission denied" in diagnostic:
                 print("FAIL SSH authentication; configure supported authorized key/agent access manually")
             ok = False
-        if not re.search(r"2020\.09.*SP5", output, re.I):
+        if not re.search(DC_VERSION_PATTERNS[site["tool_version"]], output):
             print("FAIL pinned DC release not verified in noninteractive tcsh")
             ok = False
         elif ok:
@@ -608,7 +786,7 @@ if test -r {Q(site['library'])}; then echo PASS_LIBRARY_READABLE; else echo FAIL
     except (ValueError, subprocess.TimeoutExpired) as exc:
         print(f"FAIL end-to-end SSH: {exc}")
         ok = False
-    print("WARN scheduler presence is discovery only; site policy and library permission require human confirmation")
+    print("INFO foreground execution needs an open SSH session; scheduler/detached modes require site authorization")
     print("WARN DB acceptance/cell metadata and license/compile entitlement require doctor --smoke (policy gated)")
     if not site["library_use_confirmed"] or not site["execution_policy_confirmed"]:
         print("WARN submission disabled by unconfirmed site/library policy")
@@ -632,7 +810,11 @@ def main(argv=None):
     submit_parser.add_argument("--dry-run", action="store_true", help="show hashes, uploads and commands; no SSH or writes")
     submit_parser.add_argument("--allow-full-core", action="store_true", help="explicitly authorize this full core synthesis")
     submit_parser.add_argument("--smoke-job", help="successful fetched smoke with same library/tool/flow")
-    for name in ("status", "logs", "fetch"):
+    submit_parser.add_argument("--resume-job", help="terminal source job with identical RTL/tool/constraints")
+    submit_parser.add_argument("--resume-checkpoint", help="source-relative checkpoints/...ddc; copied/hashed on server")
+    submit_parser.add_argument("--drc-only", action="store_true",
+                               help="repair a mapped checkpoint with inherited constraints; permit only repair-flow/policy migration")
+    for name in ("status", "logs", "fetch", "checkpoints"):
         command = sub.add_parser(name)
         command.add_argument("job_id")
         if name == "logs":
@@ -654,6 +836,8 @@ def main(argv=None):
                 print(dump(status(ssh, args.job_id)))
             elif args.command == "fetch":
                 fetch(ssh, args.job_id)
+            elif args.command == "checkpoints":
+                print(dump(checkpoints(ssh, args.job_id)))
             else:
                 path = ssh.job_path(args.job_id)
                 script = f"cd {path} && " + ("tail -F logs/dc.log" if args.follow else

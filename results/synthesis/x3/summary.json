@@ -1,0 +1,233 @@
+{
+  "acceptance_scope": "Mapped-cell area and electrical/timing-clean constrained pre-layout estimate; all three matched comparisons and independent final-DDC reload passed.",
+  "accepted_measurement": true,
+  "access_preflight_history": [
+    {
+      "checked_at_utc": "2026-11-18T05:57:10Z",
+      "groups": [
+        "course"
+      ],
+      "library_read_exit": 1
+    },
+    {
+      "checked_at_utc": "2026-11-18T05:58:39Z",
+      "ee6455_account_listed": true,
+      "group_lookup_order": [
+        "files",
+        "nis",
+        "sss"
+      ],
+      "groups": [
+        "course",
+        "ee6455"
+      ],
+      "library_read_exit": 0
+    }
+  ],
+  "area": 4359958.334325,
+  "area_delta_percent_vs_b0": 0.48761680565123644,
+  "area_delta_percent_vs_x1": 0.3035159006606669,
+  "area_delta_percent_vs_x2": 0.13487929202300464,
+  "area_delta_vs_b0": 21156.72580699995,
+  "area_delta_vs_x1": 13193.123579000123,
+  "area_delta_vs_x2": 5872.759796999395,
+  "arrival_delta_ns_vs_b0": -0.0070000000000014495,
+  "arrival_delta_ns_vs_x1": 1.0214999999999996,
+  "arrival_delta_ns_vs_x2": 0.9563999999999986,
+  "arrival_ns": 24.8616,
+  "blackbox_count": 0,
+  "cell_count_including_intrinsic_constants": 1165265,
+  "checkpoint_policy": {
+    "binaries_fetched_by_default": false,
+    "directory": "checkpoints/",
+    "explicit_stages": [
+      "00-constrained",
+      "10-mapped",
+      "15-drc",
+      "20-final"
+    ],
+    "native_pre_delay_checkpoint": true
+  },
+  "checkpoint_reload_arrival_ns": 24.861601,
+  "checkpoint_reload_required_ns": 24.868624,
+  "checkpoint_reload_status": "PASSED",
+  "checkpoints": {
+    "checkpoints/00-constrained.ddc": {
+      "bytes": 20164864,
+      "sha256": "256af11f653dc2682bbd4ba3ae522f5b3fae8a5d6a88a16518e1f38bcd95630d"
+    },
+    "checkpoints/10-mapped.ddc": {
+      "bytes": 60661760,
+      "sha256": "9f9504da29838c7b9ff7d097a77f707f7cb3f91dc0bfc67b4039f04594bc0e3b"
+    },
+    "checkpoints/15-drc.ddc": {
+      "bytes": 60743680,
+      "sha256": "b4dde6596ac21ad8df2eb691d598b020b55cf040aac300f3f3e41d1558e7e8e0"
+    },
+    "checkpoints/20-final.ddc": {
+      "bytes": 60801024,
+      "sha256": "54c37ab519e6df8ea5a4fb28da772c0215fbda6e1a885397cf6c824d35001920"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DELAY.ddc": {
+      "bytes": 56557568,
+      "sha256": "9dbad333b80348e4a627642c7fba78b535bc803589bda5aaa5db92dae5a0073d"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DRC1.ddc": {
+      "bytes": 60669952,
+      "sha256": "65d1626dccbb82c68b85774d9319e0aa33da8b6f05a357fe461f66cccfcb43af"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DRC2.ddc": {
+      "bytes": 56385536,
+      "sha256": "873f6cca11b2a43918a352bc86e0b92f76f5fafa3493a7a0c607345e8da00d6e"
+    }
+  },
+  "clock_target_ns": 25.0,
+  "combinational_cell_count": 796699,
+  "configuration_sha256": "2df5f8b0554a0e601cbfe966f916d01c11d884b78522c29b7c42852aa85cb45a",
+  "connection_note": "Original X3 worker completed successfully despite foreground SSH and monitoring disconnections. No synthesis restart was needed.",
+  "critical_path": {
+    "arrival_ns": 24.861601,
+    "endpoint": "dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[16][63]",
+    "logic_levels": 111,
+    "required_ns": 24.868624,
+    "slack_ns": 0.00702286,
+    "startpoint": "dut/ifu/genblk11.CompressedEReg/q_reg[0]",
+    "type": "register-to-register"
+  },
+  "current_remote_state": "SUCCEEDED",
+  "design_rule_clean": true,
+  "design_rule_violations": 0,
+  "drc_policy": "incremental_only_design_rule_v2_electrical_timing",
+  "elapsed_wall_seconds": 10614,
+  "electrical_timing_violations": 0,
+  "ended_at_utc": "2026-11-18T08:56:09Z",
+  "evidence_sha256": {
+    "diagnostics/review/area_hierarchy.rpt": "fb51a6377ff8633347f02c913f5985315f2f7c0ad117540aea0b837470980f93",
+    "diagnostics/review/check_design.rpt": "7916ffb38d4356957946c8dda6d3b730edf5b346acecd2e5d74859498c2d6681",
+    "diagnostics/review/check_timing.rpt": "94bf7675a38cf2f7e109edbc8dc51e1112bf6d2b3427362c2e14197d434eaf38",
+    "diagnostics/review/checkpoint-after.log": "4141135bc45c2e8ab21c10b56af8fae941a3043fee68ac811f279b69cc1731e5",
+    "diagnostics/review/checkpoint-before.sha256": "de41a4ef4a8df8a3bb19dee08be787755434e61e49bfb8568f859c4cc36ff057",
+    "diagnostics/review/constraints.rpt": "fd6fb22ecba39ffd897933653c7f99fba89b6edbe4baa4169b112f9426b970ac",
+    "diagnostics/review/constraints_all.rpt": "db1f6810ce0f9329f73f128693c32c7ca6a45456a62f4a0805b303aa1b9b775c",
+    "diagnostics/review/dc.log": "cfc0e92ab59e21b9ee461ac2fb07982761ea867af9fe7ab9d6d869f369c478d6",
+    "diagnostics/review/logs/tool-limits.log": "89b46dc425c73ac07775569486e63f02a9ce5e473dbcfb0e036f106f5879170a",
+    "diagnostics/review/logs/version.log": "cc6131a8d556c8c377c569542ed3b1a72b9987f00471feed6938849d5842f15b",
+    "diagnostics/review/qor.rpt": "506796941cf0093f09f64c1835b385fff3ee52b7fc6e3731d40b8c76a5c5c16e",
+    "diagnostics/review/reloaded.sdc": "5671001d94e3336d2cd58ef6b73f28b444d2d9d7b026701ab0a80ffcc0c80ce9",
+    "diagnostics/review/scripts/environment.csh": "f0a449ca9cf5e643c756ec221dee046cba892941efb983d211533a45fcd71f17",
+    "diagnostics/review/scripts/run_dc.tcl": "78ca708816ad064d63d72605141a0b2302b350525e6027b4a090b316b7d7cacf",
+    "diagnostics/review/timing_max.rpt": "78a3eebdb6c4896b5c47514ab4ce296bc5179033d62264512a0ac000651911b9",
+    "manifest.json": "f2271d5bc6da130d6c0cd27d549c3ac59a4d5a15a81ae7f3b77b338c561ae835",
+    "outputs/mapped.sdc": "a9aa04f08b35d5a45047bdfbdfc4249e9250da8d8bd44cda834d1064b3b7fc63",
+    "reports/area.rpt": "ba999f8a764eb39f5c1755ace5ea967f75609490d9b2af2750633253140e2ee9",
+    "reports/cells.tsv": "d2ea289ad0ad27d8729bab347872f56533185c77c57e04621aa15c0d48abd596",
+    "reports/check_timing.rpt": "4e4ee45b428bd14d6d4d2ccd8b75334ff4d53f7940d78f7c5d518a349caa091a",
+    "reports/constraints.rpt": "6fc67e782aa632b752b37019cd760427e1f5e8079d2690ed3ce12545baa78bdc",
+    "reports/metrics.tsv": "5a5ba6f4e76f2c798b58c18b9ccb514de6000f58dd92e03bc75a1b501fb9ba32",
+    "reports/qor.rpt": "767f6636e36a07b0fec330b92185c7f53a745bb07b78f97baf91b133169a5183",
+    "reports/reference.rpt": "fbc6a730cab9b1f9612c0f4a99fada9f0b90a1a3097140aad7d0d9a054e1e556",
+    "summary.json": "0a2bb30280f0647a4414fb5a86bd31021279e273c03d5e4fc465ef4403ea93e0"
+  },
+  "exit_code": 0,
+  "final_checkpoint_integrity_verified": true,
+  "final_checkpoint_reload_verified": true,
+  "flow_sha256": "fba0746f61ef4824467fbb2ad2cd31ae840b0a87c0e576a242474eb2c063f866",
+  "fmax_mhz": null,
+  "hierarchical_cell_count": 469,
+  "hold_violating_paths": 0,
+  "independent_review_directory": "diagnostics/review",
+  "intrinsic_constant_cells": {
+    "**logic_0**": 53,
+    "**logic_1**": 38
+  },
+  "job_id": "20261118T060003Z-da32fed2abaa",
+  "last_access_attempt_at_utc": "2026-11-18T09:20:44.738205+00:00",
+  "last_checked_at_utc": "2026-11-18T12:58:04.167329+00:00",
+  "last_confirmed_remote_state": "SUCCEEDED",
+  "last_verified_phase": "All three matched comparisons and independent final-DDC reload passed.",
+  "monitoring_status": "RESTORED",
+  "next_step": "B0 through X4 matched DC comparisons and independent checkpoint reviews are complete. X5 shares X4 hardware.",
+  "normalized_sdc_definition": "SHA-256 of whitespace-normalized non-comment commands, sorted with duplicate commands retained, LF-separated with final LF",
+  "normalized_sdc_sha256": "06a8cef3709b3f229de5322550e58155f290fef88344bf040cff234072217918",
+  "ordered_source_count": 208,
+  "qualified_smoke_job_id": "20261117T024425Z-1e9292648f9a",
+  "reference_jobs": {
+    "B0": "20261117T024602Z-de7378a9bd08",
+    "X1": "20261117T033243Z-36e67bbc04cd",
+    "X2": "20261117T064110Z-8e2895462cf2"
+  },
+  "required_ns": 24.8686,
+  "resource_limits": {
+    "core_dump_bytes": 0,
+    "cpu_seconds_per_process": 57600,
+    "dc_max_cores": 1,
+    "file_blocks_per_process": 2097152,
+    "nice": 10,
+    "virtual_memory_kib_per_process": 16777216,
+    "wall_seconds": 86400
+  },
+  "review_status": "PASS",
+  "schema_version": 1,
+  "scope": "wallypipelinedcore with 16KiB I-cache and 16KiB D-cache, USE_SRAM=0; external AHB boundary",
+  "sdc_command_count": 701,
+  "sequential_cell_count": 368475,
+  "sequential_cell_count_delta_vs_b0": 207,
+  "sequential_cell_count_delta_vs_x1": 142,
+  "sequential_cell_count_delta_vs_x2": 141,
+  "serialized_constraints_identical_to_all_references": true,
+  "setup_matches_all_references": true,
+  "setup_violating_paths": 0,
+  "slack_delta_ns_vs_b0": 0.0069541954,
+  "slack_delta_ns_vs_x1": -1.02151714,
+  "slack_delta_ns_vs_x2": -0.9564511400000001,
+  "slack_ns": 0.00702286,
+  "source_differences_vs_x2": {
+    "added": [],
+    "changed": [
+      "config/shared/parameter-defs.vh",
+      "src/cvw.sv",
+      "src/ieu/controller.sv",
+      "src/ieu/datapath.sv",
+      "src/ieu/ieu.sv",
+      "src/ieu/regfile.sv",
+      "src/lsu/lsu.sv",
+      "src/wally/wallypipelinedcore.sv",
+      "synthDC/config.vh"
+    ],
+    "removed": []
+  },
+  "stage": "X3",
+  "standard_cell_count": 1165174,
+  "standard_cell_count_delta_vs_b0": 7055,
+  "standard_cell_count_delta_vs_x1": 4163,
+  "standard_cell_count_delta_vs_x2": 1638,
+  "started_at_utc": "2026-11-18T05:59:15Z",
+  "state": "SUCCEEDED",
+  "submitted_at_utc": "2026-11-18T06:00:05.216989+00:00",
+  "timing_model_warnings": [
+    "Warning: Design 'wallypipelinedcorewrapper' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)"
+  ],
+  "tns_ns": null,
+  "tool_cpu_seconds": 10341,
+  "unresolved_references": 0,
+  "verification_confirmed_at_utc": "2026-11-18T12:58:04.167329+00:00",
+  "warning_codes": {
+    "OPT-133": 2,
+    "TIM-134": 2,
+    "UID-401": 136,
+    "UIO-78": 1,
+    "VER-209": 2,
+    "VER-274": 1,
+    "VER-281": 1,
+    "VER-318": 28,
+    "VER-61": 28,
+    "VO-11": 24,
+    "VO-4": 1
+  },
+  "wns_ns": 0.0,
+  "x2_checkpoint_verified_before_launch": true,
+  "xqmac8_module_area_library_units": 3884.082718,
+  "xqmac8_present_in_mapped_design": true,
+  "xrequant_module_area_library_units": 7449.468923,
+  "xrequant_present_in_mapped_design": true
+}

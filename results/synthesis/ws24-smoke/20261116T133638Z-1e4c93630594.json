@@ -1,0 +1,103 @@
+{
+  "area_library_units": 440.431557,
+  "arrival_ns": 3.86442,
+  "blackbox_count": 0.0,
+  "cell_count": 102.0,
+  "checkpoint_policy": {
+    "binaries_fetched_by_default": false,
+    "directory": "checkpoints/",
+    "explicit_stages": [
+      "00-constrained",
+      "10-mapped",
+      "20-final"
+    ],
+    "native_pre_delay_checkpoint": true
+  },
+  "checkpoint_switch_note": "X-2025.06 INFO-100 says obsolete/ignored; live A/B verified PRE_DELAY is created only with compile_checkpoint_phases=true.",
+  "checkpoints": {
+    "checkpoints/00-constrained.ddc": {
+      "bytes": 32768,
+      "sha256": "17316708a30e7e22ff1930b492bec3fec5bba88435db49ff9f48266c51ac2331"
+    },
+    "checkpoints/10-mapped.ddc": {
+      "bytes": 32768,
+      "sha256": "c7e359116a64be051ed24ba71ca23775d1cd668b24cbe9d789ef46cf29d0e4e3"
+    },
+    "checkpoints/20-final.ddc": {
+      "bytes": 32768,
+      "sha256": "63427933cdb82f245206de058f902d0bf684005a15427cfd7612767c93a4c8d3"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DELAY.ddc": {
+      "bytes": 32768,
+      "sha256": "37e6f2bb520b8602162d9e44f995792313cd122aff0c7c85ec9d4abe79391623"
+    }
+  },
+  "clock_target_ns": 25.0,
+  "compile_mode": "compile_ultra",
+  "corner": "tt1p05v25c",
+  "evidence_sha256": {
+    "logs/dc.log": "a95c8ff1d3acb0fb49831083bd0d47482c77203fb5b914e66ac9a1cec5a0fdf7",
+    "logs/tool-limits.log": "89b46dc425c73ac07775569486e63f02a9ce5e473dbcfb0e036f106f5879170a",
+    "logs/version.log": "cc6131a8d556c8c377c569542ed3b1a72b9987f00471feed6938849d5842f15b",
+    "manifest.json": "4329bcebe79f5c83d806be9f9828f1614f2ab93046b93f493ac9d22eb72e521c",
+    "outputs/mapped.sdc": "3259d69314f4b2d9e7b201fa92831c182f9ad2dad56c6c95222ed697b07044b9",
+    "outputs/mapped.v": "79fdfd423701392cbdca4f4d30674076593c97455915ba28e0c5a4d6f9e7b303",
+    "reports/area.rpt": "0941681218b06317f6bef829a16e4cc39c7af9ab7e5ce4f6ee0b40b2f307069c",
+    "reports/check_design.rpt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "reports/check_timing.rpt": "140c69dff6cec1ed459bdf788d0ed445769e732d5923e7835b8a26db42dc158d",
+    "reports/checkpoints.tsv": "be3060f3163b1492b766a5de30415c37672af5e265bfbd9407e7cc5d69b66df7",
+    "reports/library.rpt": "190d7c1c84e127e0b79f55d5db886a73fb4802e2309d360a4cce9fa88e26a052",
+    "reports/timing.rpt": "90d9ab55299d4755b045405ccaa2d9a54d4f0f91fcc1c7c008569fa0d22c3aea"
+  },
+  "flow_sha256": "d4dc22a6336cc4280fd72a467f97b95971bdab6fc328cc1d564c402e0aec3e01",
+  "fmax_mhz": null,
+  "host": "ws24",
+  "job_id": "20261116T133638Z-1e4c93630594",
+  "library": "/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db",
+  "limitations": "Registered-adder qualification only. No CV-Wally core mapping, RTL Architect, NDM or VCS qualification.",
+  "professor_sources_sha256": {
+    ".synopsys_dc.setup": "18ac10529f6e32c41a498880c686c9b62482ba0e9c46e1f3c83dde0f935337ba",
+    ".synopsys_rtl_arch.setup": "4072d22ad9d87434f1c28704cb0aa1b4f62582e42dd20db9308806b5611587d2",
+    "build_saed32_sram_ndm.tcl": "ab6621fed0deee599a863d24f48bca43c5139bc3f38093f7ac3c1271a1177eb2",
+    "build_saed32_stdcell_ndm.tcl": "43ce14b62e02bff19ddd2a077e9e809f75cff8013e9cb8679839b606a84ef692",
+    "synth.tcl": "b4264ccad5e9d9daa1166bd4d54f15ba3c739b7b653bdd355a3b0f6c6c252d81",
+    "synth_rtlarch.tcl": "cff90c506e21a27ccef5c0e533899de4da4da536c5c1616480bb6ed5aa581723"
+  },
+  "recovery_test": {
+    "area": 456.69677,
+    "blackbox_count": 0.0,
+    "cell_count": 134.0,
+    "job_id": "20261116T133840Z-e218ee98624f",
+    "limitations": "Design/timing/read/link checks only; no gate-level functional equivalence claim. Incremental mapping changed sequential cells and PPA.",
+    "resume": {
+      "bytes": 32768,
+      "job_id": "20261116T133638Z-1e4c93630594",
+      "path": "checkpoints/automatic/CHECKPOINT_PRE_DELAY.ddc",
+      "sha256": "37e6f2bb520b8602162d9e44f995792313cd122aff0c7c85ec9d4abe79391623"
+    },
+    "slack_ns": 20.9793,
+    "state": "SUCCEEDED",
+    "summary_sha256": "785f7c452bc3e1ee770efb52edb4d8e8a0d556f6927a299e37fd3da350e3d7e9",
+    "unresolved_references": 0
+  },
+  "resource_limits": {
+    "core_dump_bytes": 0,
+    "cpu_seconds_per_process": 57600,
+    "dc_max_cores": 1,
+    "file_blocks_per_process": 2097152,
+    "nice": 10,
+    "virtual_memory_kib_per_process": 16777216,
+    "wall_seconds": 86400
+  },
+  "schema_version": 1,
+  "scope": "registered 32-bit adder; not CV-Wally",
+  "slack_ns": 21.0129,
+  "state": "SUCCEEDED",
+  "timing_model_warnings": [],
+  "timing_warning_policy": "Retain TIM-134 as an explicit pre-layout high-fanout modeling limitation; fail all other timing warnings and errors.",
+  "tool_version": "X-2025.06",
+  "warning_codes": [
+    "OPT-133",
+    "UID-401"
+  ]
+}

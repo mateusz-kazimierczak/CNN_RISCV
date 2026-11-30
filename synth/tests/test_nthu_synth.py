@@ -29,13 +29,18 @@ def fixture(directory, error=False):
         (directory / f"reports/{name}.rpt").write_text("mock DC report\n")
     (directory / "reports/area.rpt").write_text("Total cell area: 12.50\n")
     (directory / "reports/timing.rpt").write_text("slack (MET) 7.50\n")
+    (directory / "reports/constraints.rpt").write_text("Report : constraint\nAll constraints met.\n")
+    (directory / "reports/constraints_all.rpt").write_text("Report : constraint\nmax_leakage_power optimization goal (VIOLATED)\n")
     (directory / "reports/metrics.tsv").write_text(
-        "area\t12.5\ncell_count\t3\narrival_ns\t2.4\nrequired_ns\t9.9\nslack_ns\t7.5\nblackbox_count\t0\n")
+        "area\t12.5\ncell_count\t3\narrival_ns\t2.4\nrequired_ns\t9.9\nslack_ns\t7.5\nblackbox_count\t0\ndrc_checked\t1\nconstraint_violations\t0\n")
     (directory / "reports/cells.tsv").write_text("DFF\nDFF\nADD\n")
+    (directory / "reports/checkpoints.tsv").write_text("".join(
+        f"{stage}\tcheckpoints/{stage}.ddc\t7\t{nthu.sha(b'fixture')}\n"
+        for stage in ("00-constrained", "10-mapped", "15-drc", "20-final")))
     for name in ("flow_complete", "mapped.v", "mapped.sdc"):
         (directory / "outputs" / name).write_text("fixture\n")
     (directory / "logs/dc.log").write_text("Error: mock failure\n" if error else "Warning: mock warning\n")
-    (directory / "logs/version.log").write_text("DC Version R-2020.09-SP5\n")
+    (directory / "logs/version.log").write_text("DC Version X-2025.06\n")
     (directory / "scripts/environment.csh").write_text("# mocked environment\n")
     (directory / "scripts/home_guard.sh").write_bytes((ROOT / "synth/scripts/home_guard.sh").read_bytes())
     (directory / "scripts/limits.sh").write_text("# Linux limits mocked locally\nulimit -c 0\n")
@@ -50,7 +55,7 @@ class ConfigurationTests(unittest.TestCase):
 
     def test_command_construction_all_hops_batch_and_verified(self):
         argv = nthu.SSH(self.site).argv("hostname; echo $HOME")
-        self.assertEqual(argv[-2], "u115123101@ws25")
+        self.assertEqual(argv[-2], "u115123101@ws24")
         proxy = next(v for v in argv if v.startswith("ProxyCommand="))
         self.assertIn("BatchMode=yes", proxy)
         self.assertIn("StrictHostKeyChecking=yes", proxy)
@@ -58,9 +63,17 @@ class ConfigurationTests(unittest.TestCase):
         self.assertNotIn("StrictHostKeyChecking=no", " ".join(argv))
         self.site["transport"] = "nested"
         nested = nthu.SSH(self.site).argv("hostname")
-        self.assertEqual(nested[-2], "u115123101@daisy.ee.nthu.edu.tw")
-        self.assertIn("u115123101@ws25", nested[-1])
+        self.assertEqual(nested[-2], "u115123101@bigbird.ee.nthu.edu.tw")
+        self.assertIn("u115123101@ws24", nested[-1])
         self.assertNotIn("ProxyCommand", nested[-1])
+
+    def test_manifest_runtime_budget_matches_actual_worker_limits(self):
+        limits = (ROOT / "synth/scripts/limits.sh").read_text()
+        worker = (ROOT / "synth/scripts/worker.sh").read_text()
+        self.assertIn(f"ulimit -t {nthu.RESOURCE_LIMITS['cpu_seconds_per_process']}", limits)
+        self.assertIn(f"ulimit -v {nthu.RESOURCE_LIMITS['virtual_memory_kib_per_process']}", limits)
+        hours = nthu.RESOURCE_LIMITS['wall_seconds'] // 3600
+        self.assertIn(f"timeout -s KILL {hours}h ", worker)
 
     def test_path_quoting_survives_tcsh_login_shell(self):
         if not shutil.which("tcsh"):
@@ -105,11 +118,24 @@ class ConfigurationTests(unittest.TestCase):
                          ["inputs/synth/smoke/registered_adder.sv"])
         self.assertEqual(files, nthu.package(self.config, self.site))
         self.assertNotIn(".db", " ".join(files))
-        self.assertIn("2020.09-sp5", files["scripts/environment.csh"].decode())
+        self.assertIn("2025.06", files["scripts/environment.csh"].decode())
+        self.assertEqual(files["scripts/professor/synth.tcl"], (ROOT / "cad_scripts/synth.tcl").read_bytes())
         with tempfile.TemporaryDirectory() as temporary:
             nthu.safe_extract(nthu.archive(files), Path(temporary))
             for name, data in files.items():
                 self.assertEqual((Path(temporary) / name).read_bytes(), data)
+
+    def test_site_rejects_unqualified_tool_and_config_rejects_invalid_mapping_options(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "site.json"
+            changed = {**self.site, "tool_version": "2020.09-sp5"}
+            path.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "2025.06"):
+                nthu.load_site(path)
+            for key, value in [("maxopt", 2), ("reset_false_path", "yes")]:
+                path.write_text(json.dumps({**self.config, key: value}))
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, key):
+                    nthu.read_config(path)
 
     def test_rejects_proprietary_or_escaping_source(self):
         config = copy.deepcopy(self.config)
@@ -213,6 +239,8 @@ class LifecycleTests(unittest.TestCase):
             body = "echo 'Error: DC returned zero anyway'\n"
         elif behavior == "missing":
             body = "rm outputs/mapped.v; echo mocked\n"
+        elif behavior == "violations":
+            body = "printf 'Report : constraint\\nmax_capacitance -1 (VIOLATED)\\n' > reports/constraints.rpt\necho mocked\n"
         else:
             body = "echo mocked\n"
         fake.write_text("#!/bin/sh\n" + body)
@@ -220,7 +248,7 @@ class LifecycleTests(unittest.TestCase):
         worker = (ROOT / "synth/scripts/worker.sh").read_text().replace("/usr/bin/tcsh", nthu.Q(str(fake)))
         # GNU timeout and the Linux virtual-memory ulimit are validated on the
         # actual target separately; local mock DC does not require a watchdog.
-        worker = worker.replace("timeout -s KILL 6h ", "")
+        worker = worker.replace("timeout -s KILL 24h ", "")
         # The target has Linux /proc; mock only that dependency on macOS.
         worker = worker.replace('awk \'{print $22}\' "/proc/$$/stat"', "echo 12345")
         (job / "scripts/worker.sh").write_text(worker)
@@ -248,7 +276,7 @@ class LifecycleTests(unittest.TestCase):
             self.assertIn(f"cache={job.resolve()}/cache", paths)
 
     def test_worker_rejects_exit_zero_errors_missing_artifacts_and_license_failure(self):
-        for behavior in ("error", "missing", "nonzero"):
+        for behavior in ("error", "missing", "nonzero", "violations"):
             with self.subTest(behavior=behavior), tempfile.TemporaryDirectory() as temporary:
                 job, result = self.worker(Path(temporary), behavior=behavior)
                 self.assertNotEqual(result.returncode, 0)
@@ -272,6 +300,15 @@ class LifecycleTests(unittest.TestCase):
             site["execution"] = mode
             self.assertIn(command, nthu.launch_script(nthu.SSH(site), JOB))
 
+    def test_foreground_launch_waits_for_worker_without_detaching(self):
+        site = nthu.load_site(nthu.SITE_EXAMPLE)
+        self.assertEqual(site["execution"], "foreground")
+        script = nthu.launch_script(nthu.SSH(site), JOB)
+        self.assertIn("mkdir status/.launch-claimed", script)
+        self.assertIn("/bin/sh scripts/worker.sh >logs/launcher.log 2>&1", script)
+        self.assertNotIn("nohup", script)
+        self.assertNotIn(" &", script)
+
     def test_stale_running_is_reported_as_interrupted(self):
         class FakeSSH:
             def job_path(self, job):
@@ -289,6 +326,8 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(nthu.failure_reason("License checkout failed"), "license/entitlement")
         self.assertEqual(nthu.failure_reason("Fatal: Design Compiler is not enabled. (DCSH-1)"), "license/entitlement")
         self.assertEqual(nthu.failure_reason("link failed: unresolved reference"), "RTL/dependency/link")
+        self.assertEqual(nthu.failure_reason('if {![file readable $library]} { error "library is not readable" }\nSYNTH_FATAL: check_timing reported missing constraints'), "constraints")
+        self.assertEqual(nthu.failure_reason('read_db $library\nBeginning Delay Optimization\nKilled\n'), "resource/signal termination")
 
     def test_tar_submit_launch_status_fetch_end_to_end_with_fake_dc(self):
         # Execute the actual staging/launch/worker scripts against a temporary HOME.
@@ -310,7 +349,7 @@ class LifecycleTests(unittest.TestCase):
                 files["scripts/worker.sh"] = files["scripts/worker.sh"].replace(
                     b"/usr/bin/tcsh", nthu.Q(str(fake)).encode()).replace(
                     b'awk \'{print $22}\' "/proc/$$/stat"', b"echo 12345")
-                files["scripts/worker.sh"] = files["scripts/worker.sh"].replace(b"timeout -s KILL 6h ", b"")
+                files["scripts/worker.sh"] = files["scripts/worker.sh"].replace(b"timeout -s KILL 24h ", b"")
                 files["scripts/limits.sh"] = b"# Linux limits mocked locally\nulimit -c 0\n"
                 return files
             class LocalSSH(nthu.SSH):
@@ -346,6 +385,128 @@ class LifecycleTests(unittest.TestCase):
 
 
 class ReportTests(unittest.TestCase):
+    def test_checkpoint_index_requires_complete_nonempty_snapshots(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            fixture(directory)
+            path = directory / "reports/checkpoints.tsv"
+            self.assertEqual(len(nthu.parse_checkpoints(path)), 4)
+            with self.assertRaisesRegex(ValueError, "missing"):
+                nthu.parse_checkpoints(path, required=['missing-cleanup-stage'])
+            path.write_text(path.read_text().replace('20-final', 'partial'))
+            with self.assertRaisesRegex(ValueError, "missing"):
+                nthu.parse_checkpoints(path)
+
+    def test_resume_requires_terminal_source_and_exact_inputs_and_settings(self):
+        site = nthu.load_site(nthu.SITE_EXAMPLE)
+        config = nthu.read_config(ROOT / "synth/configs/smoke.json")
+        files = nthu.package(config, site)
+        setup = nthu.comparison_setup(config, site, files)
+        manifest = {"site": site, "setup": setup,
+                    "files": {p: {"sha256": nthu.sha(data)} for p, data in files.items()}}
+        checkpoint = 'checkpoints/20-final.ddc'
+        listing = {"state": "FAILED", "checkpoints": {checkpoint: {"sha256": 'a'*64, "bytes": 1024}}}
+        with tempfile.TemporaryDirectory() as temporary, patch.object(nthu, "RESULTS", Path(temporary)):
+            directory = Path(temporary) / JOB
+            directory.mkdir()
+            (directory / 'manifest.json').write_text(nthu.dump(manifest))
+            (directory / 'checkpoints.json').write_text(nthu.dump(listing))
+            resumed = nthu.prepare_resume(JOB, checkpoint, site, setup, files, dry_run=True)
+            self.assertEqual(resumed['sha256'], 'a'*64)
+            with self.assertRaisesRegex(ValueError, "identical"):
+                nthu.prepare_resume(JOB, checkpoint, site, {**setup, 'clock': {}}, files, dry_run=True)
+            changed = {**files, 'inputs/synth/smoke/registered_adder.sv': b'changed RTL'}
+            with self.assertRaisesRegex(ValueError, "inputs differ"):
+                nthu.prepare_resume(JOB, checkpoint, site, setup, changed, dry_run=True)
+            listing['state'] = 'RUNNING'
+            (directory / 'checkpoints.json').write_text(nthu.dump(listing))
+            with self.assertRaisesRegex(ValueError, "terminal"):
+                nthu.prepare_resume(JOB, checkpoint, site, setup, files, dry_run=True)
+
+    def test_drc_migration_changes_only_flow_and_preserves_source_constraints(self):
+        site = nthu.load_site(nthu.SITE_EXAMPLE)
+        config = nthu.read_config(ROOT / "synth/configs/smoke.json")
+        files = nthu.package(config, site)
+        setup = nthu.comparison_setup(config, site, files)
+        source_setup = {k: v for k, v in setup.items() if k != 'drc_policy'}
+        source_setup['flow_sha256'] = 'old flow'
+        checkpoint = 'checkpoints/20-final.ddc'
+        manifest = {'site': site, 'setup': source_setup,
+                    'files': {p: {'sha256': nthu.sha(data)} for p, data in files.items()}}
+        listing = {'state': 'SUCCEEDED', 'checkpoints': {checkpoint: {'sha256': 'a'*64, 'bytes': 1024}}}
+        with tempfile.TemporaryDirectory() as temporary, patch.object(nthu, 'RESULTS', Path(temporary)):
+            directory = Path(temporary) / JOB
+            directory.mkdir()
+            (directory / 'manifest.json').write_text(nthu.dump(manifest))
+            (directory / 'checkpoints.json').write_text(nthu.dump(listing))
+            with self.assertRaisesRegex(ValueError, 'identical'):
+                nthu.prepare_resume(JOB, checkpoint, site, setup, files, dry_run=True)
+            repaired = nthu.prepare_resume(JOB, checkpoint, site, setup, files, dry_run=True, drc_only=True)
+            self.assertEqual(repaired['mode'], 'drc_only')
+            self.assertTrue(repaired['inherited_constraints'])
+            self.assertEqual(repaired['source_flow_sha256'], 'old flow')
+            self.assertIn('set drc_only_resume "1"', nthu.config_tcl({**config, 'resume': repaired}, site).decode())
+            for key, value in [('clock', {}), ('library', '/different.db'), ('reset_false_path', False), ('scope', 'unit')]:
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'identical'):
+                    nthu.prepare_resume(JOB, checkpoint, site, {**setup, key: value}, files, dry_run=True, drc_only=True)
+            with self.assertRaisesRegex(ValueError, 'inputs differ'):
+                nthu.prepare_resume(JOB, checkpoint, site, setup,
+                    {**files, 'inputs/synth/smoke/registered_adder.sv': b'changed'}, dry_run=True, drc_only=True)
+
+    def test_constraint_closure_checks_report_even_when_zero_metrics_are_claimed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            fixture(directory)
+            self.assertEqual(nthu.parse_reports(directory)['constraint_violations'], 0)
+            report = directory / 'reports/constraints.rpt'
+            for text in ('Report : constraint\nmax_capacitance -3.5 (VIOLATED)\n', 'truncated output\n'):
+                report.write_text(text)
+                with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'constraint report'):
+                    nthu.parse_reports(directory)
+
+    def test_actual_tcl_constraint_gate_rejects_violations_and_incomplete_reports(self):
+        if not shutil.which('tclsh'):
+            self.skipTest('tclsh unavailable')
+        source = (ROOT / 'synth/tcl/run_dc.tcl').read_text()
+        procedure = source[source.index('proc verify_constraint_report'):source.index('\nif {[catch {')]
+        cases = [('Report : constraint\nAll constraints met.\n', 0),
+                 ('Report : constraint\nSlack -0.01 (VIOLATED)\n', 1), ('', 1)]
+        for text, code in cases:
+            with self.subTest(text=text), tempfile.TemporaryDirectory() as temporary:
+                path = Path(temporary) / 'constraints.rpt'
+                path.write_text(text)
+                script = procedure+'\nif {[catch {verify_constraint_report '+nthu.tcl(str(path))+'} message]} {puts $message; exit 1}\n'
+                result = subprocess.run(['tclsh'], input=script, text=True, capture_output=True)
+                self.assertEqual(result.returncode, code, result.stdout+result.stderr)
+    def test_actual_tcl_timing_gate_accepts_only_the_fanout_model_warning(self):
+        if not shutil.which("tclsh"):
+            self.skipTest("tclsh unavailable")
+        source = (ROOT / "synth/tcl/run_dc.tcl").read_text()
+        procedure = source[source.index("proc verify_timing_report"):source.index("proc hardware_blackboxes")]
+        cases = [("Information: Checks passed\n1\n", 0),
+                 ("Warning: High-fanout model. (TIM-134)\n1\n", 0),
+                 ("Warning: Unconstrained endpoints. (TIM-999)\n", 1),
+                 ("Error: Missing clock\n", 1)]
+        for text, code in cases:
+            with self.subTest(text=text), tempfile.TemporaryDirectory() as temporary:
+                path = Path(temporary) / "timing.rpt"
+                path.write_text(text)
+                script = procedure + "\nif {[catch {verify_timing_report " + nthu.tcl(str(path)) + "} message]} {puts $message; exit 1}\n"
+                result = subprocess.run(["tclsh"], input=script, text=True, capture_output=True)
+                self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+
+    def test_timing_model_warning_is_retained_but_constraint_warnings_fail(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            fixture(directory)
+            report = directory / "reports/check_timing.rpt"
+            model = "Warning: Design contains high-fanout nets. (TIM-134)\n"
+            report.write_text(model)
+            self.assertEqual(nthu.parse_reports(directory)["timing_model_warnings"], [model.strip()])
+            report.write_text(model + "Warning: There are unconstrained endpoints. (TIM-XXX)\n")
+            with self.assertRaisesRegex(ValueError, "constraint warning"):
+                nthu.parse_reports(directory)
+
     def test_parse_mapped_area_timing_cells_and_warnings(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
@@ -364,6 +525,18 @@ class ReportTests(unittest.TestCase):
                 directory = Path(temporary)
                 fixture(directory)
                 (directory / "reports" / file).write_text(text)
+                with self.assertRaises(ValueError):
+                    nthu.parse_reports(directory)
+
+    def test_wrong_version_empty_area_and_library_diagnostics_fail_validation(self):
+        changes = [("logs/version.log", "DC Version X-2025.06-SP1\n"),
+                   ("reports/metrics.tsv", "area\t\n"),
+                   ("reports/library.rpt", "Error: standard.sldb is a synthetic library\n")]
+        for file, text in changes:
+            with self.subTest(file=file), tempfile.TemporaryDirectory() as temporary:
+                directory = Path(temporary)
+                fixture(directory)
+                (directory / file).write_text(text)
                 with self.assertRaises(ValueError):
                     nthu.parse_reports(directory)
 

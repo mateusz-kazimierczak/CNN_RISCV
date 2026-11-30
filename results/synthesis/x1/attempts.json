@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "job_id": "20261117T033243Z-36e67bbc04cd",
+      "state": "SUCCEEDED",
+      "accepted_measurement": true,
+      "submitted_at_utc": "2026-11-17T03:32:45.202724+00:00",
+      "review_status": "PASS_ELECTRICAL_AND_TIMING",
+      "elapsed_wall_seconds": 8582,
+      "final_checkpoint_reload_verified": true
+    }
+  ],
+  "baseline_job_id": "20261117T024602Z-de7378a9bd08",
+  "qualified_smoke_job_id": "20261117T024425Z-1e9292648f9a"
+}

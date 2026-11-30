@@ -1,0 +1,15 @@
+{
+  "baseline_job_id": "20261117T024602Z-de7378a9bd08",
+  "x1_job_id": "20261117T033243Z-36e67bbc04cd",
+  "attempts": [
+    {
+      "job_id": "20261117T064110Z-8e2895462cf2",
+      "state": "SUCCEEDED",
+      "accepted_measurement": true,
+      "review_status": "PASS_ELECTRICAL_AND_TIMING",
+      "elapsed_wall_seconds": 22841,
+      "checkpoint_verification_blocked": false,
+      "final_checkpoint_reload_verified": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+WINDOW slot=0 cycles=36240335 instructions=32310815 qmac=2408448 requant=0
+{"fixture":0,"status":0,"guards":true,"bytes_compared":1204224,"first_difference":null}
+WINDOW slot=1 cycles=40807038 instructions=38351741 qmac=0 requant=0
+{"fixture":1,"status":0,"guards":true,"bytes_compared":451584,"first_difference":null}
+WINDOW slot=2 cycles=43 instructions=36 qmac=2 requant=0
+{"fixture":2,"status":0,"guards":true,"bytes_compared":4,"first_difference":null}
+WINDOW slot=2 cycles=449 instructions=302 qmac=40 requant=0
+{"fixture":3,"status":0,"guards":true,"bytes_compared":4,"first_difference":null}
+compiler replay: PASS
+RTL_EXIT_PASS
+- /Users/mateusz/Documents/code/Repos/arch_project/tools/cvw/kernel_windows/kernel_window_tb.sv:92: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 1ms; walltime 178.034 s; speed 6.534 us/s
+- Verilator: cpu 175.782 s on 1 threads; allocated 130 MB

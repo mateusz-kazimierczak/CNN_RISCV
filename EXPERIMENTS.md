@@ -73,8 +73,12 @@ an opcode's benefit from compiler tuning.
 
 Combined-report validation uses archived RTL snapshots. RTL execution and
 collection use the pinned Linux/WSL workflow and exact workload contracts.
-D1 has no separate full-model cycle measurement. Physical area and Fmax are
-unavailable, as documented in the synthesis record.
+D1 has no separate full-model cycle measurement. Baseline cell area and
+pre-layout timing are [recorded with limitations](results/synthesis/baseline/README.md);
+X1, X2, [X3](results/synthesis/x3/README.md) and [X4](results/synthesis/x4/README.md)
+matched reports and independent checkpoint reloads are also recorded. The DC
+cohort is complete; physical Fmax remains unavailable. The
+[CAD plan](docs/final-cad-plan.md) uses the qualified ws24 setup.
 
 `gmake submission-package` creates a source/evidence archive and checksum under
 `build/submission/`, including selected immutable captures and RTL snapshots.

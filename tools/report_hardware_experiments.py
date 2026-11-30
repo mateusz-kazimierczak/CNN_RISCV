@@ -380,7 +380,7 @@ def generate():
         OUTPUT / "cycle-progression",
         "Accepted full-model CV-Wally simulations",
         "Simulated cycles per inference (billions)",
-        "Archived RTL measurements; D1 has no full-model cycle result. Physical Fmax and area are unavailable.",
+        "Archived RTL measurements; D1 has no full-model cycle result. Baseline area is reported separately; physical Fmax is unavailable.",
     )
     validation = {
         "schema_version": 1,
@@ -466,7 +466,7 @@ def write_readme(rows, main, cycles, bundles):
         "",
         "Post-increment instructions remain in the load/store mix and are also counted in custom utilization; do not add custom frequency back into the instruction-mix total. Loads/stores are instruction counts, not cache misses or external traffic. Ratios, CPI, deltas and artifact sizes are derived from measured evidence.",
         "",
-        "Physical Fmax, mapped area and speedup/area remain unavailable because synthesis is blocked at DC startup. See `results/synthesis/baseline/README.md`. Raw captures and RTL snapshots remain in ignored `build/`; their identities are recorded in `validation.json`.",
+        "B0, X1, X2, X3 and X4 mapped-cell area/pre-layout timing are recorded separately with clean electrical/timing reports and verified independent checkpoint reloads. X4 area overhead is 0.737625% over B0, 0.553066% over X1, 0.384010% over X2 and 0.248795% over X3, with 0.510475 ns setup margin. X5 shares X4 hardware. The primary DC cohort is complete; physical Fmax remains unavailable. See `results/synthesis/baseline/README.md`. Raw captures and RTL snapshots remain in ignored `build/`; their identities are recorded in `validation.json`.",
         "",
         "Reproduction: `gmake hardware-experiments` verifies retained evidence and runs gates; `gmake hardware-recapture` creates distinct fresh Spike builds/captures without overwriting history. `gmake hardware-report` regenerates reports only. RTL setup, directed/replay commands and full-model run/collection instructions remain in `docs/cvw-verilator.md` and the extension-specific guides.",
         "",
@@ -561,7 +561,7 @@ def write_submission(main, cycles, hardware_validation):
                 "software_validation_sha256": digest(software / "validation.json"),
                 "hardware_validation_sha256": digest(OUTPUT / "validation.json"),
                 "progression_sha256": digest(SUBMISSION / "progression.csv"),
-                "scope": "combined software/custom-ISA retirement profiles and archived full-model RTL cycles; physical area/Fmax unavailable",
+                "scope": "combined software/custom-ISA retirement profiles and archived full-model RTL cycles; B0/X1/X2/X3/X4 synthesis is reported separately; primary DC cohort complete, physical Fmax unavailable",
             }
         )
     )
@@ -589,7 +589,7 @@ def write_submission(main, cycles, hardware_validation):
         "- [Hardware-era stages, ablations, opcode use and cycles](../profiling/hardware-progression/README.md): X1.1–X1.4 and X2.1–X2.3 remain measured; X3.broad is an alternative trial; D1 isolates software correction before X4.",
         "- [Design map](../../DESIGN.md), [experiment index](../../EXPERIMENTS.md), [evaluation scopes and artifacts](../../docs/submission.md).",
         "",
-        "Accepted hardware-era configurations have full-model RTL cycles; D1 and the intermediate software/compiler stages do not acquire cycle results by interpolation. X5 reuses the exact X4 RTL simulator. Physical Fmax and mapped area are unavailable. The [midterm results](../midterm/README.md) provide the separate Spike-only evaluation.",
+        "Accepted hardware-era configurations have full-model RTL cycles; D1 and the intermediate software/compiler stages do not acquire cycle results by interpolation. X5 reuses the exact X4 RTL simulator. B0, X1, X2, X3 and X4 synthesis reports and verified independent checkpoint reloads are recorded separately; the primary DC cohort is complete and physical Fmax remains unavailable. The [midterm results](../midterm/README.md) provide the separate Spike-only evaluation.",
         "",
         "Run `gmake submission-report` to regenerate and cross-check the software, hardware and unified evidence package. `gmake hardware-experiments` runs hardware-era verification gates and revalidates retained captures; `gmake hardware-recapture` explicitly generates separate fresh Spike captures. Hardware full-model reruns use the pinned Linux/WSL workflow and exact workload contracts in the RTL guide.",
         "",

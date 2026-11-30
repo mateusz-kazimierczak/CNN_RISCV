@@ -1,0 +1,43 @@
+{
+  "comparison_b0": "PASS",
+  "comparison_x1": "PASS",
+  "comparison_x2": "PASS",
+  "electrical_timing_violations": [],
+  "final_checkpoint_checksum": "PASS",
+  "final_checkpoint_unchanged": true,
+  "independent_checkpoint_reload": "PASS",
+  "independent_review_directory": "diagnostics/review",
+  "job_id": "20261118T060003Z-da32fed2abaa",
+  "next_configuration": "X4",
+  "next_configuration_job_id": "20261119T003058Z-126ad3376ab5",
+  "next_configuration_launched": true,
+  "normalized_sdc_sha256": "06a8cef3709b3f229de5322550e58155f290fef88344bf040cff234072217918",
+  "reference_jobs": {
+    "B0": "20261117T024602Z-de7378a9bd08",
+    "X1": "20261117T033243Z-36e67bbc04cd",
+    "X2": "20261117T064110Z-8e2895462cf2"
+  },
+  "report_validation": "PASS",
+  "sdc_command_count": 701,
+  "serialized_sdc_identical": true,
+  "setup_identical": true,
+  "source_differences": {
+    "added": [],
+    "changed": [
+      "config/shared/parameter-defs.vh",
+      "src/cvw.sv",
+      "src/ieu/controller.sv",
+      "src/ieu/datapath.sv",
+      "src/ieu/ieu.sv",
+      "src/ieu/regfile.sv",
+      "src/lsu/lsu.sv",
+      "src/wally/wallypipelinedcore.sv",
+      "synthDC/config.vh"
+    ],
+    "removed": []
+  },
+  "verification_confirmed_at_utc": "2026-11-18T12:58:04.167329+00:00",
+  "x2_checkpoint_prerequisite": "PASS_BEFORE_X3_LAUNCH",
+  "xqmac8_mapped": true,
+  "xrequant_mapped": true
+}

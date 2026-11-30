@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "accepted_measurement": true,
+      "job_id": "20261118T060003Z-da32fed2abaa",
+      "review_status": "PASS",
+      "state": "SUCCEEDED"
+    }
+  ],
+  "reference_jobs": {
+    "B0": "20261117T024602Z-de7378a9bd08",
+    "X1": "20261117T033243Z-36e67bbc04cd",
+    "X2": "20261117T064110Z-8e2895462cf2"
+  }
+}

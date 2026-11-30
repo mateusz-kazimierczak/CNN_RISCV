@@ -202,9 +202,18 @@ artifact requirements.
 The repository also contains [CV-Wally RTL implementations](docs/cvw-verilator.md)
 and [recorded full-model simulations](results/cvw/full-x5/README.md) for the
 baseline, accepted software, and X1–X5. These results are separate from the
-midterm ISA evaluation. Mapped area and physical Fmax are unavailable; the
-[synthesis record](results/synthesis/baseline/README.md) documents the DC startup
-failure.
+midterm ISA evaluation. The [baseline synthesis record](results/synthesis/baseline/README.md)
+provides baseline mapped area and pre-layout timing after capacitance repair.
+The [X1 comparison](results/synthesis/x1/README.md) adds 0.183544% area with
+positive timing margin at the same target. The [X2 comparison](results/synthesis/x2/README.md)
+passes matched reports at +0.352262% area over B0 and +0.168409% over X1;
+its independent checkpoint reload is now verified.
+The [X3 comparison](results/synthesis/x3/README.md) passes all three references
+and independent checkpoint reload: +0.487617% area over B0, +0.134879% over X2,
+with +0.00702286 ns slack. The [X4 comparison](results/synthesis/x4/README.md)
+passes all four references and independent checkpoint reload: +0.737625% area
+over B0, +0.248795% over X3 and +0.510475 ns slack. X5 shares X4 hardware.
+Physical Fmax remains unavailable.
 
 The [extended evaluation index](docs/submission.md) links RTL sources,
 verification, cycle measurements, and synthesis configuration.

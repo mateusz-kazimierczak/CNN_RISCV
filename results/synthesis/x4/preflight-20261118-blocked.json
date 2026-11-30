@@ -1,0 +1,144 @@
+{
+  "accepted_measurement": false,
+  "access_checks": [
+    {
+      "checked_at_utc": "2026-11-18T13:25:18.503824+00:00",
+      "groups": [
+        "course"
+      ],
+      "library_read_exit": 1,
+      "ssh_exit_code": 0
+    },
+    {
+      "checked_at_utc": "2026-11-18T13:25:40.713195+00:00",
+      "groups": [
+        "course"
+      ],
+      "library_read_exit": 1,
+      "ssh_exit_code": 0
+    },
+    {
+      "checked_at_utc": "2026-11-18T13:26:04.176818+00:00",
+      "groups": [
+        "course"
+      ],
+      "library_read_exit": 1,
+      "ssh_exit_code": 0
+    },
+    {
+      "checked_at_utc": "2026-11-18T13:26:26.301061+00:00",
+      "groups": [
+        "course"
+      ],
+      "library_read_exit": 1,
+      "ssh_exit_code": 0
+    },
+    {
+      "checked_at_utc": "2026-11-18T13:26:31.451426+00:00",
+      "groups": [
+        "course"
+      ],
+      "library_read_exit": 1,
+      "ssh_exit_code": 0
+    }
+  ],
+  "blocker": {
+    "account_listed_in_ee6455_group": false,
+    "active_job": false,
+    "directory_initgroups_missing_ee6455": true,
+    "fresh_login_groups": [
+      "course"
+    ],
+    "hostname": "ws24",
+    "library": "/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db",
+    "library_read_error": "Permission denied",
+    "library_read_exit": 1,
+    "ssh_reachable": true
+  },
+  "checked_at_utc": "2026-11-18T13:26:31.451426+00:00",
+  "configuration_preparation": "PASS",
+  "configuration_sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+  "evidence_sha256": {
+    "build/cad-x4-access-check.txt": "379fa762b49457630536883f588b74d631af6959236f3aee6bc37911f1ccfa09",
+    "build/cad-x4-access-retries.json": "b73e56c95378119101846b72832cbae33b795e2fa3f13580a107c98f9abe9aec",
+    "build/cad-x4-dry-run.json": "87fb3ba2b2e31c40b7a27bf94d1cf1ce23343387af5d5c92bb5b2f3db9e7a2dd",
+    "build/cad-x4-final-access.json": "ff94e7f26453ed86c44a09115d1ffcb97f1b1e58b326c61bbbd9a3f0a86bb0bf",
+    "build/cad-x4-group-diagnostic.txt": "e7400c5a9dd33f35cc7251a1b727346c953e2b7f7441942e232ed18df2d16c6f",
+    "build/cad-x4-source-diff.json": "451a2a2ed563320c2ae8cccad9efb330691b1c4caedf9f2feb67b21cec3a40e9",
+    "build/cvw/cad/X4/source-identity.json": "0d1a5b99d35cb8264d602a08c4afd9aebad3ff4c641273fb01ec18b35065c595"
+  },
+  "launched": false,
+  "next_step": "Restore ee6455 membership visibility for fresh SSH logins and readable SAED32 library, then submit the prepared X4 once and compare all four references.",
+  "ordered_source_count": 209,
+  "qualified_smoke_job_id": "20261117T024425Z-1e9292648f9a",
+  "reference_jobs": {
+    "B0": "20261117T024602Z-de7378a9bd08",
+    "X1": "20261117T033243Z-36e67bbc04cd",
+    "X2": "20261117T064110Z-8e2895462cf2",
+    "X3": "20261118T060003Z-da32fed2abaa"
+  },
+  "resource_limits": {
+    "core_dump_bytes": 0,
+    "cpu_seconds_per_process": 57600,
+    "dc_max_cores": 1,
+    "file_blocks_per_process": 2097152,
+    "nice": 10,
+    "virtual_memory_kib_per_process": 16777216,
+    "wall_seconds": 86400
+  },
+  "schema_version": 1,
+  "setup": {
+    "allowed_blackboxes": [],
+    "cell_family": "SAED32 RVT",
+    "clock": {
+      "period_ns": 25.0,
+      "port": "clk",
+      "uncertainty_ns": 0.1
+    },
+    "compile_mode": "compile_ultra",
+    "constraints": [],
+    "corner": "tt1p05v25c",
+    "drc_policy": "incremental_only_design_rule_v2_electrical_timing",
+    "flow_sha256": "fba0746f61ef4824467fbb2ad2cd31ae840b0a87c0e576a242474eb2c063f866",
+    "input_delay_ns": 1.0,
+    "input_driver": "DFFX1_RVT/Q",
+    "lc_root": "/usr/cadtool/cad/synopsys/lc/2018.06",
+    "library": "/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db",
+    "maxopt": 0,
+    "output_delay_ns": 1.0,
+    "output_load": "saed32rvt_tt1p05v25c/DFFX1_RVT/D",
+    "professor_sources_sha256": {
+      ".synopsys_dc.setup": "18ac10529f6e32c41a498880c686c9b62482ba0e9c46e1f3c83dde0f935337ba",
+      ".synopsys_rtl_arch.setup": "4072d22ad9d87434f1c28704cb0aa1b4f62582e42dd20db9308806b5611587d2",
+      "build_saed32_sram_ndm.tcl": "ab6621fed0deee599a863d24f48bca43c5139bc3f38093f7ac3c1271a1177eb2",
+      "build_saed32_stdcell_ndm.tcl": "43ce14b62e02bff19ddd2a077e9e809f75cff8013e9cb8679839b606a84ef692",
+      "synth.tcl": "b4264ccad5e9d9daa1166bd4d54f15ba3c739b7b653bdd355a3b0f6c6c252d81",
+      "synth_rtlarch.tcl": "cff90c506e21a27ccef5c0e533899de4da4da536c5c1616480bb6ed5aa581723"
+    },
+    "reset": "reset",
+    "reset_false_path": true,
+    "saed32_root": "/usr/cadtool/ee6455/SAED32_EDK",
+    "scope": "wallypipelinedcore with 16KiB I-cache and 16KiB D-cache, USE_SRAM=0; external AHB boundary",
+    "setup_script": "/usr/cadtool/user_setup/08-synthesis.csh",
+    "tool_version": "2025.06",
+    "top": "wallypipelinedcorewrapper"
+  },
+  "setup_comparison_to_all_four_references": "PASS",
+  "source_differences_vs_x3": {
+    "added": [
+      "src/ieu/xdwmac8.sv"
+    ],
+    "changed": [
+      "config/shared/parameter-defs.vh",
+      "src/cvw.sv",
+      "src/ieu/controller.sv",
+      "src/ieu/datapath.sv",
+      "src/ieu/ieu.sv",
+      "synthDC/config.vh"
+    ],
+    "removed": []
+  },
+  "stage": "X4",
+  "state": "BLOCKED_LIBRARY_ACCESS",
+  "x3_checkpoint_prerequisite": "PASS"
+}

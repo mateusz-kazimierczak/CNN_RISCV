@@ -1,0 +1,26 @@
+{
+  "area_delta": 16720.13407799974,
+  "area_delta_percent": 0.38401023112211163,
+  "area_label": "pre-placement standard-cell area (library area units; see library.rpt)",
+  "arrival_delta_ns": 0.45289999999999964,
+  "baseline": "20261117T064110Z-8e2895462cf2",
+  "blackbox_note": "Intentional blackbox area is excluded; see allowlist and library reports.",
+  "design_config_differences": [
+    "include_dirs"
+  ],
+  "fmax_mhz": null,
+  "independent_checkpoint_reload": "PASS",
+  "resumed_jobs": [],
+  "review_note": "Review source/config manifests for identical cache/memory sizes and unrelated hardware choices.",
+  "review_status": "PASS",
+  "scope": "wallypipelinedcore with 16KiB I-cache and 16KiB D-cache, USE_SRAM=0; external AHB boundary",
+  "serialized_sdc_identical": true,
+  "setup_identical": true,
+  "slack_delta_ns": -0.45299900000000004,
+  "timing_label": "pre-layout constrained max-delay path; arrival includes I/O delay where applicable",
+  "variant": "20261119T003058Z-126ad3376ab5",
+  "warning_counts": [
+    226,
+    226
+  ]
+}

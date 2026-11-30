@@ -1,0 +1,166 @@
+{
+  "acceptance_scope": "Mapped-cell area and constrained pre-layout timing estimate only; no physical frequency/signoff claim.",
+  "accepted_measurement": true,
+  "area": 4338771.873672,
+  "area_label": "pre-placement standard-cell area (library area units; see library.rpt)",
+  "blackbox_count": 0,
+  "cell_count_including_intrinsic_constants": 1158205,
+  "checkpoint_policy": {
+    "binaries_fetched_by_default": false,
+    "directory": "checkpoints/",
+    "explicit_stages": [
+      "00-constrained",
+      "10-mapped",
+      "20-final"
+    ],
+    "native_pre_delay_checkpoint": true
+  },
+  "checkpoint_recovery_smoke_job_id": "20261116T133840Z-e218ee98624f",
+  "checkpoints": {
+    "checkpoints/00-constrained.ddc": {
+      "bytes": 19808256,
+      "sha256": "bd5c70a731b18c142c443542b5c0e68fd4a226f7ce953f00fd9e12843446cd8a"
+    },
+    "checkpoints/10-mapped.ddc": {
+      "bytes": 60211200,
+      "sha256": "de542e7acb98b894a96e0f966252d1709c9a49434730fbfa62ada8541ee1f6de"
+    },
+    "checkpoints/20-final.ddc": {
+      "bytes": 60260352,
+      "sha256": "f6bd59ee898c8d7d58b7f632f1591040fd3518c1314ad0f364aee72b7f225121"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DELAY.ddc": {
+      "bytes": 56098816,
+      "sha256": "560a5055dbcc08d4946c022d4e5ec0fae8802f7ed4a19600fe6553bdbc31311d"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DRC1.ddc": {
+      "bytes": 55902208,
+      "sha256": "659be4ba7553cdc5a6d91a4ab1cf1652d4b2bf98c41b208e97dc9dc7593221d2"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DRC2.ddc": {
+      "bytes": 55926784,
+      "sha256": "8b79569086f564ad343c25aa422390be137c17336197e5aeb1257f3462d65610"
+    }
+  },
+  "clock_target_ns": 25.0,
+  "configuration_sha256": "492989e18ecf6cd27aaed40f3f0ac0153c9dd41a2c336f9740c801e3cfdf4a21",
+  "critical_path": {
+    "arrival_ns": 24.868587,
+    "endpoint": "dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[16][63]",
+    "interpretation": "Arrival includes clock-to-Q; required time includes 0.1 ns uncertainty and library setup time. Essentially zero setup margin.",
+    "logic_levels": 191,
+    "required_ns": 24.868656,
+    "slack_ns": 6.86646e-05,
+    "startpoint": "dut/ieu/c/RdMReg/q_reg[1]",
+    "type": "register-to-register"
+  },
+  "design_rule_clean": false,
+  "design_rule_violations": {
+    "max_capacitance": 54,
+    "max_transition": 0,
+    "worst_max_capacitance": {
+      "estimated_capacitance_ff": 31.91,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/Spill.spill/pcnextspillmux/n9",
+      "slack_ff": -15.91
+    }
+  },
+  "elapsed_wall_seconds": 12735,
+  "ended_at_utc": "2026-11-16T17:12:11Z",
+  "evidence_sha256": {
+    "checkpoints.json": "f7f9fe11ed67144b77cd69bcce1f3e624c2b97667f1bc227f22750e8db05296c",
+    "diagnostics/review/area_hierarchy.rpt": "7b5105ee35b15bb6f5bf926ddaa4207ba139db3275d36f2b7203804e9c63ade0",
+    "diagnostics/review/check_timing.rpt": "94bf7675a38cf2f7e109edbc8dc51e1112bf6d2b3427362c2e14197d434eaf38",
+    "diagnostics/review/checkpoint-after.log": "4141135bc45c2e8ab21c10b56af8fae941a3043fee68ac811f279b69cc1731e5",
+    "diagnostics/review/checkpoint-before.sha256": "aaebbe5ec1848104ebdad20e3bfc7f983789e026447458378bd0789d1877bde2",
+    "diagnostics/review/constraints_all.rpt": "bffe3052446150b04945e1c2eb4643bbd5e964540d9c6438fa982e1a6841097a",
+    "diagnostics/review/dc.log": "21ce880f7d6a8978d89a03376779f88277924007482855910891df801f0b3f88",
+    "diagnostics/review/environment.csh": "179931c1ea698da0f9376a160233daf7affe573156deb49a36c9848a5a4160f2",
+    "diagnostics/review/review.tcl": "80c82b11e0049e9557fa80f2ef0e011582ec38fd5389cd0692259b06a7ea78f3",
+    "diagnostics/review/timing_max.rpt": "7a88dc52f199f274efe64ef8f12b3bffab85107ac0dde211255e12c09faa943f",
+    "logs/dc.log": "053ae4d9048e9e2e80f42afbc4c4548363852c662fe15405f51f01d1372276c7",
+    "logs/input_hashes.log": "643c8d723158d20ac346ab1b5cde771004cd7e595456535953d00036326b8ed6",
+    "logs/resources.log": "655b0538b1e7edbe0e888beeff838946f91646eb7e53c977ed5a1eebbd66ee98",
+    "logs/tool-limits.log": "89b46dc425c73ac07775569486e63f02a9ce5e473dbcfb0e036f106f5879170a",
+    "manifest.json": "632471a2bb4aa02d61d693870398c195a2d55df757c4f03c5e0ad944bdb4bf73",
+    "outputs/mapped.sdc": "6bf51e0730eedae4cc0260f5cc4a440929f3467b87f3b0b2adb448670c668a33",
+    "outputs/mapped.v": "5895ab12c61ea3a5f3c58e4c26135a9ebf996d14e60743a04c241db0f5ce3464",
+    "reports/area.rpt": "e528b44d967865ef4b3f45058b94cc5be111cdf486059613a4e64f076501624c",
+    "reports/check_design.rpt": "bfc25960aae07f9139579cdc93d4a561d64abebb9279ae02bf4c845932198395",
+    "reports/check_timing.rpt": "4e4ee45b428bd14d6d4d2ccd8b75334ff4d53f7940d78f7c5d518a349caa091a",
+    "reports/checkpoints.tsv": "a78d905d768246f16cb7d5bee1da6aa800dcf82844c4008014e6082c9273047d",
+    "reports/library.rpt": "ef79880eb62f52666a5bbaef9849040e6f0565b1d366ecf6b1a5d63858d55690",
+    "reports/metrics.tsv": "af3c27b8019810305700e7b03758d1baccfcac4cd9155811acbdb80d82f84469",
+    "reports/qor.rpt": "12b87ce5fc06bfcdf86822a84d312a5da0c4febf478a21227b3781c1d0c4d435",
+    "reports/reference.rpt": "74756e373d9ffa7fd1b075a2e89ef45f89f9a7becfd4e60d62ac99a888cb175a",
+    "reports/timing.rpt": "06109dfe29a428503d17f5bf161274616755081009af900eb661d4d1ddf9c905",
+    "summary.json": "59ef8c0111d551dde03cb4dbb2e83aef63b6db2f120fd6184e145e9d8693dddc"
+  },
+  "exit_code": 0,
+  "final_area_report_present": true,
+  "final_checkpoint_reload_verified": true,
+  "final_timing_report_present": true,
+  "flow_sha256": "d4dc22a6336cc4280fd72a467f97b95971bdab6fc328cc1d564c402e0aec3e01",
+  "fmax_mhz": null,
+  "hierarchical_cell_count": 454,
+  "host": "ws24",
+  "intrinsic_constant_cells": {
+    "**logic_0**": 54,
+    "**logic_1**": 37
+  },
+  "job_id": "20261116T134041Z-6f1fc4c1f4f8",
+  "last_checked_at_utc": "2026-11-17T01:21:29.328312+00:00",
+  "last_verified_phase": "Completed; strict fetch validation and independent read-only final-checkpoint review passed.",
+  "library": "/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db",
+  "mapped_netlist_present": true,
+  "qualified_smoke_job_id": "20261116T133638Z-1e4c93630594",
+  "resource_limits": {
+    "core_dump_bytes": 0,
+    "cpu_seconds_per_process": 57600,
+    "dc_max_cores": 1,
+    "file_blocks_per_process": 2097152,
+    "nice": 10,
+    "virtual_memory_kib_per_process": 16777216,
+    "wall_seconds": 86400
+  },
+  "review_notes": [
+    "USE_SRAM=0: both 16 KiB caches and predictor memories mapped to standard cells; external simulation RAM excluded.",
+    "FPGA RAM preload initial/$readmemh warnings retained; cache RAM instances use default PRELOAD_ENABLED=0.",
+    "VO-11/VO-4 writer warnings and check_design constant/unconnected-port lint retained; check_design returns success.",
+    "54 estimated maximum-capacitance violations remain on data/control nets; this is not a design-rule-clean implementation.",
+    "TIM-134 uses fanout 1000 for one high-fanout net; ideal clocks and enclosed wire-load timing are pre-layout approximations.",
+    "Fresh uninterrupted compile; no resume optimization used for accepted B0 measurement.",
+    "X1-X4 synthesis has not been launched."
+  ],
+  "review_status": "PASS_WITH_LIMITATIONS",
+  "schema_version": 1,
+  "scope": "wallypipelinedcore with 16KiB I-cache and 16KiB D-cache, USE_SRAM=0; external AHB boundary",
+  "sequential_cell_count": 368268,
+  "setup_violating_paths": 0,
+  "standard_cell_count": 1158114,
+  "started_at_utc": "2026-11-16T13:39:56Z",
+  "state": "SUCCEEDED",
+  "submitted_at_utc": "2026-11-16T13:40:42.852471+00:00",
+  "target_frequency_mhz": 40.0,
+  "timing_model_warnings": [
+    "Warning: Design 'wallypipelinedcorewrapper' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)"
+  ],
+  "tns_ns": 0.0,
+  "tool_cpu_seconds": 12269,
+  "tool_version": "2025.06",
+  "unresolved_references": 0,
+  "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770",
+  "warning_codes": {
+    "OPT-133": 1,
+    "TIM-134": 1,
+    "UID-401": 136,
+    "VER-209": 2,
+    "VER-274": 1,
+    "VER-281": 1,
+    "VER-318": 22,
+    "VER-61": 28,
+    "VO-11": 24,
+    "VO-4": 1
+  },
+  "wns_ns": 0.0
+}

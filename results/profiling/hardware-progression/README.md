@@ -53,7 +53,7 @@ Archived RTL PASS records are checked against selected ELF hashes, workload cont
 
 Post-increment instructions remain in the load/store mix and are also counted in custom utilization; do not add custom frequency back into the instruction-mix total. Loads/stores are instruction counts, not cache misses or external traffic. Ratios, CPI, deltas and artifact sizes are derived from measured evidence.
 
-Physical Fmax, mapped area and speedup/area remain unavailable because synthesis is blocked at DC startup. See `results/synthesis/baseline/README.md`. Raw captures and RTL snapshots remain in ignored `build/`; their identities are recorded in `validation.json`.
+B0, X1, X2, X3 and X4 mapped-cell area/pre-layout timing are recorded separately with clean electrical/timing reports and verified independent checkpoint reloads. X4 area overhead is 0.737625% over B0, 0.553066% over X1, 0.384010% over X2 and 0.248795% over X3, with 0.510475 ns setup margin. X5 shares X4 hardware. The primary DC cohort is complete; physical Fmax remains unavailable. See `results/synthesis/baseline/README.md`. Raw captures and RTL snapshots remain in ignored `build/`; their identities are recorded in `validation.json`.
 
 Reproduction: `gmake hardware-experiments` verifies retained evidence and runs gates; `gmake hardware-recapture` creates distinct fresh Spike builds/captures without overwriting history. `gmake hardware-report` regenerates reports only. RTL setup, directed/replay commands and full-model run/collection instructions remain in `docs/cvw-verilator.md` and the extension-specific guides.
 

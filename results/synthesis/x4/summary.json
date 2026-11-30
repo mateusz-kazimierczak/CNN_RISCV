@@ -1,0 +1,243 @@
+{
+  "acceptance_scope": "Mapped-cell area and electrical/timing-clean constrained pre-layout estimate; all four matched comparisons and independent final-DDC reload passed.",
+  "accepted_measurement": true,
+  "area": 4370805.708606,
+  "area_delta_percent_vs_b0": 0.7376253393372334,
+  "area_delta_percent_vs_x1": 0.5530663998268848,
+  "area_delta_percent_vs_x2": 0.38401023112211163,
+  "area_delta_percent_vs_x3": 0.248795365671306,
+  "area_delta_vs_b0": 32004.100088000298,
+  "area_delta_vs_x1": 24040.49786000047,
+  "area_delta_vs_x2": 16720.13407799974,
+  "area_delta_vs_x3": 10847.374281000346,
+  "area_label": "pre-placement standard-cell area (library area units; see library.rpt)",
+  "arrival_delta_ns_vs_b0": -0.5105000000000004,
+  "arrival_delta_ns_vs_x1": 0.5180000000000007,
+  "arrival_delta_ns_vs_x2": 0.45289999999999964,
+  "arrival_delta_ns_vs_x3": -0.503499999999999,
+  "arrival_ns": 24.3581,
+  "blackbox_count": 0,
+  "cell_count_including_intrinsic_constants": 1168905,
+  "checkpoint_policy": {
+    "binaries_fetched_by_default": false,
+    "directory": "checkpoints/",
+    "explicit_stages": [
+      "00-constrained",
+      "10-mapped",
+      "15-drc",
+      "20-final"
+    ],
+    "native_pre_delay_checkpoint": true
+  },
+  "checkpoint_reload_arrival_ns": 24.358149,
+  "checkpoint_reload_required_ns": 24.868624,
+  "checkpoint_reload_status": "PASSED",
+  "checkpoints": {
+    "checkpoints/00-constrained.ddc": {
+      "bytes": 20398080,
+      "sha256": "498064c617f248b965c5e8630365c142ca8da1323c7cbbf62653c0eb65b7d9e2"
+    },
+    "checkpoints/10-mapped.ddc": {
+      "bytes": 60915712,
+      "sha256": "d3dbd0ca4deae8c4dd5d575f1c9c48b350e9e164ffe82f320842132109fc8e93"
+    },
+    "checkpoints/15-drc.ddc": {
+      "bytes": 61030400,
+      "sha256": "5e421665528cbe1fda29bc91dcb64e23aa0a2e2dcc17a4b09db75df85549a26e"
+    },
+    "checkpoints/20-final.ddc": {
+      "bytes": 61095936,
+      "sha256": "b28a3c71082336604c9d70bbc535163eb0c978f782736ba2da2de7a6bf06a03d"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DELAY.ddc": {
+      "bytes": 56786944,
+      "sha256": "6a51da4553a9ba725ef476eab649932cdf7298c8409e73c398f03e18c8850b67"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DRC1.ddc": {
+      "bytes": 60956672,
+      "sha256": "e623c0bbda4fc713c834bcae80ecfab262761601eea558eb5c1b447b565c0966"
+    },
+    "checkpoints/automatic/CHECKPOINT_PRE_DRC2.ddc": {
+      "bytes": 56598528,
+      "sha256": "0b2d1c529473ad8ce7f5a8f4857856a63fcef6a4f19ef6000bb071806675a9a8"
+    }
+  },
+  "clock_target_ns": 25.0,
+  "combinational_cell_count": 799823,
+  "configuration_sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+  "connection_note": "Foreground SSH dropped during optimization. A fresh SSH check confirmed the original worker and DC process remained live and using CPU; monitoring recovered. No restart.",
+  "critical_path": {
+    "arrival_ns": 24.358149,
+    "endpoint": "dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[16][63]",
+    "logic_levels": 149,
+    "required_ns": 24.868624,
+    "slack_ns": 0.510475,
+    "startpoint": "dut/ieu/c/BaseRdWReg/q_reg[0]",
+    "type": "register-to-register"
+  },
+  "current_remote_state": "SUCCEEDED",
+  "design_rule_clean": true,
+  "design_rule_violations": 0,
+  "drc_policy": "incremental_only_design_rule_v2_electrical_timing",
+  "elapsed_wall_seconds": 19793,
+  "electrical_timing_violations": 0,
+  "ended_at_utc": "2026-11-19T06:00:02Z",
+  "evidence_sha256": {
+    "diagnostics/review/area_hierarchy.rpt": "ea80fc84555e96a17f8dc7418488f11e3a1e8504089e3c5b1cf1c97c9b7733f6",
+    "diagnostics/review/check_design.rpt": "e243ea8a26d49a6e87205a2abf938710a45f6bbef855a04aa7abc1b7fcf1001d",
+    "diagnostics/review/check_timing.rpt": "94bf7675a38cf2f7e109edbc8dc51e1112bf6d2b3427362c2e14197d434eaf38",
+    "diagnostics/review/checkpoint-after.log": "4141135bc45c2e8ab21c10b56af8fae941a3043fee68ac811f279b69cc1731e5",
+    "diagnostics/review/checkpoint-before.sha256": "d0f2a56001ebd22f8694abd2f243937e5bef5c46ae76e515394d71b5f6559a63",
+    "diagnostics/review/constraints.rpt": "77dc121e722546533e02c31b02f5f917a3b5e7fa5c8c03337e31c5b553cda9a6",
+    "diagnostics/review/constraints_all.rpt": "98827a57b07492fd3d2f0349e5c8e59e9a7d16315ecaf8e882f5fe0423fa79c3",
+    "diagnostics/review/dc.log": "e5353c0ddc4c1018da16e67aad991ea4ccd1fe688405aa4ecfe4586affa2c6c2",
+    "diagnostics/review/logs/tool-limits.log": "89b46dc425c73ac07775569486e63f02a9ce5e473dbcfb0e036f106f5879170a",
+    "diagnostics/review/logs/version.log": "cc6131a8d556c8c377c569542ed3b1a72b9987f00471feed6938849d5842f15b",
+    "diagnostics/review/qor.rpt": "73c04deaa68b17ae008bfd8086ad901f128442be4135b9a2297b735c8e7ed321",
+    "diagnostics/review/reloaded.sdc": "a0d36e3703954ee8425302c6e393f2cfef46cf4585df5bc8919dada6b7aa1367",
+    "diagnostics/review/scripts/environment.csh": "f0a449ca9cf5e643c756ec221dee046cba892941efb983d211533a45fcd71f17",
+    "diagnostics/review/scripts/run_dc.tcl": "78ca708816ad064d63d72605141a0b2302b350525e6027b4a090b316b7d7cacf",
+    "diagnostics/review/timing_max.rpt": "a0ee7559b59ffdd0c6eabc94e46379381acdcd889c6d478cc45bdb1bed07228b",
+    "manifest.json": "14f313abe898dba692389ef665397b87ae18fbc9a31d7b0b21f7743621e80c49",
+    "outputs/mapped.sdc": "5068fe86a5970cfa5f0468a51a643965e9818dbfb558c3888eaf4d5abdeee774",
+    "reports/area.rpt": "8a15c86c02048a05b1ce5a89ec7b96ececadd0e5b18f858cd6cd6c98b6d2bf98",
+    "reports/cells.tsv": "7161f1be3bebbfd7e75acc2bf099ecd54cf9ce8b032cd7d49744d14451adf31b",
+    "reports/check_timing.rpt": "4e4ee45b428bd14d6d4d2ccd8b75334ff4d53f7940d78f7c5d518a349caa091a",
+    "reports/constraints.rpt": "c5e300d999babc485e4be4bcc5ee98d94123f2686fb9bd247b411409f47d1624",
+    "reports/metrics.tsv": "eb493c6792aa1895b505a779aaedb6f39f316582c168eade18fca92ed2df5d28",
+    "reports/qor.rpt": "4d82b666e0df167b64494d2bb965c46338c3d8f4402f6fe12cf94336771ec6db",
+    "reports/reference.rpt": "fec6d300ca26d2194f0a92ffefe4770d18b67bbda7f05ccb30e99f26eb218763",
+    "summary.json": "cbdc233c221e4f99925de371c068cad1b5771b7f1f5c15c23b13740053aa00e7"
+  },
+  "exit_code": 0,
+  "extension_module_area_library_units": {
+    "xdwmac8": 9636.632331,
+    "xmac8_products": 3313.021153,
+    "xqmac8_reduce": 760.652969,
+    "xrequant": 7470.562875
+  },
+  "final_checkpoint_integrity_verified": true,
+  "final_checkpoint_reload_verified": true,
+  "flow_sha256": "fba0746f61ef4824467fbb2ad2cd31ae840b0a87c0e576a242474eb2c063f866",
+  "fmax_mhz": null,
+  "hierarchical_cell_count": 474,
+  "hold_violating_paths": 0,
+  "independent_review_directory": "diagnostics/review",
+  "intrinsic_constant_cells": {
+    "**logic_0**": 52,
+    "**logic_1**": 37
+  },
+  "job_id": "20261119T003058Z-126ad3376ab5",
+  "last_checked_at_utc": "2026-11-19T07:07:47.500217+00:00",
+  "last_confirmed_remote_state": "SUCCEEDED",
+  "last_remote_status": {
+    "ended_at": "2026-11-19T06:00:02Z",
+    "exit_code": "0",
+    "hostname": "ws24",
+    "run_directory": "/home/course/u115123101/synthesis_jobs/20261119T003058Z-126ad3376ab5",
+    "started_at": "2026-11-19T00:30:09Z",
+    "state": "SUCCEEDED",
+    "worker_pid": "38790"
+  },
+  "last_verified_phase": "All four matched comparisons and independent final-DDC reload passed.",
+  "monitoring_status": "CONNECTED",
+  "next_step": "X4 synthesis comparison cohort complete; X5 shares X4 hardware.",
+  "normalized_sdc_definition": "SHA-256 of whitespace-normalized non-comment commands, sorted with duplicate commands retained, LF-separated with final LF",
+  "normalized_sdc_sha256": "06a8cef3709b3f229de5322550e58155f290fef88344bf040cff234072217918",
+  "ordered_source_count": 209,
+  "peak_tool_memory_mb": 5607,
+  "qualified_smoke_job_id": "20261117T024425Z-1e9292648f9a",
+  "reference_jobs": {
+    "B0": "20261117T024602Z-de7378a9bd08",
+    "X1": "20261117T033243Z-36e67bbc04cd",
+    "X2": "20261117T064110Z-8e2895462cf2",
+    "X3": "20261118T060003Z-da32fed2abaa"
+  },
+  "required_ns": 24.8686,
+  "resource_limits": {
+    "core_dump_bytes": 0,
+    "cpu_seconds_per_process": 57600,
+    "dc_max_cores": 1,
+    "file_blocks_per_process": 2097152,
+    "nice": 10,
+    "virtual_memory_kib_per_process": 16777216,
+    "wall_seconds": 86400
+  },
+  "review_status": "PASS",
+  "schema_version": 1,
+  "scope": "wallypipelinedcore with 16KiB I-cache and 16KiB D-cache, USE_SRAM=0; external AHB boundary",
+  "sdc_command_count": 701,
+  "sequential_cell_count": 368993,
+  "sequential_cell_count_delta_vs_b0": 725,
+  "sequential_cell_count_delta_vs_x1": 660,
+  "sequential_cell_count_delta_vs_x2": 659,
+  "sequential_cell_count_delta_vs_x3": 518,
+  "serialized_constraints_identical_to_all_references": true,
+  "setup_matches_all_references": true,
+  "setup_violating_paths": 0,
+  "shared_products_usage": [
+    "Xqmac8",
+    "Xdwmac8"
+  ],
+  "slack_delta_ns_vs_b0": 0.5104063354,
+  "slack_delta_ns_vs_x1": -0.518065,
+  "slack_delta_ns_vs_x2": -0.45299900000000004,
+  "slack_delta_ns_vs_x3": 0.50345214,
+  "slack_ns": 0.510475,
+  "source_differences_vs_x3": {
+    "added": [
+      "src/ieu/xdwmac8.sv"
+    ],
+    "changed": [
+      "config/shared/parameter-defs.vh",
+      "src/cvw.sv",
+      "src/ieu/controller.sv",
+      "src/ieu/datapath.sv",
+      "src/ieu/ieu.sv",
+      "synthDC/config.vh"
+    ],
+    "removed": []
+  },
+  "stage": "X4",
+  "standard_cell_count": 1168816,
+  "standard_cell_count_delta_vs_b0": 10697,
+  "standard_cell_count_delta_vs_x1": 7805,
+  "standard_cell_count_delta_vs_x2": 5280,
+  "standard_cell_count_delta_vs_x3": 3642,
+  "started_at_utc": "2026-11-19T00:30:09Z",
+  "state": "SUCCEEDED",
+  "submitted_at_utc": "2026-11-19T00:31:00.633796+00:00",
+  "timing_model_warnings": [
+    "Warning: Design 'wallypipelinedcorewrapper' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)"
+  ],
+  "tns_ns": null,
+  "tool_cpu_seconds": 18101,
+  "unresolved_references": 0,
+  "verification_confirmed_at_utc": "2026-11-19T07:07:47.500217+00:00",
+  "warning_codes": {
+    "OPT-133": 2,
+    "TIM-134": 2,
+    "UID-401": 136,
+    "UIO-78": 1,
+    "VER-209": 2,
+    "VER-274": 1,
+    "VER-281": 1,
+    "VER-318": 28,
+    "VER-61": 28,
+    "VO-11": 24,
+    "VO-4": 1
+  },
+  "warning_codes_match_x3": true,
+  "wns_ns": 0.0,
+  "x3_checkpoint_verified_before_launch": true,
+  "xdwmac8_module_area_library_units": 9636.632331,
+  "xdwmac8_present_in_mapped_design": true,
+  "xmac8_products_module_area_library_units": 3313.021153,
+  "xmac8_products_present_in_mapped_design": true,
+  "xqmac8_implementation": "Shared xmac8_products and separate xqmac8_reduce; no monolithic xqmac8 instance in X4.",
+  "xqmac8_present_in_mapped_design": true,
+  "xqmac8_reduce_module_area_library_units": 760.652969,
+  "xqmac8_reduce_present_in_mapped_design": true,
+  "xrequant_module_area_library_units": 7470.562875,
+  "xrequant_present_in_mapped_design": true
+}

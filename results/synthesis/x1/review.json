@@ -1,0 +1,38 @@
+{
+  "baseline_comparison": "PASS",
+  "baseline_job_id": "20261117T024602Z-de7378a9bd08",
+  "electrical_timing_violations": [],
+  "final_checkpoint_unchanged": true,
+  "independent_checkpoint_reload": "PASS",
+  "job_id": "20261117T033243Z-36e67bbc04cd",
+  "max_capacitance_violations": [],
+  "max_transition_violations": [],
+  "next_configuration": "X2",
+  "next_configuration_job_id": "20261117T064110Z-8e2895462cf2",
+  "next_configuration_launched": true,
+  "normalized_sdc_identical": true,
+  "normalized_sdc_sha256": "8eb0ae814509faa1791d3fe3d947acdee207230387a755180461ee938b59f3a3",
+  "report_validation": "PASS",
+  "sdc_command_count": 701,
+  "setup_identical": true,
+  "source_differences": {
+    "added": [
+      "src/ieu/xqmac8.sv"
+    ],
+    "changed": [
+      "config/shared/parameter-defs.vh",
+      "src/cvw.sv",
+      "src/ieu/controller.sv",
+      "src/ieu/datapath.sv",
+      "src/ieu/ieu.sv",
+      "src/ieu/regfile.sv",
+      "synthDC/config.vh"
+    ],
+    "removed": []
+  },
+  "verification_retry_at_utc": "2026-11-17T06:28:19.810957+00:00",
+  "verification_retry_result": "Existing review was complete; fetched outputs passed closure, exact area and 701-command SDC identity checks.",
+  "warning_note": "X1 fresh elaboration versus B0 DRC-only continuation explains count difference; classes match combined B0 history, with three extra signed conversions in X1 integration.",
+  "xqmac8_mapped": true,
+  "xqmac8_module_area_library_units": 3812.922395
+}

@@ -1,0 +1,49 @@
+{
+  "accepted_measurement": false,
+  "area": null,
+  "arrival_ns": null,
+  "baseline_job_id": "20261117T024602Z-de7378a9bd08",
+  "blocker": "SSH gateway TCP connection times out before reaching ws24. X1 checkpoint review completion cannot be read; no X2 CAD job was submitted.",
+  "blocking_evidence": {
+    "checked_at_utc": "2026-11-17T06:28:19.810957+00:00",
+    "direct_gateway_error": "ssh: connect to host bigbird.ee.nthu.edu.tw port 11922: Operation timed out",
+    "direct_gateway_ssh_exit": 255,
+    "gateway": "bigbird.ee.nthu.edu.tw",
+    "gateway_dns_addresses": [
+      "140.114.24.33"
+    ],
+    "gateway_port": 11922,
+    "group_membership_status": "Not checked: connection fails before gateway authentication.",
+    "local_route_interface": "en0",
+    "target_ws24_error": "Connection timed out during banner exchange; Connection to UNKNOWN port 65535 timed out",
+    "target_ws24_probe_exit": 255
+  },
+  "clock_target_ns": 25.0,
+  "configuration_sha256": "b98fe0c07938dcc87a35a3344ba4480efcb0e06a1b7a976a3a58fffaa6d16c89",
+  "drc_policy": "incremental_only_design_rule_v2_electrical_timing",
+  "dry_run_preflight_sha256": "d1aba11529467b2efa515fa40bae7e8f30f1e02836e12dfede03513ac7fa11c7",
+  "flow_sha256": "fba0746f61ef4824467fbb2ad2cd31ae840b0a87c0e576a242474eb2c063f866",
+  "fmax_mhz": null,
+  "job_id": null,
+  "next_step": "Restore gateway reachability; inspect the existing X1 diagnostics/review completion and checksum record, then launch prepared X2 and compare against both B0 and X1. Do not launch X3.",
+  "ordered_source_count": 208,
+  "prerequisite": "Confirm X1 final checkpoint verification before launching X2.",
+  "qualified_smoke_job_id": "20261117T024425Z-1e9292648f9a",
+  "resource_limits": {
+    "core_dump_bytes": 0,
+    "cpu_seconds_per_process": 57600,
+    "dc_max_cores": 1,
+    "file_blocks_per_process": 2097152,
+    "nice": 10,
+    "virtual_memory_kib_per_process": 16777216,
+    "wall_seconds": 86400
+  },
+  "schema_version": 1,
+  "scope": "wallypipelinedcore with 16KiB I-cache and 16KiB D-cache, USE_SRAM=0; external AHB boundary",
+  "setup_matches_baseline": true,
+  "setup_matches_x1": true,
+  "slack_ns": null,
+  "stage": "X2",
+  "state": "BLOCKED_BEFORE_SUBMISSION",
+  "x1_job_id": "20261117T033243Z-36e67bbc04cd"
+}

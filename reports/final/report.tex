@@ -1,0 +1,207 @@
+% Build from reports/final with latexmk -pdf report.tex.
+% Refresh the verified measurement rows with python3 assemble.py.
+\documentclass[conference,letterpaper,11pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath,microtype}
+\usepackage{booktabs,tikz,xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163C4B}
+\definecolor{teal}{HTML}{207A78}
+\definecolor{amber}{HTML}{CB954B}
+\definecolor{pale}{HTML}{CCD8DB}
+\newcommand{\op}[1]{\texttt{#1}}
+\input{measurements}
+\hypersetup{pdftitle={Quantized EfficientNet-Lite0 on RV64IMC},pdfauthor={Mateusz Kazimierczak}}
+\title{Quantized EfficientNet-Lite0 on RV64IMC\\
+{\Large Packed Arithmetic, Depthwise Accumulation and Their Hardware Cost}}
+\author{\IEEEauthorblockN{Mateusz Kazimierczak}
+\IEEEauthorblockA{Computer Architecture Term Project\\Student ID X1150017}}
+\begin{document}
+\maketitle
+\pagestyle{plain}
+\thispagestyle{plain}
+\raggedbottom
+\begin{abstract}
+A scalar dot-product loop accounts for 57.41\% of the instructions in a bare-metal LiteRT Micro inference. We use that profile to design and implement four cumulative extensions in Spike and CV-Wally. Optimizing software alone reduces inference from 5.397 billion to 1.679 billion cycles. Adding a packed dot product and exact requantization reduces it to 517.65 million. Selective post-increment addressing, independent depthwise accumulators and reuse of the dot product in the RGB stem bring the final inference to 239.30 million cycles. This is $7.017\times$ faster than optimized scalar software at 0.738\% more mapped whole-core cell area. Of the two complete layers measured, pointwise convolution gains the most from the first two extensions. A complete pointwise layer falls from 80.439 to 10.279 cycles per output, while a depthwise layer falls from 91.296 to 68.942. Both comparisons use byte-verified outputs.
+
+\end{abstract}
+\begin{IEEEkeywords}
+RISC-V, quantized inference, instruction-set extensions, logic synthesis
+\end{IEEEkeywords}
+
+\section{Workload and experimental design}
+EfficientNet-Lite0 is a useful test of packed arithmetic because it alternates between two kinds of convolution. A pointwise filter reduces many channel products into one output. A depthwise filter computes a separate spatial sum for each channel. The two operations read similar INT8 data but require different destinations for their products.
+
+The frozen LiteRT FlatBuffer has 64 operators, 4,631,000 learned parameters and 385,187,552 logical MACs per $224\times224$ RGB input. All 50 weight tensors and 63 internal activation tensors use signed INT8. Biases and accumulations use INT32. The public interface retains the model's UINT8 image and 1,000 UINT8 outputs, with integer conversions at the graph boundaries. Graph MACs count products implied by tensor shapes. The baseline executes 381,239,488 products because its convolution skips padding.
+
+\textbf{Two software baselines.} B0 runs the model through the LiteRT Micro C++ interpreter~\cite{tflm} with a static arena on bare-metal RV64IMC. Its preparation code uses software floating point. The target has neither floating-point nor vector execution hardware. B1 uses the same graph and integer reference but compiles operators, constants and an activation memory plan offline into static target code. This preserves a LiteRT reference throughout the experiment and measures what software specialization can achieve on the original processor.
+
+\textbf{Comparison unit.} All seven stages process the same deterministic seed-1 image and compare all 1,000 output bytes. Spike~\cite{spike} counts retired instructions. Verilator measures the matching ELF on CV-Wally~\cite{cvw}. Design Compiler maps the matching hardware configuration. We compare cycles at a common clock target and measure area for each distinct core. Table~\ref{tab:cost} joins these three records.
+
+\textbf{Attribution.} X1 adds a horizontal MAC, X2 adds output scaling, X3 fuses memory access and pointer update, and X4 adds independent depthwise accumulators. X5 changes only the RGB stem software. For each transition we use the preceding accepted stage as the incremental reference. B0 measures improvement over the deployed LiteRT reference. B1 measures the additional return on hardware after scalar optimization.
+
+\section{Scalar bottlenecks}
+The reference retires 4,867,278,370 instructions for one inference. Three exclusive function bodies account for 99.25\% of them. Separating shared helpers from their callers identifies which work a new instruction could remove.
+
+\textbf{1. Scalar convolution (69.40\%).} The reference convolution body retires 3.378 billion instructions. Its hottest eight instructions run 349,311,072 times apiece. Each product needs two byte loads, an input-offset adjustment, a multiply, an accumulation, two pointer increments and a branch. Replacing just the multiply would leave seven of the eight instructions. Across complete operator calls, pointwise convolution alone accounts for 67.58\% of B0.
+
+\textbf{2. Depthwise traversal (24.93\%).} The depthwise body retires 1.213 billion instructions. It performs five index multiplies per valid product, or 153.24 million address multiplies in total. The depthwise family, including helpers, uses 26.61\% of B0 instructions for only 8.04\% of executed products. This disparity motivates specialized interior and border traversals before adding depthwise hardware.
+
+\textbf{3. Fixed-point output scaling (4.92\%).} The shared scaling helper retires 239.54 million instructions. As packed arithmetic removes inner-loop work, this once-per-output computation becomes relatively expensive. Interpreter dispatch itself costs only 4,820 instructions per inference. The opportunity in static compilation comes primarily from specializing kernel bodies and layouts.
+
+\subsection{Software-optimized baseline}
+B1 prepares zero-point corrections, specializes $1\times1$ and depthwise loops, and blocks pointwise convolution across two pixels and two output channels. Reusing each weight or activation across multiple outputs reduces memory instructions from 1.246 billion to 479.02 million. B1 completes inference $3.214\times$ faster than B0 using exactly the same core. Its executable grows as kernels are specialized within the B1 sequence but remains smaller than the reference runtime.
+
+\begin{table}[t]
+\centering\renewcommand{\arraystretch}{1.18}
+\caption{ISA-level work and executable footprint per inference. Memory counts retired loads and stores. Rates use 385,187,552 logical MACs. Custom frequency counts every custom encoding, including post-increment loads and stores.}\label{tab:isa}
+\setlength{\tabcolsep}{2pt}\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+ & Mem. inst. & MAC/ & Mem. inst./ & Custom & Code\\
+Stage & (M) & inst. & MAC & (\%) & (bytes)\\\midrule
+\isarows\bottomrule
+\end{tabular*}
+\end{table}
+
+The B0 mix is 48.69\% integer ALU, 24.28\% loads, 12.58\% multiplies, 12.53\% conditional branches, 1.31\% stores, 0.38\% jumps and 0.23\% divide/remainder. B1 cuts conditional branches from 609.71 million to 43.58 million, yet its pointwise kernels still account for 1.172 billion instructions, or 74.35\% of B1. This is the baseline against which we evaluate hardware.
+
+\section{Two instructions for a quantized dot product}
+\subsection{X1 packs a channel reduction into one instruction}
+\op{xqmac8 rd,rs1,rs2} is a 32-bit RV64 R-type instruction in custom-0 (opcode \op{0x0b}, funct3/funct7 = 0/0). Each source holds eight signed bytes, least-significant byte first. With $a_i,w_i$ denoting those lanes and $d$ the old destination, the result is
+\[
+ d'=\operatorname{sext}_{64}\!\left[\left(d_{31:0}+\sum_{i=0}^{7}a_iw_i\right)\bmod 2^{32}\right].
+\]
+The old destination is a third register input. CV-Wally reads it in Decode and forwards recent results to Execute, including when a source aliases the destination. Load-use stalls protect all three operands and a flush discards a younger accumulation. The output follows ordinary integer writeback. Spike implements the same architectural operation without assigning a cycle latency to it.
+
+For zero-point $z_a$ and symmetric weights, the compiler replaces $\sum_i(a_i-z_a)w_i+b$ with $\sum_i a_iw_i+(b-z_a\sum_iw_i)$. This moves the correction into a prepared bias. Adding the opcode to B1's existing tile cuts full-model instructions from 1,576.59 to 750.71 million. Eight-byte weight alignment, retention of the sign-extended result in a 64-bit register and a two-pixel by four-channel tile bring the accepted X1 to 594.98 million. All these X1 variants execute the same 42,317,184 packed MACs. Their cost difference comes from the surrounding code.
+
+\begin{table*}[t]
+\centering\renewcommand{\arraystretch}{1.18}
+\caption{Verified RTL kernel windows, normalized by the number of outputs in each invocation. The dots return one INT32 value each. Nodes 4 and 8 produce complete INT8 tensors, including boundary pixels.}\label{tab:kernels}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+ & & \multicolumn{3}{c}{Instructions/output} & \multicolumn{3}{c}{Cycles/output}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Kernel & Outputs & B1 & X1 & X2 & B1 & X1 & X2\\\midrule
+\kernelrows\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{X2 preserves both rounding steps}
+\op{xrequant rd,rs1,rs2} uses the same opcode with funct3/funct7 = 1/0. The low 32 bits of \op{rs1} supply signed accumulator $x$. The 64-bit descriptor in \op{rs2} supplies a nonnegative Q0.31 multiplier $M$, right shift $r\in[0,31]$, signed output zero-point $z$, clamp limits and a mode bit. The combinational Execute unit computes
+\[
+ \begin{aligned} h&=\left\lfloor(xM+2^{30})/2^{31}\right\rfloor,\\
+ s&=\operatorname{round}_{\rm ties\ away}(h/2^r).\end{aligned}
+\]
+Output mode returns the sign-extended clamped value of $s+z$. Scale-only mode returns $s$ for residual addition. For $x=1$, $M=2^{30}$ and $r=1$, the intermediate rounds to one and the second rounding also produces one. Rounding once would give zero. Illegal descriptors trap before writeback. The initial X2 retires 458.70 million instructions. Outlining selected depthwise pixel functions and widening residual-add register variables reduce that to 436.16 million.
+
+\subsection{Verification in the processor pipeline}
+Independent software oracles, Spike and RTL exercise signed extremes, destination aliases, back-to-back dependencies and reserved encodings. X1 passed 10,852 arithmetic vectors, including 10,000 seeded random cases, and 1,026 invalid encodings. X2 passed 12,256 vectors, including 10,000 seeded random cases, 64 dependent requants, 441 reserved descriptors and 1,025 neighboring illegal encodings. Stalled and flushed programs check that invalid or squashed operations cannot change architectural state. Full-model byte comparisons then test the compiler's packing, bias and descriptor choices together.
+
+\section{Kernel measurements on CV-Wally}
+Table~\ref{tab:kernels} reports the targeted replays. They answer a question full-model totals leave open. Does X2 accelerate the reduction itself, or the conversion of each completed accumulator to an INT8 output? We measured two raw INT32 dot products and two complete model operators on the three incremental configurations.
+
+
+
+\textbf{Dot product.} The $K=16$ dot needs two packed MACs and the $K=320$ dot needs forty. The scalar routine includes its existing overflow checks. The packed routine starts with the corrected bias. X1 reduces the long dot from 3,996 to 449 cycles ($8.90\times$). Neither dot issues a requant. X1 and X2 retire identical instruction counts on each dot, and the two-cycle differences have opposite signs. These measurements give no consistent dot-product latency benefit from X2.
+
+\textbf{Pointwise node 4.} This $112\times112$ layer maps 16 input channels to 96 output channels. Every output needs two packed reductions and one scale/clamp. Both packed stages retire 2,408,448 \op{xqmac8} instructions. X2 adds exactly 1,204,224 \op{xrequant} instructions. From B1 to X1, cycles per output improve $2.67\times$. From X1 to X2 they improve another $2.93\times$. The combined gain is $7.83\times$ in cycles and $9.00\times$ in instructions per output. The shorter reduction makes scalar output processing a substantial fraction of each output's cost.
+
+\textbf{Depthwise node 8.} This $3\times3$ layer preserves all 144 channels on a $56\times56$ grid. Adjacent channels belong to different sums. Neither packed stage issues a horizontal MAC here. B1 and X1 each retire 84.927 instructions per output. X2 issues one requant per output and reaches 68.942 cycles per output, a $1.31\times$ improvement over X1. The remaining channel-wise accumulation motivates X4. These timing comparisons include the selected compiler schedules.
+
+\subsection{Measurement boundary and checks}
+Each linked ELF executes node 4, node 8, the short dot and the long dot in that order after reset. The driver restores identical fixture inputs, poisons the output and checks all result bytes and arena guards outside the measurement window. An independent Spike run matched each RTL entry PC, caller return PC and retired instruction total in all 12 windows. Cycles run from the first committed kernel instruction through the cycle before the caller's return site commits and include intervening stalls. Caches and branch prediction evolve through the sequence. Differences as small as two cycles cannot identify a particular pipeline event from these records. The measured $7.83\times$ B1-to-X2 cycle speedup on node 4 exceeds the course target of $2\times$ for a kernel. The complete model also exceeds the separate $1.5\times$ end-to-end target (Table~\ref{tab:cost}).
+
+\section{Extending the design past the packed dot product}
+\subsection{X3 fuses pointer updates where the compiler can use them}
+A post-increment instruction accesses the old base address and updates the base by a signed 12-bit byte increment after a successful access. The RV64 I-format load uses opcode \op{0x2b} and the store uses \op{0x7b}. The width and load signedness are selected by funct3. A load must forward two results. On an alignment or memory fault both the base and destination retain their old values. The RTL passed 12,672 shared Spike/RTL vectors and 35 fault fixtures, including tests with stalls.
+
+A 1,024-byte copy removes exactly 2,048 standalone pointer updates, reducing the loop from 6,150 instructions to 4,102. Whole-model behavior is less uniform. Broad application improves all pointwise nodes but regresses ten depthwise nodes. Selecting six depthwise nodes and all 32 pointwise nodes reduces the full count from 436.16 million (X2) to 423.52 million, versus 428.83 million for the broad policy. Selected X3 issues 13,634,016 fused memory operations. Integer ALU instructions fall by 12,063,009 while total memory instructions fall by only 575,478. These full-model counts include scheduling changes. The copy loop directly isolates the address-generation saving. X3 saves 12.50 million inference cycles for a 0.135\% increase in cell area over X2.
+
+\subsection{X4 accumulates independent channels}
+After X3, depthwise convolution accounts for 57.87\% of instructions. Where a horizontal dot would mix channels, \op{xdwmac8} shares the eight signed-byte multipliers with \op{xqmac8} and routes each product to its own wrapping INT32 accumulator. The per-hart bank holds 256 bits. Four set/get pairs transfer the bank to and from general registers. All forms use custom-0. Funct3 values 2, 3 and 4 select MAC, set and get. Funct7 selects pair 0--3 for transfers and is zero for MAC. Forwarding handles pending updates and all eight lanes commit together. The bare-metal ABI treats the bank as caller-clobbered. An interrupt handler using the bank must preserve it. Tests cover 10,256 shared arithmetic vectors and 82 self-checking RTL runs.
+
+We first measured D1, an X3 software control that folds the sum of valid border weights into a bias per border geometry. D1 saves 33,953,476 instructions. Holding those constants and layouts fixed, adding the bank removes a further 160,451,567 instructions (41.19\% of D1). All 16 depthwise nodes improve. X4 executes 3,831,052 bank MACs for 30,648,416 channel products. The measured $1.656\times$ cycle speedup over X3 includes both improvements. D1 has an instruction profile only.
+
+\subsection{X5 reuses the existing hardware in the RGB stem}
+At X4, node 1 alone takes 69.47 million instructions. X5 gathers a 27-byte RGB patch once per output pixel, pads it to four 64-bit words and reuses those words across 32 output channels. Prepared border corrections preserve exact results without a whole-image patch buffer. Stem work drops to 8.09 million instructions, saving 61.39 million overall. This software change gains $1.275\times$ on the same X4 RTL binary. This reuse has a storage cost. Read-only bytes rise from 5,672,536 to 5,724,248, while the activation workspace stays at 1,505,280 bytes.
+
+\section{End-to-end performance and mapped hardware cost}
+\begin{table*}[t]
+\centering\renewcommand{\arraystretch}{1.18}
+\caption{One complete inference per row. Panel A reports matched Spike retirements and RTL cycles. Speedup is reference cycles divided by row cycles. Panel B uses the same rows and a common 25 ns target. Efficiency is $(C_{\rm B1}/C_i)/(A_i/A_{\rm B1})$.}\label{tab:cost}
+{\small\sffamily\bfseries A\quad Full-model performance\par}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Stage & Instructions & Cycles & CPI & Step ($\times$) & vs.\ B0 ($\times$) & vs.\ B1 ($\times$)\\\midrule
+\modelrows\bottomrule
+\end{tabular*}\par
+\vspace{6pt}
+{\small\sffamily\bfseries B\quad Whole-core synthesis and normalized performance per area\par}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
+Stage & Core & Cell area$^{a}$ & $\Delta$ B0 (\%) & Arrival (ns) & Slack (ns) & Efficiency\\\midrule
+\costrows\bottomrule
+\end{tabular*}
+
+\smallskip\raggedright
+{\footnotesize $^{a}$SAED32 library area units. B0 and B1 share one netlist. X4 and X5 share another. Step is relative to the preceding row (unity by convention for B0). Arrival includes clock-to-Q. Setup slack includes clock uncertainty and library setup time.\par}
+\end{table*}
+
+\textbf{Matched synthesis.} Synopsys Design Compiler X-2025.06 mapped five CV-Wally configurations to SAED32 RVT at TT, 1.05 V and $25\,^\circ$C. The 25 ns ideal clock, 0.1 ns uncertainty, 1 ns I/O delays and 701 normalized constraint commands match. The B0 repair removed all 54 capacitance violations at a cost of five cells. Every accepted checkpoint reloaded independently with zero setup/hold violating paths, zero capacitance/transition violations and zero unresolved references.
+
+\textbf{What the percentage buys.} X4 adds 32,004.10 library units over B0. Its incremental cost over X3 is 10,847.37 units, including 518 more sequential cells. The bank maps to 9,636.63 units. A single 3,313.02-unit products block serves both packed MACs. Global mapping also changes other cells, so summing module areas would misstate the incremental cost. Both 16 KiB caches and the predictor use standard cells. The two caches alone account for about 76.8\% of B0 area. The denominator excludes external RAM.
+
+\textbf{Timing margin.} All five worst paths end at bit 63 of performance counter 16. X3 has only 7.02 ps of setup margin and B0 has less than 0.1 ps. X4 has 0.510 ns. Common-clock speedups use cycle counts directly. Ideal clocks, enclosed wire loads and high-fanout modeling limit the timing evidence to pre-layout critical paths. Achieved silicon frequency, power and energy remain unmeasured.
+
+\section{Remaining bottlenecks}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.075cm,y=.47cm,font=\footnotesize\sffamily]
+\foreach \name/\idx/\pw/\dw/\stem in \operatorshares{
+\node[anchor=east] at (0,\idx+.29) {\name};
+\fill[ink] (0,\idx) rectangle (\pw,\idx+.57);
+\fill[teal] (\pw,\idx) rectangle (\pw+\dw,\idx+.57);
+\fill[amber] (\pw+\dw,\idx) rectangle (\pw+\dw+\stem,\idx+.57);
+\fill[pale] (\pw+\dw+\stem,\idx) rectangle (100,\idx+.57);}
+\foreach \tick in {0,25,50,75,100}{\node[font=\footnotesize,anchor=north] at (\tick,-.05) {\tick\%};}
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\sffamily\textcolor{ink}{$\blacksquare$} Pointwise\enspace \textcolor{teal}{$\blacksquare$} Depthwise\enspace
+\textcolor{amber}{$\blacksquare$} RGB stem\enspace \textcolor{pale}{$\blacksquare$} Other}
+\caption{Share of full-inference Spike instructions. Depthwise combines $3\times3$ and $5\times5$ nodes. Each bar has its own denominator. From X4 to X5 pointwise work stays at 98.32 million instructions even as its share rises from 42.91\% to 58.62\%.}\label{fig:mix}
+\end{figure}
+
+Figure~\ref{fig:mix} shows how X1 moves the largest share from pointwise to depthwise. X4 reduces depthwise work and exposes the RGB stem. Once X5 accelerates the stem, pointwise again dominates the instruction profile. Depthwise still consumes 50.68 million instructions (30.22\%). Together the two families account for 88.84\% of X5's remaining instructions. On the fixed graph, these counts make pointwise and depthwise kernels the first places to look for further instruction savings.
+
+At X5, 78.49 million loads and stores comprise 46.80\% of retirements. CPI rises from 1.065 on B1 to 1.427 even as total cycles fall by a factor of seven. Removing scalar instructions changes the mix of work left in the pipeline. The recorded profiles establish operand movement as a substantial remaining instruction cost. They cannot apportion the remaining cycles among hits, misses, forwarding dependencies or branch redirects. The next discriminating experiment would collect per-node cycle windows and D-cache miss, load-use stall and branch counters for X5 pointwise layers before choosing a memory-system change.
+
+\begin{table*}[t]
+\centering
+\caption{Repository evidence for reproducing the measurements and report}
+\label{tab:records}
+\small\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Evidence or workflow & Repository path\\\midrule
+Model provenance and quantization & \path{models/README.md}\\
+Build, simulate and replay & \path{EXPERIMENTS.md}\\
+Instruction counts by configuration & \path{results/midterm/progression.csv}\\
+Operator shares in Fig.~\ref{fig:mix} & \path{results/profiling/hardware-progression/operators.csv}\\
+Kernel windows in Table~\ref{tab:kernels} & \path{results/cvw/kernel-windows/README.md}\\
+Synthesis setup and constraints & \path{docs/final-cad-plan.md}\\
+Regenerate Tables~\ref{tab:isa}--\ref{tab:cost} and the CSV & \path{reports/final/assemble.py}\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\section{Reproducibility and scope}
+The archived runs use GCC 15.2.0 (RV64IMC/LP64), Spike revision \op{19609434}, CV-Wally \op{712ee971} and Verilator 5.046. The SoC enables gshare prediction, separate four-way 16 KiB L1s with 64-byte lines and 128 MiB simulated RAM with zero configured extra latency. Whole-inference windows include callees, stalls and return redirection. They exclude initialization, result checking and printing. Times describe this memory model and input. Seven of eight reference scenarios have complete oracles. The pinned reference aborts in Softmax for the all-131 input (real zero). Byte equality on the verified seed-1 run establishes numerical agreement for that input. Task accuracy on labeled images was outside the experiment.
+
+Table~\ref{tab:records} identifies the inputs to the published comparisons. Each row of the performance and cost CSV links the executable and core configuration to their RTL and synthesis evidence.
+
+\section{Conclusion}
+Packed pointwise arithmetic gives the largest hardware step ($2.444\times$ over B1). Requantization and independent channel accumulators extend that gain to other stages of inference. The best measured combination is X5 on the X4 core, at $6.966\times$ B1's performance per unit of mapped area.
+% Keep the short conclusion and reference list in facing columns on the last page.
+\newpage
+\begin{thebibliography}{3}
+\bibitem{tflm} TensorFlow. \href{https://github.com/tensorflow/tflite-micro}{\emph{TensorFlow Lite for Microcontrollers}}. Reference revision \op{9f638f18}.
+\bibitem{spike} RISC-V Software. \href{https://github.com/riscv-software-src/riscv-isa-sim}{\emph{Spike RISC-V ISA Simulator}}. Base revision \op{19609434}.
+\bibitem{cvw} OpenHW Foundation. \href{https://github.com/openhwfoundation/cvw}{\emph{CORE-V Wally}}. Base revision \op{712ee971}.
+\end{thebibliography}
+\end{document}

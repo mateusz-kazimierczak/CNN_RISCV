@@ -1,0 +1,319 @@
+{
+  "runs": {
+    "B1": {
+      "stage": "B1",
+      "elf_sha256": "37d1775e0e116f8ff8a86c1c6aa119608e8deced7071e592de577c6704ab387f",
+      "simulator_sha256": "6a790611a9db4d8573936c4f8f72fee1ba7f5e30a0a30cdb52689ed42ef98b98",
+      "log_sha256": "53f11f0b21c6f1b43954d011c32853ff111d9e708e77de2ba028419024b66fc1",
+      "entry_pc": {
+        "a0_node_04": "0x8000046c",
+        "a0_node_08": "0x80000aca",
+        "replay_dot": "0x80000b82"
+      },
+      "return_pc": "80000cb0",
+      "rows": [
+        {
+          "fixture": "baseline/node:4",
+          "cycles": 96866194,
+          "instructions": 94108830,
+          "xqmac8": 0,
+          "xrequant": 0,
+          "outputs": 1204224,
+          "check": {
+            "fixture": 0,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 1204224,
+            "first_difference": null
+          },
+          "cycles_per_output": 80.43868416507227,
+          "instructions_per_output": 78.14894072863521,
+          "inputs_sha256": [
+            "c45e78d2e69a4783b600e6999be542794e282a30c4999914c3241d5d0ab7e563"
+          ],
+          "output_sha256": "dfef8a66d4ff295717657e1efc2cb6dede05a82f4b731e51ae4803b37cf1ec50"
+        },
+        {
+          "fixture": "baseline/node:8",
+          "cycles": 41227643,
+          "instructions": 38351741,
+          "xqmac8": 0,
+          "xrequant": 0,
+          "outputs": 451584,
+          "check": {
+            "fixture": 1,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 451584,
+            "first_difference": null
+          },
+          "cycles_per_output": 91.29562384849773,
+          "instructions_per_output": 84.92714755172902,
+          "inputs_sha256": [
+            "3b8a96b97fa7da6e16e7a47ec001c163a69490259ced1d8f9139c2870c8d8cb4"
+          ],
+          "output_sha256": "10d2018eb7bc125e9910160ceabfe735f1fbcdf210a92589c1bdf20e23dbb386"
+        },
+        {
+          "fixture": "scalar_dot/K=16",
+          "cycles": 272,
+          "instructions": 230,
+          "xqmac8": 0,
+          "xrequant": 0,
+          "outputs": 1,
+          "check": {
+            "fixture": 2,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 4,
+            "first_difference": null
+          },
+          "cycles_per_output": 272.0,
+          "instructions_per_output": 230.0,
+          "inputs_sha256": [
+            "023baf6f2279000ffc3c4d8fca7853a9514687f5a1613129b4bf671a4cf378b5",
+            "810c869b9b5e9ef2e2934d8f239c9626e593442be236ed1abb69b8a53bee0f46"
+          ],
+          "output_sha256": "755343cb90b79d6a55c0b7b5293ef686ab1bf0b49b38adac2871121848d04866"
+        },
+        {
+          "fixture": "scalar_dot/K=320",
+          "cycles": 3996,
+          "instructions": 3878,
+          "xqmac8": 0,
+          "xrequant": 0,
+          "outputs": 1,
+          "check": {
+            "fixture": 3,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 4,
+            "first_difference": null
+          },
+          "cycles_per_output": 3996.0,
+          "instructions_per_output": 3878.0,
+          "inputs_sha256": [
+            "8a22f22e4044ebeda291c0eddbbbefdb5ff57e3029d1048dc12e819e9b77c010",
+            "92651f7918a0c7c861a6b5af4fe82efdb58d3928649bb6533a0d0c4992a1b263"
+          ],
+          "output_sha256": "3eca44a1c307f6756bba4cf2814913a58afd469c794da2e230b03493e2a96a47"
+        }
+      ],
+      "config_sha256": "492989e18ecf6cd27aaed40f3f0ac0153c9dd41a2c336f9740c801e3cfdf4a21",
+      "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770",
+      "spike_counts_verified": true,
+      "production_build_manifest_sha256": "e29aae2e2003cec8ab4e141077a7b11920e4d7d47199b2e4b2f1be6adc6e3910"
+    },
+    "X1": {
+      "stage": "X1",
+      "elf_sha256": "9eca62d790118f887163ca21eb966ccd40e3e79cc688000c8f5c4dea1a60eeda",
+      "simulator_sha256": "29982357d38ddf74f5a941737d3aad891573d04915dc97b450ffa922baaac115",
+      "log_sha256": "5d1ee5e3b3fbab391455df1a13177bcdc5196c35db7025bbff69227741a3d876",
+      "entry_pc": {
+        "a0_node_04": "0x80000424",
+        "a0_node_08": "0x80000a82",
+        "replay_qmac8_dot": "0x80000ac2"
+      },
+      "return_pc": "80000c1a",
+      "rows": [
+        {
+          "fixture": "baseline/node:4",
+          "cycles": 36240335,
+          "instructions": 32310815,
+          "xqmac8": 2408448,
+          "xrequant": 0,
+          "outputs": 1204224,
+          "check": {
+            "fixture": 0,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 1204224,
+            "first_difference": null
+          },
+          "cycles_per_output": 30.094347064997873,
+          "instructions_per_output": 26.83123322571216,
+          "inputs_sha256": [
+            "c45e78d2e69a4783b600e6999be542794e282a30c4999914c3241d5d0ab7e563"
+          ],
+          "output_sha256": "dfef8a66d4ff295717657e1efc2cb6dede05a82f4b731e51ae4803b37cf1ec50"
+        },
+        {
+          "fixture": "baseline/node:8",
+          "cycles": 40807038,
+          "instructions": 38351741,
+          "xqmac8": 0,
+          "xrequant": 0,
+          "outputs": 451584,
+          "check": {
+            "fixture": 1,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 451584,
+            "first_difference": null
+          },
+          "cycles_per_output": 90.36422459608843,
+          "instructions_per_output": 84.92714755172902,
+          "inputs_sha256": [
+            "3b8a96b97fa7da6e16e7a47ec001c163a69490259ced1d8f9139c2870c8d8cb4"
+          ],
+          "output_sha256": "10d2018eb7bc125e9910160ceabfe735f1fbcdf210a92589c1bdf20e23dbb386"
+        },
+        {
+          "fixture": "xqmac8_dot/K=16",
+          "cycles": 43,
+          "instructions": 36,
+          "xqmac8": 2,
+          "xrequant": 0,
+          "outputs": 1,
+          "check": {
+            "fixture": 2,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 4,
+            "first_difference": null
+          },
+          "cycles_per_output": 43.0,
+          "instructions_per_output": 36.0,
+          "inputs_sha256": [
+            "023baf6f2279000ffc3c4d8fca7853a9514687f5a1613129b4bf671a4cf378b5",
+            "810c869b9b5e9ef2e2934d8f239c9626e593442be236ed1abb69b8a53bee0f46"
+          ],
+          "output_sha256": "755343cb90b79d6a55c0b7b5293ef686ab1bf0b49b38adac2871121848d04866"
+        },
+        {
+          "fixture": "xqmac8_dot/K=320",
+          "cycles": 449,
+          "instructions": 302,
+          "xqmac8": 40,
+          "xrequant": 0,
+          "outputs": 1,
+          "check": {
+            "fixture": 3,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 4,
+            "first_difference": null
+          },
+          "cycles_per_output": 449.0,
+          "instructions_per_output": 302.0,
+          "inputs_sha256": [
+            "8a22f22e4044ebeda291c0eddbbbefdb5ff57e3029d1048dc12e819e9b77c010",
+            "92651f7918a0c7c861a6b5af4fe82efdb58d3928649bb6533a0d0c4992a1b263"
+          ],
+          "output_sha256": "3eca44a1c307f6756bba4cf2814913a58afd469c794da2e230b03493e2a96a47"
+        }
+      ],
+      "config_sha256": "316dd32fd7507a46d5ad95de59fc7aed4ebb85a8e9c67669e0af0fdaabb9e51d",
+      "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770",
+      "spike_counts_verified": true,
+      "production_build_manifest_sha256": "270fb81798e38571f9f8535f628b771136d5367d187cd0d845ee85313222c71e"
+    },
+    "X2": {
+      "stage": "X2",
+      "elf_sha256": "bf8a16301cfd2d465f22bc39e874ddaafb4b02c49e855c1fda43719e966d3826",
+      "simulator_sha256": "2bf341cfe9dd17a115602b123f3e4b8d1772df45ce576b8aea4a8d9906a3e65f",
+      "log_sha256": "91c847f8e9c8f64ff1a9548043cee3ca93845bbbac0a20685f58dc1fd94f2827",
+      "entry_pc": {
+        "a0_node_04": "0x800002dc",
+        "a0_node_08": "0x80000404",
+        "replay_qmac8_dot": "0x800005dc"
+      },
+      "return_pc": "80000734",
+      "rows": [
+        {
+          "fixture": "baseline/node:4",
+          "cycles": 12378135,
+          "instructions": 10455452,
+          "xqmac8": 2408448,
+          "xrequant": 1204224,
+          "outputs": 1204224,
+          "check": {
+            "fixture": 0,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 1204224,
+            "first_difference": null
+          },
+          "cycles_per_output": 10.2789306640625,
+          "instructions_per_output": 8.682314918154763,
+          "inputs_sha256": [
+            "c45e78d2e69a4783b600e6999be542794e282a30c4999914c3241d5d0ab7e563"
+          ],
+          "output_sha256": "dfef8a66d4ff295717657e1efc2cb6dede05a82f4b731e51ae4803b37cf1ec50"
+        },
+        {
+          "fixture": "baseline/node:8",
+          "cycles": 31133295,
+          "instructions": 28002341,
+          "xqmac8": 0,
+          "xrequant": 451584,
+          "outputs": 451584,
+          "check": {
+            "fixture": 1,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 451584,
+            "first_difference": null
+          },
+          "cycles_per_output": 68.94242267219387,
+          "instructions_per_output": 62.009152228599774,
+          "inputs_sha256": [
+            "3b8a96b97fa7da6e16e7a47ec001c163a69490259ced1d8f9139c2870c8d8cb4"
+          ],
+          "output_sha256": "10d2018eb7bc125e9910160ceabfe735f1fbcdf210a92589c1bdf20e23dbb386"
+        },
+        {
+          "fixture": "xqmac8_dot/K=16",
+          "cycles": 41,
+          "instructions": 36,
+          "xqmac8": 2,
+          "xrequant": 0,
+          "outputs": 1,
+          "check": {
+            "fixture": 2,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 4,
+            "first_difference": null
+          },
+          "cycles_per_output": 41.0,
+          "instructions_per_output": 36.0,
+          "inputs_sha256": [
+            "023baf6f2279000ffc3c4d8fca7853a9514687f5a1613129b4bf671a4cf378b5",
+            "810c869b9b5e9ef2e2934d8f239c9626e593442be236ed1abb69b8a53bee0f46"
+          ],
+          "output_sha256": "755343cb90b79d6a55c0b7b5293ef686ab1bf0b49b38adac2871121848d04866"
+        },
+        {
+          "fixture": "xqmac8_dot/K=320",
+          "cycles": 451,
+          "instructions": 302,
+          "xqmac8": 40,
+          "xrequant": 0,
+          "outputs": 1,
+          "check": {
+            "fixture": 3,
+            "status": 0,
+            "guards": true,
+            "bytes_compared": 4,
+            "first_difference": null
+          },
+          "cycles_per_output": 451.0,
+          "instructions_per_output": 302.0,
+          "inputs_sha256": [
+            "8a22f22e4044ebeda291c0eddbbbefdb5ff57e3029d1048dc12e819e9b77c010",
+            "92651f7918a0c7c861a6b5af4fe82efdb58d3928649bb6533a0d0c4992a1b263"
+          ],
+          "output_sha256": "3eca44a1c307f6756bba4cf2814913a58afd469c794da2e230b03493e2a96a47"
+        }
+      ],
+      "config_sha256": "b98fe0c07938dcc87a35a3344ba4480efcb0e06a1b7a976a3a58fffaa6d16c89",
+      "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770",
+      "spike_counts_verified": true,
+      "production_build_manifest_sha256": "fe837c42d0523815976728f0abc21e4957b917abf150a97f1b023a73e8adf7ac"
+    }
+  },
+  "verilator": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228",
+  "monitor_sha256": "a2b5c96ccb7d4a10f7463dfcd17c4df98f2da51eb179894fb7eb47247f6707a2",
+  "scope": "Kernel entry commit inclusive to caller return-site commit exclusive; one baseline fixture per node and two reduction lengths."
+}

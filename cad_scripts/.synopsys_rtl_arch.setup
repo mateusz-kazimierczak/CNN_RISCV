@@ -1,0 +1,45 @@
+
+set tech $::env(TECH)
+
+if {$tech == "saed32"} {
+    # -- following is for EE Workstation --#
+    set STDCELL_NDM "$::env(WALLY)/synthDC/lib/ndm/saed32rvt.ndm"
+    set TECH_FILE "$::env(SAED32)/tech/milkyway/saed32nm_1p9m_mw.tf"
+    set REFERENCE_LIBRARY [list $STDCELL_NDM]
+
+    # -- NTHUCAD server uncomment these and comment EE settings --#
+    # set STDCELL_NDM  $::env(SAED32)/lib/stdcell_rvt/ndm/saed32rvt_base_frame_timing.ndm
+    # set TECH_FILE $::env(SAED32)/tech/tf/saed32nm_1p9m.tf
+    # set REFERENCE_LIBRARY [list $STDCELL_NDM]
+    # -----------------------------------#
+
+    set RTLARCH_POWER 0
+    # set RTLARCH_POWER 1
+
+    # PVT of the selected TT timing views; verify ic53 NDM views separately.
+    set PROCESS_NUMBER 1.0
+    set VOLTAGE 1.05
+    set TEMPERATURE 25
+
+    # -- following is for EE Workstation --#
+    # TLU+ files used for physical parasitic estimation.
+    set MAX_TLU_FILE "$::env(SAED32)/tech/star_rcxt/saed32nm_1p9m_Cmax.tluplus"
+    set MIN_TLU_FILE "$::env(SAED32)/tech/star_rcxt/saed32nm_1p9m_Cmin.tluplus"
+    set MAP_FILE "$::env(SAED32)/tech/star_rcxt/saed32nm_tf_itf_tluplus.map"
+    
+    # -- NTHUCAD server (ic53): uncomment these and comment EE settings --#
+    # set MAX_TLU_FILE  $::env(SAED32)/tech/starrc/max/saed32nm_1p9m_Cmax.tluplus
+    # set MIN_TLU_FILE  $::env(SAED32)/tech/starrc/min/saed32nm_1p9m_Cmin.tluplus
+    # set MAP_FILE   $::env(SAED32)/tech/starrc/saed32nm_tf_itf_tluplus.map
+    # -----------------------------------#
+    
+    set use_sram 0
+    if {[info exists ::env(USESRAM)]} {
+        set use_sram $::env(USESRAM)
+    }
+    if {$use_sram == 1} {
+        set SRAM_REFERENCE_LIBRARY \
+            $::env(WALLY)/synthDC/lib/ndm/saed32sram_base_frame_timing.ndm
+        lappend REFERENCE_LIBRARY $SRAM_REFERENCE_LIBRARY
+    }
+}

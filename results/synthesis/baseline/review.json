@@ -1,0 +1,23 @@
+{
+  "area_delta_library_units": 29.734845999628305,
+  "area_delta_percent": 0.0006853286336649944,
+  "area_interpretation": "Disjoint selected blocks include their control/storage; all memory is standard-cell mapped.",
+  "constraints_unchanged": true,
+  "electrical_timing_violations": [],
+  "final_checkpoint_unchanged": true,
+  "full_report_note": "max_leakage_power=0 is an implicit optimization goal and remains violated; no power result is claimed. Full report retained without modifying the goal.",
+  "job_id": "20261117T024602Z-de7378a9bd08",
+  "max_capacitance_violations": [],
+  "max_transition_violations": [],
+  "normalized_sdc_sha256": "8eb0ae814509faa1791d3fe3d947acdee207230387a755180461ee938b59f3a3",
+  "original_violation_details": "20261116T134041Z-6f1fc4c1f4f8-review.json",
+  "review_mode": "Independent read-only final-DDC reload; no optimization during review",
+  "sdc_command_count": 701,
+  "selected_hierarchical_area_library_units": {
+    "D_cache": 1667623.8353,
+    "I_cache": 1664903.9881,
+    "target_predictor": 806266.7745
+  },
+  "source_job_id": "20261116T134041Z-6f1fc4c1f4f8",
+  "source_max_capacitance_violations": 54
+}

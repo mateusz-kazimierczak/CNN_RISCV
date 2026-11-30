@@ -1,5 +1,5 @@
 #!/bin/sh
-# POSIX sh + tcsh only: compatible with the observed CentOS 6 host.
+# POSIX sh + tcsh: isolated jobs on the professor's CentOS 7 ws24 environment.
 set -eu
 umask 077
 cd "$(dirname "$0")/.."
@@ -32,7 +32,7 @@ finish() {
 trap finish 0
 trap 'exit 143' 15
 trap 'exit 130' 2
-mkdir -p tmp cache/alib
+mkdir -p tmp cache/alib checkpoints/automatic
 TMPDIR="$job/tmp"
 TMP="$TMPDIR"
 TEMP="$TMPDIR"
@@ -55,12 +55,18 @@ sha256sum -c scripts/hashes.sha256 > logs/input_hashes.log 2>&1
 # CentOS 6 timeout lacks -k. KILL at the wall limit terminates only the process
 # group created by timeout, including this job's tool children. Worker stays out
 # of that group so it can record failure and release its own lock.
-timeout -s KILL 6h nice -n 10 /usr/bin/tcsh -f scripts/environment.csh > logs/dc.log 2>&1
+timeout -s KILL 24h nice -n 10 /usr/bin/tcsh -f scripts/environment.csh > logs/dc.log 2>&1
 # DC can exit 0 despite Tcl errors. Require the final sentinel and real reports.
 test -s outputs/flow_complete
-for file in area reference timing check_design check_timing qor library; do
+for file in area reference timing check_design check_timing qor library constraints constraints_all; do
     test -s "reports/$file.rpt"
+    if LC_ALL=C grep -E '^Error:' "reports/$file.rpt" >> logs/validation.log; then
+        exit 65
+    fi
 done
+if LC_ALL=C grep -E '\(VIOLATED\)' reports/constraints.rpt >> logs/validation.log; then
+    exit 65
+fi
 test -s outputs/mapped.v
 test -s outputs/mapped.sdc
 test -s reports/metrics.tsv

@@ -1,0 +1,46 @@
+{
+  "area_library_units": 440.431557,
+  "arrival_ns": 3.86442,
+  "blackbox_count": 0,
+  "cell_count": 102,
+  "clock_target_ns": 10.0,
+  "compile_mode": "compile_ultra",
+  "corner": "tt1p05v25c",
+  "evidence_sha256": {
+    "logs/dc.log": "7b73f54bd9f85a19ee719c074dcb271275bfe4c01057d953fd0908e0d8c03131",
+    "logs/version.log": "cc6131a8d556c8c377c569542ed3b1a72b9987f00471feed6938849d5842f15b",
+    "manifest.json": "7ebe06e6ddd676535b6c1a40aed57453604ad9bb9b5f92f8108f6d92f71d849f",
+    "outputs/mapped.sdc": "e36c8d50ca9ca0757aff709054004119ba38bc74249476217eed34e2a3c0f133",
+    "outputs/mapped.v": "a9a7fbe995b26d984c332c0d5a6e4422e5bea27ba2da50cf3d6db7d129b0963c",
+    "reports/area.rpt": "74af9e91a3d459ec1330309f6ae6273c3b1b1d1243a56a795ea67315795dce0b",
+    "reports/check_design.rpt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "reports/check_timing.rpt": "140c69dff6cec1ed459bdf788d0ed445769e732d5923e7835b8a26db42dc158d",
+    "reports/library.rpt": "c96be37e2209408139b7e3aa67df4776627728d24c8279b587b2a39318b0eedb",
+    "reports/timing.rpt": "e970f53c9035dcf14039f2657720b35608af49396f388efc38ac3949db40eb9c"
+  },
+  "flow_sha256": "e55cfb521cec47a3b2813f1a435fdac999e0ed211f2be8e47dcd9880a46a6b49",
+  "fmax_mhz": null,
+  "host": "ws24",
+  "job_id": "20261116T080334Z-263fda657ace",
+  "library": "/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db",
+  "limitations": "Registered-adder qualification only. No CV-Wally core mapping, RTL Architect, NDM or VCS qualification.",
+  "professor_sources_sha256": {
+    ".synopsys_dc.setup": "18ac10529f6e32c41a498880c686c9b62482ba0e9c46e1f3c83dde0f935337ba",
+    ".synopsys_rtl_arch.setup": "4072d22ad9d87434f1c28704cb0aa1b4f62582e42dd20db9308806b5611587d2",
+    "build_saed32_sram_ndm.tcl": "ab6621fed0deee599a863d24f48bca43c5139bc3f38093f7ac3c1271a1177eb2",
+    "build_saed32_stdcell_ndm.tcl": "43ce14b62e02bff19ddd2a077e9e809f75cff8013e9cb8679839b606a84ef692",
+    "synth.tcl": "b4264ccad5e9d9daa1166bd4d54f15ba3c739b7b653bdd355a3b0f6c6c252d81",
+    "synth_rtlarch.tcl": "cff90c506e21a27ccef5c0e533899de4da4da536c5c1616480bb6ed5aa581723"
+  },
+  "schema_version": 1,
+  "scope": "registered 32-bit adder; not CV-Wally",
+  "slack_ns": 6.01293,
+  "state": "SUCCEEDED",
+  "timing_model_warnings": [],
+  "timing_warning_policy": "Retain TIM-134 as an explicit pre-layout high-fanout modeling limitation; fail all other timing warnings and errors.",
+  "tool_version": "X-2025.06",
+  "warning_codes": [
+    "OPT-133",
+    "UID-401"
+  ]
+}

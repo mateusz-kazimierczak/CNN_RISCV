@@ -1,0 +1,337 @@
+{
+  "area_interpretation": "Selected disjoint blocks include their local control and storage; all memory is standard-cell mapped.",
+  "final_checkpoint_unchanged": true,
+  "job_id": "20261116T134041Z-6f1fc4c1f4f8",
+  "max_capacitance_violations": [
+    {
+      "estimated_capacitance_ff": 31.91,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/Spill.spill/pcnextspillmux/n9",
+      "slack_ff": -15.91
+    },
+    {
+      "estimated_capacitance_ff": 30.91,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/bpred.bpred/pcmuxbp/n2",
+      "slack_ff": -14.91
+    },
+    {
+      "estimated_capacitance_ff": 30.36,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/genblk5.pcmux2/n3",
+      "slack_ff": -14.36
+    },
+    {
+      "estimated_capacitance_ff": 29.67,
+      "limit_ff": 16.0,
+      "net": "dut/mdu.mdu/div.div/rv64.dinmux/n2",
+      "slack_ff": -13.67
+    },
+    {
+      "estimated_capacitance_ff": 75.33,
+      "limit_ff": 64.0,
+      "net": "dut/lsu/bus.dcache.UnCachedDataMux/n66",
+      "slack_ff": -11.33
+    },
+    {
+      "estimated_capacitance_ff": 26.14,
+      "limit_ff": 16.0,
+      "net": "dut/ieu/dp/altresultmux/n6",
+      "slack_ff": -10.14
+    },
+    {
+      "estimated_capacitance_ff": 23.55,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/genblk5.pcmux2/n2",
+      "slack_ff": -7.55
+    },
+    {
+      "estimated_capacitance_ff": 15.44,
+      "limit_ff": 8.0,
+      "net": "dut/ieu/dp/ieuresultmux/n2",
+      "slack_ff": -7.44
+    },
+    {
+      "estimated_capacitance_ff": 15.44,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/Spill.spill/pcplus2mux/n10",
+      "slack_ff": -7.44
+    },
+    {
+      "estimated_capacitance_ff": 15.44,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/pcmux1/n4",
+      "slack_ff": -7.44
+    },
+    {
+      "estimated_capacitance_ff": 15.44,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/pcmuxbp/n1",
+      "slack_ff": -7.44
+    },
+    {
+      "estimated_capacitance_ff": 15.44,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/pcmuxbp/n3",
+      "slack_ff": -7.44
+    },
+    {
+      "estimated_capacitance_ff": 15.44,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/pcmuxbp/n4",
+      "slack_ff": -7.44
+    },
+    {
+      "estimated_capacitance_ff": 15.44,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/genblk5.pcmux2/n4",
+      "slack_ff": -7.44
+    },
+    {
+      "estimated_capacitance_ff": 15.44,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/genblk5.pcmux2/n5",
+      "slack_ff": -7.44
+    },
+    {
+      "estimated_capacitance_ff": 15.44,
+      "limit_ff": 8.0,
+      "net": "dut/priv.priv/csr/vec.trapvecmux/n8",
+      "slack_ff": -7.44
+    },
+    {
+      "estimated_capacitance_ff": 15.44,
+      "limit_ff": 8.0,
+      "net": "dut/priv.priv/csr/vec.trapvecmux/n10",
+      "slack_ff": -7.44
+    },
+    {
+      "estimated_capacitance_ff": 21.25,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/bus.icache.ahbcacheinterface/localadrmux/n10",
+      "slack_ff": -5.25
+    },
+    {
+      "estimated_capacitance_ff": 20.43,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/genblk5.pcmux2/n1",
+      "slack_ff": -4.43
+    },
+    {
+      "estimated_capacitance_ff": 19.59,
+      "limit_ff": 16.0,
+      "net": "dut/lsu/bus.dcache.UnCachedDataMux/n68",
+      "slack_ff": -3.59
+    },
+    {
+      "estimated_capacitance_ff": 11.24,
+      "limit_ff": 8.0,
+      "net": "dut/mdu.mdu/div.div/rv64.xinmux/n33",
+      "slack_ff": -3.24
+    },
+    {
+      "estimated_capacitance_ff": 11.22,
+      "limit_ff": 8.0,
+      "net": "dut/ebu.ebu/IFUInput/genblk1.RestorMux/n11",
+      "slack_ff": -3.22
+    },
+    {
+      "estimated_capacitance_ff": 11.06,
+      "limit_ff": 8.0,
+      "net": "dut/ieu/dp/altresultmux/n1",
+      "slack_ff": -3.06
+    },
+    {
+      "estimated_capacitance_ff": 11.06,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/pcmuxbp/n7",
+      "slack_ff": -3.06
+    },
+    {
+      "estimated_capacitance_ff": 11.06,
+      "limit_ff": 8.0,
+      "net": "dut/lsu/bus.dcache.ahbcacheinterface/localadrmux/n7",
+      "slack_ff": -3.06
+    },
+    {
+      "estimated_capacitance_ff": 11.04,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/pcmux1/n1",
+      "slack_ff": -3.04
+    },
+    {
+      "estimated_capacitance_ff": 11.04,
+      "limit_ff": 8.0,
+      "net": "dut/mdu.mdu/div.div/dabsmux/n1",
+      "slack_ff": -3.04
+    },
+    {
+      "estimated_capacitance_ff": 11.04,
+      "limit_ff": 8.0,
+      "net": "dut/mdu.mdu/div.div/rv64.dinmux/n7",
+      "slack_ff": -3.04
+    },
+    {
+      "estimated_capacitance_ff": 11.02,
+      "limit_ff": 8.0,
+      "net": "dut/ieu/dp/ext/n9",
+      "slack_ff": -3.02
+    },
+    {
+      "estimated_capacitance_ff": 18.76,
+      "limit_ff": 16.0,
+      "net": "dut/ebu.ebu/IFUInput/genblk1.RestorMux/n9",
+      "slack_ff": -2.76
+    },
+    {
+      "estimated_capacitance_ff": 10.46,
+      "limit_ff": 8.0,
+      "net": "dut/ieu/dp/ext/n19",
+      "slack_ff": -2.46
+    },
+    {
+      "estimated_capacitance_ff": 18.16,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/pcresetmux/n69",
+      "slack_ff": -2.16
+    },
+    {
+      "estimated_capacitance_ff": 10.03,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/Spill.pcspillmmux/n7",
+      "slack_ff": -2.03
+    },
+    {
+      "estimated_capacitance_ff": 17.86,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/Spill.spill/pcnextspillmux/n7",
+      "slack_ff": -1.86
+    },
+    {
+      "estimated_capacitance_ff": 17.23,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/Spill.spill/postspillmux/n1",
+      "slack_ff": -1.23
+    },
+    {
+      "estimated_capacitance_ff": 17.23,
+      "limit_ff": 16.0,
+      "net": "dut/lsu/subwordread/genblk3.wordmux/n1",
+      "slack_ff": -1.23
+    },
+    {
+      "estimated_capacitance_ff": 9.22,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/FlushInstrEMux/n34",
+      "slack_ff": -1.22
+    },
+    {
+      "estimated_capacitance_ff": 9.22,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/FlushInstrEMux/n35",
+      "slack_ff": -1.22
+    },
+    {
+      "estimated_capacitance_ff": 9.22,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/genblk9.FlushInstrMMux/n33",
+      "slack_ff": -1.22
+    },
+    {
+      "estimated_capacitance_ff": 9.22,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/genblk9.FlushInstrMMux/n34",
+      "slack_ff": -1.22
+    },
+    {
+      "estimated_capacitance_ff": 9.13,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bus.icache.ahbcacheinterface/localadrmux/n7",
+      "slack_ff": -1.13
+    },
+    {
+      "estimated_capacitance_ff": 9.08,
+      "limit_ff": 8.0,
+      "net": "dut/lsu/bus.dcache.dcache/cachefsm/n47",
+      "slack_ff": -1.08
+    },
+    {
+      "estimated_capacitance_ff": 9.05,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/pcmux0/n1",
+      "slack_ff": -1.05
+    },
+    {
+      "estimated_capacitance_ff": 9.05,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/pcmux0/n5",
+      "slack_ff": -1.05
+    },
+    {
+      "estimated_capacitance_ff": 9.05,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bus.icache.ahbcacheinterface/localadrmux/n8",
+      "slack_ff": -1.05
+    },
+    {
+      "estimated_capacitance_ff": 8.92,
+      "limit_ff": 8.0,
+      "net": "dut/ieu/dp/ext/n20",
+      "slack_ff": -0.92
+    },
+    {
+      "estimated_capacitance_ff": 8.8,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/Predictor.DirPredictor/IndexWReg/n2",
+      "slack_ff": -0.8
+    },
+    {
+      "estimated_capacitance_ff": 8.62,
+      "limit_ff": 8.0,
+      "net": "dut/mdu.mdu/mul/n5085",
+      "slack_ff": -0.62
+    },
+    {
+      "estimated_capacitance_ff": 8.59,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/TargetPredictor/memory/n131",
+      "slack_ff": -0.59
+    },
+    {
+      "estimated_capacitance_ff": 8.1,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/Predictor.DirPredictor/GHRReg/n2",
+      "slack_ff": -0.1
+    },
+    {
+      "estimated_capacitance_ff": 8.1,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/Predictor.DirPredictor/IndexWReg/n1",
+      "slack_ff": -0.1
+    },
+    {
+      "estimated_capacitance_ff": 8.1,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/Predictor.DirPredictor/PHT/ram.adrreg/n1",
+      "slack_ff": -0.1
+    },
+    {
+      "estimated_capacitance_ff": 8.1,
+      "limit_ff": 8.0,
+      "net": "dut/ifu/bpred.bpred/TargetPredictor/memory/ram.adrreg/n13",
+      "slack_ff": -0.1
+    },
+    {
+      "estimated_capacitance_ff": 16.02,
+      "limit_ff": 16.0,
+      "net": "dut/ifu/bpred.bpred/pcmuxbp/n5",
+      "slack_ff": -0.02
+    }
+  ],
+  "review_mode": "Read-only final DDC reload; no optimization or re-synthesis",
+  "selected_hierarchical_area_library_units": {
+    "D_cache": 1667623.327,
+    "I_cache": 1664903.9881,
+    "target_predictor": 806260.1667
+  }
+}

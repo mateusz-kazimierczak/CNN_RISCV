@@ -1,0 +1,104 @@
+{
+  "area_library_units": 440.431557,
+  "arrival_ns": 3.86442,
+  "blackbox_count": 0,
+  "cell_count": 102,
+  "checkpoint_policy": {
+    "binaries_fetched_by_default": false,
+    "directory": "checkpoints/",
+    "explicit_stages": [
+      "00-constrained",
+      "10-mapped",
+      "15-drc",
+      "20-final"
+    ],
+    "native_pre_delay_checkpoint": false
+  },
+  "checkpoints": {
+    "checkpoints/00-constrained.ddc": {
+      "bytes": 40960,
+      "sha256": "c1c1a2b87b876e54eed538e069cbad3a7147dc44158d092f6ed8c753191e0bb4"
+    },
+    "checkpoints/10-mapped.ddc": {
+      "bytes": 40960,
+      "sha256": "973b89b222fd8c74824114e2e26bf653bad930bc6fef6be4fd55e002a1b6fd68"
+    },
+    "checkpoints/15-drc.ddc": {
+      "bytes": 40960,
+      "sha256": "845a9765a4a9fa012ae193b397c8de0580af18122762a850a0a219307bbe0f66"
+    },
+    "checkpoints/20-final.ddc": {
+      "bytes": 40960,
+      "sha256": "86b3b5aae253f7f6e3305bc546e42dc5a0f62064774d1d80397df590903f1815"
+    },
+    "checkpoints/resume.ddc": {
+      "bytes": 40960,
+      "sha256": "4ec31328c44df4bd4d2c33060ce13207b52db7f885578e39edb9225b5d9c97b6"
+    }
+  },
+  "clock_target_ns": 25.0,
+  "compile_mode": "compile_ultra",
+  "corner": "tt1p05v25c",
+  "drc_checked": true,
+  "drc_policy": "incremental_only_design_rule_v2_electrical_timing",
+  "electrical_timing_violations": 0,
+  "evidence_sha256": {
+    "logs/dc.log": "4da2871b7f18e187561b81d24f90ee0f1666df54376de21e9472d5d93c7e6c01",
+    "logs/tool-limits.log": "89b46dc425c73ac07775569486e63f02a9ce5e473dbcfb0e036f106f5879170a",
+    "manifest.json": "98388617b2d73c8243e7da1fe4777a43d95bdc98c5bec0cd9ad02483f177a85c",
+    "outputs/mapped.sdc": "cafa342637e8f144912e721ad487702b9be878ab65aee14631f3c57cf43244c5",
+    "outputs/mapped.v": "0fba78bf01f86b02a45229c47025260e2d8e9cdd092ad3573b97777a73775fcd",
+    "reports/area.rpt": "b8670c36fb37452073d7ecb6fbcd83667dbf4e3fd6a46a65bd0c5a8d4c563309",
+    "reports/check_design.rpt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "reports/check_timing.rpt": "140c69dff6cec1ed459bdf788d0ed445769e732d5923e7835b8a26db42dc158d",
+    "reports/checkpoints.tsv": "afa2baa8428fe3e945de02c95e9a2ddfbe7efb2d165893effd48d7c131fde859",
+    "reports/constraints.rpt": "56143c5c077e8970e8f9971ab52dec8e574cd37a3b122dec1c0fbdcf09954f0b",
+    "reports/constraints_all.rpt": "7bae44d433be6ea48a6603229c6a8735ec9b05468a6be72481c8a8184ad79c07",
+    "reports/library.rpt": "e360eae987d6f3f1c191a5530ba616f0b48ad3cb462b7aa15f3948e9e7a39c0c",
+    "reports/timing.rpt": "c6f67eb84d45a163e783ef180cef0dc4955bdc15839778037bd4a072a70b46ef",
+    "summary.json": "cab94885541b7f8b14065e8916083388f1083c4c1235b4f64cab50d0d2152506"
+  },
+  "flow_sha256": "fba0746f61ef4824467fbb2ad2cd31ae840b0a87c0e576a242474eb2c063f866",
+  "fmax_mhz": null,
+  "host": "ws24",
+  "job_id": "20261117T024425Z-1e9292648f9a",
+  "library": "/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db",
+  "limitations": "Registered-adder checkpoint/DRC-only qualification only; not CV-Wally area or physical frequency. Full report retains implicit zero-leakage optimization goal.",
+  "professor_sources_sha256": {
+    ".synopsys_dc.setup": "18ac10529f6e32c41a498880c686c9b62482ba0e9c46e1f3c83dde0f935337ba",
+    ".synopsys_rtl_arch.setup": "4072d22ad9d87434f1c28704cb0aa1b4f62582e42dd20db9308806b5611587d2",
+    "build_saed32_sram_ndm.tcl": "ab6621fed0deee599a863d24f48bca43c5139bc3f38093f7ac3c1271a1177eb2",
+    "build_saed32_stdcell_ndm.tcl": "43ce14b62e02bff19ddd2a077e9e809f75cff8013e9cb8679839b606a84ef692",
+    "synth.tcl": "b4264ccad5e9d9daa1166bd4d54f15ba3c739b7b653bdd355a3b0f6c6c252d81",
+    "synth_rtlarch.tcl": "cff90c506e21a27ccef5c0e533899de4da4da536c5c1616480bb6ed5aa581723"
+  },
+  "resource_limits": {
+    "core_dump_bytes": 0,
+    "cpu_seconds_per_process": 57600,
+    "dc_max_cores": 1,
+    "file_blocks_per_process": 2097152,
+    "nice": 10,
+    "virtual_memory_kib_per_process": 16777216,
+    "wall_seconds": 86400
+  },
+  "resume": {
+    "bytes": 40960,
+    "inherited_constraints": true,
+    "job_id": "20261117T024138Z-a5235ec2cec8",
+    "mode": "drc_only",
+    "path": "checkpoints/15-drc.ddc",
+    "sha256": "4ec31328c44df4bd4d2c33060ce13207b52db7f885578e39edb9225b5d9c97b6",
+    "source_flow_sha256": "d18ec2594ee3d9376177a0387e9d5756f4b449ed938bb99514265318e9dbdde1"
+  },
+  "schema_version": 1,
+  "scope": "registered 32-bit adder; not CV-Wally",
+  "slack_ns": 21.0129,
+  "state": "SUCCEEDED",
+  "timing_model_warnings": [],
+  "tool_version": "X-2025.06",
+  "unresolved_references": 0,
+  "warning_codes": [
+    "OPT-133",
+    "UIO-78"
+  ]
+}

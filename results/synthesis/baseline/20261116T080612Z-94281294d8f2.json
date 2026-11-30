@@ -1,0 +1,47 @@
+{
+  "accepted_measurement": false,
+  "area": null,
+  "clock_target_ns": 10.0,
+  "configuration_sha256": "492989e18ecf6cd27aaed40f3f0ac0153c9dd41a2c336f9740c801e3cfdf4a21",
+  "critical_path": null,
+  "elapsed_wall_seconds": 17168,
+  "ended_at_utc": "2026-11-16T12:51:36Z",
+  "evidence_sha256": {
+    "logs/dc.log": "d881983b937ac7922889658dc426591f62ff72247fc16d59e8d0b881b74d899d",
+    "logs/resources.log": "b87f150b12b60ed02db0f19d05b2e45f64a01d8c633915587e1b7bce2766c6a1",
+    "manifest.json": "9153c0a783452c019346308078a96709cf862e6d1c85505a6e31c2d33d0bb183",
+    "reports/check_design.rpt": "6d044e852b7e4d158166f98db8219e1a30c41ae8511c0da84068f9ffd039f835",
+    "reports/check_timing.rpt": "e46755fdb43e67f9ca120688be1d87b7ccdd37527add7b95ffe2e8e7e2d5ce2a"
+  },
+  "exit_code": 137,
+  "failure_reason": "resource/signal termination (SIGKILL); precise killer not identified in logs",
+  "final_area_report_present": false,
+  "final_timing_report_present": false,
+  "fmax_mhz": null,
+  "host": "ws24",
+  "job_id": "20261116T080612Z-94281294d8f2",
+  "last_phase": "Design-rule/timing optimization, after mapping and global optimization",
+  "last_progress_snapshot": {
+    "accepted_measurement": false,
+    "area_library_units": 4383217.8,
+    "elapsed": "4:38:21",
+    "worst_negative_slack_ns": 8.49
+  },
+  "library": "/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db",
+  "mapped_netlist_present": false,
+  "resource_limits": {
+    "core_dump_bytes": 0,
+    "cpu_seconds_per_process": 14400,
+    "dc_max_cores": 1,
+    "file_blocks_per_process": 2097152,
+    "nice": 10,
+    "virtual_memory_kib_per_process": 16777216,
+    "wall_seconds": 21600
+  },
+  "schema_version": 1,
+  "scope": "wallypipelinedcore with 16KiB I-cache and 16KiB D-cache, USE_SRAM=0; external AHB boundary",
+  "started_at_utc": "2026-11-16T08:05:28Z",
+  "state": "FAILED",
+  "suspected_cause": "Configured 14400-second per-process CPU limit; not proven solely by exit status.",
+  "tool_version": "2025.06"
+}

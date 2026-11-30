@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scope": "Baseline RV64IMC, measured 16KiB I/D caches, USE_SRAM=0",
+  "attempts": [
+    {
+      "job_id": "20261116T075754Z-d82e9e9a27f9",
+      "state": "FAILED",
+      "phase": "pre-mapping timing validation",
+      "reason": "The wrapper rejected DC TIM-134 high-fanout modeling warning; check_timing returned 1 and no missing-constraint warnings were present.",
+      "accepted_measurement": false,
+      "rtl_changed": false,
+      "constraints_changed": false,
+      "followup": "Narrow timing-warning classification, retain TIM-134 in reports, requalify with a fresh smoke, then rerun baseline."
+    },
+    {
+      "job_id": "20261116T080612Z-94281294d8f2",
+      "state": "FAILED",
+      "exit_code": 137,
+      "phase": "Design-rule/timing optimization, after mapping and global optimization",
+      "reason": "resource/signal termination (SIGKILL); precise killer not identified in logs",
+      "suspected_cause": "Configured 14400-second per-process CPU limit; not proven solely by exit status.",
+      "accepted_measurement": false
+    },
+    {
+      "job_id": "20261116T134041Z-6f1fc4c1f4f8",
+      "state": "SUCCEEDED",
+      "clock_target_ns": 25.0,
+      "accepted_measurement": true,
+      "resource_limits": {
+        "core_dump_bytes": 0,
+        "cpu_seconds_per_process": 57600,
+        "dc_max_cores": 1,
+        "file_blocks_per_process": 2097152,
+        "nice": 10,
+        "virtual_memory_kib_per_process": 16777216,
+        "wall_seconds": 86400
+      },
+      "checkpoint_policy": {
+        "binaries_fetched_by_default": false,
+        "directory": "checkpoints/",
+        "explicit_stages": [
+          "00-constrained",
+          "10-mapped",
+          "20-final"
+        ],
+        "native_pre_delay_checkpoint": true
+      },
+      "exit_code": 0,
+      "review_status": "PASS_WITH_LIMITATIONS",
+      "elapsed_wall_seconds": 12735,
+      "design_rule_clean": false
+    }
+  ],
+  "qualified_smoke_job_id": "20261117T024425Z-1e9292648f9a",
+  "latest_job_id": "20261117T024602Z-de7378a9bd08",
+  "repair_qualification_attempts": [
+    {
+      "job_id": "20261117T022619Z-acbbf49faad4",
+      "kind": "repair-flow qualification smoke",
+      "state": "FAILED",
+      "accepted_measurement": false,
+      "reason": "SAED32 library access denied; fresh ws24 login lists only course, no ee6455 membership. No synthesis repair was run."
+    },
+    {
+      "job_id": "20261117T024138Z-a5235ec2cec8",
+      "state": "FAILED",
+      "reason": "Electrical checks clean, but generic all-constraint gate counted implicit max_leakage_power=0 optimization goal. Gate scope corrected; full report retained."
+    },
+    {
+      "job_id": "20261117T024425Z-1e9292648f9a",
+      "state": "SUCCEEDED",
+      "mode": "drc_only",
+      "reason": "Final checkpoint reload, unchanged smoke area/cell count, positive timing, zero electrical/timing violations."
+    }
+  ],
+  "repair_attempts": [
+    {
+      "job_id": "20261117T024602Z-de7378a9bd08",
+      "state": "SUCCEEDED",
+      "source_job_id": "20261116T134041Z-6f1fc4c1f4f8",
+      "source_checkpoint": "checkpoints/20-final.ddc",
+      "clock_target_ns": 25.0,
+      "mode": "drc_only",
+      "accepted_measurement": true,
+      "review_status": "PASS_ELECTRICAL_AND_TIMING",
+      "remaining_max_capacitance_violations": 0,
+      "repair_wall_seconds": 528
+    }
+  ]
+}

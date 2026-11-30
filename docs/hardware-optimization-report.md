@@ -112,8 +112,32 @@ Post-increment opcodes remain classified as loads/stores and also contribute to
 custom utilization. Counts of load/store instructions do not measure cache
 misses or DRAM traffic. Whole-stage instruction reductions include the recorded
 compiler/schedule choices; they are not independent leave-one-feature-out effects.
-Physical Fmax, mapped area and speedup/area require synthesis evidence, which
-remains blocked by the recorded DC startup failure.
+The [baseline DC result](../results/synthesis/baseline/README.md) now supplies
+4,338,801.608518 library area units and a 24.868587 ns worst pre-layout arrival
+at a 25 ns target, with essentially zero setup margin and zero electrical/timing
+violations after repairing all 54 capacitance violations. Cell area increased
+by 0.000685%, with all 701 SDC commands unchanged. The [X1 comparison](../results/synthesis/x1/README.md)
+reports 4,346,765.210746 library units (+0.183544%) and 23.8401 ns worst arrival,
+with +1.02854 ns slack and zero electrical/timing violations at the same target.
+Its independent checkpoint reload is now verified, including unchanged area,
+electrical/timing closure and all 701 SDC commands.
+The [X2 comparison](../results/synthesis/x2/README.md) reports 4,354,085.574528
+library units (+0.352262% over B0, +0.168409% over X1), 23.9052 ns arrival and
++0.963474 ns slack, with zero electrical/timing violations. Its independent
+reload and linking pass, reproducing area/timing with unchanged constraints and
+DDC checksum. The [X3 comparison](../results/synthesis/x3/README.md) reports
+4,359,958.334325 library units (+0.487617% over B0, +0.303516% over X1 and
++0.134879% over X2), 24.861601 ns arrival and +0.00702286 ns slack. All three
+comparisons and independent checkpoint reload pass with zero electrical/timing
+violations and unchanged constraints. Its setup margin is only about 7 ps.
+The [X4 comparison](../results/synthesis/x4/README.md) reports 4,370,805.708606
+library units (+0.737625% over B0, +0.553066% over X1, +0.384010% over X2 and
++0.248795% over X3), 24.358149 ns arrival and +0.510475 ns slack. All four
+comparisons and independent checkpoint reload pass, with all 701 constraint
+commands unchanged and zero electrical/timing violations. The mapped depthwise
+bank uses 9,636.632331 units; Xqmac8 and Xdwmac8 share one products block.
+X5 shares X4 hardware. Physical Fmax remains unavailable. These estimates include standard-cell mapped caches
+and predictor memories and do not establish physical timing closure.
 
 Use `gmake hardware-experiments` to validate the sequence and generate its
 reports, `gmake hardware-recapture` for distinct fresh Spike captures, and

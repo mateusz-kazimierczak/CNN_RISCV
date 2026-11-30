@@ -1,0 +1,50 @@
+{
+  "baseline_job_id": "20261117T024602Z-de7378a9bd08",
+  "comparison_b0": "PASS",
+  "comparison_x1": "PASS",
+  "electrical_timing_violations": [],
+  "final_checkpoint_checksum": "PASS",
+  "final_checkpoint_unchanged": true,
+  "independent_checkpoint_reload": "PASS",
+  "independent_review_directory": "diagnostics/review-retry-20261118T052039Z",
+  "job_id": "20261117T064110Z-8e2895462cf2",
+  "next_configuration": "X3",
+  "next_configuration_job_id": "20261118T060003Z-da32fed2abaa",
+  "next_configuration_launched": true,
+  "normalized_sdc_sha256": "8eb0ae814509faa1791d3fe3d947acdee207230387a755180461ee938b59f3a3",
+  "report_validation": "PASS",
+  "sdc_command_count": 701,
+  "serialized_sdc_identical": true,
+  "setup_identical": true,
+  "source_differences": {
+    "added": [
+      "src/ieu/xrequant.sv"
+    ],
+    "changed": [
+      "config/shared/parameter-defs.vh",
+      "src/cvw.sv",
+      "src/ieu/controller.sv",
+      "src/ieu/datapath.sv",
+      "src/ieu/ieu.sv",
+      "src/privileged/privileged.sv",
+      "src/privileged/privpiperegs.sv",
+      "src/wally/wallypipelinedcore.sv",
+      "synthDC/config.vh"
+    ],
+    "removed": []
+  },
+  "verification_blocker_previous": {
+    "checked_at_utc": "2026-11-18T01:02:51.904710+00:00",
+    "fresh_login_groups": [
+      "course"
+    ],
+    "library_readable_test_exit": 1,
+    "reason": "Fresh login cannot read the SAED32 target library; read-only review link failure follows missing library access. Original synthesis reports linked cleanly with zero unresolved references.",
+    "review_exit": 2
+  },
+  "verification_confirmed_at_utc": "2026-11-18T05:23:44.001990+00:00",
+  "x1_checkpoint_prerequisite": "PASS_BEFORE_X2_LAUNCH",
+  "x1_job_id": "20261117T033243Z-36e67bbc04cd",
+  "xqmac8_mapped": true,
+  "xrequant_mapped": true
+}

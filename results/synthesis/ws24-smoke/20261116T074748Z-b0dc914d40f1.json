@@ -1,0 +1,44 @@
+{
+  "area_library_units": 440.431557,
+  "arrival_ns": 3.86442,
+  "blackbox_count": 0,
+  "cell_count": 102,
+  "clock_target_ns": 10.0,
+  "compile_mode": "compile_ultra",
+  "corner": "tt1p05v25c",
+  "evidence_sha256": {
+    "logs/dc.log": "e709566cd997b832049644a06326b1f7487bafd758870b1a3a552d9a115b52f0",
+    "logs/version.log": "cc6131a8d556c8c377c569542ed3b1a72b9987f00471feed6938849d5842f15b",
+    "manifest.json": "b927843ba810c78d02b52dfdfe12eec3fd1126cf3c965c159a66399f74fe84b3",
+    "outputs/mapped.sdc": "a23558367400ba6f68fa1ade7210d16a9922fd691f4e2b45d4b952b28a94270c",
+    "outputs/mapped.v": "92b8f17a86c33e5f89af985175f7dd77a18b86e4a80e47945e47b23b3dccf2ef",
+    "reports/area.rpt": "638df3b0331677e77dd8549048cd5af0ca259367f74c0bb94645916a2d3d736d",
+    "reports/check_design.rpt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "reports/check_timing.rpt": "140c69dff6cec1ed459bdf788d0ed445769e732d5923e7835b8a26db42dc158d",
+    "reports/library.rpt": "03c51a0377a5b9a1ca0e14b7ce42a61f54bca1a2455a61d2fccc3790e7b98529",
+    "reports/timing.rpt": "8b0cca272daa83cc2ceba73a80f8be1604b8ff0241877179003a965eddbb5856"
+  },
+  "flow_sha256": "0cbe051e15124975aa328c9dfc89eb50a9e95b26dc2e461e87b7603535d64c63",
+  "fmax_mhz": null,
+  "host": "ws24",
+  "job_id": "20261116T074748Z-b0dc914d40f1",
+  "library": "/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db",
+  "limitations": "Registered-adder qualification only. No CV-Wally core mapping, RTL Architect, NDM or VCS qualification.",
+  "professor_sources_sha256": {
+    ".synopsys_dc.setup": "18ac10529f6e32c41a498880c686c9b62482ba0e9c46e1f3c83dde0f935337ba",
+    ".synopsys_rtl_arch.setup": "4072d22ad9d87434f1c28704cb0aa1b4f62582e42dd20db9308806b5611587d2",
+    "build_saed32_sram_ndm.tcl": "ab6621fed0deee599a863d24f48bca43c5139bc3f38093f7ac3c1271a1177eb2",
+    "build_saed32_stdcell_ndm.tcl": "43ce14b62e02bff19ddd2a077e9e809f75cff8013e9cb8679839b606a84ef692",
+    "synth.tcl": "b4264ccad5e9d9daa1166bd4d54f15ba3c739b7b653bdd355a3b0f6c6c252d81",
+    "synth_rtlarch.tcl": "cff90c506e21a27ccef5c0e533899de4da4da536c5c1616480bb6ed5aa581723"
+  },
+  "schema_version": 1,
+  "scope": "registered 32-bit adder; not CV-Wally",
+  "slack_ns": 6.01293,
+  "state": "SUCCEEDED",
+  "tool_version": "X-2025.06",
+  "warning_codes": [
+    "OPT-133",
+    "UID-401"
+  ]
+}

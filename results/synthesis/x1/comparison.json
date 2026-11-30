@@ -1,0 +1,31 @@
+{
+  "area_delta": 7963.602227999829,
+  "area_delta_percent": 0.18354382031124938,
+  "area_label": "pre-placement standard-cell area (library area units; see library.rpt)",
+  "arrival_delta_ns": -1.028500000000001,
+  "baseline": "20261117T024602Z-de7378a9bd08",
+  "blackbox_note": "Intentional blackbox area is excluded; see allowlist and library reports.",
+  "checkpoint_reload_note": "Existing verification completed successfully despite SSH disconnect; fetched and independently checked outputs now confirm closure, area, timing, SDC identity and unchanged final DDC.",
+  "design_config_differences": [
+    "include_dirs"
+  ],
+  "electrical_timing_violations": 0,
+  "final_checkpoint_reload_verified": true,
+  "fmax_mhz": null,
+  "resumed_jobs": [
+    "20261117T024602Z-de7378a9bd08"
+  ],
+  "review_note": "Review source/config manifests for identical cache/memory sizes and unrelated hardware choices.",
+  "scope": "wallypipelinedcore with 16KiB I-cache and 16KiB D-cache, USE_SRAM=0; external AHB boundary",
+  "sdc_command_count": 701,
+  "serialized_constraints_identical": true,
+  "setup_identical": true,
+  "slack_delta_ns": 1.0284713354,
+  "timing_label": "pre-layout constrained max-delay path; arrival includes I/O delay where applicable",
+  "variant": "20261117T033243Z-36e67bbc04cd",
+  "warning_counts": [
+    28,
+    223
+  ],
+  "xqmac8_present": true
+}
