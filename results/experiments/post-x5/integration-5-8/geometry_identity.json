@@ -1,0 +1,44 @@
+{
+  "source": "X4 synthesizable core shared by X4 and X5 software",
+  "method": "All CAD source and header bytes are checked against the resolved simulation sources. The active config has a different pathname in CAD. The synthesis-only top wrapper is checked against the accepted 16 KiB cohort.",
+  "simulation_manifest_sha256": "f7c269082534e42921f516d800eee05ab02c80f742f9588b02dc5ac6b4963919",
+  "synthesis_wrapper_sha256": "37c2f4620720056268274de64f59822260eaaf1dea4c4a0ab6c3cdf6ee9cb3a7",
+  "geometry_inputs": [
+    {
+      "dcache_kib": 8,
+      "source_header_matches": 211,
+      "active_config_sha256": "3acfcf2d099400c16cb3c0b7ae6cafa18b1f8cc85413627df3de74e41292e065",
+      "simulation_source_set_sha256": "2c9da783e08ee69bd4a966b30637b93d4d452237c37b5eaf98c1a371096dcda5",
+      "cad_source_set_sha256": "ad599e684cb7a7ab91c09cd7c6ba3d1f5781f13b40be5ccaad581480da3e59e4",
+      "cad_inputs_json_sha256": "0a5fa4487cb016b673b4683bab49a627ad05b0bc8d322b0a07b426e3ca7cc9f8",
+      "historical_receipt": "results/experiments/post-x5/stage-2/receipts/X5-d8k-w4-l64/runs/run.json"
+    },
+    {
+      "dcache_kib": 16,
+      "source_header_matches": 211,
+      "active_config_sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+      "simulation_source_set_sha256": "f831b19f0d62f4b23056510819cd21e9d59bc90c072e8f9b9ecef98fde33d507",
+      "cad_source_set_sha256": "b8f5e3f48a0f809bed1abd3e964f1ad705a06ae3c638d8e5119f96dd2d797ea6",
+      "cad_inputs_json_sha256": "31e4b49c20dda61454e68fc4514a21507c6e6ca848c03e52808bb6d19ec3fa18",
+      "historical_receipt": "results/experiments/post-x5/stage-2/receipts/X5-d16k-w4-l64/runs/run.json"
+    },
+    {
+      "dcache_kib": 32,
+      "source_header_matches": 211,
+      "active_config_sha256": "a620cca983d96d1311867f750ca5f01420577b1809cf409364cfbe9e382bc030",
+      "simulation_source_set_sha256": "cf6c94b87eddcd17da036ba12436db2536705b738a4703c21157d483b913c450",
+      "cad_source_set_sha256": "122bf4c8627be6594cad6ae02224648a4a34623a77cc1202a9e7b295a2f1b754",
+      "cad_inputs_json_sha256": "f492f2ea87120641839d687bc30823fc6718e77561db67c61e0148e84872d57c",
+      "historical_receipt": "results/experiments/post-x5/stage-2/receipts/X5-d32k-w4-l64/runs/run.json"
+    },
+    {
+      "dcache_kib": 64,
+      "source_header_matches": 211,
+      "active_config_sha256": "51b46a1ed6a568574d5be8da3a77320d86093b4ea93f000b01d0bb32739f11b6",
+      "simulation_source_set_sha256": "2321861786a2a21516615c557217655f45f6c71d72963efa2a97b24a94a52fdb",
+      "cad_source_set_sha256": "e03a80aca2b7e694102a52d9a254d88c92d2bf465d3de48ddc79b8efd920f765",
+      "cad_inputs_json_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
+      "historical_receipt": "results/experiments/post-x5/stage-2/receipts/X5-d64k-w4-l64/runs/run.json"
+    }
+  ]
+}
