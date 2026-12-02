@@ -1,0 +1,28 @@
+Information: min_period constraint reporting is currently supported only for ideal clocks.
+Information: Updating design information... (UID-85)
+Warning: Design 'wallypipelinedcorewrapper' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -verbose
+        -max_delay
+        -min_delay
+        -min_capacitance
+        -cell_degradation
+        -max_toggle_rate
+        -max_capacitance
+        -max_fanout
+        -max_transition
+        -max_net_length
+        -connection_class
+        -multiport_net
+        -min_period
+Design : wallypipelinedcorewrapper
+Version: X-2025.06
+Date   : Wed Dec  2 23:44:06 2026
+****************************************
+
+This design has no violated constraints.
+
+1

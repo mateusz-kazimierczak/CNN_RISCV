@@ -1,0 +1,28 @@
+{
+  "CAD_process_limit": 1,
+  "agent": "/root/matched_synthesis",
+  "first_job": {
+    "job_id": "20261202T131500Z-51b69a0208a4",
+    "liveness": "LIVE",
+    "status": "RUNNING"
+  },
+  "historical_review": "PASS",
+  "live_remote_mode": "foreground",
+  "optional_order_after_all_primary_pass": [
+    "B0-d16k-w4-l64-22.5ns",
+    "X4-d16k-w4-l64-22.5ns",
+    "B0-d16k-w4-l64-20ns",
+    "X4-d16k-w4-l64-20ns"
+  ],
+  "primary_order": [
+    "X4-d8k-w4-l64-25ns",
+    "X4-d64k-w4-l64-25ns",
+    "X4-d32k-w4-l64-25ns"
+  ],
+  "queue_status": "build/experiments/post-x5/stage-8/a01/queue.json",
+  "required_stage_exit": "all three new hardware rows accepted and independently reloaded at 25 ns",
+  "smoke_job": "20261202T131204Z-1727d84c2017",
+  "snapshot_utc": "2026-12-02T13:20:44.158973+00:00",
+  "starting_commit": "f189906926d1acc5fccc17016f5647647634f4c3",
+  "status": "IN_PROGRESS"
+}

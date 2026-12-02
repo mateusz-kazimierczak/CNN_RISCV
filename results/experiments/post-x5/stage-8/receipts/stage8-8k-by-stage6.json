@@ -1,0 +1,189 @@
+{
+  "reviewer": "/root/load_schedule",
+  "review": "B to D independent CAD and performance-area review",
+  "source_revision": "70f23be1b3a1c5058b300d6c32c8ca244f5376a1",
+  "status": "PASS",
+  "subject": "X4-d8k-w4-l64-25ns",
+  "mapping": {
+    "job_id": "20261202T131500Z-51b69a0208a4",
+    "checkpoint_sha256": "65e13b46808e010bf6da5fe0419eb7e2d4e56a1dca89546269d31ca8d8056be0",
+    "seal_sha256": "278666d5c0e79067f448e20ae72999b76c94807b5b34249ada31f172cd7c01d8",
+    "checkpoint_integrity_evidence": "CAD-side SHA-256 before and after final DDC reload",
+    "timing_model_warnings": [
+      "Warning: Design 'wallypipelinedcorewrapper' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)"
+    ],
+    "source_files_verified": 213,
+    "sealed_reload_files_verified": 16,
+    "sdc_commands": 701,
+    "cell_count": 948201,
+    "area": "3543568.242297",
+    "slack_ns": "0.524025",
+    "startpoint": "dut/ieu/c/BaseRdWReg/q_reg[0]",
+    "endpoint": "dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[24][63]",
+    "arrival_ns": "24.344635",
+    "required_ns": "24.868660",
+    "exclusive_rows": 475,
+    "exclusive_partition_max_abs_difference": "0.0038",
+    "array_subtrees": 40,
+    "array_excluded_area": "1074076.101697"
+  },
+  "performance": {
+    "table_sha256": "254940b63d5f70cfee9a21a6e90ef5fe59e227c60f423245535741b454377ad2",
+    "conditional_table_sha256": "6c85469a36fdc831179e4e7427a4ddfcc93a30115fe2a207769501316ab17b8c",
+    "checked_software_rows": [
+      {
+        "policy": "B1",
+        "dcache_kib": 16,
+        "cycles": 1679179098,
+        "retired": 1576585275,
+        "job": "20261117T024602Z-de7378a9bd08",
+        "rtl_receipt_sha256": "2000f8913472c0be717a46a9ae2d93f19781b918179efe6d329e0cbb39edae65",
+        "qualified": true
+      },
+      {
+        "policy": "2x4",
+        "dcache_kib": 8,
+        "cycles": 246523716,
+        "retired": 167729178,
+        "job": "20261202T131500Z-51b69a0208a4",
+        "rtl_receipt_sha256": "a51535de84c6172060a1d33cac893a9a40d57b769197c0a965690cb72a32d090",
+        "qualified": true
+      },
+      {
+        "policy": "4x2",
+        "dcache_kib": 8,
+        "cycles": 235155977,
+        "retired": 166732467,
+        "job": "20261202T131500Z-51b69a0208a4",
+        "rtl_receipt_sha256": "2e836eeb072bdf7e5628d683feccb8a86790deaa93767231a53180c986e7c8ae",
+        "qualified": true
+      },
+      {
+        "policy": "mixed",
+        "dcache_kib": 8,
+        "cycles": 234848632,
+        "retired": 166985509,
+        "job": "20261202T131500Z-51b69a0208a4",
+        "rtl_receipt_sha256": "1ba3f956866624fa62a6f718d79b46e8aebfaa81215d71d399018005b04e7e50",
+        "qualified": true
+      },
+      {
+        "policy": "2x4",
+        "dcache_kib": 16,
+        "cycles": 239303116,
+        "retired": 167729178,
+        "job": "20261119T003058Z-126ad3376ab5",
+        "rtl_receipt_sha256": "f19158ca0656edff0eee00e76a3d48706757c28e5bdc41c9ca739993bf643a1e",
+        "qualified": true
+      },
+      {
+        "policy": "4x2",
+        "dcache_kib": 16,
+        "cycles": 228842810,
+        "retired": 166732467,
+        "job": "20261119T003058Z-126ad3376ab5",
+        "rtl_receipt_sha256": "de0200c635a08dafaeb3b50d648c92897fa1e0a110bcaa24676da9b111103478",
+        "qualified": true
+      },
+      {
+        "policy": "mixed",
+        "dcache_kib": 16,
+        "cycles": 228185786,
+        "retired": 166985509,
+        "job": "20261119T003058Z-126ad3376ab5",
+        "rtl_receipt_sha256": "c98db7fd20656dc0a11e7f25d862e5c698de3cf486b991ec2697014480815745",
+        "qualified": true
+      },
+      {
+        "policy": "2x4",
+        "dcache_kib": 32,
+        "cycles": 235697226,
+        "retired": 167729178,
+        "job": "",
+        "rtl_receipt_sha256": "9dd39fed86b4c141fc9b55f3fc22b6514142631f7f38da38897faca4ac896a8b",
+        "qualified": false
+      },
+      {
+        "policy": "4x2",
+        "dcache_kib": 32,
+        "cycles": 225651059,
+        "retired": 166732467,
+        "job": "",
+        "rtl_receipt_sha256": "910c5f29dbaa06724d131dbb2b386969e7e6c7374e454ee6534a553e59a99cc2",
+        "qualified": false
+      },
+      {
+        "policy": "mixed",
+        "dcache_kib": 32,
+        "cycles": 225002978,
+        "retired": 166985509,
+        "job": "",
+        "rtl_receipt_sha256": "cf417967529ed57ef46e1d964eb2ee8a141996393751016209ac62fa8c5b01ab",
+        "qualified": false
+      },
+      {
+        "policy": "2x4",
+        "dcache_kib": 64,
+        "cycles": 227859751,
+        "retired": 167729178,
+        "job": "20261202T155259Z-feef2ff8fdf9",
+        "rtl_receipt_sha256": "156b921eef8229dd57e18c26805c66e9c6d382b88474cf606ce5cf244e1e1007",
+        "qualified": false
+      },
+      {
+        "policy": "4x2",
+        "dcache_kib": 64,
+        "cycles": 220419171,
+        "retired": 166732467,
+        "job": "20261202T155259Z-feef2ff8fdf9",
+        "rtl_receipt_sha256": "8c2786173d07230e3f530e2bf4e523c64c0bd568b8015e3e83b186df9092e7b6",
+        "qualified": false
+      },
+      {
+        "policy": "mixed",
+        "dcache_kib": 64,
+        "cycles": 219802800,
+        "retired": 166985509,
+        "job": "20261202T155259Z-feef2ff8fdf9",
+        "rtl_receipt_sha256": "4556dc83d78935288bafa693baa450a80211633d5206f74565962e33654a1ac1",
+        "qualified": false
+      },
+      {
+        "policy": "S4 mixed",
+        "dcache_kib": 16,
+        "cycles": 206780131,
+        "retired": 167167065,
+        "job": "20261119T003058Z-126ad3376ab5",
+        "rtl_receipt_sha256": "46b5f38aca9fe580c9f00b1863824b79c5510390d5354d9e5b219fc8db202dc0",
+        "qualified": true
+      },
+      {
+        "policy": "scheduled mixed",
+        "dcache_kib": 16,
+        "cycles": 206417543,
+        "retired": 165948342,
+        "job": "20261119T003058Z-126ad3376ab5",
+        "rtl_receipt_sha256": "c2513375f857543f37346d56f89ccafecb29281f8c3499c1e48d514f2905d171",
+        "qualified": true
+      }
+    ],
+    "qualified_primary_rows": 9,
+    "conditional_rows": 9,
+    "qualified_frontier": [
+      {
+        "policy": "mixed",
+        "dcache_kib": 8,
+        "cycles": 234848632,
+        "area": "3543568.242297",
+        "throughput_per_area_vs_X5": "1.256842968195064836268455504"
+      },
+      {
+        "policy": "scheduled mixed",
+        "dcache_kib": 16,
+        "cycles": 206417543,
+        "area": "4370805.708606",
+        "throughput_per_area_vs_X5": "1.159315785480500559974207231"
+      }
+    ]
+  }
+}

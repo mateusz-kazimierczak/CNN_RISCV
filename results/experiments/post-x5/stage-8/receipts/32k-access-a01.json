@@ -1,0 +1,28 @@
+{
+  "access_recheck_utc": "2026-12-02T22:14:54.423716+00:00",
+  "after": [
+    "GROUPS=course",
+    "FAIL_GROUP_ee6455",
+    "PASS_WORK_DIRECTORY",
+    "FAIL_LIBRARY_READABLE",
+    "dc_shell version    -  X-2025.06"
+  ],
+  "attempt_error": {
+    "at_utc": "2026-12-02T22:13:31.162512+00:00",
+    "exception": "ValueError",
+    "message": "fresh CAD access preflight failed"
+  },
+  "before": [
+    "GROUPS=course ee6455",
+    "PASS_GROUP_ee6455",
+    "PASS_LIBRARY_READABLE"
+  ],
+  "host": "ws24",
+  "initial_doctor_log_sha256": "9b3aba07d63569de86f999331bc3506354b8d23a17ad79f79badb9f44fc6ec54",
+  "job_id": null,
+  "recheck_log_sha256": "b8dfa932a6f8db3c26a16bba2d56508b2087205dfdd7642946335b40e3398358",
+  "recovery": "Restore the course account\u2019s ee6455 group membership and read access to the prescribed SAED32 RVT TT cell library on ws24. Verify the standard doctor, then resume the existing a01 queue.",
+  "status": "BLOCKED",
+  "subject": "X4-d32k-w4-l64-25ns",
+  "submit_intent_exists": false
+}

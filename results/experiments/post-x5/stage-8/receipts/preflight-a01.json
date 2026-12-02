@@ -1,0 +1,57 @@
+{
+  "SAED32_library_readable": true,
+  "dc_release": "X-2025.06",
+  "doctor": "PASS",
+  "group_ee6455": true,
+  "local_preflight_log_sha256": {
+    "doctor.log": "9b3aba07d63569de86f999331bc3506354b8d23a17ad79f79badb9f44fc6ec54",
+    "smoke-dry.json": "74b16578506e4891688b5343737b643f2e453fc7aa90656446a80b2dda8b86a4",
+    "smoke-fetch.json": "cd38842b9e7efa2f48400239915f86c317af1915b1c0d62bb9a9c2baf69c22f0",
+    "smoke-submit.log": "91c53a0afd6b82d5f638444273645791f435635af0d034de8e783b20af291dca",
+    "synth-tests.log": "56c55294022aa69ea95f19611066946b70a87c2da2cb8f74d0b96c8bc21004bb"
+  },
+  "optional_test_skipped": 1,
+  "smoke": {
+    "area": 440.431557,
+    "blackbox_count": 0.0,
+    "cell_count": 102.0,
+    "checkpoints": {
+      "00-constrained": {
+        "bytes": 32768,
+        "path": "checkpoints/00-constrained.ddc",
+        "sha256": "be2e12c7804c4035b3ad1657cbec6aaee92036d735c2297d6347211bb771150b"
+      },
+      "10-mapped": {
+        "bytes": 32768,
+        "path": "checkpoints/10-mapped.ddc",
+        "sha256": "034f5c37947b70f9cc82802278eea4f4d8b7ed9bf77c6590e066c7370250bdef"
+      },
+      "15-drc": {
+        "bytes": 40960,
+        "path": "checkpoints/15-drc.ddc",
+        "sha256": "b4d2ec65c5c02e12580be435ab89599ec5ff64cab9e5ed7aa281bc59d18ebcb7"
+      },
+      "20-final": {
+        "bytes": 40960,
+        "path": "checkpoints/20-final.ddc",
+        "sha256": "459d8097c916fdbaf7103fbbadb138f157b2eac0ad8a5b38d6ab41694913a6a9"
+      }
+    },
+    "constraint_violations": 0.0,
+    "drc_checked": 1.0,
+    "slack_ns": 21.0129,
+    "state": "SUCCEEDED"
+  },
+  "smoke_dry_run": true,
+  "smoke_job": "20261202T131204Z-1727d84c2017",
+  "smoke_raw_sha256": {
+    "manifest.json": "566bfb4f0e8c8285b644a0aada1aff11e7c310b6525aa632f438883632dc8998",
+    "outputs/mapped.sdc": "85c602163f61a390181ac3c9991aa3faafb56dfdaff77ec1b7f4dfcb4c32c04e",
+    "outputs/mapped.v": "8aa1388e1f195805f972dd2e86c76cc71a8ef53235eb88b851df83ca0c20545f",
+    "reports/constraints.rpt": "6039bda8e5958a8997544317b877e0a4c413a6f41f8bb4408f2ed271aa093442",
+    "reports/metrics.tsv": "9df3e99c80e192af77e8be7df6cc0dd652a79d0c0d42031132f22f8af12a4586",
+    "status/exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "summary.json": "7df4e962c7fd2fe80b342655e73e50f05a71efe2190e923431ab43a5984f59e2"
+  },
+  "synthesis_test_cases": 37
+}

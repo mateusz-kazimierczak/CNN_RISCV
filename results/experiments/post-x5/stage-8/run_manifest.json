@@ -1,0 +1,85 @@
+{
+  "agent": "/root/matched_synthesis",
+  "cad_preflight": "PASS",
+  "common_baseline": {
+    "event_dictionary_sha256": "4ab39532f6f962b9f549f6af9fd09b4943f86acad1b09b13a14f4e8997b29b55",
+    "input_sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b",
+    "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+    "plan_sha256": "c39527cda2c7369fe3cb159b10bfcaa427fae0bd366cf7e1115d60c2a2dfbfcf",
+    "revision": "f189906926d1acc5fccc17016f5647647634f4c3",
+    "stages": {
+      "1": {
+        "files_verified": 72,
+        "inventory_sha256": "ecc63828ec4096c4487b89e0b09e8ae70b81bc664a15ec27c4849afca145e138"
+      },
+      "2": {
+        "files_verified": 149,
+        "inventory_sha256": "d650e52d1b6761687666d259b0d98aeaf4e8493abdaebb23592715512d4033f0"
+      },
+      "3": {
+        "files_verified": 100,
+        "inventory_sha256": "87eae3a538cd5357df91a34496ffdb90dc8df20171cef7c8ad15b11fccf74bcd"
+      },
+      "4": {
+        "files_verified": 330,
+        "inventory_sha256": "3a70ad2b95dfe13d8c564c8b73885ac2ed5ef0a87d8d7b8db8cbb56f55bff2d8"
+      }
+    },
+    "verilator_revision": "24b2ac24c721fdad89bba75a492e02c6aa63f32e",
+    "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770",
+    "worktrees": {
+      "5": "/Users/mateusz/Documents/code/Repos/arch_project-stage5",
+      "6": "/Users/mateusz/Documents/code/Repos/arch_project-stage6",
+      "7": "/Users/mateusz/Documents/code/Repos/arch_project-stage7",
+      "8": "/Users/mateusz/Documents/code/Repos/arch_project-stage8"
+    }
+  },
+  "execution_state": "BLOCKED",
+  "fresh_smoke_job": "20261202T131204Z-1727d84c2017",
+  "historical_16kib_reverified": true,
+  "independent_reviewer": "/root/load_schedule",
+  "input_sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b",
+  "integration_status": "joined zero-delay rows with raw hardware and geometry checks; open areas omitted",
+  "model_selector": "gpt-6.2-astra",
+  "new_25ns_geometry_rows": [
+    "PASS",
+    "FAIL",
+    "BLOCKED"
+  ],
+  "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "peer_reviewed_job_ids": [
+    "20261117T024602Z-de7378a9bd08",
+    "20261119T003058Z-126ad3376ab5",
+    "20261202T131500Z-51b69a0208a4"
+  ],
+  "performance_area_sha256": "89f356b6aacb645aef2436fe3dd55a2f91d027e6cf1e8113893d0aec0c716f2f",
+  "primary_jobs_awaiting_peer_review": [],
+  "qualified_frontier": [
+    {
+      "area": "3543568.242297",
+      "cycles": 234848632,
+      "dcache_kib": 8,
+      "policy": "mixed"
+    },
+    {
+      "area": "4370805.708606",
+      "cycles": 206417543,
+      "dcache_kib": 16,
+      "policy": "scheduled mixed"
+    }
+  ],
+  "qualified_primary_points": 3,
+  "reasoning_effort_selector": "high",
+  "receipt_index_sha256": "2d73b768f71b128a49e4f88c841d549c42b3747326d7e65f8e2b6d0e4f946dc8",
+  "reviewed_scope": "frozen hardware identities, licensed smoke, historical controls and individually signed new CAD rows",
+  "s6_winner_evidence_sha256": "6702ddd2c437816f8a1a17a5105fd33bc174c284ec11637eabe300e63427f275",
+  "stage": 8,
+  "start_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
+  "status": "PARTIAL",
+  "status_as_of_utc": "2026-12-02T22:13:29.844068+00:00",
+  "tests": {
+    "failed": 0,
+    "skipped_final": 0,
+    "synthesis_workflow": 37
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "jobs": [
+    {
+      "historical": true,
+      "job_id": "20261117T024602Z-de7378a9bd08",
+      "label": "B0-d16k-w4-l64-25ns",
+      "normalized_library_report_sha256": "055c1d07bf5f73e28a42612faef17eefcbdd532bb57bb7e97ba07cb61b3a53fa",
+      "raw_sha256": {
+        "diagnostics/review/area_hierarchy.rpt": "85eb113b9576b3bbd1496a8141db9442c3b00a52d0461ba05000894d7742b217",
+        "diagnostics/review/reloaded.sdc": "e09289de7855878ea6ed01899ca37255b47aacbb761bf90529c054f0af272e5b",
+        "diagnostics/review/timing_max.rpt": "d5cc172e9790d524d6f846a2ffd871a1812a537e767659039a3d0e67a4c36dee",
+        "manifest.json": "e7ad0139083aeccab4d309fe62d6e6701dad9580346b6a440c42e57c222d60e8",
+        "outputs/mapped.sdc": "e87d6ad83fa885a418d3da72fc00178cd9a610ccf985a8bb0f1bbe22d8f9b13d",
+        "outputs/mapped.v": "50c0131b04b120e3284e529f4f9bd2f60d35f30c93aff443c3c1a36d347c6416",
+        "reports/checkpoints.tsv": "921a72c19442dfe457196699b8c48db8a912cd3fbd87c0e085a1f902e4603430",
+        "reports/metrics.tsv": "78eb12d468d9a13c17401cf83cc16719d2ee788b367ddbfc0f7471feaf18a7f4"
+      },
+      "setup_sha256": "033a6af0ef9e1fbe81be784cef09a8112cfc91a132e33831b99c4634e3cb4023",
+      "status": "PASS"
+    },
+    {
+      "historical": true,
+      "job_id": "20261119T003058Z-126ad3376ab5",
+      "label": "X4-d16k-w4-l64-25ns",
+      "normalized_library_report_sha256": "055c1d07bf5f73e28a42612faef17eefcbdd532bb57bb7e97ba07cb61b3a53fa",
+      "raw_sha256": {
+        "diagnostics/review/area_hierarchy.rpt": "ea80fc84555e96a17f8dc7418488f11e3a1e8504089e3c5b1cf1c97c9b7733f6",
+        "diagnostics/review/reloaded.sdc": "a0d36e3703954ee8425302c6e393f2cfef46cf4585df5bc8919dada6b7aa1367",
+        "diagnostics/review/timing_max.rpt": "a0ee7559b59ffdd0c6eabc94e46379381acdcd889c6d478cc45bdb1bed07228b",
+        "manifest.json": "14f313abe898dba692389ef665397b87ae18fbc9a31d7b0b21f7743621e80c49",
+        "outputs/mapped.sdc": "5068fe86a5970cfa5f0468a51a643965e9818dbfb558c3888eaf4d5abdeee774",
+        "outputs/mapped.v": "d76d2759e5e3b0985dcb06e8d5e7312daca59d3a28cdbd29a0785ebbeaebed4b",
+        "reports/checkpoints.tsv": "445bf68f3855f8d850653c269d1c371fa85ca8c3b30b00379fa7e1f2b9456896",
+        "reports/metrics.tsv": "eb493c6792aa1895b505a779aaedb6f39f316582c168eade18fca92ed2df5d28"
+      },
+      "setup_sha256": "31e4b49c20dda61454e68fc4514a21507c6e6ca848c03e52808bb6d19ec3fa18",
+      "status": "PASS"
+    },
+    {
+      "historical": false,
+      "job_id": "20261202T131500Z-51b69a0208a4",
+      "label": "X4-d8k-w4-l64-25ns",
+      "normalized_library_report_sha256": "055c1d07bf5f73e28a42612faef17eefcbdd532bb57bb7e97ba07cb61b3a53fa",
+      "raw_sha256": {
+        "diagnostics/stage8-reload-a01/area_hierarchy.rpt": "755428a9f27f32127eef53d5710d4f8d01feae46a56b7e2929a349d46401a4b2",
+        "diagnostics/stage8-reload-a01/reloaded.sdc": "0c1549e64937c1945a283cccca5ee50b65e3f2a7bd8637be273f4486c1dd2f15",
+        "diagnostics/stage8-reload-a01/timing_max.rpt": "1b85e952b65c9177edb0ff7350046f6e11b179c8d24e5431d807c4d636297f54",
+        "manifest.json": "36263b094bafdb3cb054111791488ed7ce2948d6f117c64c12d0a1bec3e9ea13",
+        "outputs/mapped.sdc": "b8428726b360a9e1bd8ec14acd5b89909feee9456392d648fa1d1af753795f74",
+        "outputs/mapped.v": "37069ebba6a261f81e94b3c9630150c44c935d4ff3332eb9c36c2a523c27f169",
+        "reports/checkpoints.tsv": "b6a5770b78d51a99cb4234fe74217f33cd66074ff4e5359e6e35d06abba2e577",
+        "reports/metrics.tsv": "30c1187d0c6467dbb2ab7e9790cc91e5730e245b8f96cbd2ee9f22d42a115727"
+      },
+      "setup_sha256": "0a5fa4487cb016b673b4683bab49a627ad05b0bc8d322b0a07b426e3ca7cc9f8",
+      "status": "PASS"
+    },
+    {
+      "exploratory_report_sha256": {
+        "area.rpt": "d9473e2cbf9e0d452386f913f6535f99d7c7066264f6fa7830a8f409d17aac7d",
+        "timing.rpt": "9d534cff89f730d59317b3c570b2511111ab9f4a39817e5b7d76b2770a60ff58"
+      },
+      "failure_receipt_sha256": "46332d42500470ad34be8c087512409ef09e3e4fa8c59a0763640b19e96d5c5c",
+      "historical": false,
+      "job_id": "20261202T155259Z-feef2ff8fdf9",
+      "label": "X4-d64k-w4-l64-25ns",
+      "setup_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
+      "status": "FAIL"
+    },
+    {
+      "historical": false,
+      "job_id": null,
+      "label": "X4-d32k-w4-l64-25ns",
+      "setup_sha256": "f492f2ea87120641839d687bc30823fc6718e77561db67c61e0148e84872d57c",
+      "status": "BLOCKED"
+    },
+    {
+      "historical": false,
+      "job_id": null,
+      "label": "B0-d16k-w4-l64-22.5ns",
+      "setup_sha256": "033a6af0ef9e1fbe81be784cef09a8112cfc91a132e33831b99c4634e3cb4023",
+      "status": "SKIPPED"
+    },
+    {
+      "historical": false,
+      "job_id": null,
+      "label": "X4-d16k-w4-l64-22.5ns",
+      "setup_sha256": "31e4b49c20dda61454e68fc4514a21507c6e6ca848c03e52808bb6d19ec3fa18",
+      "status": "SKIPPED"
+    },
+    {
+      "historical": false,
+      "job_id": null,
+      "label": "B0-d16k-w4-l64-20ns",
+      "setup_sha256": "033a6af0ef9e1fbe81be784cef09a8112cfc91a132e33831b99c4634e3cb4023",
+      "status": "SKIPPED"
+    },
+    {
+      "historical": false,
+      "job_id": null,
+      "label": "X4-d16k-w4-l64-20ns",
+      "setup_sha256": "31e4b49c20dda61454e68fc4514a21507c6e6ca848c03e52808bb6d19ec3fa18",
+      "status": "SKIPPED"
+    },
+    {
+      "historical": false,
+      "job_id": null,
+      "label": "X4-d64k-w4-l64-22.5ns",
+      "setup_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
+      "status": "SKIPPED"
+    },
+    {
+      "historical": false,
+      "job_id": null,
+      "label": "X4-d64k-w4-l64-20ns",
+      "setup_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
+      "status": "SKIPPED"
+    }
+  ],
+  "optional": [
+    "B0-d16k-w4-l64-22.5ns",
+    "X4-d16k-w4-l64-22.5ns",
+    "B0-d16k-w4-l64-20ns",
+    "X4-d16k-w4-l64-20ns",
+    "X4-d64k-w4-l64-22.5ns",
+    "X4-d64k-w4-l64-20ns"
+  ],
+  "primary": [
+    "B0-d16k-w4-l64-25ns",
+    "X4-d16k-w4-l64-25ns",
+    "X4-d8k-w4-l64-25ns",
+    "X4-d64k-w4-l64-25ns",
+    "X4-d32k-w4-l64-25ns"
+  ]
+}

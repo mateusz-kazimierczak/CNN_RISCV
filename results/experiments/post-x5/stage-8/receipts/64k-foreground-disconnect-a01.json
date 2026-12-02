@@ -1,0 +1,32 @@
+{
+  "job_id": "20261202T155259Z-feef2ff8fdf9",
+  "local_status_observed_before_recovery": {
+    "read_attempt": 10,
+    "status": "REMOTE_STATUS_RETRY",
+    "utc": "2026-12-02T16:38:28.014065+00:00"
+  },
+  "local_supervisor_recovered_pid": 7297,
+  "new_job_submitted": false,
+  "phase": "25 ns mapping",
+  "read_only_remote_status": {
+    "queried_local_utc": "2026-12-02T17:25:00+00:00",
+    "remote_started_utc": "2026-12-02T15:51:57Z",
+    "verified_directory_and_process_start": true,
+    "worker_pid": 63790,
+    "worker_status": "RUNNING"
+  },
+  "resource_sample": {
+    "home_volume_available_kib": 2972949888,
+    "limits": {
+      "cpu_seconds": 57600,
+      "virtual_kib": 16777216,
+      "wall_seconds": 86400
+    },
+    "mapper_cpu_seconds": 3122,
+    "resident_kib": 10991184,
+    "virtual_kib": 13147336
+  },
+  "sanitized_transport_error": "Broken pipe",
+  "source_submit_log_sha256": "e3e9b90525fb19be0e7631a820cf27eadd6b3db7359df62c49c010b3d35ad86a",
+  "status": "RECOVERED"
+}

@@ -1,0 +1,300 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : wallypipelinedcorewrapper
+Version: X-2025.06
+Date   : Tue Nov 17 10:56:45 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: dut/ieu/c/RdMReg/q_reg[1]
+              (rising edge-triggered flip-flop clocked by synth_clk)
+  Endpoint: dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[16][63]
+            (rising edge-triggered flip-flop clocked by synth_clk)
+  Path Group: synth_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  wallypipelinedcorewrapper
+                     8000000               saed32rvt_tt1p05v25c
+  controller__382949 8000                  saed32rvt_tt1p05v25c
+  ieu__382949        70000                 saed32rvt_tt1p05v25c
+  mux3_WIDTH64_5     8000                  saed32rvt_tt1p05v25c
+  datapath__382949   70000                 saed32rvt_tt1p05v25c
+  alu__382949        8000                  saed32rvt_tt1p05v25c
+  wallypipelinedcore__382949
+                     8000000               saed32rvt_tt1p05v25c
+  bpred__382949      1000000               saed32rvt_tt1p05v25c
+  mdu__382949        35000                 saed32rvt_tt1p05v25c
+  div__382949        8000                  saed32rvt_tt1p05v25c
+  hazard             ForQA                 saed32rvt_tt1p05v25c
+  ifu__382949        4000000               saed32rvt_tt1p05v25c
+  csrc__382949       70000                 saed32rvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock synth_clk (rise edge)                         0.000000   0.000000
+  clock network delay (ideal)                         0.000000   0.000000
+  dut/ieu/c/RdMReg/q_reg[1]/CLK (DFFX1_RVT)           0.000000 # 0.000000 r
+  dut/ieu/c/RdMReg/q_reg[1]/Q (DFFX1_RVT)             0.084641   0.084641 r
+  dut/ieu/c/RdMReg/q[1] (flopenrc_WIDTH5_4)           0.000000   0.084641 r
+  dut/ieu/c/U176/Y (INVX0_RVT)                        0.037585   0.122226 f
+  dut/ieu/c/U10/Y (INVX0_RVT)                         0.030847   0.153072 r
+  dut/ieu/c/U9/Y (OA22X1_RVT)                         0.135580   0.288653 r
+  dut/ieu/c/U178/Y (OA221X1_RVT)                      0.049747   0.338400 r
+  dut/ieu/c/U17/Y (AND4X1_RVT)                        0.057664   0.396064 r
+  dut/ieu/c/U216/Y (AND2X1_RVT)                       0.044218   0.440282 r
+  dut/ieu/c/ForwardAE[1] (controller__382949)         0.000000   0.440282 r
+  dut/ieu/dp/ForwardAE[1] (datapath__382949)          0.000000   0.440282 r
+  dut/ieu/dp/faemux/s[1] (mux3_WIDTH64_5)             0.000000   0.440282 r
+  dut/ieu/dp/faemux/U22/Y (INVX0_RVT)                 0.141650   0.581931 f
+  dut/ieu/dp/faemux/U21/Y (INVX2_RVT)                 0.083772   0.665703 r
+  dut/ieu/dp/faemux/U28/Y (NOR2X0_RVT)                0.100999   0.766702 f
+  dut/ieu/dp/faemux/U29/Y (NBUFFX2_RVT)               0.057373   0.824075 f
+  dut/ieu/dp/faemux/U14/Y (NAND2X0_RVT)               0.055961   0.880036 r
+  dut/ieu/dp/faemux/U15/Y (NAND3X0_RVT)               0.047607   0.927643 f
+  dut/ieu/dp/faemux/y[0] (mux3_WIDTH64_5)             0.000000   0.927643 f
+  dut/ieu/dp/srcamux/d0[0] (mux2_WIDTH64_16)          0.000000   0.927643 f
+  dut/ieu/dp/srcamux/U28/Y (AND2X1_RVT)               0.190083   1.117726 f
+  dut/ieu/dp/srcamux/y[0] (mux2_WIDTH64_16)           0.000000   1.117726 f
+  dut/ieu/dp/alu/A[0] (alu__382949)                   0.000000   1.117726 f
+  dut/ieu/dp/alu/U10/Y (OAI22X1_RVT)                  0.284947   1.402672 r
+  dut/ieu/dp/alu/intadd_97/U32/CO (FADDX1_RVT)        0.102334   1.505007 r
+  dut/ieu/dp/alu/intadd_97/U31/CO (FADDX1_RVT)        0.087671   1.592678 r
+  dut/ieu/dp/alu/intadd_97/U30/CO (FADDX1_RVT)        0.087693   1.680371 r
+  dut/ieu/dp/alu/intadd_97/U29/CO (FADDX1_RVT)        0.087693   1.768064 r
+  dut/ieu/dp/alu/intadd_97/U28/CO (FADDX1_RVT)        0.087693   1.855757 r
+  dut/ieu/dp/alu/intadd_97/U27/CO (FADDX1_RVT)        0.087693   1.943450 r
+  dut/ieu/dp/alu/intadd_97/U26/CO (FADDX1_RVT)        0.087684   2.031134 r
+  dut/ieu/dp/alu/intadd_97/U25/CO (FADDX1_RVT)        0.087684   2.118818 r
+  dut/ieu/dp/alu/intadd_97/U24/CO (FADDX1_RVT)        0.087683   2.206501 r
+  dut/ieu/dp/alu/intadd_97/U23/CO (FADDX1_RVT)        0.087683   2.294184 r
+  dut/ieu/dp/alu/intadd_97/U22/CO (FADDX1_RVT)        0.087683   2.381867 r
+  dut/ieu/dp/alu/intadd_97/U21/CO (FADDX1_RVT)        0.087683   2.469550 r
+  dut/ieu/dp/alu/intadd_97/U20/CO (FADDX1_RVT)        0.087683   2.557234 r
+  dut/ieu/dp/alu/intadd_97/U19/CO (FADDX1_RVT)        0.087683   2.644917 r
+  dut/ieu/dp/alu/intadd_97/U18/CO (FADDX1_RVT)        0.087683   2.732600 r
+  dut/ieu/dp/alu/intadd_97/U17/CO (FADDX1_RVT)        0.087683   2.820283 r
+  dut/ieu/dp/alu/intadd_97/U16/CO (FADDX1_RVT)        0.087683   2.907966 r
+  dut/ieu/dp/alu/intadd_97/U15/CO (FADDX1_RVT)        0.087683   2.995650 r
+  dut/ieu/dp/alu/intadd_97/U14/CO (FADDX1_RVT)        0.087683   3.083333 r
+  dut/ieu/dp/alu/intadd_97/U13/CO (FADDX1_RVT)        0.087683   3.171016 r
+  dut/ieu/dp/alu/intadd_97/U12/CO (FADDX1_RVT)        0.087683   3.258699 r
+  dut/ieu/dp/alu/intadd_97/U11/CO (FADDX1_RVT)        0.087683   3.346382 r
+  dut/ieu/dp/alu/intadd_97/U10/CO (FADDX1_RVT)        0.087682   3.434065 r
+  dut/ieu/dp/alu/intadd_97/U9/CO (FADDX1_RVT)         0.087682   3.521747 r
+  dut/ieu/dp/alu/intadd_97/U8/CO (FADDX1_RVT)         0.087682   3.609430 r
+  dut/ieu/dp/alu/intadd_97/U7/CO (FADDX1_RVT)         0.087682   3.697112 r
+  dut/ieu/dp/alu/intadd_97/U6/CO (FADDX1_RVT)         0.087682   3.784795 r
+  dut/ieu/dp/alu/intadd_97/U5/CO (FADDX1_RVT)         0.087682   3.872477 r
+  dut/ieu/dp/alu/intadd_97/U4/CO (FADDX1_RVT)         0.087682   3.960160 r
+  dut/ieu/dp/alu/intadd_97/U3/CO (FADDX1_RVT)         0.087683   4.047843 r
+  dut/ieu/dp/alu/intadd_97/U2/CO (FADDX1_RVT)         0.089537   4.137379 r
+  dut/ieu/dp/alu/U5/Y (OAI222X1_RVT)                  0.086565   4.223944 f
+  dut/ieu/dp/alu/U98/Y (AO222X1_RVT)                  0.073185   4.297129 f
+  dut/ieu/dp/alu/U94/Y (AO222X1_RVT)                  0.074459   4.371588 f
+  dut/ieu/dp/alu/U93/Y (AO222X1_RVT)                  0.074459   4.446047 f
+  dut/ieu/dp/alu/U144/Y (AO222X1_RVT)                 0.074459   4.520506 f
+  dut/ieu/dp/alu/U100/Y (AO222X1_RVT)                 0.073272   4.593778 f
+  dut/ieu/dp/alu/U35/Y (NAND2X0_RVT)                  0.039353   4.633131 r
+  dut/ieu/dp/alu/U37/Y (NAND3X0_RVT)                  0.063396   4.696527 f
+  dut/ieu/dp/alu/U22/Y (NAND2X0_RVT)                  0.059448   4.755975 r
+  dut/ieu/dp/alu/U7/Y (NAND3X0_RVT)                   0.064342   4.820317 f
+  dut/ieu/dp/alu/U80/Y (AO222X1_RVT)                  0.069499   4.889816 f
+  dut/ieu/dp/alu/U96/Y (AO222X1_RVT)                  0.075352   4.965168 f
+  dut/ieu/dp/alu/U97/Y (AO222X1_RVT)                  0.074434   5.039602 f
+  dut/ieu/dp/alu/U55/Y (AO222X1_RVT)                  0.074434   5.114037 f
+  dut/ieu/dp/alu/U145/Y (AO222X1_RVT)                 0.074434   5.188471 f
+  dut/ieu/dp/alu/U101/Y (AO222X1_RVT)                 0.074434   5.262905 f
+  dut/ieu/dp/alu/U11/Y (AO222X1_RVT)                  0.079927   5.342832 f
+  dut/ieu/dp/alu/U29/Y (AO222X1_RVT)                  0.076569   5.419401 f
+  dut/ieu/dp/alu/U85/Y (AO222X1_RVT)                  0.059253   5.478654 f
+  dut/ieu/dp/alu/U18/Y (NAND2X0_RVT)                  0.045700   5.524354 r
+  dut/ieu/dp/alu/U9/Y (NAND3X0_RVT)                   0.060096   5.584451 f
+  dut/ieu/dp/alu/U79/Y (AO222X1_RVT)                  0.067990   5.652441 f
+  dut/ieu/dp/alu/U31/Y (NAND2X0_RVT)                  0.045749   5.698190 r
+  dut/ieu/dp/alu/U8/Y (NAND3X0_RVT)                   0.062150   5.760339 f
+  dut/ieu/dp/alu/U102/Y (AO222X1_RVT)                 0.069427   5.829766 f
+  dut/ieu/dp/alu/U54/Y (AO222X1_RVT)                  0.075338   5.905104 f
+  dut/ieu/dp/alu/U74/Y (AO222X1_RVT)                  0.074434   5.979538 f
+  dut/ieu/dp/alu/U68/Y (AO222X1_RVT)                  0.073247   6.052786 f
+  dut/ieu/dp/alu/U26/Y (NAND2X0_RVT)                  0.044676   6.097462 r
+  dut/ieu/dp/alu/U6/Y (NAND3X0_RVT)                   0.062135   6.159597 f
+  dut/ieu/dp/alu/U89/Y (AO222X1_RVT)                  0.069420   6.229017 f
+  dut/ieu/dp/alu/U146/Y (AO222X1_RVT)                 0.075336   6.304354 f
+  dut/ieu/dp/alu/U99/Y (AO222X1_RVT)                  0.074428   6.378782 f
+  dut/ieu/dp/alu/U95/Y (AO222X1_RVT)                  0.073241   6.452023 f
+  dut/ieu/dp/alu/U14/Y (NAND2X0_RVT)                  0.039173   6.491196 r
+  dut/ieu/dp/alu/U16/Y (NAND3X0_RVT)                  0.066215   6.557411 f
+  dut/ieu/dp/alu/U258/Y (AO222X1_RVT)                 0.090939   6.648350 f
+  dut/ieu/dp/alu/U259/SO (HADDX1_RVT)                 0.096429   6.744779 r
+  dut/ieu/dp/alu/Sum[63] (alu__382949)                0.000000   6.744779 r
+  dut/ieu/dp/IEUAdrE[63] (datapath__382949)           0.000000   6.744779 r
+  dut/ieu/IEUAdrE[63] (ieu__382949)                   0.000000   6.744779 r
+  dut/ifu/IEUAdrE[63] (ifu__382949)                   0.000000   6.744779 r
+  dut/ifu/bpred.bpred/IEUAdrE[63] (bpred__382949)     0.000000   6.744779 r
+  dut/ifu/bpred.bpred/pccorrectemux/d1[63] (mux2_WIDTH64_17)
+                                                      0.000000   6.744779 r
+  dut/ifu/bpred.bpred/pccorrectemux/U72/Y (AO22X1_RVT)
+                                                      0.327519   7.072298 r
+  dut/ifu/bpred.bpred/pccorrectemux/y[63] (mux2_WIDTH64_17)
+                                                      0.000000   7.072298 r
+  dut/ifu/bpred.bpred/U9/Y (AOI22X1_RVT)              0.259295   7.331593 f
+  dut/ifu/bpred.bpred/U23/Y (OA221X1_RVT)             0.183713   7.515306 f
+  dut/ifu/bpred.bpred/U5/Y (NAND4X0_RVT)              0.187894   7.703200 r
+  dut/ifu/bpred.bpred/U167/Y (OR3X1_RVT)              0.217687   7.920887 r
+  dut/ifu/bpred.bpred/U168/Y (AND3X1_RVT)             0.172138   8.093025 r
+  dut/ifu/bpred.bpred/BPWrongE (bpred__382949)        0.000000   8.093025 r
+  dut/ifu/BPWrongE (ifu__382949)                      0.000000   8.093025 r
+  dut/hzu/BPWrongE (hazard)                           0.000000   8.093025 r
+  dut/hzu/U5/Y (OAI21X1_RVT)                          0.407043   8.500069 f
+  dut/hzu/StallM (hazard)                             0.000000   8.500069 f
+  dut/U10/Y (NBUFFX2_RVT)                             0.326067   8.826136 f
+  dut/mdu.mdu/StallM (mdu__382949)                    0.000000   8.826136 f
+  dut/mdu.mdu/U20/Y (INVX0_RVT)                       0.235217   9.061353 r
+  dut/mdu.mdu/U21/Y (INVX0_RVT)                       0.037429   9.098782 f
+  dut/mdu.mdu/div.div/StallM (div__382949)            0.000000   9.098782 f
+  dut/mdu.mdu/div.div/U3/Y (NOR4X1_RVT)               0.096144   9.194925 r
+  dut/mdu.mdu/div.div/U50/Y (AO21X1_RVT)              0.059905   9.254830 r
+  dut/mdu.mdu/div.div/DivBusyE (div__382949)          0.000000   9.254830 r
+  dut/mdu.mdu/U19/Y (NBUFFX2_RVT)                     0.046565   9.301395 r
+  dut/mdu.mdu/DivBusyE (mdu__382949)                  0.000000   9.301395 r
+  dut/hzu/DivBusyE (hazard)                           0.000000   9.301395 r
+  dut/hzu/U21/Y (NBUFFX2_RVT)                         0.283618   9.585013 r
+  dut/hzu/U22/Y (INVX0_RVT)                           0.035006   9.620019 f
+  dut/hzu/U10/Y (NOR2X0_RVT)                          0.063131   9.683150 r
+  dut/hzu/U9/Y (OR2X1_RVT)                            0.069369   9.752520 r
+  dut/hzu/StallD (hazard)                             0.000000   9.752520 r
+  dut/ifu/StallD (ifu__382949)                        0.000000   9.752520 r
+  dut/ifu/U235/Y (AND2X1_RVT)                         0.972252   10.724771 r
+  dut/ifu/bus.icache.icache/Stall (cache_56_512_64_6_6_4_3_32_16_1_382949)
+                                                      0.000000   10.724771 r
+  dut/ifu/bus.icache.icache/cachefsm/Stall (cachefsm_READ_ONLY_CACHE1)
+                                                      0.000000   10.724771 r
+  dut/ifu/bus.icache.icache/cachefsm/U47/Y (NOR4X1_RVT)
+                                                      0.431499   11.156271 f
+  dut/ifu/bus.icache.icache/cachefsm/CacheAccess (cachefsm_READ_ONLY_CACHE1)
+                                                      0.000000   11.156271 f
+  dut/ifu/bus.icache.icache/CacheAccess (cache_56_512_64_6_6_4_3_32_16_1_382949)
+                                                      0.000000   11.156271 f
+  dut/ifu/ICacheAccess (ifu__382949)                  0.000000   11.156271 f
+  dut/priv.priv/ICacheAccess (privileged__382949)     0.000000   11.156271 f
+  dut/priv.priv/csr/ICacheAccess (csr__382949)        0.000000   11.156271 f
+  dut/priv.priv/csr/counters/ICacheAccess (csrc__382949)
+                                                      0.000000   11.156271 f
+  dut/priv.priv/csr/counters/U7168/Y (AND2X1_RVT)     0.232159   11.388430 f
+  dut/priv.priv/csr/counters/U823/Y (NAND2X0_RVT)     0.158935   11.547364 r
+  dut/priv.priv/csr/counters/U7197/Y (INVX0_RVT)      0.145592   11.692956 f
+  dut/priv.priv/csr/counters/U7198/Y (NAND2X0_RVT)    0.147556   11.840512 r
+  dut/priv.priv/csr/counters/U7200/Y (INVX0_RVT)      0.145908   11.986421 f
+  dut/priv.priv/csr/counters/U7201/Y (NAND2X0_RVT)    0.147946   12.134367 r
+  dut/priv.priv/csr/counters/U7203/Y (INVX0_RVT)      0.145908   12.280275 f
+  dut/priv.priv/csr/counters/U7204/Y (NAND2X0_RVT)    0.147946   12.428222 r
+  dut/priv.priv/csr/counters/U7206/Y (INVX0_RVT)      0.145908   12.574130 f
+  dut/priv.priv/csr/counters/U7207/Y (NAND2X0_RVT)    0.147946   12.722076 r
+  dut/priv.priv/csr/counters/U7209/Y (INVX0_RVT)      0.145908   12.867985 f
+  dut/priv.priv/csr/counters/U7210/Y (NAND2X0_RVT)    0.147946   13.015931 r
+  dut/priv.priv/csr/counters/U7212/Y (INVX0_RVT)      0.145908   13.161839 f
+  dut/priv.priv/csr/counters/U7213/Y (NAND2X0_RVT)    0.147946   13.309786 r
+  dut/priv.priv/csr/counters/U7216/Y (INVX0_RVT)      0.145908   13.455694 f
+  dut/priv.priv/csr/counters/U7217/Y (NAND2X0_RVT)    0.147946   13.603641 r
+  dut/priv.priv/csr/counters/U7219/Y (INVX0_RVT)      0.145908   13.749549 f
+  dut/priv.priv/csr/counters/U7220/Y (NAND2X0_RVT)    0.147946   13.897495 r
+  dut/priv.priv/csr/counters/U7222/Y (INVX0_RVT)      0.145908   14.043404 f
+  dut/priv.priv/csr/counters/U7223/Y (NAND2X0_RVT)    0.147946   14.191350 r
+  dut/priv.priv/csr/counters/U7225/Y (INVX0_RVT)      0.145908   14.337258 f
+  dut/priv.priv/csr/counters/U7226/Y (NAND2X0_RVT)    0.147946   14.485205 r
+  dut/priv.priv/csr/counters/U7229/Y (INVX0_RVT)      0.145908   14.631113 f
+  dut/priv.priv/csr/counters/U7230/Y (NAND2X0_RVT)    0.147946   14.779059 r
+  dut/priv.priv/csr/counters/U7233/Y (INVX0_RVT)      0.145908   14.924968 f
+  dut/priv.priv/csr/counters/U7234/Y (NAND2X0_RVT)    0.147946   15.072914 r
+  dut/priv.priv/csr/counters/U7236/Y (INVX0_RVT)      0.145908   15.218822 f
+  dut/priv.priv/csr/counters/U7237/Y (NAND2X0_RVT)    0.147946   15.366769 r
+  dut/priv.priv/csr/counters/U7239/Y (INVX0_RVT)      0.145908   15.512677 f
+  dut/priv.priv/csr/counters/U7240/Y (NAND2X0_RVT)    0.153546   15.666224 r
+  dut/priv.priv/csr/counters/U27/Y (OR2X1_RVT)        0.186702   15.852925 r
+  dut/priv.priv/csr/counters/U7244/Y (INVX0_RVT)      0.143843   15.996768 f
+  dut/priv.priv/csr/counters/U7245/Y (NAND2X0_RVT)    0.128840   16.125608 r
+  dut/priv.priv/csr/counters/U7247/Y (INVX0_RVT)      0.145760   16.271368 f
+  dut/priv.priv/csr/counters/U7248/Y (NAND2X0_RVT)    0.147762   16.419130 r
+  dut/priv.priv/csr/counters/U7250/Y (INVX0_RVT)      0.145285   16.564415 f
+  dut/priv.priv/csr/counters/U7251/Y (NAND2X0_RVT)    0.136204   16.700619 r
+  dut/priv.priv/csr/counters/U66/Y (NOR2X0_RVT)       0.196297   16.896915 f
+  dut/priv.priv/csr/counters/U7258/Y (NAND2X0_RVT)    0.158400   17.055315 r
+  dut/priv.priv/csr/counters/U7260/Y (INVX0_RVT)      0.149729   17.205044 f
+  dut/priv.priv/csr/counters/U835/Y (AND3X1_RVT)      0.158800   17.363844 f
+  dut/priv.priv/csr/counters/U7266/Y (NAND2X0_RVT)    0.160723   17.524567 r
+  dut/priv.priv/csr/counters/U7268/Y (INVX0_RVT)      0.145908   17.670475 f
+  dut/priv.priv/csr/counters/U7269/Y (NAND2X0_RVT)    0.147945   17.818420 r
+  dut/priv.priv/csr/counters/U7271/Y (INVX0_RVT)      0.149729   17.968149 f
+  dut/priv.priv/csr/counters/U839/Y (AND3X1_RVT)      0.158800   18.126949 f
+  dut/priv.priv/csr/counters/U7276/Y (NAND2X0_RVT)    0.160723   18.287672 r
+  dut/priv.priv/csr/counters/U7278/Y (INVX0_RVT)      0.149729   18.437401 f
+  dut/priv.priv/csr/counters/U843/Y (AND3X1_RVT)      0.158800   18.596201 f
+  dut/priv.priv/csr/counters/U7283/Y (NAND2X0_RVT)    0.160723   18.756924 r
+  dut/priv.priv/csr/counters/U7286/Y (INVX0_RVT)      0.149729   18.906652 f
+  dut/priv.priv/csr/counters/U847/Y (AND3X1_RVT)      0.158800   19.065453 f
+  dut/priv.priv/csr/counters/U7291/Y (NAND2X0_RVT)    0.160723   19.226175 r
+  dut/priv.priv/csr/counters/U7295/Y (INVX0_RVT)      0.145908   19.372084 f
+  dut/priv.priv/csr/counters/U7296/Y (NAND2X0_RVT)    0.147945   19.520029 r
+  dut/priv.priv/csr/counters/U7299/Y (INVX0_RVT)      0.149729   19.669758 f
+  dut/priv.priv/csr/counters/U851/Y (AND3X1_RVT)      0.158800   19.828558 f
+  dut/priv.priv/csr/counters/U7303/Y (NAND2X0_RVT)    0.160723   19.989281 r
+  dut/priv.priv/csr/counters/U7305/Y (INVX0_RVT)      0.149729   20.139009 f
+  dut/priv.priv/csr/counters/U855/Y (AND3X1_RVT)      0.158800   20.297810 f
+  dut/priv.priv/csr/counters/U7309/Y (NAND2X0_RVT)    0.160723   20.458532 r
+  dut/priv.priv/csr/counters/U7311/Y (INVX0_RVT)      0.149729   20.608261 f
+  dut/priv.priv/csr/counters/U859/Y (AND3X1_RVT)      0.158800   20.767061 f
+  dut/priv.priv/csr/counters/U7316/Y (NAND2X0_RVT)    0.160723   20.927784 r
+  dut/priv.priv/csr/counters/U7318/Y (INVX0_RVT)      0.145285   21.073069 f
+  dut/priv.priv/csr/counters/U7319/Y (NAND2X0_RVT)    0.130787   21.203856 r
+  dut/priv.priv/csr/counters/U7321/Y (INVX0_RVT)      0.145897   21.349752 f
+  dut/priv.priv/csr/counters/U7322/Y (NAND2X0_RVT)    0.147930   21.497683 r
+  dut/priv.priv/csr/counters/U7324/Y (INVX0_RVT)      0.149729   21.647411 f
+  dut/priv.priv/csr/counters/U863/Y (AND3X1_RVT)      0.158800   21.806211 f
+  dut/priv.priv/csr/counters/U7329/Y (NAND2X0_RVT)    0.160723   21.966934 r
+  dut/priv.priv/csr/counters/U7331/Y (INVX0_RVT)      0.145908   22.112843 f
+  dut/priv.priv/csr/counters/U7332/Y (NAND2X0_RVT)    0.147945   22.260788 r
+  dut/priv.priv/csr/counters/U7334/Y (INVX0_RVT)      0.145908   22.406696 f
+  dut/priv.priv/csr/counters/U7335/Y (NAND2X0_RVT)    0.147945   22.554642 r
+  dut/priv.priv/csr/counters/U7337/Y (INVX0_RVT)      0.149729   22.704370 f
+  dut/priv.priv/csr/counters/U867/Y (AND3X1_RVT)      0.158800   22.863171 f
+  dut/priv.priv/csr/counters/U7342/Y (NAND2X0_RVT)    0.160723   23.023893 r
+  dut/priv.priv/csr/counters/U7344/Y (INVX0_RVT)      0.145285   23.169178 f
+  dut/priv.priv/csr/counters/U7345/Y (NAND2X0_RVT)    0.130787   23.299965 r
+  dut/priv.priv/csr/counters/U7347/Y (INVX0_RVT)      0.149712   23.449677 f
+  dut/priv.priv/csr/counters/U871/Y (AND3X1_RVT)      0.158787   23.608463 f
+  dut/priv.priv/csr/counters/U7351/Y (NAND2X0_RVT)    0.160723   23.769186 r
+  dut/priv.priv/csr/counters/U7353/Y (INVX0_RVT)      0.149248   23.918434 f
+  dut/priv.priv/csr/counters/U832/Y (AND3X1_RVT)      0.158590   24.077024 f
+  dut/priv.priv/csr/counters/U7358/Y (NAND2X0_RVT)    0.160719   24.237743 r
+  dut/priv.priv/csr/counters/U7360/Y (INVX0_RVT)      0.145166   24.382910 f
+  dut/priv.priv/csr/counters/U7361/SO (HADDX1_RVT)    0.243511   24.626421 r
+  dut/priv.priv/csr/counters/U7362/Y (AO22X1_RVT)     0.138659   24.765079 r
+  dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[16][63]/D (DFFX1_RVT)
+                                                      0.103508   24.868587 r
+  data arrival time                                              24.868587
+
+  clock synth_clk (rise edge)                         25.000000  25.000000
+  clock network delay (ideal)                         0.000000   25.000000
+  clock uncertainty                                   -0.100000  24.900000
+  dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[16][63]/CLK (DFFX1_RVT)
+                                                      0.000000   24.900000 r
+  library setup time                                  -0.031343  24.868656
+  data required time                                             24.868656
+  --------------------------------------------------------------------------
+  data required time                                             24.868656
+  data arrival time                                              -24.868587
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000069
+
+
+1
