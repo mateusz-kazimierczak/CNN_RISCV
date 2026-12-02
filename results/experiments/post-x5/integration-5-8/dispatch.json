@@ -1,0 +1,70 @@
+{
+  "base_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
+  "requested_model": "GPT-6.2 Astra",
+  "requested_reasoning_effort": "high",
+  "actual_model_selector": "gpt-6.2-astra",
+  "actual_reasoning_effort_selector": "high",
+  "confirmation": "All four collaboration launches accepted their explicit model and reasoning_effort arguments. The runtime returned the agent IDs below.",
+  "dispatch_order": [
+    5,
+    7,
+    8,
+    6
+  ],
+  "dispatch_constraint": "Four active agent slots including the orchestrator. The user approved staggering the fourth launch. Stage 5 continued its remote experiments during Stage 6 dispatch.",
+  "resources": {
+    "Mac": {
+      "stage": 6,
+      "max_simulation_processes": 2,
+      "max_replay_processes": 2,
+      "max_build_jobs": 4
+    },
+    "WSL": {
+      "stage_5_full_simulations": 2,
+      "stage_7_full_simulations": 4,
+      "stage_5_build_jobs": 4,
+      "stage_7_build_jobs": 4,
+      "aggregate_full_simulations": 6,
+      "aggregate_build_jobs": 8
+    },
+    "ws24": {
+      "stage": 8,
+      "max_simultaneous_license_jobs": 1,
+      "cores_per_job": 1
+    }
+  },
+  "owners": [
+    {
+      "stage": 5,
+      "agent": "/root/joint_cache",
+      "role": "Joint cache and tiling",
+      "host": "WSL",
+      "branch": "codex/post-x5-stage-5",
+      "reviews_stage": 7
+    },
+    {
+      "stage": 6,
+      "agent": "/root/load_schedule",
+      "role": "Load-use scheduling",
+      "host": "Mac",
+      "branch": "codex/post-x5-stage-6",
+      "reviews_stage": 8
+    },
+    {
+      "stage": 7,
+      "agent": "/root/memory_latency",
+      "role": "Memory latency",
+      "host": "WSL",
+      "branch": "codex/post-x5-stage-7",
+      "reviews_stage": 5
+    },
+    {
+      "stage": 8,
+      "agent": "/root/matched_synthesis",
+      "role": "Matched synthesis",
+      "host": "ws24",
+      "branch": "codex/post-x5-stage-8",
+      "reviews_stage": 6
+    }
+  ]
+}
