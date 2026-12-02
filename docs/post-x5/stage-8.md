@@ -14,6 +14,8 @@ Stage 8 is **PARTIAL** at the 2026-12-02 22:13:29 UTC queue checkpoint. 3 of fiv
 
 The [geometry-indexed matrix](../../results/experiments/post-x5/stage-8/cache_synthesis.csv) records exact hardware identities, arrival times and job IDs. The historical B0 job is a DRC-only continuation. X4 and new geometries use fresh mappings followed by the same final incremental DRC policy.
 
+B independently confirmed the 64 KiB electrical failure, the 32 KiB access block at preflight, 16 software rows, nine qualified cost comparisons and six omitted clock trials for the frozen cohort. [Independent terminal review](../../results/experiments/post-x5/stage-8/receipts/stage8-64k-32k-terminal-review.json)
+
 B independently verified the 8 KiB mapped netlist and final DDC evidence, all 701 SDC commands, hierarchy partition and nine qualifying performance joins. [Signed 8 KiB review](../../results/experiments/post-x5/stage-8/receipts/stage8-8k-by-stage6.json)
 
 The 64 KiB run stopped after its incremental DRC cleanup. The final constraint report contains 911 maximum-capacitance violations and a maximum-transition violation count of 1. The diagnostic map occupied 9,313,876.875101 cell-area units and the setup report showed +0.03 ns slack. The electrical failure prevented a final DDC and disqualified the map from area and conditional-time comparisons. [Failed mapping evidence](../../results/experiments/post-x5/stage-8/receipts/X4-d64k-w4-l64-25ns-failure.json)

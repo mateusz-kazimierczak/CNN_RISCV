@@ -93,6 +93,22 @@ def publish(attempt):
         "\nThe [geometry-indexed matrix](../../results/experiments/post-x5/stage-8/cache_synthesis.csv) records exact hardware identities, arrival times and job IDs. "
         "The historical B0 job is a DRC-only continuation. X4 and new geometries use fresh mappings followed by the same final incremental DRC policy.\n"
     )
+    terminal_path = RESULTS / "receipts/stage8-64k-32k-terminal-review.json"
+    terminal = read(terminal_path) if terminal_path.exists() else None
+    if terminal:
+        signed_publication = terminal["publication"]
+        failed = RESULTS / "receipts" / (terminal["subject"] + "-failure.json")
+        require(terminal["reviewer"] == "/root/load_schedule" and terminal["status"].startswith("PASS")
+                and signed_publication["peer_failure_receipt_sha256"] == digest(failed.read_bytes())
+                and terminal["blocked_primary"]["peer_receipt_sha256"]
+                == digest((RESULTS / "receipts/32k-access-a01.json").read_bytes()), "terminal peer evidence changed")
+        if signed_publication["primary_matrix_sha256"] == digest((RESULTS / "cache_synthesis.csv").read_bytes()):
+            require(signed_publication["full_join_review"]["table_sha256"] == digest((RESULTS / "performance_area.csv").read_bytes())
+                    and signed_publication["full_join_review"]["conditional_table_sha256"]
+                    == digest((RESULTS / "conditional_timing.csv").read_bytes()), "final peer cost tables changed")
+        hdr.append("B independently confirmed the 64 KiB electrical failure, the 32 KiB access block at preflight, "
+                   "16 software rows, nine qualified cost comparisons and six omitted clock trials for the frozen cohort. "
+                   "[Independent terminal review](../../results/experiments/post-x5/stage-8/receipts/stage8-64k-32k-terminal-review.json)\n")
     peer = RESULTS / "receipts/stage8-8k-by-stage6.json"
     if peer.exists():
         signed = read(peer)
@@ -310,6 +326,12 @@ def publish(attempt):
             for r in frontier
         ],
     )
+    if terminal:
+        manifest["terminal_review"] = {
+            "scope": terminal["review"], "source_revision": terminal["source_revision"],
+            "peer_receipt_sha256": digest(terminal_path.read_bytes()),
+            "current_matrix_matches": signed_publication["primary_matrix_sha256"] == digest((RESULTS / "cache_synthesis.csv").read_bytes()),
+        }
     save(RESULTS / "run_manifest.json", manifest)
     sums = RESULTS / "SHA256SUMS"
     sums.write_text(
