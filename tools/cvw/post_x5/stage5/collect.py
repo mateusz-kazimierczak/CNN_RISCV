@@ -194,6 +194,7 @@ def checked_run(kib, tile, folder, origin, identities):
     require(
         work["pass_text"] in log
         and "SUCCESS! All tests ran without failures." in log
+        and "Unexpected trap pc=" not in log
         and "PROJECT saved 1000 output bytes" in log,
         "application or simulator exit",
     )
