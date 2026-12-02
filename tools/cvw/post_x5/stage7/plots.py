@@ -6,7 +6,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import FuncFormatter
 from collect import OUT, COHORTS
 
 LABELS = [
@@ -105,6 +104,21 @@ def plot():
         ax.set_title(title + " (millions)", loc="left", weight="bold", fontsize=10)
     axes[0, 0].legend(frameon=False, fontsize=7)
     export(fig, "latency-counters")
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.5), layout="constrained")
+    for ax, key, title, scale in zip(
+        axes,
+        ["ahb_read_bytes", "actual_write_strobe_bytes", "d_writebacks"],
+        [
+            "Nominal read traffic (MiB)",
+            "Completed write strobes (MiB)",
+            "Dirty writebacks (millions)",
+        ],
+        [2**20, 2**20, 1e6],
+    ):
+        curve(ax, key, scale)
+        ax.set_title(title, loc="left", weight="bold", fontsize=10)
+    axes[0].legend(frameon=False, fontsize=7)
+    export(fig, "latency-traffic")
     families = load("memory_latency_families.csv")
     order = [
         "pointwise",
