@@ -735,7 +735,7 @@
     "unit_map_sha256": "9335a1feba6f942d16e61644dd8bf755e045f00005b20e89998668d67ef2f1a7",
     "write_strobe_bytes": 7373376
   },
-  "status": "PARTIAL",
+  "status": "PASS",
   "unmeasured_claims": [
     "DRAM latency",
     "prefetch speedup",

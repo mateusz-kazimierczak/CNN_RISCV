@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "verified_cycle_matrix": {
+    "B1-16": {
+      "0": 1679179098,
+      "5": 1811893374,
+      "10": 1944729654,
+      "20": 2210402214
+    },
+    "original-16": {
+      "0": 239303116,
+      "5": 362358878,
+      "10": 485528758,
+      "20": 731868518
+    },
+    "mixed-16": {
+      "0": 228185786,
+      "5": 311162062,
+      "10": 394253502,
+      "20": 560436382
+    },
+    "mixed-64": {
+      "0": 219802800,
+      "5": 269084769,
+      "10": 318479569,
+      "20": 417269169
+    }
+  },
+  "zero_to_twenty_invariant_fields": [
+    "d_read_fills",
+    "d_write_fills",
+    "d_writebacks",
+    "i_fills",
+    "ahb_read_beats",
+    "ahb_write_beats",
+    "load_use",
+    "store_load_interlock"
+  ],
+  "checked_cells": 16,
+  "raw_attempts": 17,
+  "verified_operator_rows": 1024,
+  "verified_paired_contrasts": 20,
+  "verified_interval_slopes": 12,
+  "missing": [],
+  "repeats": [
+    {
+      "key": [
+        "mixed",
+        16,
+        20
+      ],
+      "attempt": "mixed-k16-l20-a02",
+      "events_sha256": "53abf722714c0ba86c65a5329c6de8e234005b0c7f2aae00086cc9614acb6409"
+    }
+  ],
+  "stage5_mixed64_zero_event_digest": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17",
+  "reviewer": "/root/joint_cache",
+  "reviewed_stage7_commit": "5e59d0a3765096bc3c092d72fffe4f9c37ed02a8",
+  "verifier_sha256": "f234f69187d933e61b153bc899cb4a729a09486ddb788909ab70e89083183842",
+  "reviewed_run_manifest_sha256": "0e3691bcdc23cc8e719e1bd6b0e65830adb290752ad9d8ee0a4de42b030d7fee",
+  "reviewed_matrix_sha256": "39eec7219ee08ec3f633c5579ac07a96da6865e17320f741809fd40f7d10fe2a",
+  "reviewed_report_sha256": "af98fc16d87f4092f5f5624dde3fba729701733509e37cafe946a30830cb13a5",
+  "directed_review": {
+    "status": "PASS",
+    "fixtures": 48,
+    "raw_bus_beats": 9984,
+    "writes": 288,
+    "reviewer": "/root/joint_cache",
+    "reviewed_stage7_commit": "531baade29352ec386278351e8c849860752bd6d"
+  }
+}

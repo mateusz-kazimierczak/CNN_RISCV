@@ -27,7 +27,25 @@ def freeze(include_peer):
     reviewed = False
     if include_peer:
         peer = read(OUT / "tests/full-peer-review.json")
-        require(peer["status"] == "PASS", "independent full-model review unavailable")
+        require(
+            complete
+            and peer["status"] == "PASS"
+            and peer["checked_cells"] == len(rows) == 16
+            and peer["raw_attempts"] == 17
+            and peer["verified_operator_rows"] == len(rows) * 64
+            and all(
+                peer["verified_cycle_matrix"][f"{r['policy']}-{r['dcache_kib']}"][
+                    str(r["extra_ram_wait_cycles"])
+                ]
+                == r["cycles"]
+                for r in rows
+            )
+            and peer["repeats"][0]["events_sha256"]
+            == read(OUT / "receipts/mixed-k16-l20-a02/validation.json")[
+                "events_sha256"
+            ],
+            "independent review does not match the complete raw matrix",
+        )
         reviewed = True
     sources = {}
     for f, sha in hardware["source_files"].items():
@@ -85,6 +103,11 @@ def freeze(include_peer):
         independent_cohort_status=source_status,
         raw_matrix_status=index["status"],
         independent_reviewer_status="PASS" if reviewed else "PENDING",
+        independent_reviewer=peer["reviewer"] if reviewed else None,
+        reviewed_matrix_commit=peer["reviewed_stage7_commit"] if reviewed else None,
+        peer_receipt_sha256=(
+            digest(OUT / "tests/full-peer-review.json") if reviewed else None
+        ),
         integration_status="published separately by the orchestrator",
         fixed_cohorts=controls,
         expected_nominal_rows=16,

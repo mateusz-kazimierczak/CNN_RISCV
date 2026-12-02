@@ -4,7 +4,7 @@
   "agent": {
     "dispatch_model": "gpt-6.2-astra",
     "dispatch_reasoning_effort": "high",
-    "end_status": "PARTIAL",
+    "end_status": "PASS",
     "id": "/root/memory_latency",
     "independent_runtime_introspection": "unavailable",
     "requested_model": "gpt-6.2-astra",
@@ -645,8 +645,9 @@
     }
   ],
   "host_environment_sha256": "d4c548f6d854c07399186335803b8534d25655155bd29c30658880e40189dac8",
-  "independent_cohort_status": "PARTIAL",
-  "independent_reviewer_status": "PENDING",
+  "independent_cohort_status": "PASS",
+  "independent_reviewer": "/root/joint_cache",
+  "independent_reviewer_status": "PASS",
   "input_sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b",
   "integration_status": "published separately by the orchestrator",
   "latest_tool_sources": {
@@ -659,7 +660,7 @@
     "fixtures.py": "f836457c013da8f5b1d1724f4bcafc6823e7318528cb0a785eaf8473855e3255",
     "full.py": "d0e72dab2fce4080e5a4845833904738cb8d08643626a6ae32e21ad42b5a9f3c",
     "identities.py": "313c5dc2a7e3d28aa38a958a39228c4ec32e914cad7e4d622154d9e7b7f5f980",
-    "manifest.py": "828fdc5a31d45d968620d37f131e32c9660ac15de050f129705cd2c16657283d",
+    "manifest.py": "245baed4d298f768d8869e272ca7ef9c2915e121877145e1320b7428f734e88b",
     "plots.py": "96ac61ea2e66dc17c6e5041d924add958ff268d4c1faba4002144be596168d0e",
     "prepare_units.py": "67a80da5cbb58e62b8d8a755bd835b0cb46387ae0350d8f15e97231137f72ab8",
     "remote.py": "93c37cf77897301520fd838a39a912f284deaf03cce121b3d10f5a02b7ff73ad",
@@ -711,6 +712,7 @@
     "Uncached alias fixture: configured cacheable RAM and ROM, disabled MMIO and PBMT."
   ],
   "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "peer_receipt_sha256": "b7c4ef4f47c33323b0ee78fdf3f8a14383b422c5469290f510078c23ffc7124b",
   "raw_matrix_status": "PASS",
   "repeat": {
     "attempt": "mixed-k16-l20-a02",
@@ -749,11 +751,12 @@
     "unit_map_sha256": "9335a1feba6f942d16e61644dd8bf755e045f00005b20e89998668d67ef2f1a7",
     "write_strobe_bytes": 7373376
   },
+  "reviewed_matrix_commit": "5e59d0a3765096bc3c092d72fffe4f9c37ed02a8",
   "schema_sha256": "9bca03dc62fae994e17a2d6cbd89ee1cf6e5a045f9879505f7819d04b992256c",
   "selection_policy": "Retain measured fixed rows at each modeled latency. Compare the same ELF across capacity, and fixed geometry across software. No default change.",
   "stage": 7,
   "starting_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
-  "status": "PARTIAL",
+  "status": "PASS",
   "total_fixture_beats": 9984,
   "workload_manifest_sha256": "ef22fe13efb590f6bfb2060a13fe74e66660ae14431f22ce2175a34c6c4bc016"
 }

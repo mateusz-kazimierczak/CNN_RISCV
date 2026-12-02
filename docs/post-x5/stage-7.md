@@ -1,5 +1,7 @@
 # Stage 7. External-memory latency sensitivity
 
+The independent cohort passed reciprocal review on `5e59d0a3765096bc3c092d72fffe4f9c37ed02a8`. The reviewer checked the 17 raw attempts, 1,024 nominal operator windows, 20 paired contrasts and 12 interval slopes. The directed review covered 48 fixtures and 9,984 completed RAM beats.
+
 The independent experiment holds the program fixed at each of four additional memory waits. It uses the original scalar B1 at 16 KiB, original X5 2×4 at 16 KiB, and the frozen Stage 4 mixed X5 at both 16 and 64 KiB. Each D-cache has four ways and 64-byte lines. The I-cache is 16 KiB throughout. Production X5 uses the original 2×4 policy.
 
 ## What the parameter measures
