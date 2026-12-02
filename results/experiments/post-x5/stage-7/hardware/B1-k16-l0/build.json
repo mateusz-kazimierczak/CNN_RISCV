@@ -1,0 +1,21 @@
+{
+  "baseline_receipt_sha256": "2000f8913472c0be717a46a9ae2d93f19781b918179efe6d329e0cbb39edae65",
+  "capacity_kib": 16,
+  "command": [
+    "make",
+    "-C",
+    "/home/mat/code/arch_project-post-x5-s7-20261202-a01/builds/B1-k16-l0/overlay/sim/verilator",
+    "WALLYCONF=arch_project_rv64imc",
+    "TESTBENCH=testbench",
+    "PARAM_ARGS=",
+    "DEFINE_ARGS=",
+    "BUILD_HASH=",
+    "JOBS=4"
+  ],
+  "core": "B1",
+  "delay": 0,
+  "integration_sha256": "23f4bcf7760899b89a1b7279ac9bd6ed1de9bb4ede08ea16f74aa7e3e630b375",
+  "simulator_sha256": "e35c9673ff290fa61553c178fa2534efa22e286472030327b0cb50b48159a138",
+  "status": "PASS",
+  "verilator": "Verilator 5.046 2026-02-28 rev v5.046"
+}

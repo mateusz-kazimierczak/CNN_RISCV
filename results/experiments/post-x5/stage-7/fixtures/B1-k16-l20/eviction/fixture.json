@@ -1,0 +1,32 @@
+{
+  "bus_sequence_sha256": "ab1b5645ae3dc4dfd5def32760d562e8f999012b3f9e0aaf2793368d24329cd1",
+  "command": [
+    "python3",
+    "/home/mat/code/arch_project-post-x5-s7-20261202-a01/builds/B1-k16-l20/overlay/bin/wsim",
+    "arch_project_rv64imc",
+    "/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/B1-k16-l20/eviction/fixture.elf",
+    "--sim",
+    "verilator",
+    "--name",
+    "stage7-eviction",
+    "--args",
+    "+PROJECT_ENTRY=0000000080000084 +PROJECT_RETURN=0000000080000010 +PROJECT_OUTPUT_POINTER_PC=000000008000001a +PROJECT_EXPECTED=47 +PROJECT_MAX_CYCLES=500000 +PROJECT_METRICS=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/B1-k16-l20/eviction/metrics.json +PROJECT_OUTPUT_FILE=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/B1-k16-l20/eviction/output.bin +PROJECT_PROFILE=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/B1-k16-l20/eviction/events.json +STAGE7_TRACE=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/B1-k16-l20/eviction/beats.csv"
+  ],
+  "completed_beats": 264,
+  "delay": 20,
+  "elf_sha256": "b9b933ca40e19b70c16282ddf47bd9086b723ed3b4737312f35f8d1a76758203",
+  "events_sha256": "5ff2ddb2bf7ae93a8f965cce77d83f95ad942ab8eee617089e52454c90aae60c",
+  "fixture": "eviction",
+  "hardware": "B1-k16-l20",
+  "output_bytes_compared": 1000,
+  "output_sha256": "c2eaa93c11360f2442343e1183c7cbb252d3623d329d9e6e552b5621bc3a4f89",
+  "read_beats": 240,
+  "simulator_sha256": "382bf0256b8187123e1c63c06107e7a88a23f6a04fcf108a21542d928b03fff6",
+  "source_sha256": "040596ae4e15a783b0d024dcffec8e3d9ee47afe18ed096172031211c314fd6d",
+  "status": "PASS",
+  "trace_sha256": "add3b840c0f4b720686527f6666ee9ab6c5855d5a0620d092d768e176182161c",
+  "wait_histogram": {
+    "20": 264
+  },
+  "write_beats": 24
+}
