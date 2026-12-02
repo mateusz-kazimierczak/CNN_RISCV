@@ -1,0 +1,20 @@
+{
+  "capture_id": "b3d51862d158fbe4a4236f6d45c53a84b765e13bc226c6af3c77f699c3fdfe48",
+  "elf_sha256": "74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029",
+  "expected_cells": 8,
+  "matched_cells": 8,
+  "matched_unit_windows": 512,
+  "oracle_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "policy": "same scheduled mixed-policy ELF at 16 and 64 KiB on Stage 7 qualified memory; 0/5/10/20 wait per beat",
+  "repeats": [
+    {
+      "attempt": "layer-k64-l20-a02",
+      "cycles": 395649499,
+      "events_sha256": "0500dc6e36ffbdbb61bc028a46777a6996eaa72667b3a30ba5baeaebda21c0ac",
+      "repeat_of": "layer-k64-l20-a01"
+    }
+  ],
+  "status": "PASS",
+  "zero_input_sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b",
+  "zero_observer": "stock zero receipts reused following complete observer equivalence at the same geometry; extra observer-only RAM waits and byte strobes absent at zero"
+}

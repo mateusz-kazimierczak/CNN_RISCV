@@ -28,5 +28,143 @@
     "axis": "software",
     "reference_receipt": "results/experiments/post-x5/stage-4/full-rtl/global-wsl-a01/runs/run.json",
     "candidate_receipt": "results/experiments/post-x5/stage-4/full-rtl/mixed-wsl-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen mixed from 16 to 64 KiB",
+    "axis": "cache",
+    "reference_receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-16-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-64-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen mixed to scheduled mixed at 16 KiB",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-16-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/stage-6/full-rtl/layer-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen mixed 16 KiB from 0 to 10 added waits",
+    "axis": "delay",
+    "reference_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k16-l0-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k16-l10-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen mixed 16 KiB from 0 to 20 added waits",
+    "axis": "delay",
+    "reference_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k16-l0-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k16-l20-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen mixed 64 KiB from 0 to 20 added waits",
+    "axis": "delay",
+    "reference_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k64-l0-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k64-l20-a01/runs/run.json"
+  },
+  {
+    "name": "Scheduled mixed from 16 to 64 KiB",
+    "axis": "cache",
+    "reference_receipt": "results/experiments/post-x5/stage-6/full-rtl/layer-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/zero-bridge/layer-64-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen to scheduled mixed at 64 KiB",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-64-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/zero-bridge/layer-64-a01/runs/run.json"
+  },
+  {
+    "name": "Original X5 to scheduled mixed at 64 KiB",
+    "axis": "combined",
+    "reference_receipt": "results/experiments/post-x5/stage-2/receipts/X5-d16k-w4-l64/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/zero-bridge/layer-64-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen to scheduled mixed at 16 KiB with 5 added waits",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k16-l5-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l5-a01/runs/run.json"
+  },
+  {
+    "name": "Scheduled mixed 16 KiB from 0 to 5 added waits",
+    "axis": "delay",
+    "reference_receipt": "results/experiments/post-x5/stage-6/full-rtl/layer-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l5-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen to scheduled mixed at 64 KiB with 5 added waits",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k64-l5-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l5-a01/runs/run.json"
+  },
+  {
+    "name": "Scheduled mixed 64 KiB from 0 to 5 added waits",
+    "axis": "delay",
+    "reference_receipt": "results/experiments/post-x5/integration-5-8/zero-bridge/layer-64-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l5-a01/runs/run.json"
+  },
+  {
+    "name": "Scheduled mixed from 16 to 64 KiB with 5 added waits",
+    "axis": "cache",
+    "reference_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l5-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l5-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen to scheduled mixed at 16 KiB with 10 added waits",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k16-l10-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l10-a01/runs/run.json"
+  },
+  {
+    "name": "Scheduled mixed 16 KiB from 0 to 10 added waits",
+    "axis": "delay",
+    "reference_receipt": "results/experiments/post-x5/stage-6/full-rtl/layer-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l10-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen to scheduled mixed at 64 KiB with 10 added waits",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k64-l10-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l10-a01/runs/run.json"
+  },
+  {
+    "name": "Scheduled mixed 64 KiB from 0 to 10 added waits",
+    "axis": "delay",
+    "reference_receipt": "results/experiments/post-x5/integration-5-8/zero-bridge/layer-64-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l10-a01/runs/run.json"
+  },
+  {
+    "name": "Scheduled mixed from 16 to 64 KiB with 10 added waits",
+    "axis": "cache",
+    "reference_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l10-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l10-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen to scheduled mixed at 16 KiB with 20 added waits",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k16-l20-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l20-a01/runs/run.json"
+  },
+  {
+    "name": "Scheduled mixed 16 KiB from 0 to 20 added waits",
+    "axis": "delay",
+    "reference_receipt": "results/experiments/post-x5/stage-6/full-rtl/layer-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l20-a01/runs/run.json"
+  },
+  {
+    "name": "Frozen to scheduled mixed at 64 KiB with 20 added waits",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k64-l20-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l20-a01/runs/run.json"
+  },
+  {
+    "name": "Scheduled mixed 64 KiB from 0 to 20 added waits",
+    "axis": "delay",
+    "reference_receipt": "results/experiments/post-x5/integration-5-8/zero-bridge/layer-64-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l20-a01/runs/run.json"
+  },
+  {
+    "name": "Scheduled mixed from 16 to 64 KiB with 20 added waits",
+    "axis": "cache",
+    "reference_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l20-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l20-a01/runs/run.json"
   }
 ]

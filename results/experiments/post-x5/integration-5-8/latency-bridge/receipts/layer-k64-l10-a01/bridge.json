@@ -1,0 +1,16 @@
+{
+  "attempt": "layer-k64-l10-a01",
+  "capacity_kib": 64,
+  "capture_id": "b3d51862d158fbe4a4236f6d45c53a84b765e13bc226c6af3c77f699c3fdfe48",
+  "cycles": 296780619,
+  "delay": 10,
+  "elf_sha256": "74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029",
+  "events_sha256": "29f8bf6ff084f5e590658220b4cd5cd599d3ae471f2c971754124f58e7ec785e",
+  "policy": "layer",
+  "repeat_of": null,
+  "source": "fresh RTL",
+  "status": "PASS",
+  "zero_anchor_cycles": 198024445,
+  "zero_anchor_events_sha256": "eee6009e7b92ada6d80f127330d0cb9d48fbe4f0c1feb309bd670eda6da8ae71",
+  "zero_anchor_run_sha256": "dc96105135eb495b720164ab6777b11b7dc24c826639b73e2debac5e4fdde6e0"
+}

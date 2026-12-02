@@ -1,0 +1,40 @@
+{
+  "command": "uv run --offline --python 3.12 --with-requirements tools/compiler/requirements.txt --with matplotlib python -m unittest discover -s tests/compiler -v",
+  "tests_run": 264,
+  "passed": 257,
+  "skipped": [
+    [
+      "test_actual_corruption_detection_native_and_sanitized (test_investigation.ActualInvestigationTests.test_actual_corruption_detection_native_and_sanitized)",
+      "'replay-correctness has not been built'"
+    ],
+    [
+      "test_all_cases_multiinput_alias_and_softmax_diagnostic (test_investigation.ActualInvestigationTests.test_all_cases_multiinput_alias_and_softmax_diagnostic)",
+      "'replay-correctness has not been built'"
+    ],
+    [
+      "test_gcc_diagnostics_bound_to_measured_loaded_image (test_investigation.ActualInvestigationTests.test_gcc_diagnostics_bound_to_measured_loaded_image)",
+      "'GCC investigation pending'"
+    ],
+    [
+      "test_representatives_all_build_kinds_and_exact_repeat_profiles (test_investigation.ActualInvestigationTests.test_representatives_all_build_kinds_and_exact_repeat_profiles)",
+      "'replay has not been built'"
+    ],
+    [
+      "test_rv64_repeats_preserve_softmax_error_as_diagnostic (test_investigation.ActualInvestigationTests.test_rv64_repeats_preserve_softmax_error_as_diagnostic)",
+      "'replay-edge has not been built'"
+    ],
+    [
+      "test_saved_gcc_report_needs_no_live_project_or_compiler (test_investigation.ActualInvestigationTests.test_saved_gcc_report_needs_no_live_project_or_compiler)",
+      "'GCC investigation pending'"
+    ],
+    [
+      "test_saved_replay_report_with_no_live_project_tree (test_investigation.ActualInvestigationTests.test_saved_replay_report_with_no_live_project_tree)",
+      "'replay has not been built'"
+    ]
+  ],
+  "failures": 0,
+  "errors": 0,
+  "log_sha256": "c883b2f2aa9732e1d36e440074708232c72b9ca9a8d5d29ad7358c20867a324f",
+  "inputs": "Regenerated A0 suite, archived B0 capture, historical hardware snapshots, pinned compiler dependencies and Matplotlib.",
+  "tested_merge_revision": "eee5535cec2490020eaa02afd9702bd8cc96487d"
+}

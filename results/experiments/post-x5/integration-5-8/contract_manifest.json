@@ -1,0 +1,32 @@
+{
+  "baseline_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
+  "stage_inventories": {
+    "5": {
+      "sha256": "fd25e4a7b95a36bfe89bfbbf1aacba4ca0e3d7907f4a9cb677c3ebafd2ffe729",
+      "verified_files": 194
+    },
+    "6": {
+      "sha256": "4701f9d051903497b31b9e0769159ac706298b3673466edd185d3ad0236e3ba5",
+      "verified_files": 368
+    },
+    "7": {
+      "sha256": "376dfa12a9836d6471bfef6a9e4a5085f039b27b01ef97893c9d9288dd03517c",
+      "verified_files": 590
+    },
+    "8": {
+      "sha256": "fb6cde70a62a5fec41db57c732fd9295b1563d62e5544826e5ed540054621d00",
+      "verified_files": 54
+    }
+  },
+  "zero_delay_cycles": 198024445,
+  "zero_delay_events_sha256": "eee6009e7b92ada6d80f127330d0cb9d48fbe4f0c1feb309bd670eda6da8ae71",
+  "scheduled_elf_sha256": "74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029",
+  "scheduled_capture_id": "b3d51862d158fbe4a4236f6d45c53a84b765e13bc226c6af3c77f699c3fdfe48",
+  "geometry_kib": 64,
+  "qualified_latency_cells": 8,
+  "area_join": {
+    "costed_rows": 9,
+    "total_rows": 16,
+    "qualified_geometries": 3
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "reviewer": "/root/joint_cache",
+  "cycles": 198024445,
+  "instructions": 165948342,
+  "events_sha256": "eee6009e7b92ada6d80f127330d0cb9d48fbe4f0c1feb309bd670eda6da8ae71",
+  "repeat_events_sha256": "eee6009e7b92ada6d80f127330d0cb9d48fbe4f0c1feb309bd670eda6da8ae71",
+  "per_attempt_unit_windows": 64,
+  "stage5_mixed64": 219802800,
+  "stage6_scheduled16": 206417543,
+  "scheduling_savings_same_64": 21778355,
+  "capacity_savings_same_scheduled_elf": 8393098,
+  "scheduling_speedup_same_64": 1.109978114065665,
+  "capacity_speedup_same_scheduled_elf": 1.042384151108213,
+  "scope": "Section 9.2 zero-delay full RTL and independently matched repeated event file."
+}

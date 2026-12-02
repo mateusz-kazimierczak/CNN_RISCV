@@ -1,0 +1,134 @@
+[
+  {
+    "software": "Original 2\u00d74",
+    "dcache_kib": 8,
+    "delay": 0,
+    "receipt": "results/experiments/post-x5/stage-2/receipts/X5-d8k-w4-l64/runs/run.json"
+  },
+  {
+    "software": "Frozen mixed",
+    "dcache_kib": 8,
+    "delay": 0,
+    "receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-8-a01/runs/run.json"
+  },
+  {
+    "software": "Original 2\u00d74",
+    "dcache_kib": 16,
+    "delay": 0,
+    "receipt": "results/experiments/post-x5/stage-2/receipts/X5-d16k-w4-l64/runs/run.json"
+  },
+  {
+    "software": "Frozen mixed",
+    "dcache_kib": 16,
+    "delay": 0,
+    "receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-16-a01/runs/run.json"
+  },
+  {
+    "software": "Original 2\u00d74",
+    "dcache_kib": 32,
+    "delay": 0,
+    "receipt": "results/experiments/post-x5/stage-2/receipts/X5-d32k-w4-l64/runs/run.json"
+  },
+  {
+    "software": "Frozen mixed",
+    "dcache_kib": 32,
+    "delay": 0,
+    "receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-32-a01/runs/run.json"
+  },
+  {
+    "software": "Original 2\u00d74",
+    "dcache_kib": 64,
+    "delay": 0,
+    "receipt": "results/experiments/post-x5/stage-2/receipts/X5-d64k-w4-l64/runs/run.json"
+  },
+  {
+    "software": "Frozen mixed",
+    "dcache_kib": 64,
+    "delay": 0,
+    "receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-64-a01/runs/run.json"
+  },
+  {
+    "software": "Frozen mixed",
+    "dcache_kib": 16,
+    "delay": 10,
+    "receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k16-l10-a01/runs/run.json"
+  },
+  {
+    "software": "Frozen mixed",
+    "dcache_kib": 16,
+    "delay": 20,
+    "receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k16-l20-a01/runs/run.json"
+  },
+  {
+    "software": "Frozen mixed",
+    "dcache_kib": 64,
+    "delay": 20,
+    "receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k64-l20-a01/runs/run.json"
+  },
+  {
+    "software": "Scheduled mixed",
+    "dcache_kib": 16,
+    "delay": 0,
+    "receipt": "results/experiments/post-x5/stage-6/full-rtl/layer-a01/runs/run.json"
+  },
+  {
+    "software": "Scheduled mixed",
+    "dcache_kib": 64,
+    "delay": 0,
+    "receipt": "results/experiments/post-x5/integration-5-8/zero-bridge/layer-64-a01/runs/run.json"
+  },
+  {
+    "software": "Frozen mixed",
+    "dcache_kib": 16,
+    "delay": 5,
+    "receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k16-l5-a01/runs/run.json"
+  },
+  {
+    "software": "Scheduled mixed",
+    "dcache_kib": 16,
+    "delay": 5,
+    "receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l5-a01/runs/run.json"
+  },
+  {
+    "software": "Frozen mixed",
+    "dcache_kib": 64,
+    "delay": 5,
+    "receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k64-l5-a01/runs/run.json"
+  },
+  {
+    "software": "Scheduled mixed",
+    "dcache_kib": 64,
+    "delay": 5,
+    "receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l5-a01/runs/run.json"
+  },
+  {
+    "software": "Scheduled mixed",
+    "dcache_kib": 16,
+    "delay": 10,
+    "receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l10-a01/runs/run.json"
+  },
+  {
+    "software": "Frozen mixed",
+    "dcache_kib": 64,
+    "delay": 10,
+    "receipt": "results/experiments/post-x5/stage-7/receipts/mixed-k64-l10-a01/runs/run.json"
+  },
+  {
+    "software": "Scheduled mixed",
+    "dcache_kib": 64,
+    "delay": 10,
+    "receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l10-a01/runs/run.json"
+  },
+  {
+    "software": "Scheduled mixed",
+    "dcache_kib": 16,
+    "delay": 20,
+    "receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k16-l20-a01/runs/run.json"
+  },
+  {
+    "software": "Scheduled mixed",
+    "dcache_kib": 64,
+    "delay": 20,
+    "receipt": "results/experiments/post-x5/integration-5-8/latency-bridge/receipts/layer-k64-l20-a01/runs/run.json"
+  }
+]

@@ -1,0 +1,150 @@
+{
+  "reference_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
+  "independent_stages": {
+    "5": "PASS",
+    "6": "PASS",
+    "7": "PASS",
+    "8": "PARTIAL"
+  },
+  "bridges": {
+    "9.2": {
+      "status": "PASS",
+      "dcache_kib": 64,
+      "cycles": 198024445,
+      "repeat": "byte-identical events",
+      "review": "reviews/stock-zero-repeat.json"
+    },
+    "9.3": {
+      "status": "PASS",
+      "dcache_kib": [
+        16,
+        64
+      ],
+      "wait_cycles_per_beat": [
+        0,
+        5,
+        10,
+        20
+      ],
+      "matched_cells": 8,
+      "repeated_dcache_kib": 64,
+      "repeated_wait_cycles": 20,
+      "review": "reviews/scheduled-latency-review.json"
+    },
+    "9.4": {
+      "status": "PARTIAL",
+      "measured_rtl_rows": 16,
+      "qualified_cost_rows": 9,
+      "blocked_cost_rows": 3,
+      "electrically_rejected_cost_rows": 4,
+      "review": "../stage-6/reviews/stage-8-terminal-64k-32k.json"
+    }
+  },
+  "primary_25ns": [
+    {
+      "hardware": "B0",
+      "dcache_kib": "16",
+      "status": "PASS",
+      "job_id": "20261117T024602Z-de7378a9bd08",
+      "reason": null
+    },
+    {
+      "hardware": "X4",
+      "dcache_kib": "16",
+      "status": "PASS",
+      "job_id": "20261119T003058Z-126ad3376ab5",
+      "reason": null
+    },
+    {
+      "hardware": "X4",
+      "dcache_kib": "8",
+      "status": "PASS",
+      "job_id": "20261202T131500Z-51b69a0208a4",
+      "reason": null
+    },
+    {
+      "hardware": "X4",
+      "dcache_kib": "64",
+      "status": "FAIL",
+      "job_id": "20261202T155259Z-feef2ff8fdf9",
+      "reason": "constraints"
+    },
+    {
+      "hardware": "X4",
+      "dcache_kib": "32",
+      "status": "BLOCKED",
+      "job_id": null,
+      "reason": "ee6455 group and SAED32 RVT library unavailable at preflight"
+    }
+  ],
+  "optional_clock_targets": [
+    {
+      "hardware": "B0",
+      "dcache_kib": "16",
+      "clock_ns": "22.5",
+      "status": "SKIPPED",
+      "reason": "primary 25 ns cohort did not qualify"
+    },
+    {
+      "hardware": "X4",
+      "dcache_kib": "16",
+      "clock_ns": "22.5",
+      "status": "SKIPPED",
+      "reason": "primary 25 ns cohort did not qualify"
+    },
+    {
+      "hardware": "B0",
+      "dcache_kib": "16",
+      "clock_ns": "20",
+      "status": "SKIPPED",
+      "reason": "primary 25 ns cohort did not qualify"
+    },
+    {
+      "hardware": "X4",
+      "dcache_kib": "16",
+      "clock_ns": "20",
+      "status": "SKIPPED",
+      "reason": "primary 25 ns cohort did not qualify"
+    },
+    {
+      "hardware": "X4",
+      "dcache_kib": "64",
+      "clock_ns": "22.5",
+      "status": "SKIPPED",
+      "reason": "primary 25 ns cohort did not qualify"
+    },
+    {
+      "hardware": "X4",
+      "dcache_kib": "64",
+      "clock_ns": "20",
+      "status": "SKIPPED",
+      "reason": "primary 25 ns cohort did not qualify"
+    }
+  ],
+  "remaining_measurement": {
+    "dcache_kib": 32,
+    "submitted": false,
+    "status": "BLOCKED",
+    "preflight": "../stage-8/receipts/32k-access-a01.json",
+    "resume": "../../../../docs/post-x5/stage-8-reproduction.md"
+  },
+  "selected_opt_in": {
+    "by_qualified_cycles": {
+      "dcache_kib": 16,
+      "policy": "scheduled mixed",
+      "cycles": 206417543
+    },
+    "by_qualified_throughput_per_area": {
+      "dcache_kib": 8,
+      "policy": "frozen mixed",
+      "cycles": 234848632
+    },
+    "by_rtl_cycles": {
+      "dcache_kib": 64,
+      "policy": "scheduled mixed",
+      "cycles": 198024445,
+      "synthesis": "FAIL"
+    }
+  },
+  "changed_production_defaults": false
+}

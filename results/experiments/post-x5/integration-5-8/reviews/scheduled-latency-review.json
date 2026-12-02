@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "reviewer": "/root/joint_cache",
+  "fixed_elf_sha256": "74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029",
+  "capture_id": "b3d51862d158fbe4a4236f6d45c53a84b765e13bc226c6af3c77f699c3fdfe48",
+  "nominal_cells": 8,
+  "fresh_positive_cells": 6,
+  "reused_zero_cells": 2,
+  "operator_rows": 512,
+  "repeats": [
+    {
+      "key": [
+        64,
+        20
+      ],
+      "attempt": "layer-k64-l20-a02",
+      "events_sha256": "0500dc6e36ffbdbb61bc028a46777a6996eaa72667b3a30ba5baeaebda21c0ac"
+    }
+  ],
+  "cycles": {
+    "16KiB-L0": 206417543,
+    "16KiB-L5": 289389428,
+    "16KiB-L10": 372476188,
+    "16KiB-L20": 538649708,
+    "64KiB-L0": 198024445,
+    "64KiB-L5": 247346179,
+    "64KiB-L10": 296780619,
+    "64KiB-L20": 395649499
+  },
+  "reviewed_bridge_manifest_sha256": "766973b8a25f1ed02ce9fe8ff778f3e7addaefc89db7306db123b6bb2f8e4b2b",
+  "reviewed_full_table_sha256": "d8ec0d44b50f79e71a1a6490d1192df688714e99820b1f0ebdc99b73715342ec",
+  "reviewed_unit_table_sha256": "99d61d3c71b51ce2ec6a727c49d7af481ce59ab18e59a263f37b0bf3573f7bd6",
+  "reviewer_script_sha256": "2def179dd283f2a3dc7cb1c7d4cb01a0d8049a1cc24ffebe1401e5675d063ba7",
+  "directed_mechanism_review_commit": "531baade29352ec386278351e8c849860752bd6d",
+  "verified_bridge_inventory_sha256": "cd69776194b6f832dd797d70120765774b56c569bf9359fc570abe1d98a7e0cc",
+  "verified_bridge_inventory_files": 121
+}

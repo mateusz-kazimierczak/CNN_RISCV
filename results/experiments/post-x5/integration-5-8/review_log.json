@@ -1,0 +1,16 @@
+{
+  "dispatch": "dispatch.json",
+  "signed_reviews": {
+    "stage7-full-review.json": "b7c4ef4f47c33323b0ee78fdf3f8a14383b422c5469290f510078c23ffc7124b",
+    "stock-zero-repeat.json": "fde7f597c01b6dba023939108795820f4865c1c9ec68251d03d2a634cdf8dc4a",
+    "scheduled-latency-review.json": "62fcb0572bdac69da00cd3ff6c989124f9781364f968b6ac782d02e3d2066513",
+    "consolidated-review.json": "7ce897dc70c727dfbf8e141de5c2f119b29be93c74e0bdce47b372d913455959"
+  },
+  "reciprocal_stage5": "../stage-5/reviews/stage7-cross-check.json",
+  "reciprocal_stage6": "../stage-6/reviews/stage-6-by-stage-8.json",
+  "cad_review_8k": "../stage-6/reviews/stage-8-8k-25ns.json",
+  "cad_terminal_review": "../stage-6/reviews/stage-8-terminal-64k-32k.json",
+  "cad_terminal_review_sha256": "1191da1c946742c4a3d6621c35199c667fc1ebf506e620da8ca0209be421b03c",
+  "cad_control_review": "../stage-6/reviews/stage-8-controls.json",
+  "cad_control_review_sha256": "765dfdda7da3a4776185ef784cc3cee5d08896b7caa51c92e7c11f5b9c7f7dbb"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "reviewer": "/root/joint_cache",
+  "report": "docs/post-x5/stages-5-8-integrated.md",
+  "report_sha256": "54fa5d005fab61b74e559b881c6100c60eaa2949fdbfbf0b49912f8e9bc0f1c2",
+  "material_discrepancies": [],
+  "scope": {
+    "stage_5_mandatory_cells": 12,
+    "stage_6_repeated_winner_cycles": 206417543,
+    "stage_7_independent_cells": 16,
+    "combined_stock_repeated_cycles": 198024445,
+    "combined_latency_nominal_cells": 8,
+    "combined_latency_64kib_20_wait_repeat_cycles": 395649499,
+    "qualified_cost_rows": 9,
+    "blocked_cost_rows": 3,
+    "failed_cost_rows": 4,
+    "report_links_resolved": 23
+  },
+  "statuses": {
+    "5": "PASS",
+    "6": "PASS",
+    "7": "PASS",
+    "8": "PARTIAL",
+    "9.2": "PASS",
+    "9.3": "PASS",
+    "9.4": "PARTIAL"
+  },
+  "qualification": "The independent area/cycles frontier contains 8 KiB frozen mixed (highest throughput per area) and 16 KiB scheduled mixed (fewest cycles among qualified pairs). The faster 64 KiB RTL program lacks electrical closure and 32 KiB was blocked at CAD preflight.",
+  "editorial_checks": [
+    "The 326,035-cycle comparison names frozen mixed tiling.",
+    "The S1/S2 comparison identifies an aggregate over the 13 screened pointwise windows."
+  ],
+  "evidence_sha256": {
+    "stage-5/joint_cache_tiling.csv": "6f0ded54fd42f1784cf2aad80beb10f99311966b5bbebe37873e0409b8b54f5a",
+    "stage-5/run_manifest.json": "6c692620b4a02d3887aa6ec8c5ce666ee88d8b8e4107cdd1530b815180dfe584",
+    "stage-6/full_model_comparison.csv": "b8d5c3f6a3924da826e77c845dc0267a4e6289d145d2e6d908cfffe011091a2c",
+    "stage-6/reviews/stage-6-by-stage-8.json": "6702ddd2c437816f8a1a17a5105fd33bc174c284ec11637eabe300e63427f275",
+    "stage-7/memory_latency_sweep.csv": "39eec7219ee08ec3f633c5579ac07a96da6865e17320f741809fd40f7d10fe2a",
+    "stage-7/run_manifest.json": "212b52b110a21610a200e2f8de5b4b6b2fc4c52ef61a2998e669b63441d10024",
+    "stage-8/cache_synthesis.csv": "c8c0a02cd6ce099770eac7209f5ad1a7f0ba18da986ece973a3a1ec3258bc66f",
+    "stage-8/performance_area.csv": "89f356b6aacb645aef2436fe3dd55a2f91d027e6cf1e8113893d0aec0c716f2f",
+    "stage-8/array_exclusion.csv": "0d80399b02ce9402c59ea575a0ab27fd0c540abc54c8fb23d436252f859a7fcf",
+    "stage-8/receipts/X4-d64k-w4-l64-25ns-failure.json": "46332d42500470ad34be8c087512409ef09e3e4fa8c59a0763640b19e96d5c5c",
+    "stage-8/receipts/32k-access-a01.json": "44ba956ff33e5a8ca9bc50c441cef20377a1655e6a6f271c5bbd37eaf9272ef6",
+    "integration-5-8/baseline.json": "7739842a85b0477794f8786047076a5de674d45c23da46516f630ebf398113b1",
+    "integration-5-8/matched_comparisons.csv": "229024b263314c6f4027d2d3b0b612748814d19bbaf8af516c1e0605122685f4",
+    "integration-5-8/reviews/stock-zero-primary.json": "4d5a346c9f22d8a50ebb2c929650dc34118fce2b70bfd77a27c1e8790fe66ead",
+    "integration-5-8/reviews/stock-zero-repeat.json": "fde7f597c01b6dba023939108795820f4865c1c9ec68251d03d2a634cdf8dc4a",
+    "integration-5-8/reviews/scheduled-latency-review.json": "62fcb0572bdac69da00cd3ff6c989124f9781364f968b6ac782d02e3d2066513",
+    "integration-5-8/latency-bridge/scheduled_latency.csv": "d8ec0d44b50f79e71a1a6490d1192df688714e99820b1f0ebdc99b73715342ec"
+  }
+}

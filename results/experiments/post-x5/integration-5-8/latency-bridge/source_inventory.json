@@ -1,0 +1,42 @@
+{
+  "hardware_revision": "531baade29352ec386278351e8c849860752bd6d",
+  "measured_runners": {
+    "runner-64-a03/bridge.py": {
+      "sha256": "7247d6229e0f9ead791e89c731132dad98e945905c38cabb8c509cb572e7a7b1",
+      "source_path": "tools/cvw/post_x5/stage7/bridge.py",
+      "source_revision": "5e59d0a3765096bc3c092d72fffe4f9c37ed02a8"
+    },
+    "runner-64-a03/bridge64_queue.py": {
+      "sha256": "e37d248fbdee2c05a4339b6e162ed0e9c65359a971f947cd935f32f7f88df346",
+      "source_path": "tools/cvw/post_x5/stage7/bridge64_queue.py",
+      "source_revision": "5e59d0a3765096bc3c092d72fffe4f9c37ed02a8"
+    },
+    "runner-64-a03/build.py": {
+      "sha256": "2591cc4a036df16213d79243a578264e8cd4b856f291c65b680a4da9ccb9c0dc",
+      "source_path": "tools/cvw/post_x5/stage7/build.py",
+      "source_revision": "5e59d0a3765096bc3c092d72fffe4f9c37ed02a8"
+    },
+    "runner-64-a03/full.py": {
+      "sha256": "d0e72dab2fce4080e5a4845833904738cb8d08643626a6ae32e21ad42b5a9f3c",
+      "source_path": "tools/cvw/post_x5/stage7/full.py",
+      "source_revision": "5e59d0a3765096bc3c092d72fffe4f9c37ed02a8"
+    },
+    "runner/bridge.py": {
+      "sha256": "93ccc42755cacb22a46482bcfe835d4e59336b85992508eff9604754c4ef1cc2",
+      "source_path": "tools/cvw/post_x5/stage7/bridge.py",
+      "source_revision": "1eb9ffafb8f7289a524a5362485993f3aaf7883b"
+    },
+    "runner/build.py": {
+      "sha256": "2591cc4a036df16213d79243a578264e8cd4b856f291c65b680a4da9ccb9c0dc",
+      "source_path": "tools/cvw/post_x5/stage7/build.py",
+      "source_revision": "1eb9ffafb8f7289a524a5362485993f3aaf7883b"
+    },
+    "runner/full.py": {
+      "sha256": "d0e72dab2fce4080e5a4845833904738cb8d08643626a6ae32e21ad42b5a9f3c",
+      "source_path": "tools/cvw/post_x5/stage7/full.py",
+      "source_revision": "1eb9ffafb8f7289a524a5362485993f3aaf7883b"
+    }
+  },
+  "program": "layer",
+  "project": "/home/mat/code/arch_project-post-x5-s7-bridge-20261202-a01"
+}

@@ -59,8 +59,14 @@ def rows_from_receipts(entries):
 
 
 def save(fig, folder, name):
+    metadata = {"pdf": {"CreationDate": None, "ModDate": None}, "svg": {"Date": None}}
     for ext in ("pdf", "svg", "png"):
-        fig.savefig(folder / (name + "." + ext), bbox_inches="tight", dpi=180)
+        fig.savefig(
+            folder / (name + "." + ext),
+            bbox_inches="tight",
+            dpi=180,
+            metadata=metadata.get(ext),
+        )
     plt.close(fig)
 
 
@@ -105,8 +111,9 @@ def render(rows, folder):
     ax.margins(x=0.14, y=0.15)
     save(fig, folder, "cache-and-scheduling")
     fig, ax = axes()
+    latency_capacities = sorted({r["dcache_kib"] for r in rows if r["delay"] > 0})
     shapes = ("o", "s", "^", "D")
-    for k, marker in zip(capacities, shapes):
+    for k, marker in zip(latency_capacities, shapes):
         for label in ("Frozen mixed", "Scheduled mixed"):
             pts = {
                 r["delay"]: r["cycles"] / 1e6
@@ -125,7 +132,7 @@ def render(rows, folder):
                 linestyle="-" if label == "Scheduled mixed" else "--",
                 color=COLORS[label],
                 linewidth=1.8,
-                markerfacecolor="white" if k == capacities[0] else COLORS[label],
+                markerfacecolor="white" if k == latency_capacities[0] else COLORS[label],
             )
     ax.set_xlabel("Additional modeled wait cycles per accepted RAM beat")
     ax.set_xticks([0, 5, 10, 20])
@@ -145,5 +152,12 @@ if __name__ == "__main__":
         writer = csv.DictWriter(f, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)
-    plt.rcParams.update({"font.size": 10, "pdf.fonttype": 42, "svg.fonttype": "none"})
+    plt.rcParams.update(
+        {
+            "font.size": 10,
+            "pdf.fonttype": 42,
+            "svg.fonttype": "none",
+            "svg.hashsalt": "post-x5-integration-5-8",
+        }
+    )
     render(rows, a.destination)

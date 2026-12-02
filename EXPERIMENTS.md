@@ -73,7 +73,7 @@ an opcode's benefit from compiler tuning.
 
 Combined-report validation uses archived RTL snapshots. RTL execution and
 collection use the pinned Linux/WSL workflow and exact workload contracts.
-D1 has no separate full-model cycle measurement. Baseline cell area and
+Stage 3 measured the D1 software control at 472,773,235 full-inference cycles on X3 hardware. [D1 comparison](results/experiments/post-x5/stage-3/d1_ablation.csv) Baseline cell area and
 pre-layout timing are [recorded with limitations](results/synthesis/baseline/README.md);
 X1, X2, [X3](results/synthesis/x3/README.md) and [X4](results/synthesis/x4/README.md)
 matched reports and independent checkpoint reloads are also recorded. The DC
@@ -84,3 +84,16 @@ cohort is complete; physical Fmax remains unavailable. The
 `build/submission/`, including selected immutable captures and RTL snapshots.
 The [extended evaluation index](docs/submission.md) maps those artifacts and
 measurement scopes.
+
+
+## Post-X5 experiments
+
+The [integrated Stages 5–8 report](docs/post-x5/stages-5-8-integrated.md) compares the verified production X5 control with opt-in cache and software configurations. It includes the repeated cache × scheduling run, the matched RAM-wait sweep and the qualified 25 ns area comparison.
+
+| Stage | Report | Reproduction |
+|---|---|---|
+| 5 · Cache capacity and tiling | [12-cell matrix](docs/post-x5/stage-5.md) | [Stage 5 procedure](docs/post-x5/stage-5-reproduction.md) |
+| 6 · Pointwise load scheduling | [Schedule selection](docs/post-x5/stage-6.md) | [Stage 6 procedure](docs/post-x5/stage-6-reproduction.md) |
+| 7 · Modeled RAM latency | [Memory sensitivity](docs/post-x5/stage-7.md) | [Stage 7 procedure](docs/post-x5/stage-7-reproduction.md) |
+| 8 · Matched synthesis | [Qualified and rejected geometries](docs/post-x5/stage-8.md) | [Stage 8 procedure](docs/post-x5/stage-8-reproduction.md) |
+| Combined experiments | [Machine-readable results](results/experiments/post-x5/integration-5-8/status.json) | [Bridge procedures and verification](docs/post-x5/stages-5-8-reproduction.md) |
