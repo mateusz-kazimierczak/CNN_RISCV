@@ -77,6 +77,12 @@
   "start_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
   "status": "PARTIAL",
   "status_as_of_utc": "2026-12-02T22:13:29.844068+00:00",
+  "terminal_review": {
+    "current_matrix_matches": true,
+    "peer_receipt_sha256": "1191da1c946742c4a3d6621c35199c667fc1ebf506e620da8ca0209be421b03c",
+    "scope": "B to D independent strict-closure and cost-exclusion review",
+    "source_revision": "aee4bed3965e6b8995b12ac173d5d141b4fae5f2"
+  },
   "tests": {
     "failed": 0,
     "skipped_final": 0,
