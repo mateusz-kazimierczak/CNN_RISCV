@@ -24,8 +24,26 @@ def write_table(path, rows):
         writer.writerows(rows)
 
 
+def library_signature(report):
+    # DC labels the report-generation timestamp separately from the vendor's
+    # technology creation date. Preserve every other byte of reported metadata.
+    raw = report.read_bytes()
+    cleaned, n = re.subn(rb"(?m)^Date[ \t]*:[^\n]*$", b"Date: (run timestamp)", raw)
+    require(
+        n == 1
+        and b"Library: saed32rvt_tt1p05v25c" in raw
+        and re.search(rb"Temperature\s*:\s*25\.00\b", raw)
+        and re.search(rb"nom_voltage\s*:\s*1\.05\b", raw),
+        "wrong mapped technology report",
+    )
+    return digest(cleaned)
+
+
 def synthesis(archive, attempt):
     state = read(attempt / "queue.json")
+    gold_lib = library_signature(
+        archive / "synth/results" / JOBS["X4"] / "reports/library.rpt"
+    )
     rows, parts, arrays, run_index = [], [], [], []
     primary = ["B0-d16k-w4-l64-25ns", "X4-d16k-w4-l64-25ns", *PRIMARY]
     for label in primary + SWEEP:
@@ -85,6 +103,11 @@ def synthesis(archive, attempt):
             )
             fetched = read(raw / "summary.json")
             metrics = dc.parse_reports(raw)
+            require(
+                library_signature(raw / "reports/library.rpt") == gold_lib,
+                "observed library metadata differs from default",
+            )
+            ri["normalized_library_report_sha256"] = gold_lib
             require(
                 fetched["state"] == "SUCCEEDED"
                 and metrics["drc_checked"] == 1
@@ -149,6 +172,13 @@ def synthesis(archive, attempt):
                     "unexpected tested target",
                 )
             timing = (folder / "timing_max.rpt").read_text()
+            require(
+                re.search(
+                    r"Operating Conditions:\s*tt1p05v25c\s+Library:\s*saed32rvt_tt1p05v25c",
+                    timing,
+                ),
+                "independent timing path uses a different operating condition",
+            )
             value = lambda pattern: re.search(pattern, timing, re.M)[1]
             positive = value(r"slack\s*\(MET\)\s*([\d.eE+\-]+)")
             area, changes, ram = partition(folder / "area_hierarchy.rpt", hw)

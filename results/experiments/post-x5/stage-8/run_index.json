@@ -4,6 +4,7 @@
       "historical": true,
       "job_id": "20261117T024602Z-de7378a9bd08",
       "label": "B0-d16k-w4-l64-25ns",
+      "normalized_library_report_sha256": "055c1d07bf5f73e28a42612faef17eefcbdd532bb57bb7e97ba07cb61b3a53fa",
       "raw_sha256": {
         "diagnostics/review/area_hierarchy.rpt": "85eb113b9576b3bbd1496a8141db9442c3b00a52d0461ba05000894d7742b217",
         "diagnostics/review/reloaded.sdc": "e09289de7855878ea6ed01899ca37255b47aacbb761bf90529c054f0af272e5b",
@@ -21,6 +22,7 @@
       "historical": true,
       "job_id": "20261119T003058Z-126ad3376ab5",
       "label": "X4-d16k-w4-l64-25ns",
+      "normalized_library_report_sha256": "055c1d07bf5f73e28a42612faef17eefcbdd532bb57bb7e97ba07cb61b3a53fa",
       "raw_sha256": {
         "diagnostics/review/area_hierarchy.rpt": "ea80fc84555e96a17f8dc7418488f11e3a1e8504089e3c5b1cf1c97c9b7733f6",
         "diagnostics/review/reloaded.sdc": "a0d36e3703954ee8425302c6e393f2cfef46cf4585df5bc8919dada6b7aa1367",
@@ -38,6 +40,7 @@
       "historical": false,
       "job_id": "20261202T131500Z-51b69a0208a4",
       "label": "X4-d8k-w4-l64-25ns",
+      "normalized_library_report_sha256": "055c1d07bf5f73e28a42612faef17eefcbdd532bb57bb7e97ba07cb61b3a53fa",
       "raw_sha256": {
         "diagnostics/stage8-reload-a01/area_hierarchy.rpt": "755428a9f27f32127eef53d5710d4f8d01feae46a56b7e2929a349d46401a4b2",
         "diagnostics/stage8-reload-a01/reloaded.sdc": "0c1549e64937c1945a283cccca5ee50b65e3f2a7bd8637be273f4486c1dd2f15",
