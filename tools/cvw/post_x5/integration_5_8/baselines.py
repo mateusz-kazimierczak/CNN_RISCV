@@ -78,19 +78,19 @@ def collect(label, kib, source, baseline):
     )
     require(
         geometry
-        == dict(
-            i_ways=4,
-            i_sets=64,
-            i_line_bytes=64,
-            d_ways=4,
-            d_sets=4 * kib,
-            d_line_bytes=64,
-            ahb_bits=64,
-            ram_bytes=2**27,
-            ram_base=0x80000000,
-            ram_latency=0,
-            bpred=1,
-        ),
+        == {
+            "i_ways": 4,
+            "i_sets": 64,
+            "i_line_bytes": 64,
+            "d_ways": 4,
+            "d_sets": 4 * kib,
+            "d_line_bytes": 64,
+            "ahb_bits": 64,
+            "ram_bytes": 2**27,
+            "ram_base": 0x80000000,
+            "ram_latency": 0,
+            "bpred": 1,
+        },
         f"{source}: geometry differs",
     )
     if "custom_instructions" in workload:
@@ -101,22 +101,22 @@ def collect(label, kib, source, baseline):
             == r["metrics"]["custom_instructions"],
             source,
         )
-    return dict(
-        program=label,
-        dcache_kib=kib,
-        delay_cycles_per_beat=0,
-        cycles=totals["cycles"],
-        instructions=totals["instructions"],
-        d_cache_wait=totals["d_cache_wait"],
-        load_use=totals["load_use"],
-        operator_windows=len(events["units"]),
-        elf_sha256=r["elf_sha256"],
-        config_sha256=r["integration"]["config_sha256"],
-        simulator_sha256=r["simulator_sha256"],
-        events_sha256=r["events_sha256"],
-        units_sha256=r.get("profile_units_sha256", ""),
-        receipt=source + "/run.json",
-    )
+    return {
+        "program": label,
+        "dcache_kib": kib,
+        "delay_cycles_per_beat": 0,
+        "cycles": totals["cycles"],
+        "instructions": totals["instructions"],
+        "d_cache_wait": totals["d_cache_wait"],
+        "load_use": totals["load_use"],
+        "operator_windows": len(events["units"]),
+        "elf_sha256": r["elf_sha256"],
+        "config_sha256": r["integration"]["config_sha256"],
+        "simulator_sha256": r["simulator_sha256"],
+        "events_sha256": r["events_sha256"],
+        "units_sha256": r.get("profile_units_sha256", ""),
+        "receipt": source + "/run.json",
+    }
 
 
 def main():

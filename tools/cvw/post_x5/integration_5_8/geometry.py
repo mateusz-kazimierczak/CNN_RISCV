@@ -87,15 +87,15 @@ def verify(cache_evidence, cad_evidence):
             point + " elaboration differs",
         )
         geometries.append(
-            dict(
-                dcache_kib=kib,
-                source_header_matches=len(matched),
-                active_config_sha256=geom["config_sha256"],
-                simulation_source_set_sha256=sim_digest,
-                cad_source_set_sha256=cad["hardware_sha256"],
-                cad_inputs_json_sha256=digest(cad_path),
-                historical_receipt=cad["simulation_receipt"],
-            )
+            {
+                "dcache_kib": kib,
+                "source_header_matches": len(matched),
+                "active_config_sha256": geom["config_sha256"],
+                "simulation_source_set_sha256": sim_digest,
+                "cad_source_set_sha256": cad["hardware_sha256"],
+                "cad_inputs_json_sha256": digest(cad_path),
+                "historical_receipt": cad["simulation_receipt"],
+            }
         )
     return {
         "source": "X4 synthesizable core shared by X4 and X5 software",

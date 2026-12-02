@@ -1,0 +1,32 @@
+[
+  {
+    "name": "B1 to original X5 at 16 KiB",
+    "axis": "B1-context",
+    "reference_receipt": "results/experiments/post-x5/stage-1/receipts/B1/run.json",
+    "candidate_receipt": "results/experiments/post-x5/stage-2/receipts/X5-d16k-w4-l64/runs/run.json"
+  },
+  {
+    "name": "Original X5 from 16 to 64 KiB",
+    "axis": "cache",
+    "reference_receipt": "results/experiments/post-x5/stage-2/receipts/X5-d16k-w4-l64/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/stage-2/receipts/X5-d64k-w4-l64/runs/run.json"
+  },
+  {
+    "name": "Original to global 4x2 at 16 KiB",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-2/receipts/X5-d16k-w4-l64/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/stage-4/full-rtl/global-wsl-a01/runs/run.json"
+  },
+  {
+    "name": "Original to mixed at 16 KiB",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-2/receipts/X5-d16k-w4-l64/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/stage-4/full-rtl/mixed-wsl-a01/runs/run.json"
+  },
+  {
+    "name": "Global 4x2 to mixed at 16 KiB",
+    "axis": "software",
+    "reference_receipt": "results/experiments/post-x5/stage-4/full-rtl/global-wsl-a01/runs/run.json",
+    "candidate_receipt": "results/experiments/post-x5/stage-4/full-rtl/mixed-wsl-a01/runs/run.json"
+  }
+]
