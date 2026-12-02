@@ -1,0 +1,7 @@
+test_fetched_checkpoint_uses_stage_key_and_verifies_path (tools.cvw.post_x5.stage8.test_reload.FinalCheckpointTests.test_fetched_checkpoint_uses_stage_key_and_verifies_path) ... ok
+test_rejects_only_a_filename_key (tools.cvw.post_x5.stage8.test_reload.FinalCheckpointTests.test_rejects_only_a_filename_key) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

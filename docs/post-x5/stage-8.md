@@ -2,7 +2,7 @@
 
 ## Independent cohort
 
-Stage 8 is **PARTIAL** at the 2026-12-02 18:13:22 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
+Stage 8 is **PARTIAL** at the 2026-12-02 18:14:08 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
 
 | Hardware | D-cache | Job state | Mapped area | Setup slack (ns) |
 |---|---:|---|---:|---:|

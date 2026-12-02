@@ -6,6 +6,7 @@ Run from the isolated Stage 8 worktree. The accepted, read-only archive is the s
 
 ```sh
 python3 -m unittest discover -s synth/tests -v
+python3 -m unittest -v tools.cvw.post_x5.stage8.test_reload
 python3 tools/nthu_synth.py doctor
 python3 -m tools.cvw.post_x5.stage8.prepare --archive ../arch_project
 python3 -m tools.cvw.post_x5.stage8.hierarchy --archive ../arch_project
