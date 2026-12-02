@@ -69,8 +69,10 @@ def expected_counts(selection, work):
         channels = g.output_shape[-1]
         block = pointwise_block_size(selection)
         tile = pointwise_pixels(selection)
+        complete_tiles, tail = divmod(pixels, tile)
+        pixel_groups = complete_tiles + (tail // 2 + tail % 2 if tile == 4 else tail)
         groups = (
-            (pixels // tile + pixels % tile)
+            pixel_groups
             * (channels // block)
             * (g.input_shape[-1] // 8)
         )

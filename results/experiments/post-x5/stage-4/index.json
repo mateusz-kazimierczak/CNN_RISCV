@@ -1,0 +1,35 @@
+{
+  "stage": 4,
+  "status": "PASS",
+  "starting_commit": "0d947879305e94d10a9d38e1b6269173d3202de6",
+  "question": "Pointwise scheduling on original X5 hardware",
+  "pointwise_nodes": 32,
+  "completed_pointwise_RTL_windows": 160,
+  "extra_bank_validation_windows": 10,
+  "deterministic_replay_repeat": true,
+  "full_model_variants": [
+    "2x4",
+    "4x2",
+    "mixed"
+  ],
+  "independent_full_model_platforms": [
+    "macOS",
+    "WSL"
+  ],
+  "accepted_default_cycles": 239303116,
+  "best_global_cycles": 228842810,
+  "mixed_cycles": 228185786,
+  "saved_cycles": 11117330,
+  "recommended": "Separate opt-in mixed 4x2/2x4 policy",
+  "report": "../../../../docs/post-x5/stage-4.md",
+  "matrix": "tile_replay_matrix.csv",
+  "selection": "tile_selection.json",
+  "full_model": "full_model_comparison.csv",
+  "cross_host": "full-rtl/cross_host_comparison.json",
+  "limitations": [
+    "One canonical performance input on the original cache geometry.",
+    "1x1 is ineligible under the X5 postincrement selector.",
+    "Replay starts from a different program and cache state than full inference."
+  ],
+  "pending": []
+}

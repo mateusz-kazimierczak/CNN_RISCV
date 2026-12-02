@@ -1,0 +1,9 @@
+{
+  "error": "check_events() got an unexpected keyword argument 'whole_invocation'",
+  "host_platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "locally_rebuilt": false,
+  "simulator_sha256": "6c2ea9ea187a69ee2b56ff964b0f2214688c0f55c7cf2d1ab858dd0b1efb1c5a",
+  "stage1_simulator_sha256": "6c2ea9ea187a69ee2b56ff964b0f2214688c0f55c7cf2d1ab858dd0b1efb1c5a",
+  "status": "FAIL",
+  "variant": "2x4"
+}

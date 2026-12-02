@@ -1,0 +1,71 @@
+{
+  "D1": {
+    "elf_sha256": "cccf970c048fb6b61653c81dd6d36d4dbe59923c20c4234fd6cd3cfde46f4ec7",
+    "segments": [
+      {
+        "alignment": 4096,
+        "file_bytes": 5704472,
+        "file_content_sha256": "91c128c2834ac1b01952eda4427eb9cec5178a7dc74ae01699b9fe3eef081370",
+        "flags": 5,
+        "memory_bytes": 5704472,
+        "paddr": "0x80000000",
+        "vaddr": "0x80000000"
+      },
+      {
+        "alignment": 4096,
+        "file_bytes": 1264,
+        "file_content_sha256": "3105f8243a1cf2ef463eed6a296dfb17039f955df24013b94b97771729dc89a8",
+        "flags": 6,
+        "memory_bytes": 1506688,
+        "paddr": "0x80570b20",
+        "vaddr": "0x80570b20"
+      }
+    ]
+  },
+  "X3": {
+    "elf_sha256": "638d7096b8fce3fffddf041c778a9d23635db22aaf90fea4150dee2be495b8c0",
+    "segments": [
+      {
+        "alignment": 4096,
+        "file_bytes": 4948248,
+        "file_content_sha256": "9b9966da23cf4543b563c17c92110c49682edb3540926b6a4f3c2d84da21fe70",
+        "flags": 5,
+        "memory_bytes": 4948248,
+        "paddr": "0x80000000",
+        "vaddr": "0x80000000"
+      },
+      {
+        "alignment": 4096,
+        "file_bytes": 3824,
+        "file_content_sha256": "61186a7e4b75f0c05d56d9583d548cd34560889ac5739aa4321a72b31f62c52e",
+        "flags": 6,
+        "memory_bytes": 1509248,
+        "paddr": "0x804b8120",
+        "vaddr": "0x804b8120"
+      }
+    ]
+  },
+  "X4": {
+    "elf_sha256": "81efdf6e7f268559a881c5f20a5c307f30fd983d050980f355f8236fccd03b2a",
+    "segments": [
+      {
+        "alignment": 4096,
+        "file_bytes": 5711112,
+        "file_content_sha256": "9eb38a49640b3473039cbf8edc33abcd9e739abf8b21aa92abaee1b4bcacc1e9",
+        "flags": 5,
+        "memory_bytes": 5711112,
+        "paddr": "0x80000000",
+        "vaddr": "0x80000000"
+      },
+      {
+        "alignment": 4096,
+        "file_bytes": 2816,
+        "file_content_sha256": "ac2473ea11f57917225ab57df76eb3b96153e045177ea0ccc955c858cf814668",
+        "flags": 6,
+        "memory_bytes": 1508240,
+        "paddr": "0x80572510",
+        "vaddr": "0x80572510"
+      }
+    ]
+  }
+}

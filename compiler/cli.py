@@ -104,9 +104,9 @@ def main(argv: list[str] | None = None) -> int:
                 command.add_argument(
                     "--pointwise-pixels",
                     type=int,
-                    choices=(1, 2),
+                    choices=(1, 2, 4),
                     default=None,
-                    help="B1: pixels per pointwise tile (default 1)",
+                    help="pixels per pointwise tile (X5 also supports 4 pixels × 2 channels)",
                 )
                 command.add_argument(
                     "--pointwise-tile",

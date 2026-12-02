@@ -1,0 +1,64 @@
+{
+  "accepted_series": "Historical Stage 1 WSL simulator binaries. The additional macOS runs check every post-increment opcode/funct3 form dynamically.",
+  "attempts": [
+    {
+      "host": "WSL",
+      "label": "stage3-20261202-a01",
+      "reason": "Per-unit postprocessing called a newer whole_invocation keyword not present in the historical Stage 1 source. Both RTL runs themselves passed.",
+      "rtl_receipts": {
+        "D1": {
+          "events_sha256": "dafbdfc2675b0ae5deda6f1971f45d1b3142cc041d94ee5af5481a51b126516f",
+          "metrics": {
+            "custom_instructions": {
+              "xpostinc_load": "12228384",
+              "xpostinc_store": "1405632",
+              "xqmac8": "42317184",
+              "xrequant": "7369032"
+            },
+            "cycles": "472773235",
+            "instructions": "389566544",
+            "scope": "invocation M-stage entry commit inclusive to caller return-site commit exclusive"
+          },
+          "output_bytes_compared": 1000,
+          "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+          "simulator_sha256": "2fc37b85b6f344798ca376ab86e1057c1d15d2bd5ed67aac5664ff6e6bb322db",
+          "status": "PASS"
+        },
+        "D1-repeat": {
+          "events_sha256": "dafbdfc2675b0ae5deda6f1971f45d1b3142cc041d94ee5af5481a51b126516f",
+          "metrics": {
+            "custom_instructions": {
+              "xpostinc_load": "12228384",
+              "xpostinc_store": "1405632",
+              "xqmac8": "42317184",
+              "xrequant": "7369032"
+            },
+            "cycles": "472773235",
+            "instructions": "389566544",
+            "scope": "invocation M-stage entry commit inclusive to caller return-site commit exclusive"
+          },
+          "output_bytes_compared": 1000,
+          "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+          "simulator_sha256": "2fc37b85b6f344798ca376ab86e1057c1d15d2bd5ed67aac5664ff6e6bb322db",
+          "status": "PASS"
+        }
+      },
+      "supervisor_status": "PARTIAL",
+      "windows_launch": "windows-launch-a01.json"
+    },
+    {
+      "completed": [
+        "X3",
+        "D1",
+        "D1-repeat",
+        "X4"
+      ],
+      "host": "WSL",
+      "label": "stage3-20261202-a02",
+      "recovery": "Reverified byte-identical copies of the completed a01 D1 and D1-repeat RTL receipts; all six run artifacts were independently compared against a01 at collection. Ran fresh X3 and X4 controls with matched unit windows.",
+      "supervisor_status": "PASS",
+      "windows_launch": "windows-launch-a02.json"
+    }
+  ],
+  "original_project": "/home/mat/code/arch_project-post-x5-s3-20261202-a01"
+}

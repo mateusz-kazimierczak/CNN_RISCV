@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "environment": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "count": 67,
+  "reproduction": [
+    "uv run --offline --python 3.12 --with-requirements tools/compiler/requirements.txt python tools/prepare_compiler.py build --jobs 3",
+    "PYTHONPATH=tests/compiler:. uv run --offline --python 3.12 --with-requirements tools/compiler/requirements.txt python -m unittest -v test_spatial_pointwise test_pointwise_blocking test_xqmac8 test_accumulator_register test_weight_alignment test_xpostinc test_xrequant test_xrequant_optimization test_quantization test_project_runtime",
+    "python3 tools/xqmac8/accumulator_test.py",
+    "python3 tools/cvw/post_x5/stage4_validation/directed.py build/experiments/post-x5/stage-4/directed-a03 results/experiments/post-x5/stage-4/tests/directed.json",
+    "python3 tools/cvw/post_x5/stage4_validation/directed.py --spatial-four build/experiments/post-x5/stage-4/spatial-four-a01 results/experiments/post-x5/stage-4/tests/spatial-four.json"
+  ],
+  "sha256": {
+    "tests/compiler/test_spatial_pointwise.py": "9ec50445a9845f0c181baba43bd72a8e6287152fcb140d79a08d61ed9c7abc4a",
+    "tests/compiler/test_pointwise_blocking.py": "7b6c0cae65bdc60308bda5e8ee05cf39521253c3cefc8aa9767ee0f5e9083021",
+    "tests/compiler/test_xqmac8.py": "fa414eb35dfca808228a6e57784b171ff302864956a88ac56d52036add57fbd7",
+    "tests/compiler/test_accumulator_register.py": "e97eae23cae535e7381ee8cd0365b3452e23eb203aeff3231debdffed5aff820",
+    "tests/compiler/test_weight_alignment.py": "3778f470cd32ef43fe4e9f3656cced97afc7393fd30801f673c676163d5ad9d6",
+    "tests/compiler/test_xpostinc.py": "e7b0bad71e8b1b3ddc6255467d9eb6e80420ff6cd67cc9689f5fdd8bd9e53192",
+    "tests/compiler/test_xrequant.py": "5fad7c0b764471c773a2fc95c67b3c772dae3ea1add63e6b27aff5f655925a2f",
+    "tests/compiler/test_xrequant_optimization.py": "e47e467dae15b07f321475238e2ab9fd6103527da33e932c2a56f7401f88579a",
+    "tests/compiler/test_quantization.py": "51be27274ab17c4625553d38e4f73d819766ed8f282a1df3fb648938e8bb4e65",
+    "tests/compiler/test_project_runtime.py": "bcdd3e596be0a21269d175c5c0165c2a04ca690d081ca7ae2f2477b90b626b33",
+    "tools/xqmac8/accumulator_test.py": "53aafb07557018372c48470b1fbf135414f459bc5bba184f67a22a3587ff24af",
+    "results/experiments/post-x5/stage-4/tests/directed.json": "fbb4bc1e3fdc1f54ff6b1da8d2af2e4ef141b3cbd2cc46209fb6c8e3a66a096e",
+    "results/experiments/post-x5/stage-4/tests/accumulator.json": "0dceb0d08db5a69f920e03e022c32976431cc032eae9e39b380ab2de7d8b66d9",
+    "results/experiments/post-x5/stage-4/tests/compiler-regressions.log": "00b16d2b47c9207e40ee6838d3d1f76934ed9ba30e846e3464c5ec8f7340c470",
+    "results/experiments/post-x5/stage-4/tests/accumulator.log": "117a3fc886e638665a8caf886a6282705e81c192c52fcaf436b5f49a2a8963af",
+    "results/experiments/post-x5/stage-4/tests/spatial-four.json": "3a5b656c20839c4b5d7e84cb41a207bca7dde4013d4d4309ee3c6a826e4df9ef",
+    "results/experiments/post-x5/stage-4/tests/post-prototype-regressions.log": "fe4070996c536bacdc8e160aa13d43e2a2131444a960eff41f310d04be3d3e21"
+  },
+  "post_prototype_regressions": 67
+}

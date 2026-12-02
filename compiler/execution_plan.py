@@ -214,8 +214,8 @@ def make_execution_plan(model, mapping):
         work = reference_work(model.graph, node)
         if pointwise_block_size(selection):
             work["policy"] = (
-                "dense_pointwise_scalar_dot8_spatial2"
-                if pointwise_pixels(selection) == 2
+                f"dense_pointwise_scalar_dot8_spatial{pointwise_pixels(selection)}"
+                if pointwise_pixels(selection) > 1
                 else "dense_pointwise_scalar_dot8"
             )
         if depthwise_filter_size(selection):

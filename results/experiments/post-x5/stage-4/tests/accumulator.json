@@ -1,0 +1,56 @@
+{
+  "chain_length": 64,
+  "elf_sha256": "dbebcd415ed27649e6786535ca15e8324fc25759c73e44ada39bb8323bce2570",
+  "native_asan_ubsan": true,
+  "ordinary_spike": true,
+  "profile_spike": true,
+  "schedule_fixtures": 72,
+  "schedule_shapes": [
+    [
+      1,
+      8,
+      1
+    ],
+    [
+      1,
+      16,
+      4
+    ],
+    [
+      2,
+      8,
+      4
+    ],
+    [
+      3,
+      24,
+      8
+    ],
+    [
+      4,
+      32,
+      6
+    ],
+    [
+      49,
+      320,
+      4
+    ]
+  ],
+  "seed": "0x514d414338",
+  "source_sha256": {
+    "build/xqmac8/acc64-tests/main.cc": "a20d99fd07da677b3439a134ead41ab7f2fd6393f3461aaf63f32decabb5d604",
+    "kernels/rv64imc/pointwise.h": "afc6afdbabf42b29bc37137fc8b080dcaf51782478518a358d13d7a289ea70ef",
+    "kernels/xqmac8/dot8.h": "c4dc95984704d0fd3f6cb21ed6f015d112b27680bf0790ff67a7e77a5ce8beca",
+    "tests/compiler/accumulator_register_main.cc": "f5ed7fc9f1f481818e99e550b55bc66644dcb2fb95eb4662367f25a1b499ec69",
+    "tools/xqmac8/accumulator_test.py": "53aafb07557018372c48470b1fbf135414f459bc5bba184f67a22a3587ff24af"
+  },
+  "status": "PASS",
+  "vectors": 10752,
+  "raw_path": "build/xqmac8/acc64-tests/verification.json",
+  "raw_sha256": "8ca23ffc83e9ad9ae293909f0e703e3758414e946ee403c6a14e9db1fc32633b",
+  "libraries": {
+    "ordinary": "8315309b1baa7025fdcce116c98336d3024ce237285540d7265b4a94c0366745",
+    "profile": "d73bf222441db65e23d006cc1b581a3028c0b0f3c547b88d25556191072899a9"
+  }
+}

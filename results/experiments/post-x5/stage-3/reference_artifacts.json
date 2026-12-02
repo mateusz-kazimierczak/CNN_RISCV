@@ -1,0 +1,12 @@
+{
+  "experiments/hardware.json": "00369c351cac97aa47439c687fd9d0a35edd2c89281ff57ae106a821dc8c3729",
+  "results/experiments/post-x5/stage-1/receipts/X3/events.json": "2813b4b13ad4108b9ceb87199dabd64fedf6799f29770d28ffe458c6cad5addd",
+  "results/experiments/post-x5/stage-1/receipts/X3/run.json": "850d1655cd061562c04a82d3d7420c3e51a8eee9b0e6d49fbea4463d2b1f8de5",
+  "results/experiments/post-x5/stage-1/receipts/X4/events.json": "a8c8eebebd3215efcda9e38cdabe3203cccd3f9c2d96139160f71ac01f3a2c51",
+  "results/experiments/post-x5/stage-1/receipts/X4/run.json": "54d9b6345fad3a92f3202c3816608e4ebd2bcf1f5f7737e2c9986e85d9d44bfa",
+  "results/synthesis/x3/summary.json": "3e478dc445feb57d6576d39ddefd8eff2ce15b7b5c0d124fe44deb018bb00c98",
+  "results/synthesis/x4/comparison-x3.json": "b4214607373c778e04eabd911e902970b12003c53434d8e8b23da5605171e0a6",
+  "results/synthesis/x4/summary.json": "2f84f5dfaab15fd38262ccce5cb47cbc55ffe3c29fd6e599ba5322ab26ec09ce",
+  "source-attempt-05.tar.gz": "3ffd60261dac73363ace39e51db5a70da0afda6635ecb723dc21031c94f43ee4",
+  "source-attempt-06.tar.gz": "b27b6e3be3c74603d8af39a8658aa4afd99de08f29906624163627f6563e8095"
+}

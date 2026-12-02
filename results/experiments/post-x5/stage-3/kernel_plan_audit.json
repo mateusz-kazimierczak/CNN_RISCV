@@ -1,0 +1,646 @@
+{
+  "D1_to_X4": {
+    "changed_artifacts": [
+      "execution_plan.json",
+      "kernel_plan.json",
+      "model.cc",
+      "source_map.json"
+    ],
+    "nodes": [
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [
+          "xpostinc_depthwise_border_and_output_v1"
+        ],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 2,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [
+          "xpostinc_depthwise_border_and_output_v1"
+        ],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 5,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [
+          "xpostinc_depthwise_border_and_output_v1"
+        ],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 8,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 12,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 15,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 19,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [
+          "xpostinc_depthwise_border_and_output_v1"
+        ],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 22,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [
+          "xpostinc_depthwise_border_and_output_v1"
+        ],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 26,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 30,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 33,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 37,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 41,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 44,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 48,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 52,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "reduction_backend"
+        ],
+        "choices_added": [
+          "xdwmac8_accumulator_bank_v1"
+        ],
+        "choices_removed": [
+          "xpostinc_depthwise_border_and_output_v1"
+        ],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [],
+        "node": 56,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "xdwmac8_bank"
+        ]
+      }
+    ],
+    "unchanged_artifacts": [
+      "constants.cc",
+      "constants.h",
+      "graph_ir.json",
+      "kernel_memory_contracts.json",
+      "memory_plan.json",
+      "model.h",
+      "prepared_ir.json"
+    ],
+    "unchanged_nodes": 48
+  },
+  "X3_to_D1": {
+    "changed_artifacts": [
+      "constants.cc",
+      "constants.h",
+      "execution_plan.json",
+      "kernel_memory_contracts.json",
+      "kernel_plan.json",
+      "memory_plan.json",
+      "model.cc",
+      "source_map.json"
+    ],
+    "nodes": [
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 2,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 5,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 8,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 12,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 15,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 19,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 22,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 26,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 30,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 33,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 37,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 41,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 44,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 48,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 52,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      },
+      {
+        "changed": [
+          "choices",
+          "memory"
+        ],
+        "choices_added": [
+          "depthwise_zero_point_hoisted_v1"
+        ],
+        "choices_removed": [],
+        "kind": "DEPTHWISE_CONV_2D",
+        "memory_changes": [
+          "depthwise_biases",
+          "depthwise_regions"
+        ],
+        "node": 56,
+        "reduction_backend": [
+          "scalar_depthwise_valid_taps",
+          "scalar_depthwise_valid_taps"
+        ]
+      }
+    ],
+    "unchanged_artifacts": [
+      "graph_ir.json",
+      "model.h",
+      "prepared_ir.json"
+    ],
+    "unchanged_nodes": 48
+  }
+}

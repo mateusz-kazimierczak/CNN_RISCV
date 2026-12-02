@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "comparisons": [
+    {
+      "variant": "2x4",
+      "macos": "local-baseline-a02",
+      "wsl": "baseline-a01",
+      "macos_simulator_sha256": "80b1dcb577a095cf2a4845090240594735942bffc4e74134bd7c3290fd0cf4e0",
+      "wsl_simulator_sha256": "6c2ea9ea187a69ee2b56ff964b0f2214688c0f55c7cf2d1ab858dd0b1efb1c5a",
+      "cycles": 239303116,
+      "instructions": 167729178,
+      "identical_artifacts_sha256": {
+        "events.json": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+        "metrics.json": "91a5a96273560a020d0d4fba8baf6c74aa992f81d57098884147d2a7ab00ce91",
+        "bank-metrics.json": "39d57fa6edcbd1c940d9e655a759e650fb6d1b2457fc8bb8b557b33a4342be80",
+        "custom-metrics.json": "73f90c1b8894555c6929a6a5e36503d9bfd8cc4651120d5b9ee6043ab8580019",
+        "output.bin": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e"
+      }
+    },
+    {
+      "variant": "4x2",
+      "macos": "local-global-a01",
+      "wsl": "global-wsl-a01",
+      "macos_simulator_sha256": "80b1dcb577a095cf2a4845090240594735942bffc4e74134bd7c3290fd0cf4e0",
+      "wsl_simulator_sha256": "6c2ea9ea187a69ee2b56ff964b0f2214688c0f55c7cf2d1ab858dd0b1efb1c5a",
+      "cycles": 228842810,
+      "instructions": 166732467,
+      "identical_artifacts_sha256": {
+        "events.json": "691b0a2a5dcfa7a8d17538fe928667340e8fc47542a9eedeec24f8a3359a740b",
+        "metrics.json": "e3d61433216ec4e607b1d4fb8a0d431016dbb57f2b76a104649b23bcb9dab96e",
+        "bank-metrics.json": "39d57fa6edcbd1c940d9e655a759e650fb6d1b2457fc8bb8b557b33a4342be80",
+        "custom-metrics.json": "a0821d2b21f185137c3de3622b4b57de25d35dff03d59418b7b813c7f3a205ec",
+        "output.bin": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e"
+      }
+    },
+    {
+      "variant": "mixed",
+      "macos": "local-mixed-a01",
+      "wsl": "mixed-wsl-a01",
+      "macos_simulator_sha256": "80b1dcb577a095cf2a4845090240594735942bffc4e74134bd7c3290fd0cf4e0",
+      "wsl_simulator_sha256": "6c2ea9ea187a69ee2b56ff964b0f2214688c0f55c7cf2d1ab858dd0b1efb1c5a",
+      "cycles": 228185786,
+      "instructions": 166985509,
+      "identical_artifacts_sha256": {
+        "events.json": "aa1930218eab624ae356de2ada960be974c165b0d44aa0078fc940b6425abbac",
+        "metrics.json": "4f43d0558b6bd78eb2cda21fb39d655d518b3fbbe04905f09175936669438fa7",
+        "bank-metrics.json": "39d57fa6edcbd1c940d9e655a759e650fb6d1b2457fc8bb8b557b33a4342be80",
+        "custom-metrics.json": "a0821d2b21f185137c3de3622b4b57de25d35dff03d59418b7b813c7f3a205ec",
+        "output.bin": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e"
+      }
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "default": "2x4",
+  "overrides": {
+    "4": "4x2",
+    "9": "4x2",
+    "14": "4x2",
+    "23": "4x2",
+    "32": "4x2",
+    "42": "4x2",
+    "57": "4x2",
+    "58": "4x2",
+    "3": "4x2",
+    "6": "4x2",
+    "13": "4x2",
+    "18": "4x2",
+    "20": "4x2",
+    "21": "4x2",
+    "25": "4x2",
+    "27": "4x2",
+    "29": "4x2",
+    "31": "4x2",
+    "34": "4x2",
+    "36": "4x2",
+    "38": "4x2",
+    "40": "4x2",
+    "43": "4x2",
+    "45": "4x2",
+    "47": "4x2",
+    "49": "4x2",
+    "51": "4x2",
+    "53": "4x2",
+    "55": "4x2"
+  },
+  "decisions": {
+    "4": {
+      "winner": "4x2",
+      "cycles": 11889019,
+      "reference_cycles": 13136984,
+      "saved": 1247965
+    },
+    "9": {
+      "winner": "4x2",
+      "cycles": 3679660,
+      "reference_cycles": 3869842,
+      "saved": 190182
+    },
+    "14": {
+      "winner": "4x2",
+      "cycles": 3206543,
+      "reference_cycles": 3355508,
+      "saved": 148965
+    },
+    "23": {
+      "winner": "4x2",
+      "cycles": 2616713,
+      "reference_cycles": 3056292,
+      "saved": 439579
+    },
+    "32": {
+      "winner": "4x2",
+      "cycles": 5671637,
+      "reference_cycles": 6425487,
+      "saved": 753850
+    },
+    "42": {
+      "winner": "4x2",
+      "cycles": 2223816,
+      "reference_cycles": 2571054,
+      "saved": 347238
+    },
+    "57": {
+      "winner": "4x2",
+      "cycles": 6847540,
+      "reference_cycles": 7281787,
+      "saved": 434247
+    },
+    "58": {
+      "winner": "4x2",
+      "cycles": 7267432,
+      "reference_cycles": 8048044,
+      "saved": 780612
+    },
+    "3": {
+      "winner": "4x2",
+      "cycles": 3099403,
+      "reference_cycles": 3190099,
+      "saved": 90696
+    },
+    "6": {
+      "winner": "4x2",
+      "cycles": 2705559,
+      "reference_cycles": 2715624,
+      "saved": 10065
+    },
+    "7": {
+      "winner": "2x4",
+      "cycles": 5423952,
+      "reference_cycles": 5423952,
+      "saved": 0
+    },
+    "11": {
+      "winner": "2x4",
+      "cycles": 5479215,
+      "reference_cycles": 5479215,
+      "saved": 0
+    },
+    "13": {
+      "winner": "4x2",
+      "cycles": 1596504,
+      "reference_cycles": 1625192,
+      "saved": 28688
+    },
+    "16": {
+      "winner": "2x4",
+      "cycles": 2482092,
+      "reference_cycles": 2482092,
+      "saved": 0
+    },
+    "18": {
+      "winner": "4x2",
+      "cycles": 3349251,
+      "reference_cycles": 3376984,
+      "saved": 27733
+    },
+    "20": {
+      "winner": "4x2",
+      "cycles": 1333576,
+      "reference_cycles": 1541187,
+      "saved": 207611
+    },
+    "21": {
+      "winner": "4x2",
+      "cycles": 3028032,
+      "reference_cycles": 3437140,
+      "saved": 409108
+    },
+    "25": {
+      "winner": "4x2",
+      "cycles": 3016512,
+      "reference_cycles": 3578422,
+      "saved": 561910
+    },
+    "27": {
+      "winner": "4x2",
+      "cycles": 2617431,
+      "reference_cycles": 2935039,
+      "saved": 317608
+    },
+    "29": {
+      "winner": "4x2",
+      "cycles": 3028219,
+      "reference_cycles": 3578230,
+      "saved": 550011
+    },
+    "31": {
+      "winner": "4x2",
+      "cycles": 3831740,
+      "reference_cycles": 4109830,
+      "saved": 278090
+    },
+    "34": {
+      "winner": "4x2",
+      "cycles": 5291014,
+      "reference_cycles": 5938978,
+      "saved": 647964
+    },
+    "36": {
+      "winner": "4x2",
+      "cycles": 5655481,
+      "reference_cycles": 6425726,
+      "saved": 770245
+    },
+    "38": {
+      "winner": "4x2",
+      "cycles": 5084301,
+      "reference_cycles": 5939170,
+      "saved": 854869
+    },
+    "40": {
+      "winner": "4x2",
+      "cycles": 5688489,
+      "reference_cycles": 6425574,
+      "saved": 737085
+    },
+    "43": {
+      "winner": "4x2",
+      "cycles": 4229287,
+      "reference_cycles": 4515491,
+      "saved": 286204
+    },
+    "45": {
+      "winner": "4x2",
+      "cycles": 3951629,
+      "reference_cycles": 4548223,
+      "saved": 596594
+    },
+    "47": {
+      "winner": "4x2",
+      "cycles": 4229063,
+      "reference_cycles": 4515527,
+      "saved": 286464
+    },
+    "49": {
+      "winner": "4x2",
+      "cycles": 4114652,
+      "reference_cycles": 4376252,
+      "saved": 261600
+    },
+    "51": {
+      "winner": "4x2",
+      "cycles": 4229180,
+      "reference_cycles": 4515485,
+      "saved": 286305
+    },
+    "53": {
+      "winner": "4x2",
+      "cycles": 3950079,
+      "reference_cycles": 4541726,
+      "saved": 591647
+    },
+    "55": {
+      "winner": "4x2",
+      "cycles": 4229173,
+      "reference_cycles": 4515598,
+      "saved": 286425
+    }
+  },
+  "global_replay_cycles": {
+    "2x4": 147475754,
+    "2x2": 167804320,
+    "1x4": 225717316,
+    "1x2": 252605071,
+    "4x2": 135523803
+  },
+  "best_global": "4x2",
+  "predicted_saved_cycles": 12429560,
+  "tie_break": "fewest measured cycles; accepted tile, then fewer accumulators, then tile label",
+  "matrix_sha256": "b40190095ac356c0c95b226abeea956fb98a0773938b7d887374cfec3d396858"
+}

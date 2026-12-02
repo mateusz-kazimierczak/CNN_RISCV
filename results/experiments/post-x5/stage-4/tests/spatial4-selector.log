@@ -1,0 +1,7 @@
+test_illegal_requests_remain_rejected (test_x5_spatial4.X5Spatial4Tests.test_illegal_requests_remain_rejected) ... ok
+test_mixed_policy_roundtrip_and_tail_counts (test_x5_spatial4.X5Spatial4Tests.test_mixed_policy_roundtrip_and_tail_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.296s
+
+OK

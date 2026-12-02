@@ -1,0 +1,171 @@
+{
+  "2x4": {
+    "elf_sha256": "6d4ab7a0ccf76eb4316d8aa2e9622900de1cc9bbc1202707b45c1e31fe86a1f0",
+    "capture_id": "42f107148a09e82bcb1fe0da306ef7129e0728720bf148c9bece10cc0bf0a3e6",
+    "sections": {
+      ".bss": 1505424,
+      ".data": 4,
+      ".htif": 16,
+      ".rodata": 5724248,
+      ".text": 38140
+    },
+    "verified_files": {
+      "graph_ir.json": "5afa686d665249173b43ce174d04a48e83414c5f3ae4939ed984031b9bab2bab",
+      "prepared_ir.json": "55a115c46a8718ff2c410d80582806bac5af7ced1e553f94b961db8667e1b41c",
+      "constants.cc": "9786af0915020c3aa64312fcd1b2b1803b47c0443e65013726135f639c070994",
+      "constants.h": "58639ff8c8f865db1ea8c8ff53257f6154b7dc49c370880ddd26c0b9a5deb43e",
+      "model.h": "3365c182acdadaa7cc3c605499dfa6ee8873e669b6d2ceb5707390ba9f715d87"
+    },
+    "flags": [
+      "corrected_bias",
+      "pointer_rows",
+      "reduction_unroll_8",
+      "output_channel_tile_4",
+      "spatial_pixel_tile_2",
+      "weights_shared_across_pixels",
+      "no_spatial_tail",
+      "runtime_standalone",
+      "requantization_nonpositive",
+      "requantization_override_inline-nonpositive",
+      "xqmac8_v1",
+      "xqmac8_weight_alignment_8",
+      "xqmac8_register_accumulator_64",
+      "xrequant_v1",
+      "xpostinc_pointwise_groups_v1"
+    ]
+  },
+  "2x2": {
+    "elf_sha256": "0d6a615d6d21658161a824893616fcd182309e84cd47b15613b14c7d0e35d620",
+    "capture_id": "952ad37e67480d63b42cd318fd74712fcba7705e7ecdeabf5e8a6b365309a127",
+    "sections": {
+      ".bss": 1505424,
+      ".data": 4,
+      ".htif": 16,
+      ".rodata": 5724248,
+      ".text": 34868
+    },
+    "verified_files": {
+      "graph_ir.json": "5afa686d665249173b43ce174d04a48e83414c5f3ae4939ed984031b9bab2bab",
+      "prepared_ir.json": "55a115c46a8718ff2c410d80582806bac5af7ced1e553f94b961db8667e1b41c",
+      "constants.cc": "9786af0915020c3aa64312fcd1b2b1803b47c0443e65013726135f639c070994",
+      "constants.h": "58639ff8c8f865db1ea8c8ff53257f6154b7dc49c370880ddd26c0b9a5deb43e",
+      "model.h": "3365c182acdadaa7cc3c605499dfa6ee8873e669b6d2ceb5707390ba9f715d87"
+    },
+    "flags": [
+      "corrected_bias",
+      "pointer_rows",
+      "reduction_unroll_8",
+      "output_channel_tile_2",
+      "spatial_pixel_tile_2",
+      "weights_shared_across_pixels",
+      "no_spatial_tail",
+      "runtime_standalone",
+      "requantization_nonpositive",
+      "requantization_override_inline-nonpositive",
+      "xqmac8_v1",
+      "xqmac8_weight_alignment_8",
+      "xqmac8_register_accumulator_64",
+      "xrequant_v1",
+      "xpostinc_pointwise_groups_v1"
+    ]
+  },
+  "1x4": {
+    "elf_sha256": "bed4350dec539b39fa23b4f054171a8bd26f87a0ffec85229fadd333d32ec202",
+    "capture_id": "14cf26371c89deac270773732be5aeba657aa05ec5fd13275c1430a49f622de5",
+    "sections": {
+      ".bss": 1505424,
+      ".data": 4,
+      ".htif": 16,
+      ".rodata": 5724248,
+      ".text": 34012
+    },
+    "verified_files": {
+      "graph_ir.json": "5afa686d665249173b43ce174d04a48e83414c5f3ae4939ed984031b9bab2bab",
+      "prepared_ir.json": "55a115c46a8718ff2c410d80582806bac5af7ced1e553f94b961db8667e1b41c",
+      "constants.cc": "9786af0915020c3aa64312fcd1b2b1803b47c0443e65013726135f639c070994",
+      "constants.h": "58639ff8c8f865db1ea8c8ff53257f6154b7dc49c370880ddd26c0b9a5deb43e",
+      "model.h": "3365c182acdadaa7cc3c605499dfa6ee8873e669b6d2ceb5707390ba9f715d87"
+    },
+    "flags": [
+      "corrected_bias",
+      "pointer_rows",
+      "reduction_unroll_8",
+      "output_channel_tile_4",
+      "runtime_standalone",
+      "requantization_nonpositive",
+      "requantization_override_inline-nonpositive",
+      "xqmac8_v1",
+      "xqmac8_weight_alignment_8",
+      "xqmac8_register_accumulator_64",
+      "xrequant_v1",
+      "xpostinc_pointwise_groups_v1"
+    ]
+  },
+  "1x2": {
+    "elf_sha256": "60e6e9afac7f143c4d27303ad696d51087071c096d18d1ec8dad613fcc4fa4a8",
+    "capture_id": "0be7525a2ec0be6008fe19bf5a1298fad0f10510985433c18aa2fa1a159081b2",
+    "sections": {
+      ".bss": 1505424,
+      ".data": 4,
+      ".htif": 16,
+      ".rodata": 5724248,
+      ".text": 32424
+    },
+    "verified_files": {
+      "graph_ir.json": "5afa686d665249173b43ce174d04a48e83414c5f3ae4939ed984031b9bab2bab",
+      "prepared_ir.json": "55a115c46a8718ff2c410d80582806bac5af7ced1e553f94b961db8667e1b41c",
+      "constants.cc": "9786af0915020c3aa64312fcd1b2b1803b47c0443e65013726135f639c070994",
+      "constants.h": "58639ff8c8f865db1ea8c8ff53257f6154b7dc49c370880ddd26c0b9a5deb43e",
+      "model.h": "3365c182acdadaa7cc3c605499dfa6ee8873e669b6d2ceb5707390ba9f715d87"
+    },
+    "flags": [
+      "corrected_bias",
+      "pointer_rows",
+      "reduction_unroll_8",
+      "output_channel_tile_2",
+      "runtime_standalone",
+      "requantization_nonpositive",
+      "requantization_override_inline-nonpositive",
+      "xqmac8_v1",
+      "xqmac8_weight_alignment_8",
+      "xqmac8_register_accumulator_64",
+      "xrequant_v1",
+      "xpostinc_pointwise_groups_v1"
+    ]
+  },
+  "4x2": {
+    "elf_sha256": "d04887040fd58085243027ea0d3048796271ed84472202ffd677e3ae32054d8b",
+    "capture_id": "358e2863cf74bf6168a696e91475c40bcb984f20820224f5a80e744207ed3c4d",
+    "sections": {
+      ".bss": 1505424,
+      ".data": 4,
+      ".htif": 16,
+      ".rodata": 5724248,
+      ".text": 37324
+    },
+    "verified_files": {
+      "graph_ir.json": "5afa686d665249173b43ce174d04a48e83414c5f3ae4939ed984031b9bab2bab",
+      "prepared_ir.json": "55a115c46a8718ff2c410d80582806bac5af7ced1e553f94b961db8667e1b41c",
+      "constants.cc": "9786af0915020c3aa64312fcd1b2b1803b47c0443e65013726135f639c070994",
+      "constants.h": "58639ff8c8f865db1ea8c8ff53257f6154b7dc49c370880ddd26c0b9a5deb43e",
+      "model.h": "3365c182acdadaa7cc3c605499dfa6ee8873e669b6d2ceb5707390ba9f715d87"
+    },
+    "flags": [
+      "corrected_bias",
+      "pointer_rows",
+      "reduction_unroll_8",
+      "output_channel_tile_2",
+      "spatial_pixel_tile_4",
+      "weights_shared_across_pixels",
+      "no_spatial_tail",
+      "runtime_standalone",
+      "requantization_nonpositive",
+      "requantization_override_inline-nonpositive",
+      "xqmac8_v1",
+      "xqmac8_weight_alignment_8",
+      "xqmac8_register_accumulator_64",
+      "xrequant_v1",
+      "xpostinc_pointwise_groups_v1"
+    ]
+  }
+}

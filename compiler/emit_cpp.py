@@ -432,9 +432,10 @@ def _node_code(model: LoweredModel, node):
         )
         block = pointwise_block_size(selection)
         call = "pointwise_dot8" if block == 1 else "pointwise_dot8_blocked"
-        spatial = pointwise_pixels(selection) == 2
+        pixel_tile = pointwise_pixels(selection)
+        spatial = pixel_tile > 1
         if spatial:
-            call = "pointwise_dot8_spatial2"
+            call = f"pointwise_dot8_spatial{pixel_tile}"
         if block != 1:
             arguments.append(("Block", block))
             if policy_arguments(selection):
@@ -474,6 +475,7 @@ def _node_code(model: LoweredModel, node):
             )
             if POSTINC_POINTWISE in selection.choices:
                 reduction = (
+                    "Qmac8PostincSpatial4Block" if pixel_tile == 4 else
                     "Qmac8PostincSpatialBlock" if spatial else "Qmac8PostincBlock"
                 )
             arguments = [(k, v) for k, v in arguments if k != "Reduction"]
@@ -748,6 +750,8 @@ def _execution(model: LoweredModel):
         source += '#include "kernels/xqmac8/dot8.h"\n'
     if model.kernels.configuration in ("X3", "X4", "X5"):
         source += '#include "kernels/xpostinc/pointwise.h"\n'
+    if any(pointwise_pixels(n) == 4 for n in model.kernels.nodes):
+        source += '#include "kernels/xpostinc/pointwise_spatial4.h"\n'
     if any(depthwise_filter_size(n) for n in model.kernels.nodes):
         source += '#include "kernels/rv64imc/depthwise.h"\n'
     if any(DW_ZERO in n.choices for n in model.kernels.nodes):
@@ -944,6 +948,8 @@ def emit_cpp(model: LoweredModel, output: Path) -> dict:
             "kernels/project/NOTICE",
             "kernels/project/LICENSE",
         ]
+    if any(pointwise_pixels(n) == 4 for n in model.kernels.nodes):
+        sources.append("kernels/xpostinc/pointwise_spatial4.h")
     if pointwise:
         sources.append("kernels/rv64imc/pointwise.h")
     if model.kernels.configuration in ("X1", "X2", "X3", "X4", "X5"):
