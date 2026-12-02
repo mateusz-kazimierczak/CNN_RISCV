@@ -436,6 +436,56 @@ def performance(synth, integration=None):
     return measured
 
 
+def conditional_time(rows):
+    """Evaluate each qualified solution at the period for which it was actually mapped."""
+    with (RESULTS / "cache_synthesis.csv").open() as f:
+        jobs = list(csv.DictReader(f))
+    with (RESULTS / "timing_sweep.csv").open() as f:
+        jobs.extend(r for r in csv.DictReader(f) if Decimal(r["clock_ns"]) != 25)
+    passing = [j for j in jobs if j["status"] == "PASS"]
+    require(
+        len({j["job_id"] for j in passing}) == len(passing), "duplicate clock solution"
+    )
+    baseline = next(r for r in rows if r["policy"] == "2x4" and r["dcache_kib"] == 16)
+    best_period = min(
+        Decimal(j["clock_ns"])
+        for j in passing
+        if j["hardware"] == "X4" and int(j["dcache_kib"]) == 16
+    )
+    timed = []
+    for row in rows:
+        for j in passing:
+            if row["hardware_sha256"] != j["hardware_sha256"]:
+                continue
+            period = Decimal(j["clock_ns"])
+            c = row["cycles"]
+            elapsed = c * period
+            timed.append(
+                {
+                    "policy": row["policy"],
+                    "hardware": row["hardware"],
+                    "dcache_kib": row["dcache_kib"],
+                    "cycles": c,
+                    "period_ns": str(period),
+                    "conditional_time_ns": str(elapsed),
+                    "time_speedup_vs_original_X5_at_25ns": str(
+                        Decimal(baseline["cycles"]) * 25 / elapsed
+                    ),
+                    "original_X5_tightest_tested_period_ns": str(best_period),
+                    "time_speedup_vs_original_X5_at_tightest_tested_period": str(
+                        Decimal(baseline["cycles"]) * best_period / elapsed
+                    ),
+                    "mapped_area_at_period": j["area"],
+                    "slack_ns_at_period": j["slack_ns"],
+                    "job_id": j["job_id"],
+                    "hardware_sha256": row["hardware_sha256"],
+                    "elf_sha256": row["elf_sha256"],
+                    "rtl_receipt_sha256": row["rtl_receipt_sha256"],
+                }
+            )
+    write_table(RESULTS / "conditional_timing.csv", timed)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--archive", type=Path, required=True)
@@ -446,7 +496,9 @@ if __name__ == "__main__":
         help="Reviewed integration worktree with Stage 5, 6 and zero-delay bridge receipts",
     )
     args = cli.parse_args()
-    performance(
+    rows = performance(
         synthesis(args.archive.resolve(), args.attempt.resolve()),
         args.integration.resolve() if args.integration else None,
     )
+
+    conditional_time(rows)

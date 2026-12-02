@@ -2,7 +2,7 @@
 
 ## Independent cohort
 
-Stage 8 is **PARTIAL** at the 2026-12-02 15:57:38 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
+Stage 8 is **PARTIAL** at the 2026-12-02 15:59:57 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
 
 | Hardware | D-cache | Job state | Mapped area | Setup slack (ns) |
 |---|---:|---|---:|---:|
@@ -68,4 +68,4 @@ For B0 at 16 KiB, the tightest verified target so far is 25 ns. The final DDC se
 
 For X4 at 16 KiB, the tightest verified target so far is 25 ns. The final DDC setup slack is +0.510475 ns.
 
-The optional [clock sweep](../../results/experiments/post-x5/stage-8/timing_sweep.csv) records predeclared 22.5 and 20 ns points, with available target-specific diagnostics preserved even if qualification fails. Conditional time follows measured invocation cycles times the tested feasible period.
+The optional [clock sweep](../../results/experiments/post-x5/stage-8/timing_sweep.csv) records predeclared 22.5 and 20 ns points, with available target-specific diagnostics preserved even if qualification fails. The [conditional time table](../../results/experiments/post-x5/stage-8/conditional_timing.csv) multiplies measured cycles by each independently verified period, assuming the external memory preserves its modeled timing in clock cycles. Those times are pre-layout scenarios.

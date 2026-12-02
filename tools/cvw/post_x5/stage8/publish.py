@@ -31,7 +31,17 @@ def publish(attempt):
     accepted_trials = [
         r for r in matrix if r["status"] == "PASS" and r["dcache_kib"] != "16"
     ]
-    status = "PASS" if len(joined) == len(matrix) else "PARTIAL"
+    independent_proof = RESULTS / "receipts/stage8-cohort-by-stage6.json"
+    reviewed = (
+        set(read(independent_proof)["accepted_primary_job_ids"])
+        if independent_proof.exists()
+        else set()
+    )
+    status = (
+        "PASS"
+        if len(joined) == len(matrix) and joined.issubset(reviewed)
+        else "PARTIAL"
+    )
     target = DOC / "stage-8.md"
     original = target.read_text()
     before = original.split("## Independent cohort")[0]
@@ -144,7 +154,7 @@ def publish(attempt):
         )
     body.append(
         "The optional [clock sweep](../../results/experiments/post-x5/stage-8/timing_sweep.csv) records predeclared 22.5 and 20 ns points, "
-        "with available target-specific diagnostics preserved even if qualification fails. Conditional time follows measured invocation cycles times the tested feasible period.\n"
+        "with available target-specific diagnostics preserved even if qualification fails. The [conditional time table](../../results/experiments/post-x5/stage-8/conditional_timing.csv) multiplies measured cycles by each independently verified period, assuming the external memory preserves its modeled timing in clock cycles. Those times are pre-layout scenarios.\n"
     )
     target.write_text(
         "\n".join(hdr) + "\n## Hardware and controls" + methods + "\n".join(body)
