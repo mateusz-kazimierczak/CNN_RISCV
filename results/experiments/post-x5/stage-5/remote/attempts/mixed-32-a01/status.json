@@ -1,0 +1,14 @@
+{
+  "attempt": "mixed-32-a01",
+  "config_sha256": "a620cca983d96d1311867f750ca5f01420577b1809cf409364cfbe9e382bc030",
+  "contract_sha256": "f36d239126ba53560fcba9a4e0a5ffd4e2915bca2d0e62e6d7491c7b6774016a",
+  "cycles": 225002978,
+  "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+  "events_sha256": "e89c948e921346492a2d442f330d04d3a986a17436d9432c7e5de85c6fcb9060",
+  "instructions": 166985509,
+  "kib": 32,
+  "repeat_of": null,
+  "simulator_sha256": "542c71e85e80a2b3017b91ea140432a5c873315742ac76e85c27dafad73fba2b",
+  "status": "PASS",
+  "tile": "mixed"
+}

@@ -51,9 +51,12 @@ def figures(root):
 
     fig, ax = plt.subplots(figsize=(6.4, 3.2), layout="constrained")
     grid = np.array([[values(k, t, "cycles") / 1e6 for k in CAP] for t in TILES])
-    ax.imshow(grid, cmap="Blues", aspect="auto", vmin=grid.min() - 6, vmax=grid.max() + 4)
+    image = ax.imshow(grid, cmap="Blues", aspect="auto", vmin=grid.min() - 6, vmax=grid.max() + 4)
     for i, t in enumerate(TILES):
         for j, k in enumerate(CAP):
+            rgb = np.array(image.cmap(image.norm(grid[i, j]))[:3])
+            linear = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+            luminance = linear @ np.array([0.2126, 0.7152, 0.0722])
             ax.text(
                 j,
                 i,
@@ -61,7 +64,7 @@ def figures(root):
                 ha="center",
                 va="center",
                 fontsize=9,
-                color="white" if grid[i, j] > (grid.max() + grid.min()) / 2 else "#13293c",
+                color="white" if luminance < 0.179 else "#101820",
             )
     ax.set(
         xticks=range(4),

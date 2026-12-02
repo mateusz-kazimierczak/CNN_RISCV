@@ -215,9 +215,20 @@ def checked_run(kib, tile, folder, origin, identities):
         "invocation measurement mismatch",
     )
     check_events(total)
+    require(
+        all(total[key] == int(counts[key]) for key in ("xqmac8", "xrequant", "xdwmac8")),
+        "event monitor and precise retirement monitors differ",
+    )
     require(len(events["units"]) == len(units) == 64, "missing unit")
-    for counter, unit in zip(events["units"], units, strict=True):
+    for counter, unit, profile in zip(events["units"], units, summary["units"], strict=True):
         check_events(counter, whole_invocation=False)
+        require(
+            profile["symbol"] == unit["symbol"]
+            and counter["xqmac8"] == profile["expected_xqmac8_instructions"]
+            and counter["xrequant"] == profile["expected_xrequant_instructions"]
+            and counter["xdwmac8"] == profile["expected_xdwmac8_instructions"].get("xdwmac8", 0),
+            "unit arithmetic retirement mismatch",
+        )
         require(counter["instructions"] == unit["instructions"], "unit retirement mismatch")
     require(
         all(sum(c[k] for c in events["units"]) <= n for k, n in total.items()),

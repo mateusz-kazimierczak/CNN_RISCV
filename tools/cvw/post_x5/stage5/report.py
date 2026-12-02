@@ -59,6 +59,8 @@ def report():
     capdiff = int(same16["cycles"]) - c
     swdiff = int(same["cycles"]) - c
     plotroot = "../../results/experiments/post-x5/stage-5"
+    original_saving = b - int(matrix[64, "2x4"]["cycles"])
+    mixed_saving = int(matrix[16, "mixed"]["cycles"]) - int(matrix[64, "mixed"]["cycles"])
     summary = f"""Across twelve matched full-model RTL points, {sub} ran in {number(c)} cycles, saving {number(b - c)} cycles ({(1 - c / b):.2%}, {b / c:.4f}×) against original 2×4 at 16 KiB. At fixed {k} KiB it saved {number(swdiff)} cycles over original 2×4. Holding its own ELF fixed, the change from 16 to {k} KiB saved {number(capdiff)} cycles. The corresponding additive interaction was {int(best["interaction_cycles"]):+,} cycles. The fastest configuration at or below 16 KiB was {NAMES[ts]} at {ks} KiB ({number(small["cycles"])} cycles). These are zero-additional-latency results with standard invocation boundaries. Geometry-specific area and timing require the matched Stage 8 cohort."""
     (ROOT / "docs/post-x5/stage-5-report-text.md").write_text(
         "# Proposed Stage 5 report text\n\n" + summary + "\n"
@@ -108,6 +110,8 @@ def report():
     doc.extend(
         [
             "",
+            f"Increasing capacity from 16 to 64 KiB saved {number(original_saving)} cycles on the original software and {number(mixed_saving)} on mixed software. The benefit of more capacity remained positive after tiling, but its absolute saving fell by {number(original_saving - mixed_saving)} cycles ({1 - mixed_saving / original_saving:.2%} of the original capacity saving).",
+            "",
             f"At {k} KiB the fastest policy installed {number(best['d_read_fills'])} read lines and {number(best['d_write_fills'])} write lines. It recorded {number(best['d_writebacks'])} dirty writebacks and {number(best['load_use'])} load-use interlock events. Compare original 2×4 at the same geometry: {number(same['d_read_fills'])} read fills, {number(same['d_write_fills'])} write fills, {number(same['d_writebacks'])} writebacks and {number(same['load_use'])} load-use events. Serviced accesses, nominal AHB beat/byte counts, MPKI and the exclusive cycle partition are in the CSV. Cache-induced waits and pipeline hazards can overlap. The measured event totals describe the association with cycle changes; they do not reconstruct a mutually exclusive causal decomposition.",
             "",
             "## Operator contributions",
@@ -148,7 +152,7 @@ def report():
             "",
             "## Small-cache decision and integration inputs",
             "",
-            f"The fastest 8 KiB software was {NAMES[eight['tile']]} at {number(eight['cycles'])} cycles. Against original 2×4 at 64 KiB, its signed cycle difference (8 KiB candidate minus 64 KiB original) is {int(eightrow['cycles']) - int(at64['cycles']):+,}. The fastest at or below 16 KiB differs from that same 64 KiB original by {int(small['cycles']) - int(at64['cycles']):+,} cycles. The frozen mixed 16 KiB binary remains the software-scheduling control. No cache-area ranking follows from data capacity alone.",
+            f"The fastest 8 KiB software was {NAMES[eight['tile']]} at {number(eight['cycles'])} cycles. Against original 2×4 at 64 KiB, its signed cycle difference (8 KiB candidate minus 64 KiB original) is {int(eightrow['cycles']) - int(at64['cycles']):+,}. The fastest at or below 16 KiB differs from that same 64 KiB original by {int(small['cycles']) - int(at64['cycles']):+,} cycles. At seed 1, the 16 KiB mixed configuration therefore finished {int(small['cycles']) / int(at64['cycles']) - 1:.2%} behind the 64 KiB original. It remains the software-scheduling control. No cache-area ranking follows from data capacity alone.",
             "",
             f"Carry {sub} as the opt-in cycle candidate and {NAMES[ts]} at {ks} KiB as the small-cache candidate. The production policy remains original 2×4 at 16 KiB. The manifest binds linked entry, return and output addresses, per-ELF Spike captures, binary and loaded-image hashes, Wally sources, geometry-specific simulator/config hashes and the full raw event/receipt identities.",
             "",

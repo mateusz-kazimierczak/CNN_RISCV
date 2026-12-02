@@ -7,6 +7,6 @@ test_wrong_oracle (tools.cvw.post_x5.stage5.test_collect.EvidenceTests.test_wron
 test_wrong_raw_custom_count (tools.cvw.post_x5.stage5.test_collect.EvidenceTests.test_wrong_raw_custom_count) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.051s
+Ran 7 tests in 0.046s
 
 OK
