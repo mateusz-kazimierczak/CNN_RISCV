@@ -1,0 +1,16 @@
+code 0x80000000 0x80001d7c
+region invoke 0x8000185a
+operator probe_8000003a 0x8000003a
+operator probe_8000015a 0x8000015a
+operator probe_80000286 0x80000286
+operator probe_800003a6 0x800003a6
+operator probe_800004d2 0x800004d2
+operator probe_800005ee 0x800005ee
+operator probe_80000718 0x80000718
+operator probe_80000836 0x80000836
+operator probe_80000956 0x80000956
+operator probe_80000a78 0x80000a78
+operator probe_80000b9a 0x80000b9a
+operator probe_80000d6a 0x80000d6a
+operator probe_80000f20 0x80000f20
+operator probe_80001702 0x80001702

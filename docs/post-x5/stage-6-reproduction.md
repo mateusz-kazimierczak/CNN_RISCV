@@ -52,9 +52,11 @@ done
 python3 "$s/full.py" export S3 S4
 py "$s/finish.py"
 python3 "$s/full.py" software S1 S2 S3 S4
-python3 "$s/dependencies.py" S0 S1 S2 S3 S4
+python3 "$s/dependencies.py" S0 S1 S2 S3 S4 layer
 /opt/anaconda3/envs/cnn-lob/bin/python "$s/plots.py"
 python3 "$s/check.py"
+# After running the regression commands below, seal the collected evidence.
+python3 "$s/manifest.py"
 ```
 
 The finalist supervisor freezes replay decisions, measures the best global schedule, generates and verifies the distinct layer policy if one exists, measures it and repeats the best full-inference result. The new Stage 4-format export is written to `$w/full/inputs/<policy>`. Each run uses its own ELF, 64 linked unit boundaries, linked output address, oracle and independent Spike retirements. The full-model validator also reconstructs the precise post-increment mnemonic from the executable. Debug paths affect whole-file hashes on rebuild. Compare every allocated section and every PT_LOAD segment before declaring an executable image equivalent or reusing expected counts.

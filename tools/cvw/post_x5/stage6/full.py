@@ -5,10 +5,10 @@ import csv
 import subprocess
 import sys
 
+from study import ROOT
 from evidence import (
     NODES,
     RESULTS,
-    ROOT,
     STAGE4,
     WORK,
     compact,
@@ -164,6 +164,7 @@ def collect(labels):
         )
         size = read(fp / "rv64/build.json")["section_sizes"]
         slots = list(csv.DictReader((fp / "full-summary/units.csv").open()))
+        require([int(row["original_nodes"]) for row in slots] == list(range(64)), "full unit order")
         for u, counts, m in zip(
             read(root / "inputs/units.json"), e["units"], slots, strict=True
         ):

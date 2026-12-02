@@ -9,7 +9,6 @@ import json
 from pathlib import Path
 import shutil
 
-from study import ROOT as ROOT
 from study import NODES, RESULTS, SCREEN, REMAIN, STAGE4, TILES, WORK, replay
 from tools.cvw.post_x5.stage3_report import loaded_segments
 from tools.cvw.post_x5.stage4.collect import table

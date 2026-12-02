@@ -1,0 +1,20 @@
+/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/S1/rv64/a0.elf  :
+section                size         addr
+.text                 37624   2147483648
+.rodata             5724248   2147521280
+.data                     4   2153245536
+.htif                    16   2153246720
+.bss                1505424   2153246736
+.riscv.attributes        58            0
+.debug_info          183950            0
+.debug_abbrev          4858            0
+.debug_aranges         2128            0
+.debug_line          152024            0
+.debug_str            50887            0
+.debug_line_str        2592            0
+.debug_loclists      204848            0
+.debug_rnglists       25134            0
+.debug_frame           6584            0
+Total               7900379
+
+

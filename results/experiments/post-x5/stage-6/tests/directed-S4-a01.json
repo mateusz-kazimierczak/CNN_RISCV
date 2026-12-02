@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "schedule": "S4",
+  "seed": "0x600513",
+  "shapes": [
+    [
+      1,
+      8,
+      4
+    ],
+    [
+      2,
+      16,
+      8
+    ],
+    [
+      3,
+      24,
+      4
+    ],
+    [
+      4,
+      8,
+      4
+    ],
+    [
+      5,
+      16,
+      8
+    ],
+    [
+      6,
+      32,
+      4
+    ],
+    [
+      7,
+      320,
+      4
+    ],
+    [
+      8,
+      16,
+      8
+    ],
+    [
+      4,
+      16,
+      2
+    ],
+    [
+      5,
+      24,
+      6
+    ]
+  ],
+  "source_sha256": "5166978f8cecf2ad4cfe8628bbc11a7a183f701303617db51a061aae1b57b2e0",
+  "startup_sha256": "0475cff6a412f44604a6e136382aa43c172e9fefe40c46f65f838ba5b7c3695c",
+  "elf_sha256": "bba63c51c3b1e2018836d972a22be7c5ab2aa6ecf8d64561487f271fe3ea134b",
+  "native_sha256": "2d3fb169251bc3f1e2f564c9d45c9ccffd124db5a285c0396a69a3555576c6b7",
+  "commands": [
+    [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-isysroot",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+      "-std=c++17",
+      "-I",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6",
+      "-O1",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/directed/S4-a01/fixture.cc",
+      "-o",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/directed/S4-a01/native"
+    ],
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/directed/S4-a01/native"
+    ],
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/.deps/xpack-riscv/bin/riscv-none-elf-g++",
+      "-std=c++17",
+      "-I",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6",
+      "-O2",
+      "-march=rv64imc",
+      "-mabi=lp64",
+      "-mcmodel=medany",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-rtti",
+      "-fno-exceptions",
+      "-nostdlib",
+      "-nostartfiles",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/directed/S4-a01/fixture.cc",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xqmac8/acc64-tests/start.S",
+      "-T",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/tflm/platform/rv64imc/link.ld",
+      "-Wl,--no-relax",
+      "-o",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/directed/S4-a01/test.elf"
+    ],
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/.deps/spike/bin/spike",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xqmac8/ordinary/libxqmac8.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xrequant/ordinary/libxrequant.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xpostinc/ordinary/libxpostinc.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xdwmac8/ordinary/libxdwmac8.dylib",
+      "--isa=rv64imc_xqmac8_xrequant_xpostinc_xdwmac8",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/directed/S4-a01/test.elf"
+    ],
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/.deps/spike-profile/bin/spike",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xqmac8/profile/libxqmac8.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xrequant/profile/libxrequant.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xpostinc/profile/libxpostinc.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xdwmac8/profile/libxdwmac8.dylib",
+      "--isa=rv64imc_xqmac8_xrequant_xpostinc_xdwmac8",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/directed/S4-a01/test.elf"
+    ]
+  ]
+}

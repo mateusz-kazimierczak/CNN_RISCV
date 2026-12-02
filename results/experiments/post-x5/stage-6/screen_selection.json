@@ -1,0 +1,78 @@
+{
+  "status": "FROZEN_BEFORE_REMAINING_CANDIDATES",
+  "screen": [
+    4,
+    9,
+    14,
+    23,
+    32,
+    42,
+    57,
+    58,
+    7,
+    11,
+    16,
+    36,
+    20
+  ],
+  "selection_rule": "Lowest summed cycles on the 13 matched representative windows; advance at most two distinct net winners.",
+  "rank": [
+    "S4",
+    "S3",
+    "S2",
+    "S1"
+  ],
+  "advance": [
+    "S4",
+    "S3"
+  ],
+  "scores": {
+    "S0": {
+      "cycles": 64942077,
+      "instructions": 47876430,
+      "load_use": 10416700,
+      "d_cache_wait": 4757765,
+      "stack_loads": 7835,
+      "stack_stores": 156
+    },
+    "S1": {
+      "cycles": 62662177,
+      "instructions": 47939540,
+      "load_use": 8332432,
+      "d_cache_wait": 4759272,
+      "stack_loads": 10913,
+      "stack_stores": 8994
+    },
+    "S2": {
+      "cycles": 59472263,
+      "instructions": 48177674,
+      "load_use": 5013616,
+      "d_cache_wait": 4762488,
+      "stack_loads": 11683,
+      "stack_stores": 11672
+    },
+    "S3": {
+      "cycles": 56807645,
+      "instructions": 46917611,
+      "load_use": 2628972,
+      "d_cache_wait": 4758741,
+      "stack_loads": 4003,
+      "stack_stores": 3981
+    },
+    "S4": {
+      "cycles": 54100562,
+      "instructions": 47926171,
+      "load_use": 667888,
+      "d_cache_wait": 4754086,
+      "stack_loads": 28208,
+      "stack_stores": 18621
+    }
+  },
+  "rtl_receipt_sha256": {
+    "S0": "b16d11e48bd322a27c37f9ed47fea03f1030faac4ab82121ef111f82417cc842",
+    "S1": "a0f4a64eafe4fe7c57c911ace2ca8171aee6e9cc3a495250047defc8bb5e22b2",
+    "S2": "96f5e27be01baeedb961bdb14e52d5c4f480530df1d5fb516e56e5d299cd9c64",
+    "S3": "37be83e42e2ac1e15970a1110506fa80680456cf1fa0da8eeec82a8def0eaba0",
+    "S4": "eb945421e812c05e55ae28de4e1020dd9fce23f2f21ded8ada2d588d1f3d0678"
+  }
+}

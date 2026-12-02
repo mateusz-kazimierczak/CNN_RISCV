@@ -6,7 +6,8 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-from evidence import RESULTS, ROOT, WORK, digest, read, require, write
+from study import ROOT
+from evidence import RESULTS, WORK, digest, read, require, write
 from full import collect, validate
 
 

@@ -1,0 +1,18 @@
+test_illegal_requests_remain_rejected (test_x5_spatial4.X5Spatial4Tests.test_illegal_requests_remain_rejected) ... ok
+test_mixed_policy_roundtrip_and_tail_counts (test_x5_spatial4.X5Spatial4Tests.test_mixed_policy_roundtrip_and_tail_counts) ... ok
+test_codegen_counts_and_saved_cli (test_stem_packed.PackedStemTests.test_codegen_counts_and_saved_cli) ... ok
+test_forged_tables_and_overflow_rejected (test_stem_packed.PackedStemTests.test_forged_tables_and_overflow_rejected) ... ok
+test_native_exact_accumulators_under_sanitizers (test_stem_packed.PackedStemTests.test_native_exact_accumulators_under_sanitizers) ... ok
+test_only_stem_changes_and_original_data_preserved (test_stem_packed.PackedStemTests.test_only_stem_changes_and_original_data_preserved) ... ok
+test_weights_and_every_border_correction_independent (test_stem_packed.PackedStemTests.test_weights_and_every_border_correction_independent) ... ok
+test_all_depthwise_nodes_only_and_legacy_contract (test_xdwmac8.DepthwiseBankTests.test_all_depthwise_nodes_only_and_legacy_contract) ... ok
+test_bank_counts_and_reserved_encodings (test_xdwmac8.DepthwiseBankTests.test_bank_counts_and_reserved_encodings) ... ok
+test_exact_accumulators_with_sanitizers (test_xdwmac8.DepthwiseBankTests.test_exact_accumulators_with_sanitizers) ... ok
+test_overflow_proof_rejects_unrepresentable_bias (test_xdwmac8.DepthwiseBankTests.test_overflow_proof_rejects_unrepresentable_bias) ... ok
+test_region_corrections_independent_valid_tap_sum (test_xdwmac8.DepthwiseBankTests.test_region_corrections_independent_valid_tap_sum) ... ok
+test_saved_plan_recomputes_all_tables (test_xdwmac8.DepthwiseBankTests.test_saved_plan_recomputes_all_tables) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 101.105s
+
+OK

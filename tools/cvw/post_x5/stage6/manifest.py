@@ -3,7 +3,8 @@
 import platform
 import shutil
 
-from evidence import RESULTS, ROOT, WORK, digest, read, write
+from study import ROOT
+from evidence import RESULTS, WORK, digest, read, write
 from check import check
 
 
