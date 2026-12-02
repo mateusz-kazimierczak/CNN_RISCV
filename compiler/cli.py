@@ -111,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
                 command.add_argument(
                     "--pointwise-schedule", action="append", default=[],
                     metavar="NODE:SCHEDULE",
-                    help="opt-in X5 load/MAC ordering for a 2x4 or 4x2 node (S1 or S2)",
+                    help="opt-in X5 load/MAC ordering for a 2x4 or 4x2 node (S1 through S4)",
                 )
                 command.add_argument(
                     "--pointwise-tile",

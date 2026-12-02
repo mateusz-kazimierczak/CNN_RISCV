@@ -895,7 +895,7 @@ def emit_cpp(model: LoweredModel, output: Path, *, pointwise_schedules=None) -> 
     constants_h, constants_cc = _constants(model)
     schedules = pointwise_schedules or {}
     for node, schedule in schedules.items():
-        if schedule not in ("S1", "S2") or not (0 <= node < len(model.kernels.nodes)):
+        if schedule not in ("S1", "S2", "S3", "S4") or not (0 <= node < len(model.kernels.nodes)):
             raise ValueError(f"invalid pointwise schedule {node}:{schedule}")
         kernel = model.kernels.nodes[node]
         if (model.kernels.configuration != "X5" or POSTINC_POINTWISE not in kernel.choices
