@@ -265,6 +265,11 @@
     "golden_cases": 8,
     "softmax_limitation": "zero_point retains its expected failure after 62 compared arrays"
   },
-  "review": "See stage-6 peer review in integration evidence.",
+  "review": {
+    "status": "PASS",
+    "reviewer": "/root/matched_synthesis",
+    "receipt": "reviews/stage-6-by-stage-8.json",
+    "sha256": "6702ddd2c437816f8a1a17a5105fd33bc174c284ec11637eabe300e63427f275"
+  },
   "integrated_status": "independent cohort only"
 }

@@ -1,6 +1,6 @@
 # Stage 6 · Pointwise load-use scheduling on RV64IMC
 
-**Independent cohort PASS.** The replay-selected schedule took 206,417,543 cycles in each of two full RTL runs. Both complete event files, including all 64 windows, were byte-identical. At the same 16 KiB D-cache geometry this saves 21,768,243 cycles against frozen mixed. [Independent repeat](../../results/experiments/post-x5/stage-6/full-rtl/layer-repeat-a01/validation.json)
+**Independent cohort PASS.** The replay-selected schedule took 206,417,543 cycles in each of two full RTL runs. Both complete event files, including all 64 windows, were byte-identical. Independent reciprocal review verified the linked binaries, raw Spike histograms, replay decisions, full-run repeat and bridge contract. [Peer review](../../results/experiments/post-x5/stage-6/reviews/stage-6-by-stage-8.json) At the same 16 KiB D-cache geometry this saves 21,768,243 cycles against frozen mixed. [Independent repeat](../../results/experiments/post-x5/stage-6/full-rtl/layer-repeat-a01/validation.json)
 
 ## Reference and measurement
 

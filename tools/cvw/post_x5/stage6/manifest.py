@@ -153,7 +153,12 @@ def main():
                 "golden_cases": 8,
                 "softmax_limitation": "zero_point retains its expected failure after 62 compared arrays",
             },
-            review="See stage-6 peer review in integration evidence.",
+            review={
+                "status": "PASS",
+                "reviewer": "/root/matched_synthesis",
+                "receipt": "reviews/stage-6-by-stage-8.json",
+                "sha256": digest(RESULTS / "reviews/stage-6-by-stage-8.json"),
+            },
             integrated_status="independent cohort only",
         ),
     )

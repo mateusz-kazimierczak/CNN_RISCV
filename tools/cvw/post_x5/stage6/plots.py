@@ -47,7 +47,13 @@ def save(fig, name):
             if ext == "pdf"
             else {"Date": None} if ext == "svg" else {}
         )
-        fig.savefig(target / f"{name}.{ext}", bbox_inches="tight", metadata=meta)
+        output = target / f"{name}.{ext}"
+        fig.savefig(output, bbox_inches="tight", metadata=meta)
+        if ext == "svg":
+            output.write_text(
+                "\n".join(line.rstrip() for line in output.read_text().splitlines())
+                + "\n"
+            )
     plt.close(fig)
 
 
@@ -95,7 +101,9 @@ def main():
         ax.text(v + 0.7, i, f"{v:.3f}", va="center")
     ax.set(
         yticks=range(len(full)),
-        yticklabels=[r["schedule"] for r in full],
+        yticklabels=[
+            "Per-node" if r["schedule"] == "layer" else r["schedule"] for r in full
+        ],
         xlabel="Full-invocation cycles (millions)",
         xlim=(0, max(int(r["cycles"]) for r in full) / M * 1.14),
         title="Measured inference · fixed 16 KiB D-cache, zero additional wait",
@@ -126,7 +134,7 @@ def main():
         xticklabels=NODES,
         ylabel="Full-run cycles saved (thousands)",
         xlabel="Pointwise node",
-        title=f"{best} versus frozen mixed · full-invocation operator windows",
+        title=f"{'Per-node scheduling' if best == 'layer' else best} versus frozen mixed · full-invocation operator windows",
     )
     ax.tick_params(axis="x", labelsize=7)
     save(fig, "pointwise-cycle-savings")
@@ -151,6 +159,7 @@ def main():
                 0,
                 0.9,
                 left=j,
+                height=0.52,
                 color={"MAC": "#216e63", "PI": "#b15f2c", "LD": "#537daa"}.get(
                     kind, "#737373"
                 ),
@@ -158,12 +167,12 @@ def main():
             ax.text(
                 j + 0.45, 0, kind, ha="center", va="center", fontsize=8, color="white"
             )
-        ax.set(yticks=[0], yticklabels=[s], ylim=(-0.5, 0.5))
+        ax.set(yticks=[0], yticklabels=[s], ylim=(-0.45, 0.65))
         for spine in ax.spines.values():
             spine.set_visible(False)
         ax.text(
             0,
-            0.85,
+            0.92,
             stream[0]["pc"] + " to " + stream[-1]["pc"],
             transform=ax.transAxes,
             fontsize=7,
