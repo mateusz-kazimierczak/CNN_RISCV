@@ -206,11 +206,55 @@ def collect():
             cycles_vs_zero=r["cycles"] - start,
             slowdown_vs_zero=r["cycles"] / start if start else None,
         )
+    # Each contrast holds delay fixed. Only the mixed-16 versus mixed-64
+    # comparison also holds the complete software image fixed.
+    paired = []
+    by_key = {
+        (r["policy"], r["dcache_kib"], r["extra_ram_wait_cycles"]): r
+        for r in sweep
+        if r["status"] == "PASS"
+    }
+    comparisons = [
+        ("fixed ELF, cache capacity", ("mixed", 16), ("mixed", 64)),
+        ("fixed hardware, tile policy", ("original", 16), ("mixed", 16)),
+        ("scalar versus X5 at 16 KiB", ("B1", 16), ("original", 16)),
+        ("scalar versus mixed at 16 KiB", ("B1", 16), ("mixed", 16)),
+        ("scalar versus mixed, capacity also changes", ("B1", 16), ("mixed", 64)),
+    ]
+    for label, reference, candidate in comparisons:
+        for d in LEVELS:
+            a, b = by_key.get((*reference, d)), by_key.get((*candidate, d))
+            if not (a and b):
+                continue
+            paired.append(
+                dict(
+                    comparison=label,
+                    extra_ram_wait_cycles=d,
+                    reference_policy=reference[0],
+                    reference_dcache_kib=reference[1],
+                    candidate_policy=candidate[0],
+                    candidate_dcache_kib=candidate[1],
+                    reference_cycles=a["cycles"],
+                    candidate_cycles=b["cycles"],
+                    cycles_saved=a["cycles"] - b["cycles"],
+                    cycle_speedup=a["cycles"] / b["cycles"],
+                    cycle_reduction=1 - b["cycles"] / a["cycles"],
+                    delta_d_fills=b["d_fills"] - a["d_fills"],
+                    delta_nominal_ahb_bytes=b["ahb_write_bytes"]
+                    + b["ahb_read_bytes"]
+                    - a["ahb_write_bytes"]
+                    - a["ahb_read_bytes"],
+                    delta_ram_wait_edges=b["ram_wait_edges"] - a["ram_wait_edges"],
+                    reference_events_sha256=a["events_sha256"],
+                    candidate_events_sha256=b["events_sha256"],
+                )
+            )
     for file, rows in [
         ("memory_latency_sweep", sweep),
         ("memory_latency_operators", units),
         ("memory_latency_families", families),
         ("finite_differences", slopes),
+        ("matched_contrasts", paired),
     ]:
         csv_file(OUT / (file + ".csv"), rows)
     save(

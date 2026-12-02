@@ -23,7 +23,10 @@
     },
     {
       "attempt": "B1-k16-l0-a01",
-      "status": "PENDING"
+      "events_sha256": "dcca9ea591b124fd51e51ca1a6b3229e217ff19ef1b213a330e6a304547f0692",
+      "path": "receipts/B1-k16-l0-a01",
+      "status": "PASS",
+      "validation_sha256": "fcb7b8f8dfd5caa4b13c7c20a2838ce67f67d6f2710e6e6ccce66b707f9f0649"
     },
     {
       "attempt": "mixed-k16-l20-a01",
@@ -41,7 +44,10 @@
     },
     {
       "attempt": "mixed-k64-l20-a01",
-      "status": "PENDING"
+      "events_sha256": "9fa6d5be87c76cde09d7a73b3ff5d6a213b3a35477480bb5b1a547342790f138",
+      "path": "receipts/mixed-k64-l20-a01",
+      "status": "PASS",
+      "validation_sha256": "5e3ce93c43ba5764990430db566b8c0f60c232dc39bde72ba7d79a3ad5f6fe79"
     },
     {
       "attempt": "B1-k16-l20-a01",
@@ -53,7 +59,10 @@
     },
     {
       "attempt": "mixed-k16-l10-a01",
-      "status": "PENDING"
+      "events_sha256": "bc53e4bfc496cd974ae2d65ea224f686ab2f4d394a28eab5407721b3f96e5217",
+      "path": "receipts/mixed-k16-l10-a01",
+      "status": "PASS",
+      "validation_sha256": "9bed2a477da65a643ff31482a4a9ecb61c5a52342761b93fd53d952b4e7403a8"
     },
     {
       "attempt": "mixed-k64-l10-a01",
@@ -84,7 +93,7 @@
       "status": "PENDING"
     }
   ],
-  "nominal_cells": 5,
+  "nominal_cells": 8,
   "planned_nominal_cells": 16,
   "status": "PARTIAL"
 }
