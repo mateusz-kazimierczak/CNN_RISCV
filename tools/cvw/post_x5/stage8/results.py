@@ -249,7 +249,7 @@ def synthesis(archive, attempt):
         run_index.append(ri)
     write_table(RESULTS / "cache_synthesis.csv", rows[: len(primary)])
     write_table(
-        RESULTS / "timing_sweep.csv", [r for r in rows if r["dcache_kib"] == 16]
+        RESULTS / "timing_sweep.csv", [r for r in rows if r["dcache_kib"] in (16, 64)]
     )
     write_table(RESULTS / "area_breakdown.csv", parts)
     write_table(RESULTS / "array_exclusion.csv", arrays)
@@ -260,7 +260,7 @@ def synthesis(archive, attempt):
     return rows[: len(primary)]
 
 
-def performance(synth):
+def performance(synth, integration=None):
     measured = []
 
     def add(label, hw, kib, name, base=POST):
@@ -324,6 +324,88 @@ def performance(synth):
         add("2x4", "X4", kib, f"stage-2/receipts/X5-d{kib}k-w4-l64/runs/run.json")
     for policy, attempt in [("4x2", "local-global-a01"), ("mixed", "local-mixed-a01")]:
         add(policy, "X4", 16, f"stage-4/full-rtl/{attempt}/runs/run.json")
+    if integration is not None:
+        cross = integration / "results/experiments/post-x5"
+        index = cross / "integration-5-8"
+        geometry = read(index / "geometry_identity.json")
+        for g in geometry["geometry_inputs"]:
+            proof = RESULTS / "inputs" / f'X4-d{g["dcache_kib"]}k-w4-l64.json'
+            require(
+                g["source_header_matches"] == 211
+                and g["cad_inputs_json_sha256"] == digest(proof.read_bytes())
+                and g["cad_source_set_sha256"] == read(proof)["hardware_sha256"]
+                and g["active_config_sha256"] == read(proof)["configuration_sha256"],
+                "synthesizable hardware bridge mismatch",
+            )
+        stage5 = read(cross / "stage-5/selection.json")
+        require(stage5["status"] == "PASS", "Stage 5 selection pending review")
+        # Stage 2's standalone 4 KiB reference is outside the twelve factorial cells.
+        adopted = [
+            r
+            for r in stage5["all_cells"].values()
+            if r["capacity_kib"] in (8, 16, 32, 64)
+        ]
+        require(len(adopted) == 12, "incomplete factorial")
+        measured[:] = [r for r in measured if r["hardware"] == "B0"]
+        for cell in sorted(adopted, key=lambda r: (r["capacity_kib"], r["tile"])):
+            receipt = integration / cell["receipt"]
+            require(
+                digest(receipt.read_bytes()) == cell["receipt_sha256"]
+                and read(receipt)["events_sha256"] == cell["events_sha256"],
+                "Stage 5 frozen receipt mismatch",
+            )
+            add(
+                cell["tile"],
+                "X4",
+                cell["capacity_kib"],
+                receipt.relative_to(cross),
+                cross,
+            )
+            require(
+                measured[-1]["cycles"] == cell["cycles"]
+                and measured[-1]["retired"] == cell["instructions"]
+                and measured[-1]["elf_sha256"] == cell["elf_sha256"],
+                "Stage 5 joined numerical mismatch",
+            )
+        stage6 = read(cross / "stage-6/schedule_selection.json")
+        review = read(RESULTS / "receipts/stage6-full-review.json")
+        require(
+            review["status"] == "PASS"
+            and stage6["hardware_changed"] is False
+            and review["selection_sha256"]
+            == digest((cross / "stage-6/schedule_selection.json").read_bytes()),
+            "Stage 6 selection has changed since independent review",
+        )
+        for attempt, label in [
+            ("S4-a01", "S4 mixed"),
+            ("layer-a01", "scheduled mixed"),
+        ]:
+            add(label, "X4", 16, f"stage-6/full-rtl/{attempt}/runs/run.json", cross)
+            require(
+                measured[-1]["cycles"] == review["whole_model"][attempt]["cycles"]
+                and measured[-1]["elf_sha256"]
+                == review["whole_model"][attempt]["elf_sha256"],
+                "Stage 6 joined numerical mismatch",
+            )
+        for entry in read(index / "figure_receipts.json"):
+            if (
+                entry["software"] != "Scheduled mixed"
+                or int(entry["delay"]) != 0
+                or int(entry["dcache_kib"]) == 16
+            ):
+                continue
+            k = int(entry["dcache_kib"])
+            receipt = integration / entry["receipt"]
+            add("scheduled mixed", "X4", k, receipt.relative_to(cross), cross)
+            require(
+                measured[-1]["elf_sha256"] == review["selected"]["elf_sha256"]
+                and measured[-1]["retired"] == review["selected"]["retired"],
+                "scheduled same-ELF bridge mismatch",
+            )
+        require(
+            len({(r["policy"], r["dcache_kib"]) for r in measured}) == len(measured),
+            "duplicate cost/performance join",
+        )
     for refkey in ("X5", "B1"):
         ref = next(
             r
@@ -358,5 +440,13 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--archive", type=Path, required=True)
     cli.add_argument("--attempt", type=Path, default=BUILD / "a01")
+    cli.add_argument(
+        "--integration",
+        type=Path,
+        help="Reviewed integration worktree with Stage 5, 6 and zero-delay bridge receipts",
+    )
     args = cli.parse_args()
-    performance(synthesis(args.archive.resolve(), args.attempt.resolve()))
+    performance(
+        synthesis(args.archive.resolve(), args.attempt.resolve()),
+        args.integration.resolve() if args.integration else None,
+    )

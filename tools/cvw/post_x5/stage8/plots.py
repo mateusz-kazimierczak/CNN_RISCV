@@ -1,7 +1,7 @@
 """Render the matched DC/cycle figures from the validated Stage 8 tables."""
 
 import csv
-from pathlib import Path
+from matplotlib.lines import Line2D
 import matplotlib
 
 matplotlib.use("Agg")
@@ -9,8 +9,22 @@ import matplotlib.pyplot as plt
 import numpy as np
 from .prepare import RESULTS
 
-COLORS = {"B1": "#403252", "2x4": "#246394", "4x2": "#c86739", "mixed": "#19806c"}
-MARK = {"B1": "s", "2x4": "o", "4x2": "^", "mixed": "D"}
+COLORS = {
+    "B1": "#403252",
+    "2x4": "#246394",
+    "4x2": "#c86739",
+    "mixed": "#19806c",
+    "S4 mixed": "#a55b90",
+    "scheduled mixed": "#765393",
+}
+MARK = {
+    "B1": "s",
+    "2x4": "o",
+    "4x2": "^",
+    "mixed": "D",
+    "S4 mixed": "v",
+    "scheduled mixed": "P",
+}
 
 
 def table(name):
@@ -38,14 +52,14 @@ def main():
     rows = table("performance_area.csv")
     qualified = [r for r in rows if r["area"]]
     unavailable = [r for r in rows if not r["area"]]
+    waiting = sorted({int(r["dcache_kib"]) for r in unavailable})
     caption = (
-        "Open area and timing measurements: "
-        + ", ".join(r["dcache_kib"] + " KiB" for r in unavailable)
-        if unavailable
-        else "All predefined geometries qualified at 25 ns."
+        ("Area unavailable for " + ", ".join(str(n) + " KiB" for n in waiting) + ".")
+        if waiting
+        else "All four X4 cache capacities have verified 25 ns timing and area."
     )
     fig, (a, b) = plt.subplots(
-        1, 2, figsize=(8.5, 3.9), gridspec_kw={"width_ratios": [1, 1.4]}
+        1, 2, figsize=(8.8, 4.1), gridspec_kw={"width_ratios": [1, 1.5]}
     )
     for ax, dataset, title in (
         (a, qualified, "Full measured range"),
@@ -62,7 +76,6 @@ def main():
                 "--",
                 color="#727a80",
                 linewidth=1.2,
-                label="Measured Pareto frontier",
             )
         for r in dataset:
             x = float(r["area"]) / 1e6
@@ -72,25 +85,38 @@ def main():
                 y,
                 marker=MARK[r["policy"]],
                 color=COLORS[r["policy"]],
-                s=38,
+                s=42,
                 zorder=3,
             )
-            if ax is a and r["policy"] != "B1":
-                continue
-            ax.annotate(
-                r["policy"] + " · " + r["dcache_kib"] + " KiB",
-                (x, y),
-                xytext=(5, 2),
-                textcoords="offset points",
-                fontsize=8,
-            )
         ax.set_title(title, loc="left", fontsize=11)
-        ax.margins(x=0.28, y=0.15)
+        ax.margins(x=0.12, y=0.15)
         ax.set_xlabel("Mapped cell area (million library units)")
         ax.grid(axis="y", color="#e5e8ea")
+    positions = {
+        float(r["area"]) / 1e6: r["dcache_kib"]
+        for r in qualified
+        if r["hardware"] == "X4"
+    }
+    top = b.secondary_xaxis("top")
+    top.set_xticks(list(positions), [str(v) + " KiB" for v in positions.values()])
+    top.spines["top"].set_color("#c8cbd1")
+    top.tick_params(length=0, pad=3, labelsize=8)
+    b.set_title("X5 software policies", loc="left", fontsize=11, pad=21)
     a.set_ylabel("Full inference cycles (millions)")
-    if len([r for r in qualified if r["pareto_among_qualified"] == "True"]) > 1:
-        a.legend(loc="upper right", fontsize=7, frameon=False)
+    policies = list(dict.fromkeys(r["policy"] for r in qualified))
+    handles = [
+        Line2D([], [], color=COLORS[k], marker=MARK[k], ls="", label=k)
+        for k in policies
+    ]
+    handles.append(Line2D([], [], color="#727a80", ls="--", label="Pareto frontier"))
+    fig.legend(
+        handles=handles,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.03),
+        ncol=4,
+        frameon=False,
+        fontsize=8,
+    )
     fig.suptitle(
         "Inference cycles versus mapped core area at 25 ns",
         x=0.07,
@@ -98,10 +124,13 @@ def main():
         fontsize=13,
         weight="bold",
     )
-    fig.text(0.07, 0.005, caption, fontsize=8)
-    fig.tight_layout(rect=(0, 0.05, 1, 0.95))
+    fig.text(0.07, -0.01, caption, fontsize=8)
+    fig.tight_layout(rect=(0, 0.17, 1, 0.97))
     save(fig, "cycles-vs-area")
-    fig, ax = plt.subplots(figsize=(7.8, 3.6))
+    rows = sorted(
+        rows, key=lambda r: (r["hardware"] != "B0", int(r["dcache_kib"]), r["policy"])
+    )
+    fig, ax = plt.subplots(figsize=(7.8, max(3.6, len(rows) * 0.28 + 1)))
     names = [r["policy"] + " · " + r["dcache_kib"] + " KiB" for r in rows]
     for i, r in enumerate(rows):
         if r["throughput_per_area_vs_X5"]:
@@ -181,12 +210,26 @@ def main():
     )
     fig.tight_layout()
     save(fig, "matched-area-composition")
-    sweep = [r for r in table("timing_sweep.csv") if r["slack_ns"]]
+    sweep = [
+        r
+        for r in table("timing_sweep.csv")
+        if r["slack_ns"] or r["exploratory_slack_ns"]
+    ]
     if any(float(r["clock_ns"]) != 25 for r in sweep):
         fig, ax = plt.subplots(figsize=(6.5, 3.5))
-        for hw, color in (("B0", "#403252"), ("X4", "#246394")):
+        for hw, kib, color in (
+            ("B0", 16, "#403252"),
+            ("X4", 16, "#246394"),
+            ("X4", 64, "#b36335"),
+        ):
             pts = sorted(
-                (r for r in sweep if r["hardware"] == hw),
+                (
+                    r
+                    for r in sweep
+                    if r["hardware"] == hw
+                    and int(r["dcache_kib"]) == kib
+                    and r["slack_ns"]
+                ),
                 key=lambda r: float(r["clock_ns"]),
             )
             ax.plot(
@@ -194,8 +237,23 @@ def main():
                 [float(r["slack_ns"]) for r in pts],
                 ".-",
                 color=color,
-                label=hw,
+                label=f"{hw} · {kib} KiB",
             )
+            failed = [
+                r
+                for r in sweep
+                if r["hardware"] == hw
+                and int(r["dcache_kib"]) == kib
+                and r["exploratory_slack_ns"]
+            ]
+            if failed:
+                ax.scatter(
+                    [float(r["clock_ns"]) for r in failed],
+                    [float(r["exploratory_slack_ns"]) for r in failed],
+                    c=color,
+                    marker="x",
+                    label=f"{hw} · {kib} KiB exploratory",
+                )
         ax.axhline(0, color="#656565", lw=0.9, ls="--")
         ax.set_xlabel("Tested target period (ns)")
         ax.set_ylabel("Reported setup slack (ns)")

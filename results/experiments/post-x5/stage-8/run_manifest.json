@@ -39,22 +39,38 @@
   "historical_16kib_reverified": true,
   "independent_reviewer": "/root/load_schedule",
   "input_sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b",
-  "integration_status": "independent geometry inputs published; new area rows pending; D to B scheduling review passed",
+  "integration_status": "joined zero-delay rows with raw hardware and geometry checks; open areas omitted",
   "model_selector": "gpt-6.2-astra",
   "new_25ns_geometry_rows": [
+    "PASS",
     "RUNNING",
-    "QUEUED",
     "QUEUED"
   ],
   "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "performance_area_sha256": "254940b63d5f70cfee9a21a6e90ef5fe59e227c60f423245535741b454377ad2",
+  "qualified_frontier": [
+    {
+      "area": "3543568.242297",
+      "cycles": 234848632,
+      "dcache_kib": 8,
+      "policy": "mixed"
+    },
+    {
+      "area": "4370805.708606",
+      "cycles": 206417543,
+      "dcache_kib": 16,
+      "policy": "scheduled mixed"
+    }
+  ],
+  "qualified_primary_points": 3,
   "reasoning_effort_selector": "high",
-  "receipt_index_sha256": "c699cd9e9149621b8a2b68804a327c41dc47d4512ad4105b778cbe879c63c65e",
+  "receipt_index_sha256": "da0c2025a8b89cf25dac0f0bc37ea347dc1aa9dd44e91d04149992972547a8db",
   "reviewed_scope": "five prepared geometry inputs, fresh smoke and two historical controls",
   "s6_winner_evidence_sha256": "6702ddd2c437816f8a1a17a5105fd33bc174c284ec11637eabe300e63427f275",
   "stage": 8,
   "start_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
   "status": "PARTIAL",
-  "status_as_of_utc": "2026-12-02T14:44:20.232760+00:00",
+  "status_as_of_utc": "2026-12-02T15:57:38.628426+00:00",
   "tests": {
     "failed": 0,
     "skipped_final": 0,

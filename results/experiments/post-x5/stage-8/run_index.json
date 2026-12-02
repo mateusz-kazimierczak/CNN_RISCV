@@ -38,15 +38,25 @@
       "historical": false,
       "job_id": "20261202T131500Z-51b69a0208a4",
       "label": "X4-d8k-w4-l64-25ns",
+      "raw_sha256": {
+        "diagnostics/stage8-reload-a01/area_hierarchy.rpt": "755428a9f27f32127eef53d5710d4f8d01feae46a56b7e2929a349d46401a4b2",
+        "diagnostics/stage8-reload-a01/reloaded.sdc": "0c1549e64937c1945a283cccca5ee50b65e3f2a7bd8637be273f4486c1dd2f15",
+        "diagnostics/stage8-reload-a01/timing_max.rpt": "1b85e952b65c9177edb0ff7350046f6e11b179c8d24e5431d807c4d636297f54",
+        "manifest.json": "36263b094bafdb3cb054111791488ed7ce2948d6f117c64c12d0a1bec3e9ea13",
+        "outputs/mapped.sdc": "b8428726b360a9e1bd8ec14acd5b89909feee9456392d648fa1d1af753795f74",
+        "outputs/mapped.v": "37069ebba6a261f81e94b3c9630150c44c935d4ff3332eb9c36c2a523c27f169",
+        "reports/checkpoints.tsv": "b6a5770b78d51a99cb4234fe74217f33cd66074ff4e5359e6e35d06abba2e577",
+        "reports/metrics.tsv": "30c1187d0c6467dbb2ab7e9790cc91e5730e245b8f96cbd2ee9f22d42a115727"
+      },
       "setup_sha256": "0a5fa4487cb016b673b4683bab49a627ad05b0bc8d322b0a07b426e3ca7cc9f8",
-      "status": "RUNNING"
+      "status": "PASS"
     },
     {
       "historical": false,
-      "job_id": null,
+      "job_id": "20261202T155259Z-feef2ff8fdf9",
       "label": "X4-d64k-w4-l64-25ns",
       "setup_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
-      "status": "QUEUED"
+      "status": "RUNNING"
     },
     {
       "historical": false,
@@ -82,13 +92,29 @@
       "label": "X4-d16k-w4-l64-20ns",
       "setup_sha256": "31e4b49c20dda61454e68fc4514a21507c6e6ca848c03e52808bb6d19ec3fa18",
       "status": "QUEUED"
+    },
+    {
+      "historical": false,
+      "job_id": null,
+      "label": "X4-d64k-w4-l64-22.5ns",
+      "setup_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
+      "status": "QUEUED"
+    },
+    {
+      "historical": false,
+      "job_id": null,
+      "label": "X4-d64k-w4-l64-20ns",
+      "setup_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
+      "status": "QUEUED"
     }
   ],
   "optional": [
     "B0-d16k-w4-l64-22.5ns",
     "X4-d16k-w4-l64-22.5ns",
     "B0-d16k-w4-l64-20ns",
-    "X4-d16k-w4-l64-20ns"
+    "X4-d16k-w4-l64-20ns",
+    "X4-d64k-w4-l64-22.5ns",
+    "X4-d64k-w4-l64-20ns"
   ],
   "primary": [
     "B0-d16k-w4-l64-25ns",

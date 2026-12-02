@@ -1,0 +1,28 @@
+{
+  "area": 3543568.242297,
+  "fetched_summary_sha256": "dde05cb70a858d4a4d9d421bbee4daf4999484179507909ab44333c72350f11e",
+  "files_sha256": {
+    "diagnostics/stage8-reload-a01/after.log": "4141135bc45c2e8ab21c10b56af8fae941a3043fee68ac811f279b69cc1731e5",
+    "diagnostics/stage8-reload-a01/area_hierarchy.rpt": "755428a9f27f32127eef53d5710d4f8d01feae46a56b7e2929a349d46401a4b2",
+    "diagnostics/stage8-reload-a01/before.sha256": "d0be654c2c19344f48ac5eac0a6bf8d0d08d6b34a18498ace34c10b8c9735090",
+    "diagnostics/stage8-reload-a01/check_design.rpt": "9e036881008261c940ea604b4a7c1191458925c8b89ea349901b8c7afbf5307f",
+    "diagnostics/stage8-reload-a01/check_timing.rpt": "94bf7675a38cf2f7e109edbc8dc51e1112bf6d2b3427362c2e14197d434eaf38",
+    "diagnostics/stage8-reload-a01/constraints.rpt": "ddbc66ccc67fe4bdbc66c506929db33b020e33db0b877e59d053456d9386e118",
+    "diagnostics/stage8-reload-a01/constraints_all.rpt": "e0f3a9884c853f88ab3fae0fa7cbab53e21ca587f114974f4181238001a840be",
+    "diagnostics/stage8-reload-a01/dc.log": "df94574414c8fb78d22fd85b0fe937964fdc141bfa272bd3942884f7421dc138",
+    "diagnostics/stage8-reload-a01/exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "diagnostics/stage8-reload-a01/logs/tool-limits.log": "89b46dc425c73ac07775569486e63f02a9ce5e473dbcfb0e036f106f5879170a",
+    "diagnostics/stage8-reload-a01/logs/version.log": "cc6131a8d556c8c377c569542ed3b1a72b9987f00471feed6938849d5842f15b",
+    "diagnostics/stage8-reload-a01/qor.rpt": "5147c2f0e5b89e53d286703a12d09acb011026d66ea922187b97a485caea0e57",
+    "diagnostics/stage8-reload-a01/reloaded.sdc": "0c1549e64937c1945a283cccca5ee50b65e3f2a7bd8637be273f4486c1dd2f15",
+    "diagnostics/stage8-reload-a01/scripts/environment.csh": "f0a449ca9cf5e643c756ec221dee046cba892941efb983d211533a45fcd71f17",
+    "diagnostics/stage8-reload-a01/scripts/run_dc.tcl": "78ca708816ad064d63d72605141a0b2302b350525e6027b4a090b316b7d7cacf",
+    "diagnostics/stage8-reload-a01/timing_max.rpt": "1b85e952b65c9177edb0ff7350046f6e11b179c8d24e5431d807c4d636297f54"
+  },
+  "final_ddc_sha256": "65e13b46808e010bf6da5fe0419eb7e2d4e56a1dca89546269d31ca8d8056be0",
+  "input_manifest_sha256": "36263b094bafdb3cb054111791488ed7ce2948d6f117c64c12d0a1bec3e9ea13",
+  "job_id": "20261202T131500Z-51b69a0208a4",
+  "sdc_command_count": 701,
+  "slack_ns": 0.524025,
+  "status": "PASS"
+}

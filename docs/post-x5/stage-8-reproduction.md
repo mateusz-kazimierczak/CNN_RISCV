@@ -39,13 +39,14 @@ The smoke qualifies only the matching course setup and this licensed flow. Site 
 
 The local queue lock excludes duplicate supervisors. The worker's existing course-account lock serializes mapping. Each review claims the same lock while running an independently launched DC on the same final DDC. A durable local submit intent without a unique ID, lost remote worker identity, or incomplete reload requires inspection. Leave all locks and job directories in place. A resumed supervisor inspects known job IDs and fetches terminal states. A core requires strict closure, an unchanged checkpoint, reloaded netlist checks, matching area/slack and reloaded SDC. Each new primary must also match all historical SDC commands. Diagnostic artifacts stay in the worktree's `synth/results/<job-id>` with large DDCs remaining on ws24.
 
-The primary order is 8, 64 and 32 KiB at 25 ns. After all three qualify, the bounded optional cohort uses 22.5 and 20 ns on B0 and X4, in that order at each period. Each submission retains the existing single-core, 16 CPU-hour, 24 wall-hour and 16 GiB limits.
+The primary order is 8, 64 and 32 KiB at 25 ns. After all three qualify, the bounded optional cohort uses 22.5 and 20 ns on default B0 and X4, in that order at each period. Two additional 22.5 and 20 ns points on the selected 64 KiB X4 use the same limits, after the default sweep. When a previous supervisor used the original four-point optional plan, resume the same locked queue once it exits to process the two added cells. Each submission retains the existing single-core, 16 CPU-hour, 24 wall-hour and 16 GiB limits.
 
 ## Regenerate tables, figures and reciprocal review
 
 ```sh
-python3 -m tools.cvw.post_x5.stage8.results --archive ../arch_project
+python3 -m tools.cvw.post_x5.stage8.results --archive ../arch_project --integration ../arch_project-stages5-8
 /opt/anaconda3/envs/cnn-lob/bin/python -m tools.cvw.post_x5.stage8.plots
+python3 -m tools.cvw.post_x5.stage8.publish
 python3 -m tools.cvw.post_x5.stage8.review_stage6 --stage6 ../arch_project-stage6 \
   --out build/experiments/post-x5/stage-8/a01/independent-stage6-recheck.json
 cmp build/experiments/post-x5/stage-8/a01/independent-stage6-recheck.json \

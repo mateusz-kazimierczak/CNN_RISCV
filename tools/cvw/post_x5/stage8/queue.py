@@ -15,7 +15,9 @@ from .prepare import BUILD, RESULTS, ROOT, digest, read, require, save
 from .reload import commands, review
 
 PRIMARY = ["X4-d8k-w4-l64-25ns", "X4-d64k-w4-l64-25ns", "X4-d32k-w4-l64-25ns"]
-SWEEP = [f"{hw}-d16k-w4-l64-{period}ns" for period in (22.5, 20) for hw in ("B0", "X4")]
+SWEEP = [f"{hw}-d16k-w4-l64-{period}ns" for period in (22.5, 20) for hw in ("B0", "X4")] + [
+    f"X4-d64k-w4-l64-{period}ns" for period in (22.5, 20)
+]
 
 
 def stamp():

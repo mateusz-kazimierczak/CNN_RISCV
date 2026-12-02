@@ -100,7 +100,7 @@ def prepare(archive, hardware, kib):
              "simulation_receipt": str(sim.relative_to(ROOT)), "simulation_receipt_sha256": digest(sim.read_bytes()),
              "configuration_sha256": config["configuration_sha256"], "wally_revision": WALLY_REVISION}
     save(RESULTS / "inputs" / (label + ".json"), proof)
-    periods = (25, 22.5, 20) if kib == 16 else (25,)
+    periods = (25, 22.5, 20) if kib in (16, 64) else (25,)
     for period in periods:
         config["clock"] = dict(config["clock"], period_ns=period)
         save(BUILD / "configs" / f"{label}-{period}ns.json", config)

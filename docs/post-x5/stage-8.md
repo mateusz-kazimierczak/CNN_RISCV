@@ -2,9 +2,19 @@
 
 ## Independent cohort
 
-At the first reviewed checkpoint, Stage 8 is **PARTIAL**. The 25 ns B0/16 KiB and X4/16 KiB controls pass. The 8 KiB X4 job reached native pre-delay checkpoint on ws24 and continues mapping. The 64 and 32 KiB inputs are verified and queued, followed by the conditional 22.5 and 20 ns clock sweep. Stage 2's course-access failure remains historical. Fresh ws24 authentication, group, library and version checks and a full registered-adder mapping, electrical closure and fetch all passed on 2026-12-02. The smoke reports 440.431557 area units and +21.0129 ns setup slack. All 37 local CAD workflow tests passed with the pinned Wally dependency present.
+Stage 8 is **PARTIAL** at the 2026-12-02 15:57:38 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
 
-Read the [geometry-indexed matrix](../../results/experiments/post-x5/stage-8/cache_synthesis.csv) for the verified measurements and job IDs at this checkpoint. The historical B0 job is a DRC-only continuation of the original mapping. X4 and the new cache candidates use fresh mappings followed by the same final incremental DRC policy. Each candidate passes the same strict closure gate and independent DDC reload before admission.
+| Hardware | D-cache | Job state | Mapped area | Setup slack (ns) |
+|---|---:|---|---:|---:|
+| B0 | 16 KiB | Qualified | 4,338,801.608518 | +0.0000686646 |
+| X4 | 16 KiB | Qualified | 4,370,805.708606 | +0.510475 |
+| X4 | 8 KiB | Qualified | 3,543,568.242297 | +0.524025 |
+| X4 | 64 KiB | Running | — | — |
+| X4 | 32 KiB | Queued | — | — |
+
+The [geometry-indexed matrix](../../results/experiments/post-x5/stage-8/cache_synthesis.csv) records exact hardware identities, arrival times and job IDs. The historical B0 job is a DRC-only continuation. X4 and new geometries use fresh mappings followed by the same final incremental DRC policy.
+
+The 8 KiB result contains 948,201 cells including intrinsic constants, with 701 matched SDC commands and zero electrical/timing violations. The reloaded critical path runs from `dut/ieu/c/BaseRdWReg/q_reg[0]` to `dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[24][63]` and arrives at 24.344635 ns.
 
 ## Hardware and controls
 
@@ -37,6 +47,25 @@ The memory-only exclusion separately sums each cache's four `CacheWays[i]/CacheT
 
 ## Performance and area at the common clock
 
-Original X5 falls from 239,303,116 cycles at 16 KiB to 227,859,751 at 64 KiB, a 1.050221× speedup. The break-even whole-core **64/16 area ratio is 1.050221** when original 2×4 software runs on both. Against 16 KiB mixed at 228,185,786 cycles, the **64 KiB original break-even ratio is only 1.001431**. The latter is a whole-design policy comparison because both software and capacity vary. Both thresholds use measured cycles and leave the larger cache's cost as an open measurement. At one fixed 16 KiB geometry, Stage 4 mixed reaches **1.048721×** the throughput/area of original X5. B1 and 16 KiB mixed lie on the Pareto frontier of the independently costed historical rows. The separately reviewed scheduling candidate enters the integrated recommendation after the bridge.
+The current table contains 15 distinct zero-delay software/hardware pairings, including 9 with qualified area. The reference is original 2×4 X5 at 16 KiB and 239,303,116 cycles. Each joined run matches the synthesizable hardware by its configuration and source identity.
 
-Retain 16 KiB as the **costed reference** for this checkpoint. The production default remains original 2×4. Unqualified cache sizes have measured cycles and blank cost fields, and the small D-cache, fastest-cycle and best performance/area choices can differ. The [performance table](../../results/experiments/post-x5/stage-8/performance_area.csv) includes a separate B1/B0 normalization. Figures show [cycles and Pareto points](../../results/experiments/post-x5/stage-8/cycles-vs-area.pdf), [throughput per area](../../results/experiments/post-x5/stage-8/normalized-throughput-area.pdf) and [area composition](../../results/experiments/post-x5/stage-8/matched-area-composition.pdf).
+| Policy on the qualified frontier | D-cache | Inference cycles | Mapped area | Throughput/area vs original X5 |
+|---|---:|---:|---:|---:|
+| mixed | 8 KiB | 234,848,632 | 3,543,568.242297 | 1.256843× |
+| scheduled mixed | 16 KiB | 206,417,543 | 4,370,805.708606 | 1.159316× |
+
+The highest measured throughput per area is **mixed at 8 KiB**. The fewest cycles among costed configurations are **scheduled mixed at 16 KiB**. These are opt-in alternatives. A policy with unqualified area can be compared by cycles alone.
+
+With original 2×4 software on both geometries, the break-even 64/16 KiB area ratio is 1.050221. Against frozen 16 KiB mixed, original 64 KiB has a 1.001431× break-even area ratio. The latter comparison changes both capacity and software.
+
+The 8 KiB mixed design saves 18.9264% of default X4 whole-core area. At 16 KiB, the independently repeated layer schedule takes 206,417,543 cycles, 9.5397% fewer than frozen mixed on the same hardware.
+
+The [performance table](../../results/experiments/post-x5/stage-8/performance_area.csv) contains raw receipt hashes, B1/B0 and X5 normalizations, and all feasible Pareto rows. Figures show [cycles and area](../../results/experiments/post-x5/stage-8/cycles-vs-area.pdf), [normalized throughput/area](../../results/experiments/post-x5/stage-8/normalized-throughput-area.pdf) and [area composition](../../results/experiments/post-x5/stage-8/matched-area-composition.pdf).
+
+## Clock sensitivity
+
+For B0 at 16 KiB, the tightest verified target so far is 25 ns. The final DDC setup slack is +0.0000686646 ns.
+
+For X4 at 16 KiB, the tightest verified target so far is 25 ns. The final DDC setup slack is +0.510475 ns.
+
+The optional [clock sweep](../../results/experiments/post-x5/stage-8/timing_sweep.csv) records predeclared 22.5 and 20 ns points, with available target-specific diagnostics preserved even if qualification fails. Conditional time follows measured invocation cycles times the tested feasible period.
