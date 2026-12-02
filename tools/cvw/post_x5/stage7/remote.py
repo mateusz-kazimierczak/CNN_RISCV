@@ -1,4 +1,5 @@
 """Copy named stage-private files using the established Windows SSH/WSL transport."""
+
 import argparse
 import base64
 import hashlib
@@ -11,9 +12,20 @@ import tarfile
 
 
 def remote(host, script, **kw):
-    return subprocess.run(["ssh", "-T", "-o", "BatchMode=yes", host,
-                           "wsl.exe -d Ubuntu-22.04 --exec bash -s"],
-                          input="set -euo pipefail\n" + script, text=True, check=True, **kw)
+    return subprocess.run(
+        [
+            "ssh",
+            "-T",
+            "-o",
+            "BatchMode=yes",
+            host,
+            "wsl.exe -d Ubuntu-22.04 --exec bash -s",
+        ],
+        input="set -euo pipefail\n" + script,
+        text=True,
+        check=True,
+        **kw,
+    )
 
 
 def upload(host, destination, files):
@@ -23,7 +35,10 @@ def upload(host, destination, files):
             archive.add(file, arcname=file.name, recursive=False)
     payload = base64.b64encode(stream.getvalue()).decode()
     dest = shlex.quote(destination)
-    remote(host, f"umask 077\nmkdir -p {dest}\nbase64 -d <<'PAYLOAD' | tar xz -C {dest}\n{payload}\nPAYLOAD\n")
+    remote(
+        host,
+        f"umask 077\nmkdir -p {dest}\nbase64 -d <<'PAYLOAD' | tar xz -C {dest}\n{payload}\nPAYLOAD\n",
+    )
 
 
 if __name__ == "__main__":

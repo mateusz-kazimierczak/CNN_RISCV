@@ -10,7 +10,7 @@ Use Python 3.10 or newer for receipt checks and Matplotlib 3.7 or newer for the 
 s=tools/cvw/post_x5/stage7
 python3 "$s/verify.py"
 python3 "$s/collect.py"
-python3 "$s/plots.py"
+uv run --offline --python 3.12 --with matplotlib python "$s/plots.py"
 ```
 
 `verify.py` opens every compressed beat trace, checks the actual request/completion edges and bus values, and decodes each complete eight-beat burst. It compares each full-model run to its archived software and hardware, checks all 64 linked units against the repeated Spike capture, and checks the oracle, clean application/testbench exit, cycle partition and custom-form counts. `collect.py` keeps the independent repeat separate and checks event identity before building the nominal CSVs. Missing cells have empty measurements.
@@ -80,4 +80,6 @@ python3 "$s/fetch.py" "$host" "$r" hardware {X5-k16,X5-k64,B1-k16}-l{0,5,10,20}
 python3 "$s/fetch.py" "$host" "$r" runs {B1-k16,original-k16,mixed-k16,mixed-k64}-l{0,5,10,20}-a01 mixed-k16-l20-a02
 ```
 
-For a distinct Section 9 candidate, `full.py --bridge /path/to/export` accepts a Stage 4-compatible input directory with its own ELF, ordinary and repeated Spike evidence, contract and linked 64-unit map. A new geometry requires a separately qualified build/fixture family. Keep integration measurements in an independent integration namespace as directed by the orchestrator.
+For a distinct Section 9 candidate, `full.py --qualified-project /path/to/qualified-stage7 --bridge /path/to/export` accepts a Stage 4-compatible input directory with its own ELF, ordinary and repeated Spike evidence, contract and linked 64-unit map. A new geometry requires a separately qualified build/fixture family. Keep integration measurements in an independent integration namespace as directed by the orchestrator.
+
+The integration driver `tools/cvw/post_x5/stage7/bridge.py` additionally binds the provided Stage 5/6 zero receipt, the reviewed ELF digest and capture ID. On a nominal zero cell, `--equivalence STAGE7_CONTROL_RUNS STOCK_CONTROL_RUNS` reuses the upstream measurement after checking the byte-for-byte zero observer equivalence on an exact matched control at the same geometry. Without that option it measures a fresh zero and compares the complete events with the upstream result. Nonzero cells reference that zero attempt using `--zero-attempt`. An additional `--repeat-of` compares raw invocation, 64-unit events, output and custom/bank counters. This adapter was first exercised on the frozen 16 KiB mixed control.

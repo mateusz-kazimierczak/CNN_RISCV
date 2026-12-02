@@ -1,0 +1,31 @@
+{
+  "assembler": "GNU assembler () 2.35.1",
+  "available_memory_at_check_kib": "29998848",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "cpus": 24,
+  "jobs_per_build": 4,
+  "linker": "GNU ld () 2.35.1",
+  "machine": "x86_64",
+  "max_parallel_builds": 1,
+  "max_stage7_full_simulations": 4,
+  "pinned_wally_ram_sha256": "fda65130fdd22ececcd9d1e781de21b02969235f902430187130c45248e7f67c",
+  "pinned_wally_uncore_sha256": "813983b45f08a500415bca48fe4f34b081bed2625bfd0901b3e6ca878e4d4be1",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "source_files": {
+    "runner-fixtures-a02/build.py": "00075bcd478023ed665297bf847cd83d9326f8a0134cc60d56919d94641fd6ab",
+    "runner-fixtures-a02/fixtures.py": "6d724a40e89bbf58c0046ad65ac981e532dca3fc370d59faf96c45ed446df32d",
+    "runner-full-a01/build.py": "00075bcd478023ed665297bf847cd83d9326f8a0134cc60d56919d94641fd6ab",
+    "runner-full-a01/full.py": "9371dd92ace350aab81ed1c1f24859184e3dd8353f76ed1a91f8e776b17d77df",
+    "runner-queue-a02/build.py": "00075bcd478023ed665297bf847cd83d9326f8a0134cc60d56919d94641fd6ab",
+    "runner-queue-a02/supervisor.py": "96461f28b9aaf63c856b9ac9470752621a4da3175aff01386e3998d27d5dc170",
+    "runner-r3/build.py": "00075bcd478023ed665297bf847cd83d9326f8a0134cc60d56919d94641fd6ab",
+    "runner-r3/ram_bus.svh": "7963f69eb08944d8fe3c5a2b6b557ed391a5bfd1ed0714f27dfe0a90089fbf9e"
+  },
+  "stage1_event_source_sha256": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+  "status": "PASS",
+  "verilator_binary_sha256": "cb6ddcec39613a72e3547ddf0f389e3f5f920981605e9bbd75656ec907bffe97",
+  "verilator_revision": "24b2ac24c721fdad89bba75a492e02c6aa63f32e",
+  "verilator_version": "Verilator 5.046 2026-02-28 rev v5.046",
+  "wally_has_tracked_changes": false,
+  "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+}
