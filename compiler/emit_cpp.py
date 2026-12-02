@@ -22,6 +22,7 @@ from .kernel_plan import (
     pointwise_pixels,
     uses_stem_unroll,
 )
+from .ir import ModelError
 from .lowering import LoweredModel, validate_lowered_model
 from .memory_plan import canonical
 
@@ -892,16 +893,17 @@ extern "C" A0_NOINLINE int a0_invoke() {{
 def emit_cpp(model: LoweredModel, output: Path, *, pointwise_schedules=None) -> dict:
     # Revalidate caller-supplied immutable objects before producing any file.
     validate_lowered_model(model)
-    constants_h, constants_cc = _constants(model)
     schedules = pointwise_schedules or {}
     for node, schedule in schedules.items():
-        if schedule not in ("S1", "S2", "S3", "S4") or not (0 <= node < len(model.kernels.nodes)):
-            raise ValueError(f"invalid pointwise schedule {node}:{schedule}")
+        if (schedule not in ("S1", "S2", "S3", "S4") or type(node) is not int
+                or not 0 <= node < len(model.kernels.nodes)):
+            raise ModelError(f"invalid pointwise schedule {node}:{schedule}")
         kernel = model.kernels.nodes[node]
         if (model.kernels.configuration != "X5" or POSTINC_POINTWISE not in kernel.choices
                 or XQMAC8_ACCUMULATOR_CHOICE not in kernel.choices
                 or (pointwise_pixels(kernel), pointwise_block_size(kernel)) not in ((4, 2), (2, 4))):
-            raise ValueError(f"scheduled node {node} requires X5 aligned 64-bit 2x4 or 4x2")
+            raise ModelError(f"scheduled node {node} requires X5 aligned 64-bit 2x4 or 4x2")
+    constants_h, constants_cc = _constants(model)
     execution, mapping = _execution(model, schedules)
     artifacts = {
         "model.h": (TEMPLATES / "a0_model.h").read_text(),
