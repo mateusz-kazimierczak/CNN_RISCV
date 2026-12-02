@@ -1,0 +1,10 @@
+{
+  "reviewer": "/root/joint_cache",
+  "type": "pre-launch Section 9.2 bridge input and driver review",
+  "status": "PASS",
+  "stage5_reference": {"policy": "Stage 4 unscheduled mixed", "dcache_kib": 64, "ways": 4, "sets": 256, "line_bytes": 64, "ram_extra_delay": 0, "cycles": 219802800, "instructions": 166985509, "simulator_sha256": "9210e2364b06f06867408a211971dd85551961649e92f15778126a7bed905a79", "config_sha256": "51b46a1ed6a568574d5be8da3a77320d86093b4ea93f000b01d0bb32739f11b6", "events_sha256": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17"},
+  "stage6_measured_reference": {"policy": "frozen per-layer schedule, same 32-node tile map", "dcache_kib": 16, "cycles": 206417543, "instructions": 165948342, "elf_sha256": "74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029", "receipt_sha256": "c2513375f857543f37346d56f89ccafecb29281f8c3499c1e48d514f2905d171", "events_sha256": "09c602d6fffc02b258998914bdefdd4e4e166c75c64c311f9148461283546e25", "capture_id": "b3d51862d158fbe4a4236f6d45c53a84b765e13bc226c6af3c77f699c3fdfe48", "unit_map_sha256": "074dbe0e54b27dffe7b4685d529a080a255190461846b8f57fa61374903281f8"},
+  "zero_bridge_sha256": "c383c18115488cbd5395ac57e4facb748e81e4dbb387df6eb4217fddb4694da4",
+  "checks": ["Read staged zero_bridge.py and matched its content hash against integration worktree", "Matched exact WSL staged layer-run.json bytes to Stage 6 full-rtl/layer-a01/runs/run.json", "Read scheduled ELF, Spike capture, 64 unit starts and returns, export and oracle from Stage 7's staged future bridge inputs", "Verified frozen Stage 4 mixed and selected Stage 6 tile choices are identical at all 32 pointwise nodes", "Read original Stage 5 mixed-64-a01 raw events and matched exact source integration and simulator in preflighted geometry; output, geometry and captures checked directly"],
+  "scope": "Pre-launch only. Actual bridge results require independent full-model output, event logs and repeat."
+}
