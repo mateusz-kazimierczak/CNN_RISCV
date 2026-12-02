@@ -70,7 +70,7 @@
   "stage": 8,
   "start_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
   "status": "PARTIAL",
-  "status_as_of_utc": "2026-12-02T17:26:33.379210+00:00",
+  "status_as_of_utc": "2026-12-02T17:28:51.518436+00:00",
   "tests": {
     "failed": 0,
     "skipped_final": 0,

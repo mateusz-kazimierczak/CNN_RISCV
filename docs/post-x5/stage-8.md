@@ -2,7 +2,7 @@
 
 ## Independent cohort
 
-Stage 8 is **PARTIAL** at the 2026-12-02 17:26:33 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
+Stage 8 is **PARTIAL** at the 2026-12-02 17:28:51 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
 
 | Hardware | D-cache | Job state | Mapped area | Setup slack (ns) |
 |---|---:|---|---:|---:|
@@ -63,6 +63,8 @@ With original 2×4 software on both geometries, the break-even 64/16 KiB area ra
 The 8 KiB mixed design saves 18.9264% of default X4 whole-core area. At 16 KiB, the independently repeated layer schedule takes 206,417,543 cycles, 9.5397% fewer than frozen mixed on the same hardware.
 
 The scheduled 64 KiB zero-delay result is 198,024,445 cycles and 165,948,342 retirements, matched by the independent repeat. The same verified ELF is 1.042384× faster at 64 than at 16 KiB. At a fixed 64 KiB, scheduling gives 1.109978× over frozen mixed. The same-ELF speedup also sets the break-even 64/16 area ratio. [Bridge identity and repeat](../../results/experiments/post-x5/stage-8/receipts/scheduled-64k-bridge.json)
+
+For the 64 KiB scheduled candidate to match the 8 KiB frozen mixed policy in throughput per area, its mapped area would have to be 4,202,522.34 units, or 1.185958× the 8 KiB area. This is an equality threshold calculated from the two measured cycle counts. [Matched cost thresholds](../../results/experiments/post-x5/stage-8/area_break_even.csv)
 
 The [performance table](../../results/experiments/post-x5/stage-8/performance_area.csv) contains raw receipt hashes, B1/B0 and X5 normalizations, and all feasible Pareto rows. Figures show [cycles and area](../../results/experiments/post-x5/stage-8/cycles-vs-area.pdf), [normalized throughput/area](../../results/experiments/post-x5/stage-8/normalized-throughput-area.pdf) and [area composition](../../results/experiments/post-x5/stage-8/matched-area-composition.pdf).
 

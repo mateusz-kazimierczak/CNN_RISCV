@@ -165,6 +165,22 @@ def publish(attempt):
             f"The same verified ELF is {same_elf_ratio:.6f}× faster at 64 than at 16 KiB. At a fixed 64 KiB, scheduling gives {matched_policy:.6f}× over frozen mixed. "
             "The same-ELF speedup also sets the break-even 64/16 area ratio. [Bridge identity and repeat](../../results/experiments/post-x5/stage-8/receipts/scheduled-64k-bridge.json)\n"
         )
+    thresholds = table("area_break_even.csv")
+    s64_8 = next(
+        (
+            p
+            for p in thresholds
+            if p["reference_policy"] == "mixed"
+            and p["reference_kib"] == "8"
+            and p["candidate_policy"] == "scheduled mixed"
+        ),
+        None,
+    )
+    if s64_8 and s64_8["equal_throughput_per_area_candidate_area"]:
+        body.append(
+            f"For the 64 KiB scheduled candidate to match the 8 KiB frozen mixed policy in throughput per area, its mapped area would have to be {Decimal(s64_8['equal_throughput_per_area_candidate_area']):,.2f} units, or {Decimal(s64_8['break_even_candidate_over_reference_area']):.6f}× the 8 KiB area. "
+            "This is an equality threshold calculated from the two measured cycle counts. [Matched cost thresholds](../../results/experiments/post-x5/stage-8/area_break_even.csv)\n"
+        )
     body.extend(
         [
             "The [performance table](../../results/experiments/post-x5/stage-8/performance_area.csv) contains raw receipt hashes, B1/B0 and X5 normalizations, and all feasible Pareto rows. "

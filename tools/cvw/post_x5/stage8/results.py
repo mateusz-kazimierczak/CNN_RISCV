@@ -445,6 +445,43 @@ def performance(synth, integration=None):
     return measured
 
 
+def break_even(rows):
+    """For two measured cycle counts, solve equal-throughput-per-area algebraically."""
+    index = {(r["policy"], r["dcache_kib"]): r for r in rows}
+    pairs = [
+        (r, c)
+        for r in [("2x4", 16), ("mixed", 16), ("scheduled mixed", 16), ("mixed", 8)]
+        for c in [("2x4", 64), ("mixed", 64), ("scheduled mixed", 64)]
+        if r in index and c in index
+    ]
+    out = []
+    for a, b in pairs:
+        ref, cand = index[a], index[b]
+        ratio = Decimal(ref["cycles"]) / Decimal(cand["cycles"])
+        both = ref["area"] and cand["area"]
+        actual = Decimal(cand["area"]) / Decimal(ref["area"]) if both else None
+        out.append(
+            {
+                "reference_policy": a[0],
+                "reference_kib": a[1],
+                "candidate_policy": b[0],
+                "candidate_kib": b[1],
+                "reference_cycles": ref["cycles"],
+                "candidate_cycles": cand["cycles"],
+                "same_elf": ref["elf_sha256"] == cand["elf_sha256"],
+                "break_even_candidate_over_reference_area": str(ratio),
+                "equal_throughput_per_area_candidate_area": (
+                    str(Decimal(ref["area"]) * ratio) if ref["area"] else None
+                ),
+                "measured_candidate_over_reference_area": actual,
+                "candidate_higher_throughput_per_area": (
+                    (actual < ratio) if actual is not None else None
+                ),
+            }
+        )
+    write_table(RESULTS / "area_break_even.csv", out)
+
+
 def conditional_time(rows):
     """Evaluate each qualified solution at the period for which it was actually mapped."""
     with (RESULTS / "cache_synthesis.csv").open() as f:
@@ -513,3 +550,4 @@ if __name__ == "__main__":
     )
 
     conditional_time(rows)
+    break_even(rows)
