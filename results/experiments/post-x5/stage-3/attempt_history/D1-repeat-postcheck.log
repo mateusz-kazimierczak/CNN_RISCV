@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/mat/code/arch_project-post-x5-s3-20261202-a01/tools/cvw/post_x5/stage3_run.py", line 134, in <module>
+    job(a.project.resolve(), a.attempt.resolve(), a.job)
+  File "/home/mat/code/arch_project-post-x5-s3-20261202-a01/tools/cvw/post_x5/stage3_run.py", line 78, in job
+    stage1.check_events(row, whole_invocation=False)
+TypeError: check_events() got an unexpected keyword argument 'whole_invocation'

@@ -1,0 +1,47 @@
+{
+  "jobs": {
+    "D1": {
+      "command": [
+        "/usr/bin/python3",
+        "/home/mat/code/arch_project-post-x5-s3-20261202-a01/tools/cvw/post_x5/stage3_run.py",
+        "/home/mat/code/arch_project-post-x5-s3-20261202-a01",
+        "/home/mat/code/arch_project-post-x5-s3-20261202-a01/build/experiments/post-x5/stage-3/stage3-20261202-a01",
+        "--job",
+        "D1"
+      ],
+      "status": "FAIL"
+    },
+    "D1-repeat": {
+      "command": [
+        "/usr/bin/python3",
+        "/home/mat/code/arch_project-post-x5-s3-20261202-a01/tools/cvw/post_x5/stage3_run.py",
+        "/home/mat/code/arch_project-post-x5-s3-20261202-a01",
+        "/home/mat/code/arch_project-post-x5-s3-20261202-a01/build/experiments/post-x5/stage-3/stage3-20261202-a01",
+        "--job",
+        "D1-repeat"
+      ],
+      "status": "FAIL"
+    },
+    "X3": {
+      "status": "BLOCKED"
+    },
+    "X4": {
+      "status": "BLOCKED"
+    }
+  },
+  "launch_parallelism": 2,
+  "os": [
+    "Linux",
+    "laptop",
+    "6.6.87.2-microsoft-standard-WSL2",
+    "#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025",
+    "x86_64"
+  ],
+  "pid": 313,
+  "simulator_sha256": {
+    "X3": "2fc37b85b6f344798ca376ab86e1057c1d15d2bd5ed67aac5664ff6e6bb322db",
+    "X4": "e2524bc240b5af2fa921cfd7233f44b77828b12494e0b7b317d7ec30f84e07c0"
+  },
+  "start_commit": "0d947879305e94d10a9d38e1b6269173d3202de6",
+  "status": "PARTIAL"
+}

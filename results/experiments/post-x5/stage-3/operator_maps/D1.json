@@ -1,0 +1,770 @@
+[
+  {
+    "call_encoding": "e0bfa0ef",
+    "call_pc": 2147512924,
+    "entry": 2147491942,
+    "implementation": "project/boundary/8bit",
+    "nodes": [
+      0
+    ],
+    "return_pc": 2147512928,
+    "spike_instructions": 112909,
+    "symbol": "a0_node_00"
+  },
+  {
+    "call_encoding": "e45fa0ef",
+    "call_pc": 2147512928,
+    "entry": 2147492004,
+    "implementation": "project/stem_rgb3x3/int8",
+    "nodes": [
+      1
+    ],
+    "return_pc": 2147512932,
+    "spike_instructions": 69472265,
+    "symbol": "a0_node_01"
+  },
+  {
+    "call_encoding": "a3efb0ef",
+    "call_pc": 2147512932,
+    "entry": 2147493026,
+    "implementation": "rv64imc/depthwise_3x3/int8",
+    "nodes": [
+      2
+    ],
+    "return_pc": 2147512936,
+    "spike_instructions": 20359636,
+    "symbol": "a0_node_02"
+  },
+  {
+    "call_encoding": "b92fb0ef",
+    "call_pc": 2147512936,
+    "entry": 2147493370,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      3
+    ],
+    "return_pc": 2147512940,
+    "spike_instructions": 2452380,
+    "symbol": "a0_node_03"
+  },
+  {
+    "call_encoding": "cb6fb0ef",
+    "call_pc": 2147512940,
+    "entry": 2147493666,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      4
+    ],
+    "return_pc": 2147512944,
+    "spike_instructions": 9853341,
+    "symbol": "a0_node_04"
+  },
+  {
+    "call_encoding": "ddcfb0ef",
+    "call_pc": 2147512944,
+    "entry": 2147493964,
+    "implementation": "rv64imc/depthwise_3x3/int8",
+    "nodes": [
+      5
+    ],
+    "return_pc": 2147512948,
+    "spike_instructions": 14554404,
+    "symbol": "a0_node_05"
+  },
+  {
+    "call_encoding": "8d7fb0ef",
+    "call_pc": 2147512948,
+    "entry": 2147494730,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      6
+    ],
+    "return_pc": 2147512952,
+    "spike_instructions": 2039997,
+    "symbol": "a0_node_06"
+  },
+  {
+    "call_encoding": "9f5fb0ef",
+    "call_pc": 2147512952,
+    "entry": 2147495020,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      7
+    ],
+    "return_pc": 2147512956,
+    "spike_instructions": 4533117,
+    "symbol": "a0_node_07"
+  },
+  {
+    "call_encoding": "b19fb0ef",
+    "call_pc": 2147512956,
+    "entry": 2147495316,
+    "implementation": "rv64imc/depthwise_3x3/int8",
+    "nodes": [
+      8
+    ],
+    "return_pc": 2147512960,
+    "spike_instructions": 22947452,
+    "symbol": "a0_node_08"
+  },
+  {
+    "call_encoding": "c6ffb0ef",
+    "call_pc": 2147512960,
+    "entry": 2147495662,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      9
+    ],
+    "return_pc": 2147512964,
+    "spike_instructions": 2888285,
+    "symbol": "a0_node_09"
+  },
+  {
+    "call_encoding": "d8ffb0ef",
+    "call_pc": 2147512964,
+    "entry": 2147495954,
+    "implementation": "project/add/int8",
+    "nodes": [
+      10
+    ],
+    "return_pc": 2147512968,
+    "spike_instructions": 1053721,
+    "symbol": "a0_node_10"
+  },
+  {
+    "call_encoding": "e09fb0ef",
+    "call_pc": 2147512968,
+    "entry": 2147496080,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      11
+    ],
+    "return_pc": 2147512972,
+    "spike_instructions": 4533117,
+    "symbol": "a0_node_11"
+  },
+  {
+    "call_encoding": "f2dfb0ef",
+    "call_pc": 2147512972,
+    "entry": 2147496376,
+    "implementation": "rv64imc/depthwise_5x5/int8",
+    "nodes": [
+      12
+    ],
+    "return_pc": 2147512976,
+    "spike_instructions": 14686349,
+    "symbol": "a0_node_12"
+  },
+  {
+    "call_encoding": "bd4fc0ef",
+    "call_pc": 2147512976,
+    "entry": 2147497572,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      13
+    ],
+    "return_pc": 2147512980,
+    "spike_instructions": 1199941,
+    "symbol": "a0_node_13"
+  },
+  {
+    "call_encoding": "cf4fc0ef",
+    "call_pc": 2147512980,
+    "entry": 2147497864,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      14
+    ],
+    "return_pc": 2147512984,
+    "spike_instructions": 2591541,
+    "symbol": "a0_node_14"
+  },
+  {
+    "call_encoding": "e1efc0ef",
+    "call_pc": 2147512984,
+    "entry": 2147498166,
+    "implementation": "rv64imc/depthwise_5x5/int8",
+    "nodes": [
+      15
+    ],
+    "return_pc": 2147512988,
+    "spike_instructions": 26791246,
+    "symbol": "a0_node_15"
+  },
+  {
+    "call_encoding": "b07fc0ef",
+    "call_pc": 2147512988,
+    "entry": 2147499426,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      16
+    ],
+    "return_pc": 2147512992,
+    "spike_instructions": 1905538,
+    "symbol": "a0_node_16"
+  },
+  {
+    "call_encoding": "c1ffc0ef",
+    "call_pc": 2147512992,
+    "entry": 2147499710,
+    "implementation": "project/add/int8",
+    "nodes": [
+      17
+    ],
+    "return_pc": 2147512996,
+    "spike_instructions": 470425,
+    "symbol": "a0_node_17"
+  },
+  {
+    "call_encoding": "c9bfc0ef",
+    "call_pc": 2147512996,
+    "entry": 2147499838,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      18
+    ],
+    "return_pc": 2147513000,
+    "spike_instructions": 2591541,
+    "symbol": "a0_node_18"
+  },
+  {
+    "call_encoding": "dc5fc0ef",
+    "call_pc": 2147513000,
+    "entry": 2147500140,
+    "implementation": "rv64imc/depthwise_3x3/int8",
+    "nodes": [
+      19
+    ],
+    "return_pc": 2147513004,
+    "spike_instructions": 2314727,
+    "symbol": "a0_node_19"
+  },
+  {
+    "call_encoding": "8b6fd0ef",
+    "call_pc": 2147513004,
+    "entry": 2147500898,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      20
+    ],
+    "return_pc": 2147513008,
+    "spike_instructions": 951707,
+    "symbol": "a0_node_20"
+  },
+  {
+    "call_encoding": "9e0fd0ef",
+    "call_pc": 2147513008,
+    "entry": 2147501200,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      21
+    ],
+    "return_pc": 2147513012,
+    "spike_instructions": 2176707,
+    "symbol": "a0_node_21"
+  },
+  {
+    "call_encoding": "b0afd0ef",
+    "call_pc": 2147513012,
+    "entry": 2147501502,
+    "implementation": "rv64imc/depthwise_3x3/int8",
+    "nodes": [
+      22
+    ],
+    "return_pc": 2147513016,
+    "spike_instructions": 5644614,
+    "symbol": "a0_node_22"
+  },
+  {
+    "call_encoding": "c58fd0ef",
+    "call_pc": 2147513016,
+    "entry": 2147501840,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      23
+    ],
+    "return_pc": 2147513020,
+    "spike_instructions": 1833707,
+    "symbol": "a0_node_23"
+  },
+  {
+    "call_encoding": "d82fd0ef",
+    "call_pc": 2147513020,
+    "entry": 2147502142,
+    "implementation": "project/add/int8",
+    "nodes": [
+      24
+    ],
+    "return_pc": 2147513024,
+    "spike_instructions": 219545,
+    "symbol": "a0_node_24"
+  },
+  {
+    "call_encoding": "dfcfd0ef",
+    "call_pc": 2147513024,
+    "entry": 2147502268,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      25
+    ],
+    "return_pc": 2147513028,
+    "spike_instructions": 2176707,
+    "symbol": "a0_node_25"
+  },
+  {
+    "call_encoding": "f26fd0ef",
+    "call_pc": 2147513028,
+    "entry": 2147502570,
+    "implementation": "rv64imc/depthwise_3x3/int8",
+    "nodes": [
+      26
+    ],
+    "return_pc": 2147513032,
+    "spike_instructions": 5644614,
+    "symbol": "a0_node_26"
+  },
+  {
+    "call_encoding": "875fd0ef",
+    "call_pc": 2147513032,
+    "entry": 2147502908,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      27
+    ],
+    "return_pc": 2147513036,
+    "spike_instructions": 1833707,
+    "symbol": "a0_node_27"
+  },
+  {
+    "call_encoding": "99ffd0ef",
+    "call_pc": 2147513036,
+    "entry": 2147503210,
+    "implementation": "project/add/int8",
+    "nodes": [
+      28
+    ],
+    "return_pc": 2147513040,
+    "spike_instructions": 235225,
+    "symbol": "a0_node_28"
+  },
+  {
+    "call_encoding": "a1bfd0ef",
+    "call_pc": 2147513040,
+    "entry": 2147503338,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      29
+    ],
+    "return_pc": 2147513044,
+    "spike_instructions": 2176707,
+    "symbol": "a0_node_29"
+  },
+  {
+    "call_encoding": "b45fd0ef",
+    "call_pc": 2147513044,
+    "entry": 2147503640,
+    "implementation": "rv64imc/depthwise_5x5/int8",
+    "nodes": [
+      30
+    ],
+    "return_pc": 2147513048,
+    "spike_instructions": 15465472,
+    "symbol": "a0_node_30"
+  },
+  {
+    "call_encoding": "83afe0ef",
+    "call_pc": 2147513048,
+    "entry": 2147504914,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      31
+    ],
+    "return_pc": 2147513052,
+    "spike_instructions": 2566747,
+    "symbol": "a0_node_31"
+  },
+  {
+    "call_encoding": "964fe0ef",
+    "call_pc": 2147513052,
+    "entry": 2147505216,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      32
+    ],
+    "return_pc": 2147513056,
+    "spike_instructions": 4034787,
+    "symbol": "a0_node_32"
+  },
+  {
+    "call_encoding": "a8efe0ef",
+    "call_pc": 2147513056,
+    "entry": 2147505518,
+    "implementation": "rv64imc/depthwise_5x5/int8",
+    "nodes": [
+      33
+    ],
+    "return_pc": 2147513060,
+    "spike_instructions": 21164848,
+    "symbol": "a0_node_33"
+  },
+  {
+    "call_encoding": "bfcfe0ef",
+    "call_pc": 2147513060,
+    "entry": 2147505888,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      34
+    ],
+    "return_pc": 2147513064,
+    "spike_instructions": 3557331,
+    "symbol": "a0_node_34"
+  },
+  {
+    "call_encoding": "d2afe0ef",
+    "call_pc": 2147513064,
+    "entry": 2147506194,
+    "implementation": "project/add/int8",
+    "nodes": [
+      35
+    ],
+    "return_pc": 2147513068,
+    "spike_instructions": 329305,
+    "symbol": "a0_node_35"
+  },
+  {
+    "call_encoding": "da6fe0ef",
+    "call_pc": 2147513068,
+    "entry": 2147506322,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      36
+    ],
+    "return_pc": 2147513072,
+    "spike_instructions": 4034787,
+    "symbol": "a0_node_36"
+  },
+  {
+    "call_encoding": "ed0fe0ef",
+    "call_pc": 2147513072,
+    "entry": 2147506624,
+    "implementation": "rv64imc/depthwise_5x5/int8",
+    "nodes": [
+      37
+    ],
+    "return_pc": 2147513076,
+    "spike_instructions": 21164848,
+    "symbol": "a0_node_37"
+  },
+  {
+    "call_encoding": "83ffe0ef",
+    "call_pc": 2147513076,
+    "entry": 2147506994,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      38
+    ],
+    "return_pc": 2147513080,
+    "spike_instructions": 3557331,
+    "symbol": "a0_node_38"
+  },
+  {
+    "call_encoding": "96dfe0ef",
+    "call_pc": 2147513080,
+    "entry": 2147507300,
+    "implementation": "project/add/int8",
+    "nodes": [
+      39
+    ],
+    "return_pc": 2147513084,
+    "spike_instructions": 329305,
+    "symbol": "a0_node_39"
+  },
+  {
+    "call_encoding": "9e9fe0ef",
+    "call_pc": 2147513084,
+    "entry": 2147507428,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      40
+    ],
+    "return_pc": 2147513088,
+    "spike_instructions": 4034787,
+    "symbol": "a0_node_40"
+  },
+  {
+    "call_encoding": "b13fe0ef",
+    "call_pc": 2147513088,
+    "entry": 2147507730,
+    "implementation": "rv64imc/depthwise_5x5/int8",
+    "nodes": [
+      41
+    ],
+    "return_pc": 2147513092,
+    "spike_instructions": 5291351,
+    "symbol": "a0_node_41"
+  },
+  {
+    "call_encoding": "c61fe0ef",
+    "call_pc": 2147513092,
+    "entry": 2147508068,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      42
+    ],
+    "return_pc": 2147513096,
+    "spike_instructions": 1534837,
+    "symbol": "a0_node_42"
+  },
+  {
+    "call_encoding": "e29fe0ef",
+    "call_pc": 2147513096,
+    "entry": 2147508528,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      43
+    ],
+    "return_pc": 2147513100,
+    "spike_instructions": 2813945,
+    "symbol": "a0_node_43"
+  },
+  {
+    "call_encoding": "e5dfe0ef",
+    "call_pc": 2147513100,
+    "entry": 2147508584,
+    "implementation": "rv64imc/depthwise_5x5/int8",
+    "nodes": [
+      44
+    ],
+    "return_pc": 2147513104,
+    "spike_instructions": 10338868,
+    "symbol": "a0_node_44"
+  },
+  {
+    "call_encoding": "e99fe0ef",
+    "call_pc": 2147513104,
+    "entry": 2147508648,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      45
+    ],
+    "return_pc": 2147513108,
+    "spike_instructions": 2785893,
+    "symbol": "a0_node_45"
+  },
+  {
+    "call_encoding": "88aff0ef",
+    "call_pc": 2147513108,
+    "entry": 2147509150,
+    "implementation": "project/add/int8",
+    "nodes": [
+      46
+    ],
+    "return_pc": 2147513112,
+    "spike_instructions": 141145,
+    "symbol": "a0_node_46"
+  },
+  {
+    "call_encoding": "906ff0ef",
+    "call_pc": 2147513112,
+    "entry": 2147509278,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      47
+    ],
+    "return_pc": 2147513116,
+    "spike_instructions": 2813945,
+    "symbol": "a0_node_47"
+  },
+  {
+    "call_encoding": "93aff0ef",
+    "call_pc": 2147513116,
+    "entry": 2147509334,
+    "implementation": "rv64imc/depthwise_5x5/int8",
+    "nodes": [
+      48
+    ],
+    "return_pc": 2147513120,
+    "spike_instructions": 10338868,
+    "symbol": "a0_node_48"
+  },
+  {
+    "call_encoding": "976ff0ef",
+    "call_pc": 2147513120,
+    "entry": 2147509398,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      49
+    ],
+    "return_pc": 2147513124,
+    "spike_instructions": 2785893,
+    "symbol": "a0_node_49"
+  },
+  {
+    "call_encoding": "b68ff0ef",
+    "call_pc": 2147513124,
+    "entry": 2147509900,
+    "implementation": "project/add/int8",
+    "nodes": [
+      50
+    ],
+    "return_pc": 2147513128,
+    "spike_instructions": 141145,
+    "symbol": "a0_node_50"
+  },
+  {
+    "call_encoding": "be4ff0ef",
+    "call_pc": 2147513128,
+    "entry": 2147510028,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      51
+    ],
+    "return_pc": 2147513132,
+    "spike_instructions": 2813945,
+    "symbol": "a0_node_51"
+  },
+  {
+    "call_encoding": "c18ff0ef",
+    "call_pc": 2147513132,
+    "entry": 2147510084,
+    "implementation": "rv64imc/depthwise_5x5/int8",
+    "nodes": [
+      52
+    ],
+    "return_pc": 2147513136,
+    "spike_instructions": 10338868,
+    "symbol": "a0_node_52"
+  },
+  {
+    "call_encoding": "c54ff0ef",
+    "call_pc": 2147513136,
+    "entry": 2147510148,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      53
+    ],
+    "return_pc": 2147513140,
+    "spike_instructions": 2785893,
+    "symbol": "a0_node_53"
+  },
+  {
+    "call_encoding": "e46ff0ef",
+    "call_pc": 2147513140,
+    "entry": 2147510650,
+    "implementation": "project/add/int8",
+    "nodes": [
+      54
+    ],
+    "return_pc": 2147513144,
+    "spike_instructions": 141145,
+    "symbol": "a0_node_54"
+  },
+  {
+    "call_encoding": "ec2ff0ef",
+    "call_pc": 2147513144,
+    "entry": 2147510778,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      55
+    ],
+    "return_pc": 2147513148,
+    "spike_instructions": 2813945,
+    "symbol": "a0_node_55"
+  },
+  {
+    "call_encoding": "ef6ff0ef",
+    "call_pc": 2147513148,
+    "entry": 2147510834,
+    "implementation": "rv64imc/depthwise_3x3/int8",
+    "nodes": [
+      56
+    ],
+    "return_pc": 2147513152,
+    "spike_instructions": 4088264,
+    "symbol": "a0_node_56"
+  },
+  {
+    "call_encoding": "845ff0ef",
+    "call_pc": 2147513152,
+    "entry": 2147511172,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      57
+    ],
+    "return_pc": 2147513156,
+    "spike_instructions": 4637147,
+    "symbol": "a0_node_57"
+  },
+  {
+    "call_encoding": "a2fff0ef",
+    "call_pc": 2147513156,
+    "entry": 2147511666,
+    "implementation": "rv64imc/pointwise_dot8_spatial2_oc4/int8",
+    "nodes": [
+      58
+    ],
+    "return_pc": 2147513160,
+    "spike_instructions": 5012557,
+    "symbol": "a0_node_58"
+  },
+  {
+    "call_encoding": "be5ff0ef",
+    "call_pc": 2147513160,
+    "entry": 2147512108,
+    "implementation": "project/global_average/int8",
+    "nodes": [
+      59
+    ],
+    "return_pc": 2147513164,
+    "spike_instructions": 272643,
+    "symbol": "a0_node_59"
+  },
+  {
+    "call_encoding": "c61ff0ef",
+    "call_pc": 2147513164,
+    "entry": 2147512236,
+    "implementation": "project/reshape_view/int8",
+    "nodes": [
+      60
+    ],
+    "return_pc": 2147513168,
+    "spike_instructions": 2,
+    "symbol": "a0_node_60"
+  },
+  {
+    "call_encoding": "c61ff0ef",
+    "call_pc": 2147513168,
+    "entry": 2147512240,
+    "implementation": "project/fully_connected/int8",
+    "nodes": [
+      61
+    ],
+    "return_pc": 2147513172,
+    "spike_instructions": 6892036,
+    "symbol": "a0_node_61"
+  },
+  {
+    "call_encoding": "d8bff0ef",
+    "call_pc": 2147513172,
+    "entry": 2147512542,
+    "implementation": "project/softmax/int8",
+    "nodes": [
+      62
+    ],
+    "return_pc": 2147513176,
+    "spike_instructions": 298769,
+    "symbol": "a0_node_62"
+  },
+  {
+    "call_encoding": "da5ff0ef",
+    "call_pc": 2147513202,
+    "entry": 2147512598,
+    "implementation": "project/boundary/8bit",
+    "nodes": [
+      63
+    ],
+    "return_pc": 2147513206,
+    "spike_instructions": 636,
+    "symbol": "a0_node_63"
+  }
+]

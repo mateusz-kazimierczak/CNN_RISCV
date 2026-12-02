@@ -1,0 +1,14 @@
+{
+  "docs/post-x5/stage-3-report-text.md": "f328a4b7f804b4345c9001f45780783d35c951e44d6b61104344495dbb848097",
+  "docs/post-x5/stage-3-reproduction.md": "9fe83d524f42e147e0246ac5234990b4fe830920cc6145301957cd0c7c5b9627",
+  "docs/post-x5/stage-3.md": "057ca51cebae58566f5f0cce7f110b3b03f62f99579b9df95c5481e74a0f4108",
+  "tools/cvw/post_x5/stage3_collect_local.py": "55de35003d3c0c86a324c253504910aa8ff5b481758f6105659cb8cb5943202f",
+  "tools/cvw/post_x5/stage3_crosscheck.py": "b18c4d922649e39183b3616ce4b20f062bf61af4ca162cd7a835a17d8f5d087e",
+  "tools/cvw/post_x5/stage3_diagnostic.py": "64880b0ecae1e98055bcdbbee6761e7326d17f45fbcb993f043f36fddba2749d",
+  "tools/cvw/post_x5/stage3_export.py": "e83f586c98535a99d9155e18a1cccc9fa23ff97b12fffafb06b0318989c3dce8",
+  "tools/cvw/post_x5/stage3_launch.ps1": "414c7c1eafa71ffca57b7b3ee9f8550ad9fdeffe3493578faa4b166fd43e20df",
+  "tools/cvw/post_x5/stage3_local.sh": "df407b2b4700c430ca60f282c553ab332bb8e963f0cc9b2e07d304f4b8bf93c5",
+  "tools/cvw/post_x5/stage3_report.py": "834bbf1bfa985b259a2c360ae83db249946338194c7095e55d1d21f175e55688",
+  "tools/cvw/post_x5/stage3_run.py": "2b1d4d7788cda2eec3e81be335a68f2564ff114a7a3109154da2f71da13f3a7a",
+  "tools/cvw/post_x5/stage3_setup.sh": "d514f62f742a766e0dd36e4866c3277f6aa20a7d0488e3864c917162707ab281"
+}

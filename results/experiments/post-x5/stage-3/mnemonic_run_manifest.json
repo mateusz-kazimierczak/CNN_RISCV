@@ -1,0 +1,91 @@
+{
+  "compiler": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+  "d1_repeat_exact": true,
+  "jobs": {
+    "D1": {
+      "command": [
+        "python3",
+        "/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1/overlay/bin/wsim",
+        "arch_project_xpostinc",
+        "/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1/inputs/D1.elf",
+        "--sim",
+        "verilator",
+        "--name",
+        "runs",
+        "--args",
+        "+PROJECT_ENTRY=8000723c +PROJECT_RETURN=8000798c +PROJECT_EXPECTED=389566544 +PROJECT_MAX_CYCLES=50000000000 +PROJECT_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1/runs/metrics.json +PROJECT_OUTPUT_FILE=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1/runs/output.bin +PROJECT_OUTPUT=80571060 +PROJECT_PROFILE=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1/runs/events.json +PROJECT_PROFILE_UNITS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/export-a01/D1/units.txt +PROJECT_EXPECTED_QMAC=42317184 +PROJECT_EXPECTED_REQUANT=7369032 +PROJECT_CUSTOM_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1/runs/custom-metrics.json +PROJECT_EXPECTED_POSTLOAD=12228384 +PROJECT_EXPECTED_POSTSTORE=1405632"
+      ],
+      "original_simulator_sha256": "2fc37b85b6f344798ca376ab86e1057c1d15d2bd5ed67aac5664ff6e6bb322db",
+      "receipt": "runs/D1/run.json",
+      "source_observer_sha256": "850a453d4aa87f15508795a87fc3e0145e23ec273afbdbe20511e169a862325b",
+      "status": "PASS"
+    },
+    "D1-repeat": {
+      "command": [
+        "python3",
+        "/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1-repeat/overlay/bin/wsim",
+        "arch_project_xpostinc",
+        "/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1-repeat/inputs/D1.elf",
+        "--sim",
+        "verilator",
+        "--name",
+        "runs",
+        "--args",
+        "+PROJECT_ENTRY=8000723c +PROJECT_RETURN=8000798c +PROJECT_EXPECTED=389566544 +PROJECT_MAX_CYCLES=50000000000 +PROJECT_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1-repeat/runs/metrics.json +PROJECT_OUTPUT_FILE=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1-repeat/runs/output.bin +PROJECT_OUTPUT=80571060 +PROJECT_PROFILE=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1-repeat/runs/events.json +PROJECT_PROFILE_UNITS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/export-a01/D1/units.txt +PROJECT_EXPECTED_QMAC=42317184 +PROJECT_EXPECTED_REQUANT=7369032 +PROJECT_CUSTOM_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/D1-repeat/runs/custom-metrics.json +PROJECT_EXPECTED_POSTLOAD=12228384 +PROJECT_EXPECTED_POSTSTORE=1405632"
+      ],
+      "original_simulator_sha256": "2fc37b85b6f344798ca376ab86e1057c1d15d2bd5ed67aac5664ff6e6bb322db",
+      "receipt": "runs/D1-repeat/run.json",
+      "source_observer_sha256": "850a453d4aa87f15508795a87fc3e0145e23ec273afbdbe20511e169a862325b",
+      "status": "PASS"
+    },
+    "X3": {
+      "command": [
+        "python3",
+        "/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X3/overlay/bin/wsim",
+        "arch_project_xpostinc",
+        "/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X3/inputs/X3.elf",
+        "--sim",
+        "verilator",
+        "--name",
+        "runs",
+        "--args",
+        "+PROJECT_ENTRY=80007294 +PROJECT_RETURN=800079e4 +PROJECT_EXPECTED=423520020 +PROJECT_MAX_CYCLES=50000000000 +PROJECT_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X3/runs/metrics.json +PROJECT_OUTPUT_FILE=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X3/runs/output.bin +PROJECT_OUTPUT=804b9060 +PROJECT_PROFILE=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X3/runs/events.json +PROJECT_PROFILE_UNITS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/export-a01/X3/units.txt +PROJECT_EXPECTED_QMAC=42317184 +PROJECT_EXPECTED_REQUANT=7369032 +PROJECT_CUSTOM_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X3/runs/custom-metrics.json +PROJECT_EXPECTED_POSTLOAD=12228384 +PROJECT_EXPECTED_POSTSTORE=1405632"
+      ],
+      "original_simulator_sha256": "2fc37b85b6f344798ca376ab86e1057c1d15d2bd5ed67aac5664ff6e6bb322db",
+      "receipt": "runs/X3/run.json",
+      "source_observer_sha256": "850a453d4aa87f15508795a87fc3e0145e23ec273afbdbe20511e169a862325b",
+      "status": "PASS"
+    },
+    "X4": {
+      "command": [
+        "python3",
+        "/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X4/overlay/bin/wsim",
+        "arch_project_xdwmac8",
+        "/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X4/inputs/X4.elf",
+        "--sim",
+        "verilator",
+        "--name",
+        "runs",
+        "--args",
+        "+PROJECT_ENTRY=80008c2a +PROJECT_RETURN=8000937a +PROJECT_EXPECTED=229114977 +PROJECT_MAX_CYCLES=50000000000 +PROJECT_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X4/runs/metrics.json +PROJECT_OUTPUT_FILE=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X4/runs/output.bin +PROJECT_OUTPUT=80573060 +PROJECT_PROFILE=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X4/runs/events.json +PROJECT_PROFILE_UNITS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/export-a01/X4/units.txt +PROJECT_EXPECTED_QMAC=42317184 +PROJECT_EXPECTED_REQUANT=7369032 +PROJECT_CUSTOM_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X4/runs/custom-metrics.json +PROJECT_EXPECTED_POSTLOAD=12469852 +PROJECT_EXPECTED_POSTSTORE=2313504 +PROJECT_BANK +PROJECT_BANK_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage3/build/experiments/post-x5/stage-3/diagnostic-a01/X4/runs/bank-metrics.json +PROJECT_EXPECTED_xdwget0=288316 +PROJECT_EXPECTED_xdwget1=288316 +PROJECT_EXPECTED_xdwget2=288316 +PROJECT_EXPECTED_xdwget3=288316 +PROJECT_EXPECTED_xdwmac8=3831052 +PROJECT_EXPECTED_xdwset0=288316 +PROJECT_EXPECTED_xdwset1=288316 +PROJECT_EXPECTED_xdwset2=288316 +PROJECT_EXPECTED_xdwset3=288316"
+      ],
+      "original_simulator_sha256": "e2524bc240b5af2fa921cfd7233f44b77828b12494e0b7b317d7ec30f84e07c0",
+      "receipt": "runs/X4/run.json",
+      "source_observer_sha256": "850a453d4aa87f15508795a87fc3e0145e23ec273afbdbe20511e169a862325b",
+      "status": "PASS"
+    }
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "series": "macos_per_mnemonic",
+  "simulator_sha256": {
+    "X3": "83d942d6bc5ebdde9f707bef9116882ea26cbc7b008ec93986f9a89b42067197",
+    "X4": "4508aaa3bc41edf5624cf05d8df1a5519da513aa87e2070b69a32534cb5ff762"
+  },
+  "start_commit": "0d947879305e94d10a9d38e1b6269173d3202de6",
+  "status": "PASS",
+  "verilator_bin_sha256": "10c89e06b4a339b9a9e4683f1aff00c8d5453c6dc64d2fce993e1f8285c40fa9",
+  "verilator_formula_sha256": "cfd4c4da45248337ad4236d0cfa58701835d1308700a8c7e1e7389a2e1433621",
+  "verilator_release": "v5.046",
+  "verilator_release_source_sha256": "002bc6d92b203eb8b4612e1d198d8108517d4ec9859e131ef328015352fe6d0c",
+  "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+}
