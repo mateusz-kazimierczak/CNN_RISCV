@@ -1,0 +1,292 @@
+{
+  "reviewer": "/root/load_schedule",
+  "status": "PASS for independent review of failed CAD row",
+  "review": "B to D independent strict-closure and cost-exclusion review",
+  "source_revision": "aee4bed3965e6b8995b12ac173d5d141b4fae5f2",
+  "subject": "X4-d64k-w4-l64-25ns",
+  "job_id": "20261202T155259Z-feef2ff8fdf9",
+  "mapping": {
+    "dc_terminal_state": "FAILED",
+    "worker_exit_code": 2,
+    "fatal_message": "SYNTH_FATAL: constraint violations remain; inspect reports/constraints.rpt",
+    "input_files_verified": 213,
+    "before_cleanup": {
+      "max_transition": 1,
+      "max_capacitance": 1141
+    },
+    "after_cleanup": {
+      "max_transition": 1,
+      "max_capacitance": 911
+    },
+    "violating_nets": 912,
+    "worst_by_rule": {
+      "max_transition": {
+        "example_net": "dut/ifu/bpred.bpred/RASPredictor/Ptr[0]",
+        "limit": "0.056590",
+        "observed": "0.056615",
+        "slack": "-0.000025",
+        "equally_worst": 1,
+        "unit": "ns"
+      },
+      "max_capacitance": {
+        "example_net": "dut/lsu/bus.dcache.dcache/CacheWays[0]/word[2].wordram.CacheDataMem/n48233",
+        "limit": "8.000000",
+        "observed": "12.544500",
+        "slack": "-4.544500",
+        "equally_worst": 174,
+        "unit": "fF"
+      }
+    },
+    "exploratory_cell_area": "9313876.875101",
+    "exploratory_setup_slack_ns": "0.03",
+    "setup_paths_violated": 0,
+    "critical_startpoint": "dut/lsu/bus.dcache.dcache/CacheWays[2]/CacheTagMem/ram.adrreg/q_reg[5]",
+    "critical_endpoint": "dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[15][63]",
+    "checkpoints": {
+      "00-constrained": [
+        "checkpoints/00-constrained.ddc",
+        "29786112",
+        "b45d1229bb612d2e6d361724465a117917d05de4036850e757e5e8e2f2dc5517"
+      ],
+      "10-mapped": [
+        "checkpoints/10-mapped.ddc",
+        "122093568",
+        "cb7dd7223b5a167c22d6364e9d882f057352f3a62aa283e6923ea9c4cec63f83"
+      ],
+      "15-drc": [
+        "checkpoints/15-drc.ddc",
+        "122216448",
+        "91af5ef66ac921c4a9b41e0816e05fc9ca799766c298a4a77c44c069078fa46d"
+      ]
+    },
+    "final_checkpoint_emitted": false,
+    "raw_sha256": {
+      "manifest.json": "88915f34297e7b873cb7f22b5ce95e965133a58c6b9d1148f59eaf1126f23067",
+      "summary.json": "08c3e68b355f5a63fb003068b9701452b70d8cce61fd0eab2fc25ee068dcb091",
+      "status/state": "03cbb6c52e522ce55e217e3f9d66dbd66d21ef6bf85024016a3b7f3080c7944f",
+      "status/exit_code": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "logs/dc.log": "f3dcfc7d22f3b67701dc76b363eb706f315caccfbf1b52a99ef06b2cf174111a",
+      "reports/constraints.rpt": "eaac430d30d0e058afd2ff64fa5f8e1507af0de591cc56783fa441a5dc25fde1",
+      "reports/constraints_all.rpt": "f2dd5128893632e6ac0bfe6225a112964961b3f2c491fbdb8709b2d2f919e9ae",
+      "reports/constraints_before_cleanup.rpt": "12a5ccda96897d1a7d4599843f50642d55c77eddb740b2bddd76ce0d479d28e2",
+      "reports/checkpoints.tsv": "35a379f534f1d6c2d521e2be386a6a3f6501e135aed1445357b38202d8247547",
+      "reports/qor.rpt": "29b4243a97c2b0df488972550bb0469d6dee833adcdda818eed9655b8df2f5b5",
+      "reports/area.rpt": "d9473e2cbf9e0d452386f913f6535f99d7c7066264f6fa7830a8f409d17aac7d",
+      "reports/timing.rpt": "9d534cff89f730d59317b3c570b2511111ab9f4a39817e5b7d76b2770a60ff58",
+      "reports/library.rpt": "11c9a703e8266c7c35c120f762bd42ea9d3bbd4eb7a0a0f765c82e08cfb58567"
+    }
+  },
+  "publication": {
+    "qualified_normalizations_and_pareto_excluded": true,
+    "skipped_optional_clocks": 6,
+    "peer_failure_receipt_sha256": "46332d42500470ad34be8c087512409ef09e3e4fa8c59a0763640b19e96d5c5c",
+    "excluded_software_rows": [
+      {
+        "policy": "2x4",
+        "cycles": 227859751
+      },
+      {
+        "policy": "4x2",
+        "cycles": 220419171
+      },
+      {
+        "policy": "mixed",
+        "cycles": 219802800
+      },
+      {
+        "policy": "scheduled mixed",
+        "cycles": 198024445
+      }
+    ],
+    "full_join_review": {
+      "table_sha256": "89f356b6aacb645aef2436fe3dd55a2f91d027e6cf1e8113893d0aec0c716f2f",
+      "conditional_table_sha256": "6c85469a36fdc831179e4e7427a4ddfcc93a30115fe2a207769501316ab17b8c",
+      "checked_software_rows": [
+        {
+          "policy": "B1",
+          "dcache_kib": 16,
+          "cycles": 1679179098,
+          "retired": 1576585275,
+          "job": "20261117T024602Z-de7378a9bd08",
+          "rtl_receipt_sha256": "2000f8913472c0be717a46a9ae2d93f19781b918179efe6d329e0cbb39edae65",
+          "qualified": true
+        },
+        {
+          "policy": "2x4",
+          "dcache_kib": 8,
+          "cycles": 246523716,
+          "retired": 167729178,
+          "job": "20261202T131500Z-51b69a0208a4",
+          "rtl_receipt_sha256": "a51535de84c6172060a1d33cac893a9a40d57b769197c0a965690cb72a32d090",
+          "qualified": true
+        },
+        {
+          "policy": "4x2",
+          "dcache_kib": 8,
+          "cycles": 235155977,
+          "retired": 166732467,
+          "job": "20261202T131500Z-51b69a0208a4",
+          "rtl_receipt_sha256": "2e836eeb072bdf7e5628d683feccb8a86790deaa93767231a53180c986e7c8ae",
+          "qualified": true
+        },
+        {
+          "policy": "mixed",
+          "dcache_kib": 8,
+          "cycles": 234848632,
+          "retired": 166985509,
+          "job": "20261202T131500Z-51b69a0208a4",
+          "rtl_receipt_sha256": "1ba3f956866624fa62a6f718d79b46e8aebfaa81215d71d399018005b04e7e50",
+          "qualified": true
+        },
+        {
+          "policy": "2x4",
+          "dcache_kib": 16,
+          "cycles": 239303116,
+          "retired": 167729178,
+          "job": "20261119T003058Z-126ad3376ab5",
+          "rtl_receipt_sha256": "f19158ca0656edff0eee00e76a3d48706757c28e5bdc41c9ca739993bf643a1e",
+          "qualified": true
+        },
+        {
+          "policy": "4x2",
+          "dcache_kib": 16,
+          "cycles": 228842810,
+          "retired": 166732467,
+          "job": "20261119T003058Z-126ad3376ab5",
+          "rtl_receipt_sha256": "de0200c635a08dafaeb3b50d648c92897fa1e0a110bcaa24676da9b111103478",
+          "qualified": true
+        },
+        {
+          "policy": "mixed",
+          "dcache_kib": 16,
+          "cycles": 228185786,
+          "retired": 166985509,
+          "job": "20261119T003058Z-126ad3376ab5",
+          "rtl_receipt_sha256": "c98db7fd20656dc0a11e7f25d862e5c698de3cf486b991ec2697014480815745",
+          "qualified": true
+        },
+        {
+          "policy": "2x4",
+          "dcache_kib": 32,
+          "cycles": 235697226,
+          "retired": 167729178,
+          "job": "",
+          "rtl_receipt_sha256": "9dd39fed86b4c141fc9b55f3fc22b6514142631f7f38da38897faca4ac896a8b",
+          "qualified": false
+        },
+        {
+          "policy": "4x2",
+          "dcache_kib": 32,
+          "cycles": 225651059,
+          "retired": 166732467,
+          "job": "",
+          "rtl_receipt_sha256": "910c5f29dbaa06724d131dbb2b386969e7e6c7374e454ee6534a553e59a99cc2",
+          "qualified": false
+        },
+        {
+          "policy": "mixed",
+          "dcache_kib": 32,
+          "cycles": 225002978,
+          "retired": 166985509,
+          "job": "",
+          "rtl_receipt_sha256": "cf417967529ed57ef46e1d964eb2ee8a141996393751016209ac62fa8c5b01ab",
+          "qualified": false
+        },
+        {
+          "policy": "2x4",
+          "dcache_kib": 64,
+          "cycles": 227859751,
+          "retired": 167729178,
+          "job": "20261202T155259Z-feef2ff8fdf9",
+          "rtl_receipt_sha256": "156b921eef8229dd57e18c26805c66e9c6d382b88474cf606ce5cf244e1e1007",
+          "qualified": false
+        },
+        {
+          "policy": "4x2",
+          "dcache_kib": 64,
+          "cycles": 220419171,
+          "retired": 166732467,
+          "job": "20261202T155259Z-feef2ff8fdf9",
+          "rtl_receipt_sha256": "8c2786173d07230e3f530e2bf4e523c64c0bd568b8015e3e83b186df9092e7b6",
+          "qualified": false
+        },
+        {
+          "policy": "mixed",
+          "dcache_kib": 64,
+          "cycles": 219802800,
+          "retired": 166985509,
+          "job": "20261202T155259Z-feef2ff8fdf9",
+          "rtl_receipt_sha256": "4556dc83d78935288bafa693baa450a80211633d5206f74565962e33654a1ac1",
+          "qualified": false
+        },
+        {
+          "policy": "S4 mixed",
+          "dcache_kib": 16,
+          "cycles": 206780131,
+          "retired": 167167065,
+          "job": "20261119T003058Z-126ad3376ab5",
+          "rtl_receipt_sha256": "46b5f38aca9fe580c9f00b1863824b79c5510390d5354d9e5b219fc8db202dc0",
+          "qualified": true
+        },
+        {
+          "policy": "scheduled mixed",
+          "dcache_kib": 16,
+          "cycles": 206417543,
+          "retired": 165948342,
+          "job": "20261119T003058Z-126ad3376ab5",
+          "rtl_receipt_sha256": "c2513375f857543f37346d56f89ccafecb29281f8c3499c1e48d514f2905d171",
+          "qualified": true
+        },
+        {
+          "policy": "scheduled mixed",
+          "dcache_kib": 64,
+          "cycles": 198024445,
+          "retired": 165948342,
+          "job": "20261202T155259Z-feef2ff8fdf9",
+          "rtl_receipt_sha256": "dc96105135eb495b720164ab6777b11b7dc24c826639b73e2debac5e4fdde6e0",
+          "qualified": false
+        }
+      ],
+      "qualified_primary_rows": 9,
+      "conditional_rows": 9,
+      "qualified_frontier": [
+        {
+          "policy": "mixed",
+          "dcache_kib": 8,
+          "cycles": 234848632,
+          "area": "3543568.242297",
+          "throughput_per_area_vs_X5": "1.256842968195064836268455504"
+        },
+        {
+          "policy": "scheduled mixed",
+          "dcache_kib": 16,
+          "cycles": 206417543,
+          "area": "4370805.708606",
+          "throughput_per_area_vs_X5": "1.159315785480500559974207231"
+        }
+      ]
+    },
+    "primary_matrix_sha256": "c8c0a02cd6ce099770eac7209f5ad1a7f0ba18da986ece973a3a1ec3258bc66f"
+  },
+  "blocked_primary": {
+    "reviewer": "/root/load_schedule",
+    "subject": "X4-d32k-w4-l64-25ns",
+    "status": "BLOCKED before submission",
+    "job_id": null,
+    "verified_at_utc": "2026-12-02T22:14:54.423716+00:00",
+    "course_group_observed": false,
+    "library_readable": false,
+    "work_directory_available": true,
+    "dc_version": "X-2025.06",
+    "submit_intent_exists": false,
+    "local_job_manifest_exists": false,
+    "qualified_cost_rows": 0,
+    "software_cycle_rows": 3,
+    "peer_receipt_sha256": "44ba956ff33e5a8ca9bc50c441cef20377a1655e6a6f271c5bbd37eaf9272ef6",
+    "raw_sha256": {
+      "doctor.log": "9b3aba07d63569de86f999331bc3506354b8d23a17ad79f79badb9f44fc6ec54",
+      "32k-access-recheck.log": "b8dfa932a6f8db3c26a16bba2d56508b2087205dfdd7642946335b40e3398358",
+      "queue-error.json": "8d214d7e188b8da1c3ad1311dd8ac7bfb9091acc68a5d0dd73c4edd68f60a351"
+    }
+  }
+}
