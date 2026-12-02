@@ -1,0 +1,10 @@
+{
+  "rejected_or_replaced": [
+    {"id":"builds-r1","status":"FAIL","point":"X5-k16-l0 build","reason":"Wally Makefile's inline trailing whitespace in its default TESTBENCH split the .sv path. The accepted command passes TESTBENCH=testbench, BUILD_HASH=, PARAM_ARGS=, DEFINE_ARGS= explicitly."},
+    {"id":"builds-r2","status":"FAIL","point":"X5-k16-l0 build","reason":"Verilator treated four width warnings as fatal. The testbench observer now tests the integer file descriptor against zero; compiler warnings remain enabled."},
+    {"id":"proofs-a01","status":"REJECTED","point":"fixture cohort","reason":"Independently linking each fixture under its run path changed the ELF's file identity. Positive-delay fixtures now copy their corresponding zero-delay ELF byte-for-byte."},
+    {"id":"queue-a01","status":"FAIL","point":"supervisor startup","reason":"The first script filename queue.py shadowed Python's standard-library module. It exited before submitting any simulation. The successful supervisor is named supervisor.py."}
+  ],
+  "host_private_raw_evidence":"WSL stage-local project, builds.log, builds-r2.log, rejected/builds-r{1,2}/X5-k16-l0/build.log, fixtures-a01.log, queue-a01.log",
+  "measured_pipeline":"runner-r3/build.py, runner-fixtures-a02/fixtures.py, runner-full-a01/full.py, runner-queue-a02/supervisor.py"
+}

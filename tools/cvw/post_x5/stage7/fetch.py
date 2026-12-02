@@ -27,6 +27,8 @@ def collect(host, project, mode, names):
             prefix=f"builds/{n}"
             for f in ["build.json","overlay/integration.json"]:
                 files[f"{prefix}/{f}"]=f"hardware/{n}/{Path(f).name}"
+            config="arch_project_rv64imc" if n.startswith("B1-") else "arch_project_xdwmac8"
+            files[f"{prefix}/overlay/config/{config}/config.vh"]=f"hardware/{n}/config.vh"
             prefix=f"proofs-a02/{n}"
             files[f"{prefix}/qualification.json"]=f"fixtures/{n}/qualification.json"
             for case in ["cache-cold","cache-warm","cache-independent","eviction"]:

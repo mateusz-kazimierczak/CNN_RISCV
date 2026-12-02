@@ -1,0 +1,81 @@
+{
+  "attempts": [
+    {
+      "attempt": "mixed-k16-l0-a01",
+      "events_sha256": "aa1930218eab624ae356de2ada960be974c165b0d44aa0078fc940b6425abbac",
+      "path": "receipts/mixed-k16-l0-a01",
+      "status": "PASS",
+      "validation_sha256": "f0f2c07592eb9ad3c44562cb8f672a9cc2a0afda9be0e707390c160cecf82f45"
+    },
+    {
+      "attempt": "original-k16-l0-a01",
+      "events_sha256": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+      "path": "receipts/original-k16-l0-a01",
+      "status": "PASS",
+      "validation_sha256": "9a5bb746b6f8c906797fb2dbd4bf8fadab6776e18be3a1bad33a644e3e9997c2"
+    },
+    {
+      "attempt": "mixed-k64-l0-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "B1-k16-l0-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k16-l20-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "original-k16-l20-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k64-l20-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "B1-k16-l20-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "B1-k16-l10-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k16-l10-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k64-l10-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "original-k16-l10-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "B1-k16-l5-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k16-l5-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k64-l5-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "original-k16-l5-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k16-l20-a02",
+      "status": "PENDING"
+    }
+  ],
+  "nominal_cells": 2,
+  "planned_nominal_cells": 16,
+  "status": "PARTIAL"
+}

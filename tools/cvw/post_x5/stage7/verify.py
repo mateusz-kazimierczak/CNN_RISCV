@@ -36,8 +36,14 @@ def verify_fixture_set(core, cap, delay):
     for path,d in original["files_sha256"].items():
         if path not in [config_rel, "testbench/project_monitor.svh"]:
             require(integration["files_sha256"][path]==d,"unexpected RTL change")
-    if not delay:
-        require(integration["config_sha256"]==original["config_sha256"],"zero configuration changed")
+    require(digest(h/"config.vh")==integration["config_sha256"],"generated configuration identity")
+    zero_config=OUT/"hardware"/f"{core}-k{cap}-l0"/"config.vh"
+    require(digest(zero_config)==original["config_sha256"],"zero configuration changed")
+    native="localparam RAM_LATENCY = 32'b0;"
+    require(zero_config.read_text().count(native)==1,"ambiguous default latency parameter")
+    expected=zero_config.read_text()
+    if delay: expected=expected.replace(native, f"localparam RAM_LATENCY = 32'd{delay};")
+    require((h/"config.vh").read_text()==expected,"undeclared configuration change")
     qual=read(root/"qualification.json")
     require(qual["status"]=="PASS" and qual["hardware"]==build, "qualification identity")
     rows=[]

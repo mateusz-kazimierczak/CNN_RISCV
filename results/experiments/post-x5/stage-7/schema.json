@@ -1,0 +1,35 @@
+{
+  "schema_version":1,
+  "primary_key":["policy","dcache_kib","extra_ram_wait_cycles"],
+  "program_identity":"workloads.json verifies compiler, loaded image, allocated sections, link map, ISA and independent Spike evidence. Every delay for the same policy uses one identical ELF.",
+  "hardware_identity":"hardware/<core>-k<dcache_kib>-l<delay>/build.json identifies the qualified simulator and integration.json binds the monitor, synthesized core sources, configuration and Wally RAM model.",
+  "event_dictionary":"../stage-1/event_dictionary.json",
+  "measurement_scope":"Invocation M-stage entry inclusive, caller return-site exclusive. Standard 64 disjoint unit windows include nested callees. Full invocation includes unsummed wrapper edges.",
+  "tables":{
+    "memory_latency_sweep.csv":"One primary-key row per nominal full inference, independent repeat excluded. Integer raw counts follow the Stage 1 dictionary. Output, contract and events hashes appear in each receipt. Additional per-form counts, logical_macs, memory_instructions and linked sections come from the verified same-ELF Spike and image profile.",
+    "memory_latency_operators.csv":"Same primary key plus symbol. All Stage 1 counters on the 64 original-order linked windows, and absolute delta and ratio to the same unit at zero additional delay.",
+    "memory_latency_families.csv":"Same primary key plus operator family. Stage 1 counts summed over disjoint unit rows. Invocation residual is full invocation minus all unit sums, computed per event.",
+    "finite_differences.csv":"Same ELF and geometry, consecutive delays. Difference of full invocation cycle counts divided by change in configured per-beat wait.",
+    "fixture_timing.csv":"Invoked smoke-window event counts and separate whole-firmware, reset-to-exit trace totals. Histograms report data-phase wait edges per accepted RAM beat, including read-after-write arbitration.",
+    "run_index.json":"Attempt-level status. Distinct repeat, event/validation hashes and per-run paths."
+  },
+  "definitions":{
+    "extra_ram_wait_cycles":"P.RAM_LATENCY on each accepted uncore-RAM AHB beat, read or write, including all eight 64-bit beats in each normal 64-byte line transfer.",
+    "ram_wait_edges":"Within the invocation, rising edges when an accepted uncore RAM data phase is pending and HREADY=0.",
+    "actual_write_strobe_bytes":"HWSTRB popcount at completed write data phases in the invocation. Historical AHB byte metrics remain nominal transfer sizes on the accepted address phase.",
+    "d_fills":"d_read_fills + d_write_fills + d_unclassified_fills",
+    "cpi":"cycles / retired instructions",
+    "d_mpki":"1000 * D-cache line installations / retired instructions",
+    "i_mpki":"1000 * I-cache line installations / retired instructions",
+    "slowdown_vs_zero":"C(L)/C(0) with the same ELF and geometry",
+    "cycle_speedup_vs_zero":"C(0)/C(L)",
+    "cycle_reduction_vs_zero":"1 - C(L)/C(0)",
+    "cycle_delta_vs_zero":"C(L)-C(0)",
+    "speedup_vs_b1_same_delay":"C(B1,16,L)/C(candidate,K,L). Original and mixed X5 at 16 KiB match B1's cache capacity; mixed at 64 KiB changes cache capacity too.",
+    "text_bytes":"Size of allocated executable sections in the exact ELF",
+    "rodata_bytes":"Size of allocated, non-executable read-only sections",
+    "bss_bytes":"Size of allocated NOBITS sections",
+    "memory_instructions":"Independent Spike dynamic memory instruction total, including post-increment forms",
+    "missing_values":"Empty cells are unavailable; all available raw integer counts, including zeros, are explicit."
+  }
+}
