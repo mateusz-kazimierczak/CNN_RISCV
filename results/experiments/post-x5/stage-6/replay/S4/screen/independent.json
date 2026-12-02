@@ -1,0 +1,2845 @@
+{
+  "elf_sha256": "c481de738ec0dd5fd0197c17475c26a55cbdcc0ceb04f4cec9492616761b5b50",
+  "snapshot_sha256": "9cdafc5e20d786a5b4e2a0b299bfa89c8451c685c0ebe4e153abed59923d6a6e",
+  "oracle_manifest_sha256": "d10a7ed0923a321a3a4bf3d58a7223932b799b908447d07f822bbfe548cc7f44",
+  "pack_sha256": "5ec919d2beb2471a164d5b9c3cb66f1ac7c6713ffed9709add741c08ce82daee",
+  "rows": [
+    {
+      "node": 4,
+      "symbol": "a0_node_04",
+      "entry": 2147483706,
+      "returned": 2147490014,
+      "instructions": 9517790,
+      "opcodes": {
+        "xqmac8": 2408448,
+        "xrequant": 1204224,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 602112,
+        "xpostinc_store": 0
+      },
+      "loads": 2408457,
+      "stores": 1204233,
+      "symbol_bytes": 288,
+      "executed_code_bytes": 288,
+      "stack_sites": [
+        {
+          "pc": "0x8000003c",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000003e",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000040",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000042",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000044",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000046",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000048",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000004a",
+          "op": "c.sdsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000004c",
+          "op": "c.sdsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000142",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000144",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000146",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000148",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000014a",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000014c",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000014e",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000150",
+          "op": "c.ldsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000152",
+          "op": "c.ldsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 19267584,
+      "outputs": 1204224,
+      "input_hashes": [
+        "c45e78d2e69a4783b600e6999be542794e282a30c4999914c3241d5d0ab7e563"
+      ],
+      "output_hash": "dfef8a66d4ff295717657e1efc2cb6dede05a82f4b731e51ae4803b37cf1ec50"
+    },
+    {
+      "node": 9,
+      "symbol": "a0_node_09",
+      "entry": 2147484294,
+      "returned": 2147490014,
+      "instructions": 2859278,
+      "opcodes": {
+        "xqmac8": 1354752,
+        "xrequant": 75264,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 338688,
+        "xpostinc_store": 0
+      },
+      "loads": 1053705,
+      "stores": 75273,
+      "symbol_bytes": 288,
+      "executed_code_bytes": 288,
+      "stack_sites": [
+        {
+          "pc": "0x80000288",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000028a",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000028c",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000028e",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000290",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000292",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000294",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000296",
+          "op": "c.sdsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000298",
+          "op": "c.sdsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000038e",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000390",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000392",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000394",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000396",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000398",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000039a",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000039c",
+          "op": "c.ldsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000039e",
+          "op": "c.ldsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 10838016,
+      "outputs": 75264,
+      "input_hashes": [
+        "10d2018eb7bc125e9910160ceabfe735f1fbcdf210a92589c1bdf20e23dbb386"
+      ],
+      "output_hash": "6630b2ab8df552952a37c679d025a7c4cbce05075e3402cff3f1aa9c15faa7b6"
+    },
+    {
+      "node": 14,
+      "symbol": "a0_node_14",
+      "entry": 2147484882,
+      "returned": 2147490014,
+      "instructions": 2542346,
+      "opcodes": {
+        "xqmac8": 940800,
+        "xrequant": 188160,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 235200,
+        "xpostinc_store": 0
+      },
+      "loads": 799689,
+      "stores": 188169,
+      "symbol_bytes": 284,
+      "executed_code_bytes": 284,
+      "stack_sites": [
+        {
+          "pc": "0x800004d4",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004d6",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004d8",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004da",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004dc",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004de",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004e0",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004e2",
+          "op": "c.sdsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004e4",
+          "op": "c.sdsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005d6",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005d8",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005da",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005dc",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005de",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005e0",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005e2",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005e4",
+          "op": "c.ldsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005e6",
+          "op": "c.ldsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 7526400,
+      "outputs": 188160,
+      "input_hashes": [
+        "4d726dbe910b966c1995de1726d8296427ce5913c4dee79a0e58bf6114311824"
+      ],
+      "output_hash": "1585729af2846543f37604487064a606b4b426e6723aad88e505c92a2178972f"
+    },
+    {
+      "node": 23,
+      "symbol": "a0_node_23",
+      "entry": 2147485750,
+      "returned": 2147490014,
+      "instructions": 1829249,
+      "opcodes": {
+        "xqmac8": 940800,
+        "xrequant": 15680,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 235200,
+        "xpostinc_store": 0
+      },
+      "loads": 713449,
+      "stores": 15689,
+      "symbol_bytes": 288,
+      "executed_code_bytes": 288,
+      "stack_sites": [
+        {
+          "pc": "0x80000838",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000083a",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000083c",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000083e",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000840",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000842",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000844",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000846",
+          "op": "c.sdsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000848",
+          "op": "c.sdsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000093e",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000940",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000942",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000944",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000946",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000948",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000094a",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000094c",
+          "op": "c.ldsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000094e",
+          "op": "c.ldsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 7526400,
+      "outputs": 15680,
+      "input_hashes": [
+        "ae39ab8a759bdf425e60ef51bdce3bca7724d10f2de07b8b1b09ae15171ae0af"
+      ],
+      "output_hash": "02b0fe46fed5b1dcd82b1160615fe28c36df92be160a3da39bb6dbb78729cf3f"
+    },
+    {
+      "node": 32,
+      "symbol": "a0_node_32",
+      "entry": 2147486038,
+      "returned": 2147490014,
+      "instructions": 4001370,
+      "opcodes": {
+        "xqmac8": 1843968,
+        "xrequant": 131712,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 460992,
+        "xpostinc_store": 0
+      },
+      "loads": 1448841,
+      "stores": 131721,
+      "symbol_bytes": 290,
+      "executed_code_bytes": 290,
+      "stack_sites": [
+        {
+          "pc": "0x80000958",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000095a",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000095c",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000095e",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000960",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000962",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000964",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000966",
+          "op": "c.sdsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000968",
+          "op": "c.sdsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a60",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a62",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a64",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a66",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a68",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a6a",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a6c",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a6e",
+          "op": "c.ldsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a70",
+          "op": "c.ldsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 14751744,
+      "outputs": 131712,
+      "input_hashes": [
+        "0ea631ac5166dab3127fa47cd51989f07bda9142fb928f5b676343b935b4d8a8"
+      ],
+      "output_hash": "862ec379523b4831241b207d63dc5072cfac427f680644a32e5303fb0f848cbf"
+    },
+    {
+      "node": 42,
+      "symbol": "a0_node_42",
+      "entry": 2147486618,
+      "returned": 2147490014,
+      "instructions": 1558109,
+      "opcodes": {
+        "xqmac8": 790272,
+        "xrequant": 9408,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 209664,
+        "xpostinc_store": 192
+      },
+      "loads": 610956,
+      "stores": 10572,
+      "symbol_bytes": 464,
+      "executed_code_bytes": 464,
+      "stack_sites": [
+        {
+          "pc": "0x80000b9c",
+          "op": "c.sdsp",
+          "operands": "x8,104(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000b9e",
+          "op": "c.sdsp",
+          "operands": "x9,96(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000ba0",
+          "op": "c.sdsp",
+          "operands": "x18,88(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000ba2",
+          "op": "c.sdsp",
+          "operands": "x19,80(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000ba4",
+          "op": "c.sdsp",
+          "operands": "x20,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000ba6",
+          "op": "c.sdsp",
+          "operands": "x21,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000ba8",
+          "op": "c.sdsp",
+          "operands": "x22,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000baa",
+          "op": "c.sdsp",
+          "operands": "x23,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000bac",
+          "op": "c.sdsp",
+          "operands": "x24,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000bae",
+          "op": "c.sdsp",
+          "operands": "x25,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000bb0",
+          "op": "c.sdsp",
+          "operands": "x26,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000bb2",
+          "op": "c.sdsp",
+          "operands": "x27,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000c2a",
+          "op": "c.sdsp",
+          "operands": "x23,8(x2)",
+          "count": 1152
+        },
+        {
+          "pc": "0x80000c7c",
+          "op": "c.ldsp",
+          "operands": "x23,8(x2)",
+          "count": 1152
+        },
+        {
+          "pc": "0x80000d4c",
+          "op": "c.ldsp",
+          "operands": "x8,104(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d4e",
+          "op": "c.ldsp",
+          "operands": "x9,96(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d50",
+          "op": "c.ldsp",
+          "operands": "x18,88(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d52",
+          "op": "c.ldsp",
+          "operands": "x19,80(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d54",
+          "op": "c.ldsp",
+          "operands": "x20,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d56",
+          "op": "c.ldsp",
+          "operands": "x21,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d58",
+          "op": "c.ldsp",
+          "operands": "x22,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d5a",
+          "op": "c.ldsp",
+          "operands": "x23,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d5c",
+          "op": "c.ldsp",
+          "operands": "x24,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d5e",
+          "op": "c.ldsp",
+          "operands": "x25,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d60",
+          "op": "c.ldsp",
+          "operands": "x26,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d62",
+          "op": "c.ldsp",
+          "operands": "x27,16(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 6322176,
+      "outputs": 9408,
+      "input_hashes": [
+        "79f9c41b4c614e7e63b9ef3b80e8f5a210b50b25b9d70f175da233945b3c12ad"
+      ],
+      "output_hash": "9cd42e9e7eb8a9365fb9d574085a479d036083c2baf9f53e6fdd7c64acbd296a"
+    },
+    {
+      "node": 57,
+      "symbol": "a0_node_57",
+      "entry": 2147487082,
+      "returned": 2147490014,
+      "instructions": 4633898,
+      "opcodes": {
+        "xqmac8": 2257920,
+        "xrequant": 15680,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 599040,
+        "xpostinc_store": 320
+      },
+      "loads": 1740208,
+      "stores": 17649,
+      "symbol_bytes": 438,
+      "executed_code_bytes": 438,
+      "stack_sites": [
+        {
+          "pc": "0x80000d6c",
+          "op": "c.sdsp",
+          "operands": "x8,136(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d6e",
+          "op": "c.sdsp",
+          "operands": "x9,128(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d70",
+          "op": "c.sdsp",
+          "operands": "x18,120(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d72",
+          "op": "c.sdsp",
+          "operands": "x19,112(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d74",
+          "op": "c.sdsp",
+          "operands": "x20,104(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d76",
+          "op": "c.sdsp",
+          "operands": "x21,96(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d78",
+          "op": "c.sdsp",
+          "operands": "x22,88(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d7a",
+          "op": "c.sdsp",
+          "operands": "x23,80(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d7c",
+          "op": "c.sdsp",
+          "operands": "x24,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d7e",
+          "op": "c.sdsp",
+          "operands": "x25,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d80",
+          "op": "c.sdsp",
+          "operands": "x26,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d82",
+          "op": "c.sdsp",
+          "operands": "x27,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000d9a",
+          "op": "c.sdsp",
+          "operands": "x15,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000dd0",
+          "op": "c.sdsp",
+          "operands": "x18,16(x2)",
+          "count": 12
+        },
+        {
+          "pc": "0x80000dd2",
+          "op": "c.sdsp",
+          "operands": "x31,32(x2)",
+          "count": 12
+        },
+        {
+          "pc": "0x80000dd4",
+          "op": "c.sdsp",
+          "operands": "x8,40(x2)",
+          "count": 12
+        },
+        {
+          "pc": "0x80000dde",
+          "op": "c.ldsp",
+          "operands": "x15,16(x2)",
+          "count": 1920
+        },
+        {
+          "pc": "0x80000dee",
+          "op": "c.sdsp",
+          "operands": "x29,8(x2)",
+          "count": 1920
+        },
+        {
+          "pc": "0x80000e30",
+          "op": "c.ldsp",
+          "operands": "x29,8(x2)",
+          "count": 1920
+        },
+        {
+          "pc": "0x80000e88",
+          "op": "c.ldsp",
+          "operands": "x8,40(x2)",
+          "count": 12
+        },
+        {
+          "pc": "0x80000e8a",
+          "op": "c.ldsp",
+          "operands": "x31,32(x2)",
+          "count": 12
+        },
+        {
+          "pc": "0x80000e90",
+          "op": "c.ldsp",
+          "operands": "x15,24(x2)",
+          "count": 12
+        },
+        {
+          "pc": "0x80000f02",
+          "op": "c.ldsp",
+          "operands": "x8,136(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f04",
+          "op": "c.ldsp",
+          "operands": "x9,128(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f06",
+          "op": "c.ldsp",
+          "operands": "x18,120(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f08",
+          "op": "c.ldsp",
+          "operands": "x19,112(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f0a",
+          "op": "c.ldsp",
+          "operands": "x20,104(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f0c",
+          "op": "c.ldsp",
+          "operands": "x21,96(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f0e",
+          "op": "c.ldsp",
+          "operands": "x22,88(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f10",
+          "op": "c.ldsp",
+          "operands": "x23,80(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f12",
+          "op": "c.ldsp",
+          "operands": "x24,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f14",
+          "op": "c.ldsp",
+          "operands": "x25,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f16",
+          "op": "c.ldsp",
+          "operands": "x26,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f18",
+          "op": "c.ldsp",
+          "operands": "x27,48(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 18063360,
+      "outputs": 15680,
+      "input_hashes": [
+        "2d43c980f15b974d3b68d05adeff2577cdcf2230e7ad4c5bcbbe44c362648780"
+      ],
+      "output_hash": "06c299bec200e5efc68b137c76315bb1bb6bd019ded3ac39050d96b6958fc527"
+    },
+    {
+      "node": 58,
+      "symbol": "a0_node_58",
+      "entry": 2147487520,
+      "returned": 2147490014,
+      "instructions": 5063333,
+      "opcodes": {
+        "xqmac8": 2508800,
+        "xrequant": 62720,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 665600,
+        "xpostinc_store": 1280
+      },
+      "loads": 1976343,
+      "stores": 78115,
+      "symbol_bytes": 434,
+      "executed_code_bytes": 434,
+      "stack_sites": [
+        {
+          "pc": "0x80000f22",
+          "op": "c.sdsp",
+          "operands": "x8,120(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f24",
+          "op": "c.sdsp",
+          "operands": "x9,112(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f26",
+          "op": "c.sdsp",
+          "operands": "x18,104(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f28",
+          "op": "c.sdsp",
+          "operands": "x19,96(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f2a",
+          "op": "c.sdsp",
+          "operands": "x20,88(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f2c",
+          "op": "c.sdsp",
+          "operands": "x22,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f2e",
+          "op": "c.sdsp",
+          "operands": "x23,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f30",
+          "op": "c.sdsp",
+          "operands": "x24,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f32",
+          "op": "c.sdsp",
+          "operands": "x25,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f34",
+          "op": "c.sdsp",
+          "operands": "x26,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f36",
+          "op": "c.sdsp",
+          "operands": "x27,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000f8c",
+          "op": "c.sdsp",
+          "operands": "x18,16(x2)",
+          "count": 12
+        },
+        {
+          "pc": "0x80000f8e",
+          "op": "c.sdsp",
+          "operands": "x8,24(x2)",
+          "count": 12
+        },
+        {
+          "pc": "0x80000f98",
+          "op": "c.ldsp",
+          "operands": "x15,16(x2)",
+          "count": 7680
+        },
+        {
+          "pc": "0x80000fa8",
+          "op": "c.sdsp",
+          "operands": "x28,0(x2)",
+          "count": 7680
+        },
+        {
+          "pc": "0x80000faa",
+          "op": "c.sdsp",
+          "operands": "x6,8(x2)",
+          "count": 7680
+        },
+        {
+          "pc": "0x80000fe8",
+          "op": "c.ldsp",
+          "operands": "x28,0(x2)",
+          "count": 7680
+        },
+        {
+          "pc": "0x80000fea",
+          "op": "c.ldsp",
+          "operands": "x6,8(x2)",
+          "count": 7680
+        },
+        {
+          "pc": "0x80001044",
+          "op": "c.ldsp",
+          "operands": "x8,24(x2)",
+          "count": 12
+        },
+        {
+          "pc": "0x800010b6",
+          "op": "c.ldsp",
+          "operands": "x8,120(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800010b8",
+          "op": "c.ldsp",
+          "operands": "x9,112(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800010ba",
+          "op": "c.ldsp",
+          "operands": "x18,104(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800010bc",
+          "op": "c.ldsp",
+          "operands": "x19,96(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800010be",
+          "op": "c.ldsp",
+          "operands": "x20,88(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800010c0",
+          "op": "c.ldsp",
+          "operands": "x22,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800010c2",
+          "op": "c.ldsp",
+          "operands": "x23,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800010c4",
+          "op": "c.ldsp",
+          "operands": "x24,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800010c6",
+          "op": "c.ldsp",
+          "operands": "x25,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800010c8",
+          "op": "c.ldsp",
+          "operands": "x26,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800010ca",
+          "op": "c.ldsp",
+          "operands": "x27,32(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 20070400,
+      "outputs": 62720,
+      "input_hashes": [
+        "06c299bec200e5efc68b137c76315bb1bb6bd019ded3ac39050d96b6958fc527"
+      ],
+      "output_hash": "1821822f18ba0baabb41fa0c55509ce184c6d346e8b9df05c699111d5b895e46"
+    },
+    {
+      "node": 7,
+      "symbol": "a0_node_07",
+      "entry": 2147483994,
+      "returned": 2147490014,
+      "instructions": 4533121,
+      "opcodes": {
+        "xqmac8": 1354752,
+        "xrequant": 451584,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 338688,
+        "xpostinc_store": 0
+      },
+      "loads": 1467658,
+      "stores": 451594,
+      "symbol_bytes": 300,
+      "executed_code_bytes": 300,
+      "stack_sites": [
+        {
+          "pc": "0x8000015c",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000015e",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000160",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000162",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000164",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000166",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000168",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000016a",
+          "op": "c.sdsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000016c",
+          "op": "c.sdsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000016e",
+          "op": "c.sdsp",
+          "operands": "x25,0(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000026c",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000026e",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000270",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000272",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000274",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000276",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000278",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000027a",
+          "op": "c.ldsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000027c",
+          "op": "c.ldsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000027e",
+          "op": "c.ldsp",
+          "operands": "x25,0(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 10838016,
+      "outputs": 451584,
+      "input_hashes": [
+        "9768463fde49f3a1dd3e141de9de1aa5552a064c58b38155a9177cb9787cb0b6"
+      ],
+      "output_hash": "3b8a96b97fa7da6e16e7a47ec001c163a69490259ced1d8f9139c2870c8d8cb4"
+    },
+    {
+      "node": 11,
+      "symbol": "a0_node_11",
+      "entry": 2147484582,
+      "returned": 2147490014,
+      "instructions": 4533121,
+      "opcodes": {
+        "xqmac8": 1354752,
+        "xrequant": 451584,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 338688,
+        "xpostinc_store": 0
+      },
+      "loads": 1467658,
+      "stores": 451594,
+      "symbol_bytes": 300,
+      "executed_code_bytes": 300,
+      "stack_sites": [
+        {
+          "pc": "0x800003a8",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800003aa",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800003ac",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800003ae",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800003b0",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800003b2",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800003b4",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800003b6",
+          "op": "c.sdsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800003b8",
+          "op": "c.sdsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800003ba",
+          "op": "c.sdsp",
+          "operands": "x25,0(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004b8",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004ba",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004bc",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004be",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004c0",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004c2",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004c4",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004c6",
+          "op": "c.ldsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004c8",
+          "op": "c.ldsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800004ca",
+          "op": "c.ldsp",
+          "operands": "x25,0(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 10838016,
+      "outputs": 451584,
+      "input_hashes": [
+        "1dd3592af477747c79df49e2a135b42f428a24faa3d38b4b23dfe2af9b26ea7c"
+      ],
+      "output_hash": "9a41df0e4a9db84761f040a447dd7ac0b8193e068a5611fad22941f8ad743fa6"
+    },
+    {
+      "node": 16,
+      "symbol": "a0_node_16",
+      "entry": 2147485166,
+      "returned": 2147490014,
+      "instructions": 1905937,
+      "opcodes": {
+        "xqmac8": 940800,
+        "xrequant": 31360,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 235200,
+        "xpostinc_store": 0
+      },
+      "loads": 736970,
+      "stores": 31370,
+      "symbol_bytes": 298,
+      "executed_code_bytes": 298,
+      "stack_sites": [
+        {
+          "pc": "0x800005f0",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005f2",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005f4",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005f6",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005f8",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005fa",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005fc",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800005fe",
+          "op": "c.sdsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000600",
+          "op": "c.sdsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000602",
+          "op": "c.sdsp",
+          "operands": "x25,0(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800006fe",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000700",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000702",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000704",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000706",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000708",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000070a",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000070c",
+          "op": "c.ldsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000070e",
+          "op": "c.ldsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000710",
+          "op": "c.ldsp",
+          "operands": "x25,0(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 7526400,
+      "outputs": 31360,
+      "input_hashes": [
+        "99ff354653c432605f812749594ffe1d1dd2acdbffa5cfd74b52d5aee3b12f18"
+      ],
+      "output_hash": "e0c017100851fd8bcf2421572efcc990fdb7f3fbee8747e232a81d31f4b6f6ad"
+    },
+    {
+      "node": 36,
+      "symbol": "a0_node_36",
+      "entry": 2147486328,
+      "returned": 2147490014,
+      "instructions": 4001370,
+      "opcodes": {
+        "xqmac8": 1843968,
+        "xrequant": 131712,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 460992,
+        "xpostinc_store": 0
+      },
+      "loads": 1448841,
+      "stores": 131721,
+      "symbol_bytes": 290,
+      "executed_code_bytes": 290,
+      "stack_sites": [
+        {
+          "pc": "0x80000a7a",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a7c",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a7e",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a80",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a82",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a84",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a86",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a88",
+          "op": "c.sdsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000a8a",
+          "op": "c.sdsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000b82",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000b84",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000b86",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000b88",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000b8a",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000b8c",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000b8e",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000b90",
+          "op": "c.ldsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000b92",
+          "op": "c.ldsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 14751744,
+      "outputs": 131712,
+      "input_hashes": [
+        "ca4a75101a102757cb3be0fc8b1e630811049101e5c2332a61e11dfb39e0a45b"
+      ],
+      "output_hash": "479bb75dd11f2e8b3638b9f05cd19ec63f654ba8eeb407f761dbbc13f48fa9a2"
+    },
+    {
+      "node": 20,
+      "symbol": "a0_node_20",
+      "entry": 2147485464,
+      "returned": 2147490014,
+      "instructions": 947249,
+      "opcodes": {
+        "xqmac8": 470400,
+        "xrequant": 15680,
+        "xdwmac8": 0,
+        "xdwset0": 0,
+        "xdwset1": 0,
+        "xdwset2": 0,
+        "xdwset3": 0,
+        "xdwget0": 0,
+        "xdwget1": 0,
+        "xdwget2": 0,
+        "xdwget3": 0,
+        "xpostinc_load": 117600,
+        "xpostinc_store": 0
+      },
+      "loads": 360649,
+      "stores": 15689,
+      "symbol_bytes": 286,
+      "executed_code_bytes": 286,
+      "stack_sites": [
+        {
+          "pc": "0x8000071a",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000071c",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000071e",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000720",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000722",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000724",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000726",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000728",
+          "op": "c.sdsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000072a",
+          "op": "c.sdsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000081e",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000820",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000822",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000824",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000826",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80000828",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000082a",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000082c",
+          "op": "c.ldsp",
+          "operands": "x23,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000082e",
+          "op": "c.ldsp",
+          "operands": "x24,8(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 3763200,
+      "outputs": 15680,
+      "input_hashes": [
+        "0a131f6d18975340da21198bc205487b877894ecf9330910ae5829b7018bee4c"
+      ],
+      "output_hash": "71571b1949468e971db8385b1530bc35d701f3251c27c28adb0556bcc2183eef"
+    },
+    {
+      "node": 8,
+      "symbol": "a0_node_08",
+      "entry": 2147489538,
+      "returned": 2147490014,
+      "instructions": 8394233,
+      "opcodes": {
+        "xqmac8": 0,
+        "xrequant": 451584,
+        "xdwmac8": 496008,
+        "xdwset0": 56448,
+        "xdwset1": 56448,
+        "xdwset2": 56448,
+        "xdwset3": 56448,
+        "xdwget0": 56448,
+        "xdwget1": 56448,
+        "xdwget2": 56448,
+        "xdwget3": 56448,
+        "xpostinc_load": 47232,
+        "xpostinc_store": 451584
+      },
+      "loads": 3483332,
+      "stores": 2262388,
+      "symbol_bytes": 242,
+      "executed_code_bytes": 1672,
+      "stack_sites": [
+        {
+          "pc": "0x800011b0",
+          "op": "c.sdsp",
+          "operands": "x8,24(x2)",
+          "count": 2916
+        },
+        {
+          "pc": "0x800011c6",
+          "op": "sb",
+          "operands": "x30,8(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800011ca",
+          "op": "sb",
+          "operands": "x29,9(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800011d6",
+          "op": "sb",
+          "operands": "x15,10(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800011da",
+          "op": "sb",
+          "operands": "x30,11(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800011e2",
+          "op": "sb",
+          "operands": "x29,12(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800011ee",
+          "op": "sb",
+          "operands": "x15,13(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800011f2",
+          "op": "sb",
+          "operands": "x30,14(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800011f6",
+          "op": "sb",
+          "operands": "x29,15(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800011fa",
+          "op": "c.ldsp",
+          "operands": "x29,8(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x8000120e",
+          "op": "sb",
+          "operands": "x30,9(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001212",
+          "op": "sb",
+          "operands": "x29,10(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x8000121e",
+          "op": "sb",
+          "operands": "x31,8(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001222",
+          "op": "sb",
+          "operands": "x30,12(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001226",
+          "op": "sb",
+          "operands": "x29,13(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001236",
+          "op": "sb",
+          "operands": "x31,11(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x8000123a",
+          "op": "sb",
+          "operands": "x29,15(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x8000123e",
+          "op": "sb",
+          "operands": "x30,14(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001242",
+          "op": "c.ldsp",
+          "operands": "x29,8(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001254",
+          "op": "sb",
+          "operands": "x30,9(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001258",
+          "op": "sb",
+          "operands": "x29,10(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001264",
+          "op": "sb",
+          "operands": "x31,8(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001268",
+          "op": "sb",
+          "operands": "x30,12(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x8000126c",
+          "op": "sb",
+          "operands": "x29,13(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x8000127c",
+          "op": "sb",
+          "operands": "x31,11(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001280",
+          "op": "sb",
+          "operands": "x29,15(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001284",
+          "op": "sb",
+          "operands": "x30,14(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x80001288",
+          "op": "c.ldsp",
+          "operands": "x29,8(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x8000129a",
+          "op": "sb",
+          "operands": "x30,9(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x8000129e",
+          "op": "sb",
+          "operands": "x29,10(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800012aa",
+          "op": "sb",
+          "operands": "x31,8(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800012ae",
+          "op": "sb",
+          "operands": "x30,12(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800012b2",
+          "op": "sb",
+          "operands": "x29,13(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800012c2",
+          "op": "sb",
+          "operands": "x31,11(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800012c6",
+          "op": "sb",
+          "operands": "x29,15(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800012ca",
+          "op": "sb",
+          "operands": "x30,14(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800012ce",
+          "op": "c.ldsp",
+          "operands": "x29,8(x2)",
+          "count": 52488
+        },
+        {
+          "pc": "0x800013e4",
+          "op": "c.ldsp",
+          "operands": "x8,24(x2)",
+          "count": 2916
+        },
+        {
+          "pc": "0x800013ec",
+          "op": "c.sdsp",
+          "operands": "x8,72(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x800013ee",
+          "op": "c.sdsp",
+          "operands": "x9,64(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x800013f0",
+          "op": "c.sdsp",
+          "operands": "x18,56(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x800013f2",
+          "op": "c.sdsp",
+          "operands": "x19,48(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x800013f4",
+          "op": "c.sdsp",
+          "operands": "x20,40(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x800013f6",
+          "op": "c.sdsp",
+          "operands": "x21,32(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x800013f8",
+          "op": "c.sdsp",
+          "operands": "x22,24(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x800014a8",
+          "op": "sb",
+          "operands": "x11,13(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014ac",
+          "op": "sb",
+          "operands": "x21,8(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014b0",
+          "op": "sb",
+          "operands": "x20,9(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014b4",
+          "op": "sb",
+          "operands": "x19,10(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014b8",
+          "op": "sb",
+          "operands": "x18,11(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014bc",
+          "op": "sb",
+          "operands": "x9,12(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014c0",
+          "op": "sb",
+          "operands": "x14,14(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014c4",
+          "op": "sb",
+          "operands": "x15,15(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014c8",
+          "op": "c.ldsp",
+          "operands": "x15,8(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014f0",
+          "op": "sb",
+          "operands": "x22,8(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014f4",
+          "op": "sb",
+          "operands": "x21,9(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014f8",
+          "op": "sb",
+          "operands": "x20,10(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x800014fc",
+          "op": "sb",
+          "operands": "x19,11(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001500",
+          "op": "sb",
+          "operands": "x18,12(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001504",
+          "op": "sb",
+          "operands": "x9,13(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001508",
+          "op": "sb",
+          "operands": "x14,14(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x8000150c",
+          "op": "sb",
+          "operands": "x15,15(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001510",
+          "op": "c.ldsp",
+          "operands": "x15,8(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001536",
+          "op": "sb",
+          "operands": "x22,8(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x8000153a",
+          "op": "sb",
+          "operands": "x21,9(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x8000153e",
+          "op": "sb",
+          "operands": "x20,10(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001542",
+          "op": "sb",
+          "operands": "x19,11(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001546",
+          "op": "sb",
+          "operands": "x18,12(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x8000154a",
+          "op": "sb",
+          "operands": "x9,13(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x8000154e",
+          "op": "sb",
+          "operands": "x14,14(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001552",
+          "op": "sb",
+          "operands": "x15,15(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001556",
+          "op": "c.ldsp",
+          "operands": "x15,8(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x8000157c",
+          "op": "sb",
+          "operands": "x22,8(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001580",
+          "op": "sb",
+          "operands": "x21,9(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001584",
+          "op": "sb",
+          "operands": "x20,10(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001588",
+          "op": "sb",
+          "operands": "x19,11(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x8000158c",
+          "op": "sb",
+          "operands": "x18,12(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001590",
+          "op": "sb",
+          "operands": "x9,13(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001594",
+          "op": "sb",
+          "operands": "x14,14(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001598",
+          "op": "sb",
+          "operands": "x15,15(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x8000159c",
+          "op": "c.ldsp",
+          "operands": "x15,8(x2)",
+          "count": 3960
+        },
+        {
+          "pc": "0x80001672",
+          "op": "c.ldsp",
+          "operands": "x8,72(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x80001674",
+          "op": "c.ldsp",
+          "operands": "x9,64(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x80001676",
+          "op": "c.ldsp",
+          "operands": "x18,56(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x80001678",
+          "op": "c.ldsp",
+          "operands": "x19,48(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x8000167a",
+          "op": "c.ldsp",
+          "operands": "x20,40(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x8000167c",
+          "op": "c.ldsp",
+          "operands": "x21,32(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x8000167e",
+          "op": "c.ldsp",
+          "operands": "x22,24(x2)",
+          "count": 220
+        },
+        {
+          "pc": "0x80001704",
+          "op": "c.sdsp",
+          "operands": "x1,88(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80001706",
+          "op": "c.sdsp",
+          "operands": "x8,80(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80001708",
+          "op": "c.sdsp",
+          "operands": "x9,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000170a",
+          "op": "c.sdsp",
+          "operands": "x18,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000170c",
+          "op": "c.sdsp",
+          "operands": "x19,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000170e",
+          "op": "c.sdsp",
+          "operands": "x20,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80001710",
+          "op": "c.sdsp",
+          "operands": "x21,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80001712",
+          "op": "c.sdsp",
+          "operands": "x22,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80001714",
+          "op": "c.sdsp",
+          "operands": "x23,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80001716",
+          "op": "c.sdsp",
+          "operands": "x24,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x80001718",
+          "op": "c.sdsp",
+          "operands": "x25,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x8000171a",
+          "op": "c.sdsp",
+          "operands": "x26,0(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017d6",
+          "op": "c.ldsp",
+          "operands": "x1,88(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017d8",
+          "op": "c.ldsp",
+          "operands": "x8,80(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017da",
+          "op": "c.ldsp",
+          "operands": "x9,72(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017dc",
+          "op": "c.ldsp",
+          "operands": "x18,64(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017de",
+          "op": "c.ldsp",
+          "operands": "x19,56(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017e0",
+          "op": "c.ldsp",
+          "operands": "x20,48(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017e2",
+          "op": "c.ldsp",
+          "operands": "x21,40(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017e4",
+          "op": "c.ldsp",
+          "operands": "x22,32(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017e6",
+          "op": "c.ldsp",
+          "operands": "x23,24(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017e8",
+          "op": "c.ldsp",
+          "operands": "x24,16(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017ea",
+          "op": "c.ldsp",
+          "operands": "x25,8(x2)",
+          "count": 1
+        },
+        {
+          "pc": "0x800017ec",
+          "op": "c.ldsp",
+          "operands": "x26,0(x2)",
+          "count": 1
+        }
+      ],
+      "logical_macs": 4064256,
+      "outputs": 451584,
+      "input_hashes": [
+        "3b8a96b97fa7da6e16e7a47ec001c163a69490259ced1d8f9139c2870c8d8cb4"
+      ],
+      "output_hash": "10d2018eb7bc125e9910160ceabfe735f1fbcdf210a92589c1bdf20e23dbb386"
+    }
+  ],
+  "commands": [
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/.deps/spike/bin/spike",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xqmac8/ordinary/libxqmac8.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xrequant/ordinary/libxrequant.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xpostinc/ordinary/libxpostinc.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xdwmac8/ordinary/libxdwmac8.dylib",
+      "--isa=rv64imc_xqmac8_xrequant_xpostinc_xdwmac8",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/replay/S4/screen/rv64/replay.elf"
+    ],
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/.deps/spike-profile/bin/spike",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xqmac8/profile/libxqmac8.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xrequant/profile/libxrequant.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xpostinc/profile/libxpostinc.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xdwmac8/profile/libxdwmac8.dylib",
+      "--isa=rv64imc_xqmac8_xrequant_xpostinc_xdwmac8",
+      "--profile-config=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/replay/S4/screen/regions.txt",
+      "--profile-output=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/replay/S4/screen/run1",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/replay/S4/screen/rv64/replay.elf"
+    ],
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/.deps/spike-profile/bin/spike",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xqmac8/profile/libxqmac8.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xrequant/profile/libxrequant.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xpostinc/profile/libxpostinc.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/xdwmac8/profile/libxdwmac8.dylib",
+      "--isa=rv64imc_xqmac8_xrequant_xpostinc_xdwmac8",
+      "--profile-config=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/replay/S4/screen/regions.txt",
+      "--profile-output=/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/replay/S4/screen/run2",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage6/build/experiments/post-x5/stage-6/replay/S4/screen/rv64/replay.elf"
+    ]
+  ]
+}

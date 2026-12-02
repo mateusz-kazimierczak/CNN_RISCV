@@ -1,0 +1,50 @@
+{
+  "base_configuration": "rv64i",
+  "caches": "16 KiB each, 4 ways, 64-byte lines; upstream RV64I defaults",
+  "clock": "testbench period only; no synthesized timing claim",
+  "config_sha256": "492989e18ecf6cd27aaed40f3f0ac0153c9dd41a2c336f9740c801e3cfdf4a21",
+  "configuration": "arch_project_rv64imc",
+  "files_sha256": {
+    "config/arch_project_rv64imc/config.vh": "492989e18ecf6cd27aaed40f3f0ac0153c9dd41a2c336f9740c801e3cfdf4a21",
+    "src/uncore/ram_ahb.sv": "fda65130fdd22ececcd9d1e781de21b02969235f902430187130c45248e7f67c",
+    "testbench/post_x5_events.svh": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+    "testbench/project_monitor.svh": "1afc0897ea421b548514ac30ac5e90ae7e4b6b36f1bccd3c56801b0671f3335b",
+    "testbench/stage7_ram_bus.svh": "7963f69eb08944d8fe3c5a2b6b557ed391a5bfd1ed0714f27dfe0a90089fbf9e"
+  },
+  "memory": "128 MiB modeled uncore RAM at 0x80000000; not a physical RAM capacity claim",
+  "monitor_sha256": "1afc0897ea421b548514ac30ac5e90ae7e4b6b36f1bccd3c56801b0671f3335b",
+  "overrides": {
+    "BOOTROM_SUPPORTED": "1",
+    "BPRED_SUPPORTED": "1",
+    "BUS_SUPPORTED": "1",
+    "COUNTERS": "12'd32",
+    "DCACHE_SUPPORTED": "1",
+    "DTIM_SUPPORTED": "0",
+    "ICACHE_SUPPORTED": "1",
+    "IROM_SUPPORTED": "0",
+    "M_SUPPORTED": "1",
+    "UNCORE_RAM_SUPPORTED": "1",
+    "ZCA_SUPPORTED": "1",
+    "ZICNTR_SUPPORTED": "1",
+    "ZICSR_SUPPORTED": "1",
+    "ZIFENCEI_SUPPORTED": "1",
+    "ZIHPM_SUPPORTED": "1",
+    "ZMMUL_SUPPORTED": "1"
+  },
+  "profile_schema": 1,
+  "project_sources_sha256": {
+    "tools/cvw/post_x5/events.svh": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+    "tools/cvw/post_x5/stage1.py": "32a5f531d1e7bc7693e85ea3af776c96398320bd05b568712f2018a3a5e4d5cc",
+    "tools/cvw/prepare.py": "07f415de779e8599f7a3a9a5acb9c4a1cc5c6d60d2f08b7eddc26d26ad28bccb",
+    "tools/cvw/run.py": "d0f9e455dec01ff5313ecf5e1d3a92472dde699c8e860ccc50f0590b289d21bd",
+    "tools/cvw/smoke.py": "37b34e966891eabd51a636aa5958f439af85367d78b8bdcbaede50cae7718260",
+    "tools/cvw/windows_suite.sh": "faba1e1cac2904771a60b2c56d0cd0f026ecec03c983ee53ae4c3c1644118218"
+  },
+  "rtl_modified": false,
+  "schema_version": 1,
+  "stage7_baseline_integration_sha256": "af28fc77a773a3688eb9e29100aa17faa2ab1899ae3d0d0bfc4e12203b72b1ea",
+  "stage7_configured_ram_latency": 0,
+  "testbench_sha256": "23d8339bddf7751cd9f12ccc7ea07c1363a12dd21305940d97784484090bcf1a",
+  "unprofiled_monitor_sha256": "8c32844878e67f730eab6db1c0805ac20e92440a4b78fd15126ff25530d56894",
+  "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+}

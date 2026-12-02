@@ -1,0 +1,106 @@
+{
+  "binary_sha256": "6ba5e71f086581c19735ef17514bc2216750fa3eab95192fdb84e3f10f455a51",
+  "cases": [
+    {
+      "files": {
+        "output.bin": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+        "result.json": "9c485ea641386eefc6fad4c5a90ba2c02b5c9ba7ae8761caa238fd9a565a473c",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "4583de60cd08b02364951b494a8f776723bc202d1fac3a9ac1fb45ac5e4ff256",
+        "tensors.tsv": "caf59975292d39321b3c2aa361a592f155ea8f21e64ffa95e1fa489770a99105"
+      },
+      "name": "baseline",
+      "nodes_compared": 0,
+      "status": 0
+    },
+    {
+      "files": {
+        "output.bin": "cad4ef9d4aeb18af4255bd6295654ab5cbd2221d72109b27c339d88d484a8bc1",
+        "result.json": "9c485ea641386eefc6fad4c5a90ba2c02b5c9ba7ae8761caa238fd9a565a473c",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "4583de60cd08b02364951b494a8f776723bc202d1fac3a9ac1fb45ac5e4ff256",
+        "tensors.tsv": "caf59975292d39321b3c2aa361a592f155ea8f21e64ffa95e1fa489770a99105"
+      },
+      "name": "zeros",
+      "nodes_compared": 0,
+      "status": 0
+    },
+    {
+      "files": {
+        "output.bin": "f83b81e19555ad883daf060e8cd47ed331058aa39bae13bd355e57a3e3df8c4a",
+        "result.json": "9c485ea641386eefc6fad4c5a90ba2c02b5c9ba7ae8761caa238fd9a565a473c",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "4583de60cd08b02364951b494a8f776723bc202d1fac3a9ac1fb45ac5e4ff256",
+        "tensors.tsv": "caf59975292d39321b3c2aa361a592f155ea8f21e64ffa95e1fa489770a99105"
+      },
+      "name": "maximum",
+      "nodes_compared": 0,
+      "status": 0
+    },
+    {
+      "files": {
+        "result.json": "c15322cfadea22382f288513f933cfafa8e774606f8810168ea0fffa36c420d0",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "b723167ab4d2a2ec38581418f6fb8cc6f642722c610dcba44d6f4df3c7053a79",
+        "tensors.tsv": "caf59975292d39321b3c2aa361a592f155ea8f21e64ffa95e1fa489770a99105"
+      },
+      "name": "zero_point",
+      "nodes_compared": 0,
+      "status": 2
+    },
+    {
+      "files": {
+        "output.bin": "901da5e217becab0921a473a55560f6c606ca8a53c21450d8b1f15e3e9605c81",
+        "result.json": "9c485ea641386eefc6fad4c5a90ba2c02b5c9ba7ae8761caa238fd9a565a473c",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "4583de60cd08b02364951b494a8f776723bc202d1fac3a9ac1fb45ac5e4ff256",
+        "tensors.tsv": "caf59975292d39321b3c2aa361a592f155ea8f21e64ffa95e1fa489770a99105"
+      },
+      "name": "alternating",
+      "nodes_compared": 0,
+      "status": 0
+    },
+    {
+      "files": {
+        "output.bin": "839303f3f2fe28ace2c4f5679e1fa0716fd4eaf1f940396065c3f676499a3920",
+        "result.json": "9c485ea641386eefc6fad4c5a90ba2c02b5c9ba7ae8761caa238fd9a565a473c",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "4583de60cd08b02364951b494a8f776723bc202d1fac3a9ac1fb45ac5e4ff256",
+        "tensors.tsv": "caf59975292d39321b3c2aa361a592f155ea8f21e64ffa95e1fa489770a99105"
+      },
+      "name": "ramp",
+      "nodes_compared": 0,
+      "status": 0
+    },
+    {
+      "files": {
+        "output.bin": "49d9d79d23d2d17ef001fc53223e80a292cf1a0b0fb9b36520eb2dc8775e1eb4",
+        "result.json": "9c485ea641386eefc6fad4c5a90ba2c02b5c9ba7ae8761caa238fd9a565a473c",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "4583de60cd08b02364951b494a8f776723bc202d1fac3a9ac1fb45ac5e4ff256",
+        "tensors.tsv": "caf59975292d39321b3c2aa361a592f155ea8f21e64ffa95e1fa489770a99105"
+      },
+      "name": "random_42",
+      "nodes_compared": 0,
+      "status": 0
+    },
+    {
+      "files": {
+        "output.bin": "92e48f59c09789ba83f7aee0c60a3f72276a81c609f8d679ee3a179ccdfbdc64",
+        "result.json": "9c485ea641386eefc6fad4c5a90ba2c02b5c9ba7ae8761caa238fd9a565a473c",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "4583de60cd08b02364951b494a8f776723bc202d1fac3a9ac1fb45ac5e4ff256",
+        "tensors.tsv": "caf59975292d39321b3c2aa361a592f155ea8f21e64ffa95e1fa489770a99105"
+      },
+      "name": "random_deadbeef",
+      "nodes_compared": 0,
+      "status": 0
+    }
+  ],
+  "complete_node_arrays_compared": 0,
+  "configuration": "X5",
+  "kind": "native",
+  "oracle": "/Users/mateusz/Documents/code/Repos/arch_project/build/compiler/oracle/0c128be57b34a323",
+  "oracle_manifest_sha256": "d10a7ed0923a321a3a4bf3d58a7223932b799b908447d07f822bbfe548cc7f44",
+  "status": "PASS"
+}

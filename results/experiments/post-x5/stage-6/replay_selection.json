@@ -1,0 +1,61 @@
+{
+  "status": "FROZEN_BEFORE_FULL_RTL",
+  "policy": {
+    "3": "S4",
+    "4": "S4",
+    "6": "S4",
+    "7": "S4",
+    "9": "S4",
+    "11": "S4",
+    "13": "S3",
+    "14": "S4",
+    "16": "S3",
+    "18": "S4",
+    "20": "S4",
+    "21": "S3",
+    "23": "S4",
+    "25": "S4",
+    "27": "S4",
+    "29": "S3",
+    "31": "S4",
+    "32": "S3",
+    "34": "S3",
+    "36": "S3",
+    "38": "S3",
+    "40": "S4",
+    "42": "S3",
+    "43": "S3",
+    "45": "S4",
+    "47": "S3",
+    "49": "S3",
+    "51": "S3",
+    "53": "S4",
+    "55": "S3",
+    "57": "S4",
+    "58": "S4"
+  },
+  "best_global": "S4",
+  "ordered_candidates": [
+    "S0",
+    "S3",
+    "S4"
+  ],
+  "reference": "S0",
+  "global_replay_cycles": {
+    "S0": 136140607,
+    "S3": 115821495,
+    "S4": 113224547
+  },
+  "policy_replay_cycles": 112420278,
+  "replay_receipts": [
+    "3036b2a1322340a0e8d96745f40c8aafce4aeeddbb7fd328d447d3bbe0ccd29e",
+    "37be83e42e2ac1e15970a1110506fa80680456cf1fa0da8eeec82a8def0eaba0",
+    "3bf79f66b7990fef71bc7d3163021607c857bcd96ac2d795b54e3f1b3c69e6ef",
+    "96f5e27be01baeedb961bdb14e52d5c4f480530df1d5fb516e56e5d299cd9c64",
+    "a0f4a64eafe4fe7c57c911ace2ca8171aee6e9cc3a495250047defc8bb5e22b2",
+    "b16d11e48bd322a27c37f9ed47fea03f1030faac4ab82121ef111f82417cc842",
+    "eb945421e812c05e55ae28de4e1020dd9fce23f2f21ded8ada2d588d1f3d0678",
+    "fdc1a8f4ad5c8604b5a23d5827ff71ba660d7071a345a4c6645cbd658f9778ba"
+  ],
+  "rule": "Per-node minimum complete-window cycles; S0 wins ties, then lexical schedule order. A full-run improvement and exact repeat are required to promote."
+}

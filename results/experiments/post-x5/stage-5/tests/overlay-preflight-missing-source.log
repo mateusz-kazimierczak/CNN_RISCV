@@ -1,0 +1,398 @@
+test_decodes_call_and_negative_output_offset (tools.cvw.test_full_custom.LinkedEvidenceTests.test_decodes_call_and_negative_output_offset) ... ok
+test_accepts_complete_consistent_evidence (tools.cvw.test_full_custom.RunAcceptanceTests.test_accepts_complete_consistent_evidence) ... ok
+test_reconciles_each_bank_transfer_form (tools.cvw.test_full_custom.RunAcceptanceTests.test_reconciles_each_bank_transfer_form) ... ok
+test_rejects_mismatched_binary_counts_cycles_and_cpi (tools.cvw.test_full_custom.RunAcceptanceTests.test_rejects_mismatched_binary_counts_cycles_and_cpi) ... ok
+test_rejects_postincrement_counts_even_if_their_sum_matches (tools.cvw.test_full_custom.RunAcceptanceTests.test_rejects_postincrement_counts_even_if_their_sum_matches) ... ok
+test_rejects_truncated_and_corrupted_output (tools.cvw.test_full_custom.RunAcceptanceTests.test_rejects_truncated_and_corrupted_output) ... ok
+test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xqmac8.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_to_discard_changed_rtl (tools.cvw.xqmac8.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_unrelated_output_directory (tools.cvw.xqmac8.test_overlay.OverlayTests.test_refuses_unrelated_output_directory) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xrequant.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_to_discard_changed_configuration (tools.cvw.xrequant.test_overlay.OverlayTests.test_refuses_to_discard_changed_configuration) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_to_discard_changed_rtl (tools.cvw.xrequant.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_unrelated_output_directory (tools.cvw.xrequant.test_overlay.OverlayTests.test_refuses_unrelated_output_directory) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xpostinc.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_to_discard_changed_configuration (tools.cvw.xpostinc.test_overlay.OverlayTests.test_refuses_to_discard_changed_configuration) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_to_discard_changed_rtl (tools.cvw.xpostinc.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_unrelated_output_directory (tools.cvw.xpostinc.test_overlay.OverlayTests.test_refuses_unrelated_output_directory) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_decode_matches_independent_isa_contract (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_decode_matches_independent_isa_contract) ... ok
+test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_to_discard_changed_configuration (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_refuses_to_discard_changed_configuration) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_to_discard_changed_rtl (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+test_refuses_unrelated_output_directory (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_refuses_unrelated_output_directory) ... fatal: cannot change to '/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw': No such file or directory
+ERROR
+
+======================================================================
+ERROR: test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xqmac8.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xqmac8/test_overlay.py", line 27, in test_idempotent_overlay_preserves_pinned_and_baseline_sources
+    first = prepare(source, output)
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xqmac8.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_to_discard_changed_rtl (tools.cvw.xqmac8.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xqmac8/test_overlay.py", line 57, in test_refuses_to_discard_changed_rtl
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xqmac8.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_unrelated_output_directory (tools.cvw.xqmac8.test_overlay.OverlayTests.test_refuses_unrelated_output_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xqmac8/test_overlay.py", line 72, in test_refuses_unrelated_output_directory
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xqmac8.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xrequant.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xrequant/test_overlay.py", line 27, in test_idempotent_overlay_preserves_pinned_and_baseline_sources
+    first = prepare(source, output)
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xrequant.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_to_discard_changed_configuration (tools.cvw.xrequant.test_overlay.OverlayTests.test_refuses_to_discard_changed_configuration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xrequant/test_overlay.py", line 80, in test_refuses_to_discard_changed_configuration
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xrequant.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_to_discard_changed_rtl (tools.cvw.xrequant.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xrequant/test_overlay.py", line 66, in test_refuses_to_discard_changed_rtl
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xrequant.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_unrelated_output_directory (tools.cvw.xrequant.test_overlay.OverlayTests.test_refuses_unrelated_output_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xrequant/test_overlay.py", line 97, in test_refuses_unrelated_output_directory
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xrequant.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xpostinc.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xpostinc/test_overlay.py", line 27, in test_idempotent_overlay_preserves_pinned_and_baseline_sources
+    first = prepare(source, output)
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xpostinc.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_to_discard_changed_configuration (tools.cvw.xpostinc.test_overlay.OverlayTests.test_refuses_to_discard_changed_configuration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xpostinc/test_overlay.py", line 81, in test_refuses_to_discard_changed_configuration
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xpostinc.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_to_discard_changed_rtl (tools.cvw.xpostinc.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xpostinc/test_overlay.py", line 67, in test_refuses_to_discard_changed_rtl
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xpostinc.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_unrelated_output_directory (tools.cvw.xpostinc.test_overlay.OverlayTests.test_refuses_unrelated_output_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xpostinc/test_overlay.py", line 98, in test_refuses_unrelated_output_directory
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xpostinc.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xdwmac8/test_overlay.py", line 27, in test_idempotent_overlay_preserves_pinned_and_baseline_sources
+    first = prepare(source, output)
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xdwmac8.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_to_discard_changed_configuration (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_refuses_to_discard_changed_configuration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xdwmac8/test_overlay.py", line 108, in test_refuses_to_discard_changed_configuration
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xdwmac8.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_to_discard_changed_rtl (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xdwmac8/test_overlay.py", line 94, in test_refuses_to_discard_changed_rtl
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xdwmac8.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_refuses_unrelated_output_directory (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_refuses_unrelated_output_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/xdwmac8/test_overlay.py", line 125, in test_refuses_unrelated_output_directory
+    prepare(ROOT / ".deps/cvw", output)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage5/tools/cvw/prepare_xdwmac8.py", line 23, in prepare
+    revision = subprocess.check_output(
+               ~~~~~~~~~~~~~~~~~~~~~~~^
+        ["git", "-C", source, "rev-parse", "HEAD"], text=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).strip()
+    ^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', PosixPath('/Users/mateusz/Documents/code/Repos/arch_project-stage5/.deps/cvw'), 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.181s
+
+FAILED (errors=15)

@@ -1,0 +1,3 @@
+# Proposed Stage 5 report text
+
+Across twelve matched full-model RTL points, frozen mixed at 64 KiB ran in 219,802,800 cycles, saving 19,500,316 cycles (8.15%, 1.0887×) against original 2×4 at 16 KiB. At fixed 64 KiB it saved 8,056,951 cycles over original 2×4. Holding its own ELF fixed, the change from 16 to 64 KiB saved 8,382,986 cycles. The corresponding additive interaction was +3,060,379 cycles. The fastest configuration at or below 16 KiB was frozen mixed at 16 KiB (228,185,786 cycles). These are zero-additional-latency results with standard invocation boundaries. Geometry-specific area and timing require the matched Stage 8 cohort.

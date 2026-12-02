@@ -1,0 +1,14 @@
+{
+  "attempt": "4x2-32-a01",
+  "config_sha256": "a620cca983d96d1311867f750ca5f01420577b1809cf409364cfbe9e382bc030",
+  "contract_sha256": "ddf5e36a9e6bc00ed49e64b9b5c4993c485701f8cd24b903306d0839e393d25a",
+  "cycles": 225651059,
+  "elf_sha256": "d04887040fd58085243027ea0d3048796271ed84472202ffd677e3ae32054d8b",
+  "events_sha256": "a8f8bbd205fa9f0f7d47b815cf7d82c25460d6a02732876bd82b44fb11e53454",
+  "instructions": 166732467,
+  "kib": 32,
+  "repeat_of": null,
+  "simulator_sha256": "542c71e85e80a2b3017b91ea140432a5c873315742ac76e85c27dafad73fba2b",
+  "status": "PASS",
+  "tile": "4x2"
+}

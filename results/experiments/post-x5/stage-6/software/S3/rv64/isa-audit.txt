@@ -1,0 +1,7 @@
+RV64IMC+Xqmac8+Xrequant+Xpostinc+Xdwmac8 ELF audit: PASS
+architecture: rv64i2p1_m2p0_c2p0_zmmul1p0_zca1p0
+decoded instruction count: 9755
+forbidden floating/vector/atomic instructions: 0
+Xpostinc static instruction locations: 332
+Xrequant static instruction locations: 419
+Xqmac8 static instruction locations: 370

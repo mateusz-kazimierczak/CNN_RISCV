@@ -1,0 +1,60 @@
+{
+  "elf_sha256": "0f969f27819f7ac4c3e7dc3071a138878ef5a1742c7c707f98835cdd4a7be8d1",
+  "segments": [
+    {
+      "vaddr": "0x80000000",
+      "paddr": "0x80000000",
+      "file_bytes": 9458420,
+      "memory_bytes": 9458420,
+      "flags": 5,
+      "alignment": 4096,
+      "file_content_sha256": "0d5c6b45078a8196bccedfdcc1f87ad108e1c86e86c1fd676e7057060e144efb"
+    },
+    {
+      "vaddr": "0x80905300",
+      "paddr": "0x80905300",
+      "file_bytes": 3344,
+      "memory_bytes": 1508768,
+      "flags": 6,
+      "alignment": 4096,
+      "file_content_sha256": "3ee794d55dafe3fc63134b6e299d41fa65127b6bad3a06de7ce12ccb90b51bbd"
+    }
+  ],
+  "allocated_sections": {
+    ".text": {
+      "type": 1,
+      "flags": 6,
+      "address": 2147483648,
+      "size": 8640,
+      "content_sha256": "9c04554a0ebc2ac8b1f35ee662e928033eba6c12c66b9b25246ac856348d1425"
+    },
+    ".rodata": {
+      "type": 1,
+      "flags": 2,
+      "address": 2147492288,
+      "size": 9449780,
+      "content_sha256": "80e0563eb1ba3774800afec0aa351a403acac66ee4d95ac19537302fa3b48bd3"
+    },
+    ".data": {
+      "type": 1,
+      "flags": 3,
+      "address": 2156942080,
+      "size": 4,
+      "content_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+    },
+    ".htif": {
+      "type": 1,
+      "flags": 3,
+      "address": 2156945408,
+      "size": 16,
+      "content_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    ".bss": {
+      "type": 8,
+      "flags": 3,
+      "address": 2156945424,
+      "size": 1505424,
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

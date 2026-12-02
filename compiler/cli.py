@@ -109,6 +109,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="pixels per pointwise tile (X5 also supports 4 pixels × 2 channels)",
                 )
                 command.add_argument(
+                    "--pointwise-schedule", action="append", default=[],
+                    metavar="NODE:SCHEDULE",
+                    help="opt-in X5 load/MAC ordering for a 2x4 or 4x2 node (S1 through S4)",
+                )
+                command.add_argument(
                     "--pointwise-tile",
                     action="append",
                     default=None,
@@ -381,8 +386,19 @@ def main(argv: list[str] | None = None) -> int:
                     kernels.memory_contracts,
                 )
             )
+            schedules = {}
+            for option in args.pointwise_schedule:
+                try:
+                    node, schedule = option.split(":")
+                    node = int(node)
+                except ValueError as error:
+                    raise ModelError("pointwise schedule must be NODE:SCHEDULE") from error
+                if node in schedules:
+                    raise ModelError("duplicate pointwise schedule node")
+                schedules[node] = schedule
             manifest = emit_cpp(
-                lower_graph(graph, prepared, memory, kernels=kernels), args.output_dir
+                lower_graph(graph, prepared, memory, kernels=kernels), args.output_dir,
+                pointwise_schedules=schedules,
             )
             print(
                 f"Generated {kernels.configuration} model ({len(graph.nodes)} nodes): {args.output_dir.resolve()}"

@@ -1,0 +1,37 @@
+{
+  "joint_cache_tiling": {
+    "cpi": "cycles/instructions",
+    "d_accesses": "d_read_accesses + d_write_accesses",
+    "d_fill_rate": "d_fills/d_accesses",
+    "d_fills": "d_read_fills + d_write_fills + d_unclassified_fills",
+    "d_mpki": "1000*d_fills/instructions",
+    "event_counts": "Unsuffixed event names from the Stage 1 event_dictionary.json; integer counts. D-cache CacheMiss is line installation.",
+    "footprint": "Allocated .text, .rodata and BSS bytes reported by the frozen linked Stage 4 image.",
+    "grain": "one full inference per verified (capacity_kib,tile), includes one original-only 4 KiB context",
+    "hardware_id": "SHA-256 over sorted compact JSON of Wally pin, overlay-owned synthesis source hashes, resolved RTL/config identifier.",
+    "interaction_cycles": "C(K,T) - C(K,2x4) - C(16,T) + C(16,2x4)",
+    "primary_key": [
+      "capacity_kib",
+      "tile"
+    ],
+    "reduction_vs_*": "1 - row cycles / reference cycles",
+    "reference_suffixes": {
+      "original_16": "original 2x4 at 16 KiB",
+      "original_same_geometry": "original 2x4 at the row geometry",
+      "same_tile_16": "same software at 16 KiB"
+    },
+    "retirement_counts": "x* columns are exact dynamic per-mnemonic counts. Fixed outputs/compiler/capture IDs are in selection and software identities. Spike load/store counts include postincrement forms.",
+    "speedup_vs_*": "reference cycles / row cycles"
+  },
+  "joint_family_counters": {
+    "grain": "Sum of unit rows by family at each (capacity,tile). Caller residual remains its own family."
+  },
+  "joint_operator_counters": {
+    "grain": "64 complete linked operator windows and one caller residual per matrix row. Integer Stage 1 counts.",
+    "logical_macs": "graph/schedule MAC count; packed retirement counts do not measure hardware utilization",
+    "memory_instructions": "dynamic Spike load/store instructions; charged once",
+    "nodes": "space-separated graph node numbers; caller residual has no graph node"
+  },
+  "phase": "All timing here is measured zero-extra-latency at one simulator clock. Seconds, area estimates and clock frequency are outside these tables.",
+  "version": 1
+}

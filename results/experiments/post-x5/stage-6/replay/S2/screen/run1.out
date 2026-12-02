@@ -1,0 +1,15 @@
+{"fixture":0,"status":0,"guards":true,"bytes_compared":1204224,"first_difference":null}
+{"fixture":1,"status":0,"guards":true,"bytes_compared":75264,"first_difference":null}
+{"fixture":2,"status":0,"guards":true,"bytes_compared":188160,"first_difference":null}
+{"fixture":3,"status":0,"guards":true,"bytes_compared":15680,"first_difference":null}
+{"fixture":4,"status":0,"guards":true,"bytes_compared":131712,"first_difference":null}
+{"fixture":5,"status":0,"guards":true,"bytes_compared":9408,"first_difference":null}
+{"fixture":6,"status":0,"guards":true,"bytes_compared":15680,"first_difference":null}
+{"fixture":7,"status":0,"guards":true,"bytes_compared":62720,"first_difference":null}
+{"fixture":8,"status":0,"guards":true,"bytes_compared":451584,"first_difference":null}
+{"fixture":9,"status":0,"guards":true,"bytes_compared":451584,"first_difference":null}
+{"fixture":10,"status":0,"guards":true,"bytes_compared":31360,"first_difference":null}
+{"fixture":11,"status":0,"guards":true,"bytes_compared":131712,"first_difference":null}
+{"fixture":12,"status":0,"guards":true,"bytes_compared":15680,"first_difference":null}
+{"fixture":13,"status":0,"guards":true,"bytes_compared":451584,"first_difference":null}
+compiler replay: PASS

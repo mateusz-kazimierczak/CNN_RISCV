@@ -1,0 +1,32 @@
+{
+  "bus_sequence_sha256": "8e22fdf81d6789e353311e6cada2df225f983008717ce0d729cb2e3b7c32303c",
+  "command": [
+    "python3",
+    "/home/mat/code/arch_project-post-x5-s7-20261202-a01/builds/X5-k16-l10/overlay/bin/wsim",
+    "arch_project_xdwmac8",
+    "/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/X5-k16-l10/cache-warm/fixture.elf",
+    "--sim",
+    "verilator",
+    "--name",
+    "stage7-cache-warm",
+    "--args",
+    "+PROJECT_ENTRY=0000000080000084 +PROJECT_RETURN=0000000080000010 +PROJECT_OUTPUT_POINTER_PC=000000008000001a +PROJECT_EXPECTED=26 +PROJECT_MAX_CYCLES=500000 +PROJECT_METRICS=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/X5-k16-l10/cache-warm/metrics.json +PROJECT_OUTPUT_FILE=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/X5-k16-l10/cache-warm/output.bin +PROJECT_PROFILE=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/X5-k16-l10/cache-warm/events.json +STAGE7_TRACE=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/X5-k16-l10/cache-warm/beats.csv +PROJECT_CUSTOM_METRICS=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/X5-k16-l10/cache-warm/custom.json +PROJECT_BANK +PROJECT_BANK_METRICS=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/X5-k16-l10/cache-warm/bank.json +PROJECT_EXPECTED_xdwmac8=0 +PROJECT_EXPECTED_xdwset0=0 +PROJECT_EXPECTED_xdwset1=0 +PROJECT_EXPECTED_xdwset2=0 +PROJECT_EXPECTED_xdwset3=0 +PROJECT_EXPECTED_xdwget0=0 +PROJECT_EXPECTED_xdwget1=0 +PROJECT_EXPECTED_xdwget2=0 +PROJECT_EXPECTED_xdwget3=0"
+  ],
+  "completed_beats": 184,
+  "delay": 10,
+  "elf_sha256": "5689eab24a814ee2796eb8177705cff11c724678c1face077b260a5801d53cab",
+  "events_sha256": "cd4534fe7538c36c96915f1bce6b1ed7bf14f4f6e715d5f4ec404d6379557f55",
+  "fixture": "cache-warm",
+  "hardware": "X5-k16-l10",
+  "output_bytes_compared": 1000,
+  "output_sha256": "c2eaa93c11360f2442343e1183c7cbb252d3623d329d9e6e552b5621bc3a4f89",
+  "read_beats": 184,
+  "simulator_sha256": "16ad582d89812c61cf08cf41336fcb7b1fc254388655e2b1a0385829007b8753",
+  "source_sha256": "d560894432509f860cbe4c2c7c321b7b7628d2307b02717daaabc9ecf2dc5cb7",
+  "status": "PASS",
+  "trace_sha256": "5d64d85548fa60406e1d51e5391b4a089da51b1ef001049f306567df5a5bc6ca",
+  "wait_histogram": {
+    "10": 184
+  },
+  "write_beats": 0
+}

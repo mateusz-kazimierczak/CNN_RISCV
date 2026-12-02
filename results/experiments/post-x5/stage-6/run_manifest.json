@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "stage": 6,
+  "status": "PASS",
+  "priority": 2,
+  "agent": {
+    "id": "/root/load_schedule",
+    "requested_model": "gpt-6.2-astra",
+    "requested_reasoning_effort": "high",
+    "dispatch_model": "gpt-6.2-astra",
+    "dispatch_reasoning_effort": "high",
+    "start_status": "dispatched; verified exact retained mixed ELF and simulator before first run",
+    "end_status": "independent cohort complete; reviewed separately"
+  },
+  "baseline_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "reference": "Stage 4 frozen mixed 16 KiB D-cache; original 2x4 production control unchanged",
+  "seed": 1,
+  "input_sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b",
+  "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "reference_retirements": 166985509,
+  "full_model_macs": 385187552,
+  "pointwise_macs": 338537472,
+  "pointwise_nodes": 32,
+  "geometry": {
+    "i_ways": 4,
+    "i_sets": 64,
+    "i_line_bytes": 64,
+    "d_ways": 4,
+    "d_sets": 64,
+    "d_line_bytes": 64,
+    "ahb_bits": 64,
+    "ram_bytes": 134217728,
+    "ram_base": 2147483648,
+    "ram_latency": 0,
+    "bpred": 1
+  },
+  "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770",
+  "hardware_sources": {
+    "bank_contract_sha256": "62dd5773d8fadcd8d8ea17364106ef6626f87e243e68f93ce855af8a650ff24d",
+    "config_sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+    "configuration": "arch_project_xdwmac8",
+    "configurations": {
+      "arch_project_xdwmac8": {
+        "overrides": {},
+        "sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+        "xdwmac8": true,
+        "xlen": 64,
+        "xpostinc": true,
+        "xqmac8": true,
+        "xrequant": true
+      },
+      "arch_project_xdwmac8_off": {
+        "overrides": {},
+        "sha256": "921eb04d9ae34b95b702f17aaa277142e79fa8dc5150e25c42f7e3b2be473e02",
+        "xdwmac8": false,
+        "xlen": 64,
+        "xpostinc": true,
+        "xqmac8": true,
+        "xrequant": true
+      },
+      "arch_project_xdwmac8_only": {
+        "overrides": {},
+        "sha256": "2e98f6a938fbc38fff7688d06fa815920b76a519e76b139c91802d6651e42976",
+        "xdwmac8": true,
+        "xlen": 64,
+        "xpostinc": false,
+        "xqmac8": false,
+        "xrequant": false
+      },
+      "arch_project_xdwmac8_rv32": {
+        "overrides": {},
+        "sha256": "2906fd91efc098ce4c043429c81faddd52a4ddf99a2bd6f99842bfb3896e9d07",
+        "xdwmac8": true,
+        "xlen": 32,
+        "xpostinc": true,
+        "xqmac8": true,
+        "xrequant": true
+      },
+      "arch_project_xdwmac8_vm": {
+        "overrides": {
+          "DTLB_ENTRIES": "32'd16",
+          "ITLB_ENTRIES": "32'd16",
+          "PMP_ENTRIES": "32'd16",
+          "SV39_SUPPORTED": "1",
+          "S_SUPPORTED": "1",
+          "U_SUPPORTED": "1"
+        },
+        "sha256": "56613f7661c4764f410b388acd8b744b0e3835c7b0bfc9f59d43a083dec3a24f",
+        "xdwmac8": true,
+        "xlen": 64,
+        "xpostinc": true,
+        "xqmac8": true,
+        "xrequant": true
+      }
+    },
+    "extension": "Xqmac8-Xrequant-Xpostinc-Xdwmac8-v1",
+    "files_sha256": {
+      "config/shared/parameter-defs.vh": "3fb24dff4d6616368035361b9e8f2ab679d9a7396d09d03375e78c7db83d7bd7",
+      "src/cvw.sv": "62e6b01454904dcc3075b132fa3af159b021ab9d62e90be42ee97b9182522206",
+      "src/ieu/controller.sv": "426c891ab0e70c025acfa39d03e5a2538c6bdb58777a2d548e849a6716c5c6f1",
+      "src/ieu/datapath.sv": "a5e0e6b87ae4a620d5554f4f8bab400e568de07b2f10c7edc46935628e8b353d",
+      "src/ieu/ieu.sv": "bfef44bbf81ed63cc40d568d1fb5fee18a579f6601214ac18ff466964caf9fbd",
+      "src/ieu/regfile.sv": "ae3c821084d2df29bce1b3a939e410131cf5f52cd9cdefa8f5652a56efce36d0",
+      "src/ieu/xdwmac8.sv": "3d684990e47da3ac9450c1ebbf1ef17fb89e34ae2ba6329aff2b55bb190a2ee4",
+      "src/ieu/xqmac8.sv": "551f4f0a802828c73b20fb0d4f8d8647fd80df735303a10dc3010a9bda07aa5a",
+      "src/ieu/xrequant.sv": "124c6b721b53665204611c48b2956a4f325bef67663a8c275b65ca62a45b1de9",
+      "src/lsu/lsu.sv": "c02fc84cef0680ee042cb29fac72411fccae8f1c1f84ca98624c7b3974486640",
+      "src/privileged/privileged.sv": "fdb2680738a6ea6ede2a023d5a456476d1778308a206045941faa5be8cfec511",
+      "src/privileged/privpiperegs.sv": "e71bef2fc6897023caf82592e583064c037ba3c45299e1d6b412c1abaa53fa02",
+      "src/wally/wallypipelinedcore.sv": "6d2492b1b48ea4634fe54d36d2f54a67b394cd51cf95753d931ce5e24a8495db",
+      "testbench/post_x5_events.svh": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+      "testbench/project_monitor.svh": "e5daaadbe01de7a8b41fa1f4d1178154000d7a58bc69fa881deac79f2ba9aaf5",
+      "testbench/testbench.sv": "23d8339bddf7751cd9f12ccc7ea07c1363a12dd21305940d97784484090bcf1a"
+    },
+    "generator_sha256": "7a07da8665482cd77835f50e2144367dc8d3c327b168fca056360ea0de24ffe9",
+    "implementation": "shared eight signed INT8 multipliers; eight independent INT32 accumulators; full pending-bank forwarding; precise M-to-W bank commit",
+    "instruction_mask": "0xfe00707f (Xqmac8/Xrequant)",
+    "instruction_matches": {
+      "xqmac8": "0x0000000b",
+      "xrequant": "0x0000100b"
+    },
+    "measurement": "same full-inference boundary as B0/B1; separate custom retirement counts",
+    "monitor_sha256": "e5daaadbe01de7a8b41fa1f4d1178154000d7a58bc69fa881deac79f2ba9aaf5",
+    "patches_sha256": {
+      "rtl/cvw/xdwmac8.patch": "d24c716ca716f9e052faa140bfd2227b69f720070922b211086f722d4c3d27dd",
+      "rtl/cvw/xpostinc.patch": "5387e92b5c47d12787d5dddb790bedf297bbceb66251844375eff8dd5706b2d2",
+      "rtl/cvw/xqmac8.patch": "3d6a35da46ddccf01d38b62486d57c9d052882266c37f9f886d2971daa267ef6",
+      "rtl/cvw/xrequant.patch": "232f32250e008589b50c1d00153d5868987c227e78afd49ecb7dc2f51f7bf294"
+    },
+    "postincrement_decode": {
+      "immediate": "signed imm12",
+      "load_alias_rule": "rd == 0 || rd != rs1",
+      "load_funct3": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "load_opcode": "0x2b",
+      "opcode_mask": "0x7f",
+      "store_funct3": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "store_opcode": "0x7b"
+    },
+    "profile_schema": 1,
+    "project_sources_sha256": {
+      "rtl/cvw/xdwmac8.patch": "d24c716ca716f9e052faa140bfd2227b69f720070922b211086f722d4c3d27dd",
+      "rtl/cvw/xdwmac8.sv": "3d684990e47da3ac9450c1ebbf1ef17fb89e34ae2ba6329aff2b55bb190a2ee4",
+      "rtl/cvw/xpostinc.patch": "5387e92b5c47d12787d5dddb790bedf297bbceb66251844375eff8dd5706b2d2",
+      "rtl/cvw/xqmac8.patch": "3d6a35da46ddccf01d38b62486d57c9d052882266c37f9f886d2971daa267ef6",
+      "rtl/cvw/xqmac8.sv": "551f4f0a802828c73b20fb0d4f8d8647fd80df735303a10dc3010a9bda07aa5a",
+      "rtl/cvw/xrequant.patch": "232f32250e008589b50c1d00153d5868987c227e78afd49ecb7dc2f51f7bf294",
+      "rtl/cvw/xrequant.sv": "124c6b721b53665204611c48b2956a4f325bef67663a8c275b65ca62a45b1de9",
+      "tools/cvw/bank_monitor.svh": "ba5dc0251333d9a8ce4e62d91fea19c1927a8e350299cf968c1b1d0015057be6",
+      "tools/cvw/custom_monitor.svh": "c9ab03b547e23b6adb0adb4334144775190dc87b05c730574a90223f565a2239",
+      "tools/cvw/post_x5/events.svh": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+      "tools/cvw/post_x5/stage1.py": "32a5f531d1e7bc7693e85ea3af776c96398320bd05b568712f2018a3a5e4d5cc",
+      "tools/cvw/prepare.py": "07f415de779e8599f7a3a9a5acb9c4a1cc5c6d60d2f08b7eddc26d26ad28bccb",
+      "tools/cvw/prepare_full_custom.py": "af482e80e37ab7294267e71a3e62b6574fa834b0da0ad1b0b3d9878bfdb11634",
+      "tools/cvw/prepare_xdwmac8.py": "7a07da8665482cd77835f50e2144367dc8d3c327b168fca056360ea0de24ffe9",
+      "tools/cvw/project_monitor.svh": "8c32844878e67f730eab6db1c0805ac20e92440a4b78fd15126ff25530d56894",
+      "tools/cvw/run.py": "d0f9e455dec01ff5313ecf5e1d3a92472dde699c8e860ccc50f0590b289d21bd",
+      "tools/cvw/smoke.py": "37b34e966891eabd51a636aa5958f439af85367d78b8bdcbaede50cae7718260",
+      "tools/cvw/windows_suite.sh": "faba1e1cac2904771a60b2c56d0cd0f026ecec03c983ee53ae4c3c1644118218",
+      "tools/xdwmac8/contract.py": "62dd5773d8fadcd8d8ea17364106ef6626f87e243e68f93ce855af8a650ff24d"
+    },
+    "rtl_modified": true,
+    "schema_version": 1,
+    "testbench_sha256": "23d8339bddf7751cd9f12ccc7ea07c1363a12dd21305940d97784484090bcf1a",
+    "unprofiled_monitor_sha256": "f1bae89dee2e9174d5a8c89dccf0d48245357eaef4e52a0748a06dbfd103c99d",
+    "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+  },
+  "verilator": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228",
+  "reference_verilator_revision": "24b2ac24c721fdad89bba75a492e02c6aa63f32e",
+  "full_simulator_sha256": "80b1dcb577a095cf2a4845090240594735942bffc4e74134bd7c3290fd0cf4e0",
+  "replay_simulator_sha256": "c64665811112bc155d4c01a06b10958d405c751f4a613f14b5c6aa5205ef402f",
+  "event_dictionary_sha256": "4ab39532f6f962b9f549f6af9fd09b4943f86acad1b09b13a14f4e8997b29b55",
+  "historical_stage4_mixed_validation": "824547f511fe0af2a9c433b46c9497d978a53aa7a474f8e47e389ff4ab50eb68",
+  "scheduling_generator_revisions": {
+    "S1_S2": "3b32b7c",
+    "S3_S4": "998922d"
+  },
+  "builds": {
+    "S0": {
+      "compiler": "riscv-none-elf-g++ (xPack GNU RISC-V Embedded GCC arm64) 15.2.0",
+      "compiler_sha256": "bb3e8990a6898f6264564b0f599009a6558a6c76834fbfb8002fdc436a4579b9",
+      "entry": 2147518328,
+      "capture_id": "df1bf286b6ef60cb138fabef7f0dc2d437fc91ca5136c7076bbe64e23be068a9",
+      "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+      "identity": "software/S0/elf-identity.json",
+      "link_map": "software/S0/rv64/a0.map.gz",
+      "generation_manifest_sha256": "991e18e86934404e048ab1574d0e0abab1c7571dbb75f1a77ad5a5a4a937e7c5"
+    },
+    "S1": {
+      "compiler": "riscv-none-elf-g++ (xPack GNU RISC-V Embedded GCC arm64) 15.2.0",
+      "compiler_sha256": "bb3e8990a6898f6264564b0f599009a6558a6c76834fbfb8002fdc436a4579b9",
+      "entry": 2147518582,
+      "capture_id": "cfb61680b0ecebdfe0d9973546f4e0b55ed403742d39b8263a512d68ba0dd086",
+      "elf_sha256": "c189caf7c4f5dbc7ce450fc7910604097944f97df7c20ccb05b1d65889d70968",
+      "identity": "software/S1/elf-identity.json",
+      "link_map": "software/S1/rv64/a0.map.gz",
+      "generation_manifest_sha256": "d2b3f2ef4e74355cda2a665e70e3691d384b3b6ec6325be2389b6806d535c413"
+    },
+    "S2": {
+      "compiler": "riscv-none-elf-g++ (xPack GNU RISC-V Embedded GCC arm64) 15.2.0",
+      "compiler_sha256": "bb3e8990a6898f6264564b0f599009a6558a6c76834fbfb8002fdc436a4579b9",
+      "entry": 2147517194,
+      "capture_id": "36990f5d12e705426166705c0c695de30d0955c8a93db9e76197e52a91423f09",
+      "elf_sha256": "0a834be857506846c4fb0f6c9a7bae92355d55f24811a8a9196620b00a376e3c",
+      "identity": "software/S2/elf-identity.json",
+      "link_map": "software/S2/rv64/a0.map.gz",
+      "generation_manifest_sha256": "ffa4285d6b94057502331ab06fa7259507ece4e7c876b4d10c9ce3a2e2f5309d"
+    },
+    "S3": {
+      "compiler": "riscv-none-elf-g++ (xPack GNU RISC-V Embedded GCC arm64) 15.2.0",
+      "compiler_sha256": "bb3e8990a6898f6264564b0f599009a6558a6c76834fbfb8002fdc436a4579b9",
+      "entry": 2147518356,
+      "capture_id": "db6c1b07f2aad6a128874e3ea9df99c134ea2873dc5f565bcceb7116cb53e000",
+      "elf_sha256": "cc368a3337fc23c18b779f9e2a02453e60648340c8155e85e3d0e38bfd8f4603",
+      "identity": "software/S3/elf-identity.json",
+      "link_map": "software/S3/rv64/a0.map.gz",
+      "generation_manifest_sha256": "36d5468672157cb7e08294a468e80c57f23d43decc25e398b812c36b57ec2665"
+    },
+    "S4": {
+      "compiler": "riscv-none-elf-g++ (xPack GNU RISC-V Embedded GCC arm64) 15.2.0",
+      "compiler_sha256": "bb3e8990a6898f6264564b0f599009a6558a6c76834fbfb8002fdc436a4579b9",
+      "entry": 2147518698,
+      "capture_id": "7dbdbc95a2e8c1888bb1ee199666b7262b7d8b8c11a36db0dcbcf4b0384319d8",
+      "elf_sha256": "b04ba2f2e8553c891fcdabbf987067459e488b15afd781377d73c37359cf7e40",
+      "identity": "software/S4/elf-identity.json",
+      "link_map": "software/S4/rv64/a0.map.gz",
+      "generation_manifest_sha256": "b23942b6fb31902b136354e382273b194e6365ec523f9fd69dbe3d7fd77fb273"
+    },
+    "layer": {
+      "compiler": "riscv-none-elf-g++ (xPack GNU RISC-V Embedded GCC arm64) 15.2.0",
+      "compiler_sha256": "bb3e8990a6898f6264564b0f599009a6558a6c76834fbfb8002fdc436a4579b9",
+      "entry": 2147518680,
+      "capture_id": "b3d51862d158fbe4a4236f6d45c53a84b765e13bc226c6af3c77f699c3fdfe48",
+      "elf_sha256": "74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029",
+      "identity": "software/layer/elf-identity.json",
+      "link_map": "software/layer/rv64/a0.map.gz",
+      "generation_manifest_sha256": "15bbdae2318f6e1b99deb63cb2439af7c7b9928f567a46dee043f5dc71f01755"
+    }
+  },
+  "full_measured_boundary": "committed M-stage invocation entry inclusive to caller return site exclusive",
+  "cpu_limit": {
+    "RTL_build_jobs": 4,
+    "simulation_processes": 2
+  },
+  "hardware_changes": "none",
+  "accepted_full_policy": "layer",
+  "selection_receipt_sha256": "7bdf2e87f4b7c950a662f3cb938ec210e91e143dc7e481e9d0c213c0b80f6033",
+  "tests": {
+    "compiler_tests": 69,
+    "supplemental_compiler_tests": 13,
+    "evidence_directory": "tests",
+    "golden_cases": 8,
+    "softmax_limitation": "zero_point retains its expected failure after 62 compared arrays"
+  },
+  "review": {
+    "status": "PASS",
+    "reviewer": "/root/matched_synthesis",
+    "receipt": "reviews/stage-6-by-stage-8.json",
+    "sha256": "6702ddd2c437816f8a1a17a5105fd33bc174c284ec11637eabe300e63427f275"
+  },
+  "integrated_status": "independent cohort only"
+}

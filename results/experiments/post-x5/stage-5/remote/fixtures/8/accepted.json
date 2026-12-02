@@ -1,0 +1,41 @@
+{
+  "config_sha256": "3acfcf2d099400c16cb3c0b7ae6cafa18b1f8cc85413627df3de74e41292e065",
+  "events_sha256": "27107223102bf42988598b722ff1f11b4a79a5100f9ab83e68c4b7c0f6755e21",
+  "fixture_loaded_image_equal": true,
+  "geometry": {
+    "ahb_beats_per_d_line": 8,
+    "capacity_bytes": 8192,
+    "capacity_kib": 8,
+    "elaborated": {
+      "ahb_bits": 64,
+      "bpred": 1,
+      "d_line_bytes": 64,
+      "d_sets": 32,
+      "d_ways": 4,
+      "i_line_bytes": 64,
+      "i_sets": 64,
+      "i_ways": 4,
+      "ram_base": 2147483648,
+      "ram_bytes": 134217728,
+      "ram_latency": 0
+    },
+    "index_bits": 5,
+    "line_bytes": 64,
+    "offset_bits": 6,
+    "parameters": {
+      "DCACHE_LINELENINBITS": 512,
+      "DCACHE_NUMWAYS": 4,
+      "DCACHE_WAYSIZEINBYTES": 2048
+    },
+    "physical_address_bits": 56,
+    "replacement": "tree pseudo-LRU",
+    "sets": 32,
+    "tag_bits": 45,
+    "way_bytes": 2048,
+    "ways": 4
+  },
+  "simulator_sha256": "589a5317fa26c01ab0302fa3f106f2297d34557395f8b9aef715dc1986046e9f",
+  "source_sha256": "c2fc37cacd8945f161a464d8c77361a3a734f47a1d4a2c7cf08094660115d320",
+  "status": "PASS",
+  "verification_sha256": "bb96412080096d1b83280da4bf438710f506630a748ee96a493d420000365898"
+}

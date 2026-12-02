@@ -1,0 +1,76 @@
+{
+  "reviewer": "/root/load_schedule",
+  "scope": "frozen Stage 8 preparation, fresh CAD access/smoke, historical area and raw DDC rereviews",
+  "status": "PASS for reviewed controls only",
+  "preparation": {
+    "B0-d16k-w4-l64": {
+      "files": 210,
+      "hardware_sha256": "bb4e3bc1ca9b0218e197d25c9b6e177d83a91143535def7856db8cf8563f05d6",
+      "geometry_sets": 64,
+      "proof_sha256": "033a6af0ef9e1fbe81be784cef09a8112cfc91a132e33831b99c4634e3cb4023",
+      "unique_change": "none"
+    },
+    "X4-d16k-w4-l64": {
+      "files": 213,
+      "hardware_sha256": "b8f5e3f48a0f809bed1abd3e964f1ad705a06ae3c638d8e5119f96dd2d797ea6",
+      "geometry_sets": 64,
+      "proof_sha256": "31e4b49c20dda61454e68fc4514a21507c6e6ca848c03e52808bb6d19ec3fa18",
+      "unique_change": "none"
+    },
+    "X4-d32k-w4-l64": {
+      "files": 213,
+      "hardware_sha256": "122bf4c8627be6594cad6ae02224648a4a34623a77cc1202a9e7b295a2f1b754",
+      "geometry_sets": 128,
+      "proof_sha256": "f492f2ea87120641839d687bc30823fc6718e77561db67c61e0148e84872d57c",
+      "unique_change": "DCACHE_WAYSIZEINBYTES"
+    },
+    "X4-d64k-w4-l64": {
+      "files": 213,
+      "hardware_sha256": "e03a80aca2b7e694102a52d9a254d88c92d2bf465d3de48ddc79b8efd920f765",
+      "geometry_sets": 256,
+      "proof_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
+      "unique_change": "DCACHE_WAYSIZEINBYTES"
+    },
+    "X4-d8k-w4-l64": {
+      "files": 213,
+      "hardware_sha256": "ad599e684cb7a7ab91c09cd7c6ba3d1f5781f13b40be5ccaad581480da3e59e4",
+      "geometry_sets": 32,
+      "proof_sha256": "0a5fa4487cb016b673b4683bab49a627ad05b0bc8d322b0a07b426e3ca7cc9f8",
+      "unique_change": "DCACHE_WAYSIZEINBYTES"
+    }
+  },
+  "historical": {
+    "B0": {
+      "job": "20261117T024602Z-de7378a9bd08",
+      "area": "4338801.608518",
+      "hierarchy_rows": 455,
+      "exclusive_partition_max_abs_difference": "0.0029",
+      "array_subtrees": 40,
+      "array_excluded_area": "1047793.545918",
+      "verified_archived_files": 42,
+      "final_ddc_sha256": "edab2d5067b0084564c96e01b84682a0b75fd91a44d5914b137647fe58c4bee4",
+      "hierarchy_sha256": "85eb113b9576b3bbd1496a8141db9442c3b00a52d0461ba05000894d7742b217"
+    },
+    "X4": {
+      "job": "20261119T003058Z-126ad3376ab5",
+      "area": "4370805.708606",
+      "hierarchy_rows": 475,
+      "exclusive_partition_max_abs_difference": "0.0029",
+      "array_subtrees": 40,
+      "array_excluded_area": "1079936.916706",
+      "verified_archived_files": 25,
+      "final_ddc_sha256": "b28a3c71082336604c9d70bbc535163eb0c978f782736ba2da2de7a6bf06a03d",
+      "hierarchy_sha256": "ea80fc84555e96a17f8dc7418488f11e3a1e8504089e3c5b1cf1c97c9b7733f6"
+    }
+  },
+  "preflight": {
+    "job": "20261202T131204Z-1727d84c2017",
+    "area": "440.431557",
+    "setup_slack_ns": "21.0129",
+    "state": "SUCCEEDED",
+    "raw_artifact_hashes_verified": 7,
+    "preflight_log_hashes_verified": 5
+  },
+  "new_geometry_area": "PENDING independent final checkpoint verification",
+  "implementation_finding": "At initial review reload.py indexed the final checkpoint by path; fresh and historical manifests key by stage 20-final. Reported before 8 KiB reload, fixed in 764455e; independently compared the corrected accessor against the raw 20-final TSV row in all three archives."
+}

@@ -1,0 +1,447 @@
+{
+  "basis": "accepted RAM beat, reads and writes, all burst beats",
+  "bridge": "Use the matched Stage 5/6 candidate, its own zero anchor and these same qualified geometry builds.",
+  "candidate_role": "sensitivity evidence only",
+  "considered_levels": [
+    0,
+    5,
+    10,
+    20
+  ],
+  "fixed_cohorts": [
+    {
+      "capture_id": "ae2e34b227a93a4004fd5f68408f772581619aaf6a1a2ac0ed73cb54817a33de",
+      "dcache_kib": 16,
+      "elf_sha256": "d9f1f72d52c386f39edb5f4b331c5d6b0351f26f18dfa50daa0d1e6fcc5914d9",
+      "measurements": [
+        {
+          "attempt": "B1-k16-l0-a01",
+          "capacity_kib": 16,
+          "capture_id": "ae2e34b227a93a4004fd5f68408f772581619aaf6a1a2ac0ed73cb54817a33de",
+          "config_sha256": "492989e18ecf6cd27aaed40f3f0ac0153c9dd41a2c336f9740c801e3cfdf4a21",
+          "contract_sha256": "d2112f46a8848beec8261a386dc66235ccf697d052156de8c9d3cb79581ab1b8",
+          "core": "B1",
+          "cycles": 1679179098,
+          "delay": 0,
+          "elf_sha256": "d9f1f72d52c386f39edb5f4b331c5d6b0351f26f18dfa50daa0d1e6fcc5914d9",
+          "events_sha256": "dcca9ea591b124fd51e51ca1a6b3229e217ff19ef1b213a330e6a304547f0692",
+          "geometry": {
+            "ahb_bits": 64,
+            "bpred": 1,
+            "d_line_bytes": 64,
+            "d_sets": 64,
+            "d_ways": 4,
+            "i_line_bytes": 64,
+            "i_sets": 64,
+            "i_ways": 4,
+            "ram_base": 2147483648,
+            "ram_bytes": 134217728,
+            "ram_latency": 0
+          },
+          "historical_complete_events_exact": false,
+          "historical_events_sha256": "1d010539a394de9b93e82e632cc9de5c1be2df4ce9176fba5538d80ce50041c0",
+          "historical_total_events_exact": true,
+          "instructions": 1576585275,
+          "matched_units": 64,
+          "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+          "policy": "B1",
+          "ram_wait_edges": 122515,
+          "simulator_sha256": "e35c9673ff290fa61553c178fa2534efa22e286472030327b0cb50b48159a138",
+          "status": "PASS",
+          "unit_map_sha256": "5578a2f176c52a0766240d5c79e4c19324b7e66208d9b70252660df366f12247",
+          "write_strobe_bytes": 7840960
+        },
+        {
+          "delay": 5,
+          "status": "PENDING"
+        },
+        {
+          "delay": 10,
+          "status": "PENDING"
+        },
+        {
+          "delay": 20,
+          "status": "PENDING"
+        }
+      ],
+      "policy": "B1"
+    },
+    {
+      "capture_id": "507135ccfc8d2b9644ca00b0380393938e63bc86b0bb8fce5f71c6a80ba78b77",
+      "dcache_kib": 16,
+      "elf_sha256": "75f2eddf7de3b165b7ab80733f18eafa3b197315622686289ab5ccaa8d16f8d6",
+      "measurements": [
+        {
+          "attempt": "original-k16-l0-a01",
+          "capacity_kib": 16,
+          "capture_id": "507135ccfc8d2b9644ca00b0380393938e63bc86b0bb8fce5f71c6a80ba78b77",
+          "config_sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+          "contract_sha256": "2d47b179ac6bcc44d5a4ea4622630720b6c99d31c3770d64b3afc180306aeb91",
+          "core": "X5",
+          "cycles": 239303116,
+          "delay": 0,
+          "elf_sha256": "75f2eddf7de3b165b7ab80733f18eafa3b197315622686289ab5ccaa8d16f8d6",
+          "events_sha256": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+          "geometry": {
+            "ahb_bits": 64,
+            "bpred": 1,
+            "d_line_bytes": 64,
+            "d_sets": 64,
+            "d_ways": 4,
+            "i_line_bytes": 64,
+            "i_sets": 64,
+            "i_ways": 4,
+            "ram_base": 2147483648,
+            "ram_bytes": 134217728,
+            "ram_latency": 0
+          },
+          "historical_complete_events_exact": true,
+          "historical_events_sha256": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+          "historical_total_events_exact": true,
+          "instructions": 167729178,
+          "matched_units": 64,
+          "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+          "policy": "original",
+          "ram_wait_edges": 114386,
+          "simulator_sha256": "bc2e4fc1621fdd5f142b2f6ec2e11cfed4f8fb3347bd7eef6151d2404a17bded",
+          "status": "PASS",
+          "unit_map_sha256": "eb19a7e36bf67297b06501da337a950b6eb6d5c1c4541210ff4c3f8452d5cc38",
+          "write_strobe_bytes": 7320704
+        },
+        {
+          "delay": 5,
+          "status": "PENDING"
+        },
+        {
+          "delay": 10,
+          "status": "PENDING"
+        },
+        {
+          "attempt": "original-k16-l20-a01",
+          "capacity_kib": 16,
+          "capture_id": "507135ccfc8d2b9644ca00b0380393938e63bc86b0bb8fce5f71c6a80ba78b77",
+          "config_sha256": "139d34dddc9881577fbcea5c74468d975844db3a0c42454d62292cf98210d9b4",
+          "contract_sha256": "2d47b179ac6bcc44d5a4ea4622630720b6c99d31c3770d64b3afc180306aeb91",
+          "core": "X5",
+          "cycles": 731868518,
+          "delay": 20,
+          "elf_sha256": "75f2eddf7de3b165b7ab80733f18eafa3b197315622686289ab5ccaa8d16f8d6",
+          "events_sha256": "89d42b1999bec121006f2ba17ffe9ba6b47b21d07804d2829833761bc768a043",
+          "geometry": {
+            "ahb_bits": 64,
+            "bpred": 1,
+            "d_line_bytes": 64,
+            "d_sets": 64,
+            "d_ways": 4,
+            "i_line_bytes": 64,
+            "i_sets": 64,
+            "i_ways": 4,
+            "ram_base": 2147483648,
+            "ram_bytes": 134217728,
+            "ram_latency": 20
+          },
+          "historical_complete_events_exact": false,
+          "historical_events_sha256": null,
+          "historical_total_events_exact": false,
+          "instructions": 167729178,
+          "matched_units": 64,
+          "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+          "policy": "original",
+          "ram_wait_edges": 492679520,
+          "simulator_sha256": "d1a33c0a503b5d84ff650b059411b458c5a923402ebc4148c90b85727c17081e",
+          "status": "PASS",
+          "unit_map_sha256": "eb19a7e36bf67297b06501da337a950b6eb6d5c1c4541210ff4c3f8452d5cc38",
+          "write_strobe_bytes": 7320704
+        }
+      ],
+      "policy": "original"
+    },
+    {
+      "capture_id": "df1bf286b6ef60cb138fabef7f0dc2d437fc91ca5136c7076bbe64e23be068a9",
+      "dcache_kib": 16,
+      "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+      "measurements": [
+        {
+          "attempt": "mixed-k16-l0-a01",
+          "capacity_kib": 16,
+          "capture_id": "df1bf286b6ef60cb138fabef7f0dc2d437fc91ca5136c7076bbe64e23be068a9",
+          "config_sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+          "contract_sha256": "f36d239126ba53560fcba9a4e0a5ffd4e2915bca2d0e62e6d7491c7b6774016a",
+          "core": "X5",
+          "cycles": 228185786,
+          "delay": 0,
+          "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+          "events_sha256": "aa1930218eab624ae356de2ada960be974c165b0d44aa0078fc940b6425abbac",
+          "geometry": {
+            "ahb_bits": 64,
+            "bpred": 1,
+            "d_line_bytes": 64,
+            "d_sets": 64,
+            "d_ways": 4,
+            "i_line_bytes": 64,
+            "i_sets": 64,
+            "i_ways": 4,
+            "ram_base": 2147483648,
+            "ram_bytes": 134217728,
+            "ram_latency": 0
+          },
+          "historical_complete_events_exact": true,
+          "historical_events_sha256": "aa1930218eab624ae356de2ada960be974c165b0d44aa0078fc940b6425abbac",
+          "historical_total_events_exact": true,
+          "instructions": 166985509,
+          "matched_units": 64,
+          "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+          "policy": "mixed",
+          "ram_wait_edges": 115209,
+          "simulator_sha256": "bc2e4fc1621fdd5f142b2f6ec2e11cfed4f8fb3347bd7eef6151d2404a17bded",
+          "status": "PASS",
+          "unit_map_sha256": "9335a1feba6f942d16e61644dd8bf755e045f00005b20e89998668d67ef2f1a7",
+          "write_strobe_bytes": 7373376
+        },
+        {
+          "delay": 5,
+          "status": "PENDING"
+        },
+        {
+          "attempt": "mixed-k16-l10-a01",
+          "capacity_kib": 16,
+          "capture_id": "df1bf286b6ef60cb138fabef7f0dc2d437fc91ca5136c7076bbe64e23be068a9",
+          "config_sha256": "a502da55ee9c9b60d6734a0dc52a266df88344447bb426131df601cd8701b879",
+          "contract_sha256": "f36d239126ba53560fcba9a4e0a5ffd4e2915bca2d0e62e6d7491c7b6774016a",
+          "core": "X5",
+          "cycles": 394253502,
+          "delay": 10,
+          "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+          "events_sha256": "bc53e4bfc496cd974ae2d65ea224f686ab2f4d394a28eab5407721b3f96e5217",
+          "geometry": {
+            "ahb_bits": 64,
+            "bpred": 1,
+            "d_line_bytes": 64,
+            "d_sets": 64,
+            "d_ways": 4,
+            "i_line_bytes": 64,
+            "i_sets": 64,
+            "i_ways": 4,
+            "ram_base": 2147483648,
+            "ram_bytes": 134217728,
+            "ram_latency": 10
+          },
+          "historical_complete_events_exact": false,
+          "historical_events_sha256": null,
+          "historical_total_events_exact": false,
+          "instructions": 166985509,
+          "matched_units": 64,
+          "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+          "policy": "mixed",
+          "ram_wait_edges": 166182880,
+          "simulator_sha256": "16ad582d89812c61cf08cf41336fcb7b1fc254388655e2b1a0385829007b8753",
+          "status": "PASS",
+          "unit_map_sha256": "9335a1feba6f942d16e61644dd8bf755e045f00005b20e89998668d67ef2f1a7",
+          "write_strobe_bytes": 7373376
+        },
+        {
+          "attempt": "mixed-k16-l20-a01",
+          "capacity_kib": 16,
+          "capture_id": "df1bf286b6ef60cb138fabef7f0dc2d437fc91ca5136c7076bbe64e23be068a9",
+          "config_sha256": "139d34dddc9881577fbcea5c74468d975844db3a0c42454d62292cf98210d9b4",
+          "contract_sha256": "f36d239126ba53560fcba9a4e0a5ffd4e2915bca2d0e62e6d7491c7b6774016a",
+          "core": "X5",
+          "cycles": 560436382,
+          "delay": 20,
+          "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+          "events_sha256": "53abf722714c0ba86c65a5329c6de8e234005b0c7f2aae00086cc9614acb6409",
+          "geometry": {
+            "ahb_bits": 64,
+            "bpred": 1,
+            "d_line_bytes": 64,
+            "d_sets": 64,
+            "d_ways": 4,
+            "i_line_bytes": 64,
+            "i_sets": 64,
+            "i_ways": 4,
+            "ram_base": 2147483648,
+            "ram_bytes": 134217728,
+            "ram_latency": 20
+          },
+          "historical_complete_events_exact": false,
+          "historical_events_sha256": null,
+          "historical_total_events_exact": false,
+          "instructions": 166985509,
+          "matched_units": 64,
+          "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+          "policy": "mixed",
+          "ram_wait_edges": 332365760,
+          "simulator_sha256": "d1a33c0a503b5d84ff650b059411b458c5a923402ebc4148c90b85727c17081e",
+          "status": "PASS",
+          "unit_map_sha256": "9335a1feba6f942d16e61644dd8bf755e045f00005b20e89998668d67ef2f1a7",
+          "write_strobe_bytes": 7373376
+        }
+      ],
+      "policy": "mixed"
+    },
+    {
+      "capture_id": "df1bf286b6ef60cb138fabef7f0dc2d437fc91ca5136c7076bbe64e23be068a9",
+      "dcache_kib": 64,
+      "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+      "measurements": [
+        {
+          "attempt": "mixed-k64-l0-a01",
+          "capacity_kib": 64,
+          "capture_id": "df1bf286b6ef60cb138fabef7f0dc2d437fc91ca5136c7076bbe64e23be068a9",
+          "config_sha256": "51b46a1ed6a568574d5be8da3a77320d86093b4ea93f000b01d0bb32739f11b6",
+          "contract_sha256": "f36d239126ba53560fcba9a4e0a5ffd4e2915bca2d0e62e6d7491c7b6774016a",
+          "core": "X5",
+          "cycles": 219802800,
+          "delay": 0,
+          "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+          "events_sha256": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17",
+          "geometry": {
+            "ahb_bits": 64,
+            "bpred": 1,
+            "d_line_bytes": 64,
+            "d_sets": 256,
+            "d_ways": 4,
+            "i_line_bytes": 64,
+            "i_sets": 64,
+            "i_ways": 4,
+            "ram_base": 2147483648,
+            "ram_bytes": 134217728,
+            "ram_latency": 0
+          },
+          "historical_complete_events_exact": false,
+          "historical_events_sha256": null,
+          "historical_total_events_exact": false,
+          "instructions": 166985509,
+          "matched_units": 64,
+          "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+          "policy": "mixed",
+          "ram_wait_edges": 112944,
+          "simulator_sha256": "57884bd3a031879cba0366a0289121ca62670b3ca9964ca090b30b557cdc69a6",
+          "status": "PASS",
+          "unit_map_sha256": "9335a1feba6f942d16e61644dd8bf755e045f00005b20e89998668d67ef2f1a7",
+          "write_strobe_bytes": 7228416
+        },
+        {
+          "delay": 5,
+          "status": "PENDING"
+        },
+        {
+          "delay": 10,
+          "status": "PENDING"
+        },
+        {
+          "attempt": "mixed-k64-l20-a01",
+          "capacity_kib": 64,
+          "capture_id": "df1bf286b6ef60cb138fabef7f0dc2d437fc91ca5136c7076bbe64e23be068a9",
+          "config_sha256": "dfc52b687cd9c6c00cddf08a4a8e7d0e16803e2fd2320aea04d0e4b0d5ee8694",
+          "contract_sha256": "f36d239126ba53560fcba9a4e0a5ffd4e2915bca2d0e62e6d7491c7b6774016a",
+          "core": "X5",
+          "cycles": 417269169,
+          "delay": 20,
+          "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+          "events_sha256": "9fa6d5be87c76cde09d7a73b3ff5d6a213b3a35477480bb5b1a547342790f138",
+          "geometry": {
+            "ahb_bits": 64,
+            "bpred": 1,
+            "d_line_bytes": 64,
+            "d_sets": 256,
+            "d_ways": 4,
+            "i_line_bytes": 64,
+            "i_sets": 64,
+            "i_ways": 4,
+            "ram_base": 2147483648,
+            "ram_bytes": 134217728,
+            "ram_latency": 20
+          },
+          "historical_complete_events_exact": false,
+          "historical_events_sha256": null,
+          "historical_total_events_exact": false,
+          "instructions": 166985509,
+          "matched_units": 64,
+          "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+          "policy": "mixed",
+          "ram_wait_edges": 197579200,
+          "simulator_sha256": "0eb9925a68dfeb74f3193b98600ddef4895e4e46e2c7fae27cae79c8898e40ab",
+          "status": "PASS",
+          "unit_map_sha256": "9335a1feba6f942d16e61644dd8bf755e045f00005b20e89998668d67ef2f1a7",
+          "write_strobe_bytes": 7228416
+        }
+      ],
+      "policy": "mixed"
+    }
+  ],
+  "hardware": {
+    "B1-k16-l0": {
+      "config_sha256": "492989e18ecf6cd27aaed40f3f0ac0153c9dd41a2c336f9740c801e3cfdf4a21",
+      "simulator_sha256": "e35c9673ff290fa61553c178fa2534efa22e286472030327b0cb50b48159a138"
+    },
+    "B1-k16-l10": {
+      "config_sha256": "0538baedac0aea9e2cd5205459018ca08f93bd40a0f4508561031fb0489282b9",
+      "simulator_sha256": "627d984f0e267aba60ac97f413b8c0469afb1117feb1343b8a84e21879d73b22"
+    },
+    "B1-k16-l20": {
+      "config_sha256": "a73ed8c4447d979eae04d71dd3bb09621add53790b6999c52366c51bc79e0bc2",
+      "simulator_sha256": "382bf0256b8187123e1c63c06107e7a88a23f6a04fcf108a21542d928b03fff6"
+    },
+    "B1-k16-l5": {
+      "config_sha256": "0a204fb7a057a14a204c6399d954a35abe710561379d031df6933c8eeca84224",
+      "simulator_sha256": "6b45e6918638db99a6dd71960bd1dc9e7daa6a50a299bcad7722f2ce1e04f680"
+    },
+    "X5-k16-l0": {
+      "config_sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+      "simulator_sha256": "bc2e4fc1621fdd5f142b2f6ec2e11cfed4f8fb3347bd7eef6151d2404a17bded"
+    },
+    "X5-k16-l10": {
+      "config_sha256": "a502da55ee9c9b60d6734a0dc52a266df88344447bb426131df601cd8701b879",
+      "simulator_sha256": "16ad582d89812c61cf08cf41336fcb7b1fc254388655e2b1a0385829007b8753"
+    },
+    "X5-k16-l20": {
+      "config_sha256": "139d34dddc9881577fbcea5c74468d975844db3a0c42454d62292cf98210d9b4",
+      "simulator_sha256": "d1a33c0a503b5d84ff650b059411b458c5a923402ebc4148c90b85727c17081e"
+    },
+    "X5-k16-l5": {
+      "config_sha256": "1f36eb4c485f825696a05e8e0223be045d73e2120c2536e94fd9827cabd8d760",
+      "simulator_sha256": "72f05f84f272e2c97dd0202980178d76a67f79e65c78f3814d11f523a3753be5"
+    },
+    "X5-k64-l0": {
+      "config_sha256": "51b46a1ed6a568574d5be8da3a77320d86093b4ea93f000b01d0bb32739f11b6",
+      "simulator_sha256": "57884bd3a031879cba0366a0289121ca62670b3ca9964ca090b30b557cdc69a6"
+    },
+    "X5-k64-l10": {
+      "config_sha256": "043062d41eefe0156cbc0e490214fd834f9429c09057e639f972693d9a6b9708",
+      "simulator_sha256": "fa42986f5cc98ec22149dd46b41aadab7d3dc015073bed42ddec579745112cf7"
+    },
+    "X5-k64-l20": {
+      "config_sha256": "dfc52b687cd9c6c00cddf08a4a8e7d0e16803e2fd2320aea04d0e4b0d5ee8694",
+      "simulator_sha256": "0eb9925a68dfeb74f3193b98600ddef4895e4e46e2c7fae27cae79c8898e40ab"
+    },
+    "X5-k64-l5": {
+      "config_sha256": "5d6470232fd8ce555f5eb721ad9626d31010e5ffce228275a0a6716a0f589d8b",
+      "simulator_sha256": "9e06b4ce660b186d94aab9dff5335c5c6599450561735476315cab174940caa9"
+    }
+  },
+  "mechanism": {
+    "fixture_rows": 48,
+    "raw_beats": 9984,
+    "zero_event_anchors": {
+      "mixed-k16-l0-a01": "aa1930218eab624ae356de2ada960be974c165b0d44aa0078fc940b6425abbac",
+      "mixed-k64-l0-a01": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17",
+      "original-k16-l0-a01": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c"
+    }
+  },
+  "native_parameter": "P.RAM_LATENCY",
+  "production_default": "original-X5-2x4-16KiB",
+  "rejected_alternatives": [
+    "No arbitrary global stall or new hardware extension: the pinned RAM slave already has a qualified wait parameter."
+  ],
+  "repeat": {
+    "status": "PENDING"
+  },
+  "status": "PARTIAL",
+  "unmeasured_claims": [
+    "DRAM latency",
+    "prefetch speedup",
+    "physical frequency",
+    "area"
+  ]
+}

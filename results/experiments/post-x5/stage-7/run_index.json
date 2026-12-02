@@ -1,0 +1,99 @@
+{
+  "attempts": [
+    {
+      "attempt": "mixed-k16-l0-a01",
+      "events_sha256": "aa1930218eab624ae356de2ada960be974c165b0d44aa0078fc940b6425abbac",
+      "path": "receipts/mixed-k16-l0-a01",
+      "status": "PASS",
+      "validation_sha256": "f0f2c07592eb9ad3c44562cb8f672a9cc2a0afda9be0e707390c160cecf82f45"
+    },
+    {
+      "attempt": "original-k16-l0-a01",
+      "events_sha256": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+      "path": "receipts/original-k16-l0-a01",
+      "status": "PASS",
+      "validation_sha256": "9a5bb746b6f8c906797fb2dbd4bf8fadab6776e18be3a1bad33a644e3e9997c2"
+    },
+    {
+      "attempt": "mixed-k64-l0-a01",
+      "events_sha256": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17",
+      "path": "receipts/mixed-k64-l0-a01",
+      "status": "PASS",
+      "validation_sha256": "09f8fa5ac215b2e4f290515a716e040e162ebe032e9fd84d86fd218a8652eb0d"
+    },
+    {
+      "attempt": "B1-k16-l0-a01",
+      "events_sha256": "dcca9ea591b124fd51e51ca1a6b3229e217ff19ef1b213a330e6a304547f0692",
+      "path": "receipts/B1-k16-l0-a01",
+      "status": "PASS",
+      "validation_sha256": "fcb7b8f8dfd5caa4b13c7c20a2838ce67f67d6f2710e6e6ccce66b707f9f0649"
+    },
+    {
+      "attempt": "mixed-k16-l20-a01",
+      "events_sha256": "53abf722714c0ba86c65a5329c6de8e234005b0c7f2aae00086cc9614acb6409",
+      "path": "receipts/mixed-k16-l20-a01",
+      "status": "PASS",
+      "validation_sha256": "054a0b4bf7d320e3708aae5573ea5cf1ae2e78ed1de689047fa25874d3ea8401"
+    },
+    {
+      "attempt": "original-k16-l20-a01",
+      "events_sha256": "89d42b1999bec121006f2ba17ffe9ba6b47b21d07804d2829833761bc768a043",
+      "path": "receipts/original-k16-l20-a01",
+      "status": "PASS",
+      "validation_sha256": "9276ad8afd5f1e8ac0a3e5e1cff28a7469aba8aa4af259b52ace8a3139198c44"
+    },
+    {
+      "attempt": "mixed-k64-l20-a01",
+      "events_sha256": "9fa6d5be87c76cde09d7a73b3ff5d6a213b3a35477480bb5b1a547342790f138",
+      "path": "receipts/mixed-k64-l20-a01",
+      "status": "PASS",
+      "validation_sha256": "5e3ce93c43ba5764990430db566b8c0f60c232dc39bde72ba7d79a3ad5f6fe79"
+    },
+    {
+      "attempt": "B1-k16-l20-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "B1-k16-l10-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k16-l10-a01",
+      "events_sha256": "bc53e4bfc496cd974ae2d65ea224f686ab2f4d394a28eab5407721b3f96e5217",
+      "path": "receipts/mixed-k16-l10-a01",
+      "status": "PASS",
+      "validation_sha256": "9bed2a477da65a643ff31482a4a9ecb61c5a52342761b93fd53d952b4e7403a8"
+    },
+    {
+      "attempt": "mixed-k64-l10-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "original-k16-l10-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "B1-k16-l5-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k16-l5-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k64-l5-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "original-k16-l5-a01",
+      "status": "PENDING"
+    },
+    {
+      "attempt": "mixed-k16-l20-a02",
+      "status": "PENDING"
+    }
+  ],
+  "nominal_cells": 8,
+  "planned_nominal_cells": 16,
+  "status": "PARTIAL"
+}

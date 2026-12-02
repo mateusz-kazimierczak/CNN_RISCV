@@ -1,0 +1,66 @@
+WINDOW slot=0 cycles=2672751 instructions=2317532 qmac=802816 requant=200704
+CUSTOM slot=0 postload=200704 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":0,"status":0,"guards":true,"bytes_compared":200704,"first_difference":null}
+WINDOW slot=1 cycles=2177831 instructions=1956108 qmac=903168 requant=75264
+CUSTOM slot=1 postload=225792 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":1,"status":0,"guards":true,"bytes_compared":75264,"first_difference":null}
+WINDOW slot=2 cycles=1271374 instructions=1154664 qmac=564480 requant=31360
+CUSTOM slot=2 postload=141120 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":2,"status":0,"guards":true,"bytes_compared":31360,"first_difference":null}
+WINDOW slot=3 cycles=2761001 instructions=2541779 qmac=940800 requant=188160
+CUSTOM slot=3 postload=235200 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":3,"status":0,"guards":true,"bytes_compared":188160,"first_difference":null}
+WINDOW slot=4 cycles=2569349 instructions=2093723 qmac=940800 requant=94080
+CUSTOM slot=4 postload=235200 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":4,"status":0,"guards":true,"bytes_compared":94080,"first_difference":null}
+WINDOW slot=5 cycles=2569258 instructions=2093723 qmac=940800 requant=94080
+CUSTOM slot=5 postload=235200 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":5,"status":0,"guards":true,"bytes_compared":94080,"first_difference":null}
+WINDOW slot=6 cycles=2198427 instructions=1770447 qmac=940800 requant=15680
+CUSTOM slot=6 postload=235200 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":6,"status":0,"guards":true,"bytes_compared":15680,"first_difference":null}
+WINDOW slot=7 cycles=2569217 instructions=2093723 qmac=940800 requant=94080
+CUSTOM slot=7 postload=235200 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":7,"status":0,"guards":true,"bytes_compared":94080,"first_difference":null}
+WINDOW slot=8 cycles=3099092 instructions=2478399 qmac=1317120 requant=21952
+CUSTOM slot=8 postload=329280 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":8,"status":0,"guards":true,"bytes_compared":21952,"first_difference":null}
+WINDOW slot=9 cycles=4288477 instructions=3433360 qmac=1843968 requant=21952
+CUSTOM slot=9 postload=460992 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":9,"status":0,"guards":true,"bytes_compared":21952,"first_difference":null}
+WINDOW slot=10 cycles=4285399 instructions=3433360 qmac=1843968 requant=21952
+CUSTOM slot=10 postload=460992 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":10,"status":0,"guards":true,"bytes_compared":21952,"first_difference":null}
+WINDOW slot=11 cycles=4749831 instructions=3885997 qmac=1843968 requant=131712
+CUSTOM slot=11 postload=460992 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":11,"status":0,"guards":true,"bytes_compared":131712,"first_difference":null}
+WINDOW slot=12 cycles=3427410 instructions=2753600 qmac=1354752 requant=56448
+CUSTOM slot=12 postload=359424 poststore=1152 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":12,"status":0,"guards":true,"bytes_compared":56448,"first_difference":null}
+WINDOW slot=13 cycles=3369929 instructions=2699734 qmac=1354752 requant=9408
+CUSTOM slot=13 postload=359424 poststore=192 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":13,"status":0,"guards":true,"bytes_compared":9408,"first_difference":null}
+WINDOW slot=14 cycles=3427271 instructions=2753600 qmac=1354752 requant=56448
+CUSTOM slot=14 postload=359424 poststore=1152 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":14,"status":0,"guards":true,"bytes_compared":56448,"first_difference":null}
+WINDOW slot=15 cycles=3350948 instructions=2699734 qmac=1354752 requant=9408
+CUSTOM slot=15 postload=359424 poststore=192 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":15,"status":0,"guards":true,"bytes_compared":9408,"first_difference":null}
+WINDOW slot=16 cycles=3427449 instructions=2753600 qmac=1354752 requant=56448
+CUSTOM slot=16 postload=359424 poststore=1152 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":16,"status":0,"guards":true,"bytes_compared":56448,"first_difference":null}
+WINDOW slot=17 cycles=3371249 instructions=2699734 qmac=1354752 requant=9408
+CUSTOM slot=17 postload=359424 poststore=192 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":17,"status":0,"guards":true,"bytes_compared":9408,"first_difference":null}
+WINDOW slot=18 cycles=3427587 instructions=2753600 qmac=1354752 requant=56448
+CUSTOM slot=18 postload=359424 poststore=1152 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":18,"status":0,"guards":true,"bytes_compared":56448,"first_difference":null}
+WINDOW slot=19 cycles=10908143 instructions=8394233 qmac=0 requant=451584
+CUSTOM slot=19 postload=47232 poststore=451584 bank=496008 56448 56448 56448 56448 56448 56448 56448 56448 
+{"fixture":19,"status":0,"guards":true,"bytes_compared":451584,"first_difference":null}
+compiler replay: PASS
+RTL_EXIT_PASS
+- /Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/soc/kernel_window_tb.sv:127: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 1ms; walltime 180.880 s; speed 6.287 us/s
+- Verilator: cpu 174.560 s on 1 threads; allocated 130 MB

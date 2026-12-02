@@ -1,0 +1,10 @@
+test_bad_wait_even_with_updated_hashes (__main__.FixtureTests.test_bad_wait_even_with_updated_hashes) ... ok
+test_negative_exit (__main__.ReceiptTests.test_negative_exit) ... ok
+test_oracle_byte (__main__.ReceiptTests.test_oracle_byte) ... ok
+test_wrong_hardware (__main__.ReceiptTests.test_wrong_hardware) ... ok
+test_wrong_unit_even_with_updated_payload_digests (__main__.ReceiptTests.test_wrong_unit_even_with_updated_payload_digests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.071s
+
+OK

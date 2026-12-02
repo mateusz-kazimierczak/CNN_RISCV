@@ -1,0 +1,47 @@
+{
+  "agent": {
+    "backend_attestation": "not independently exposed to specialist",
+    "dispatch_effort": "high",
+    "dispatch_model": "gpt-6.2-astra",
+    "effort_requested": "high",
+    "id": "/root/joint_cache",
+    "model_requested": "gpt-6.2-astra"
+  },
+  "availability": {
+    "AHB byte strobes": "unavailable; AHB count denotes accepted nominal transfer bytes",
+    "area/timing": "Stage 8 matched geometry join only",
+    "measured MAC utilization": "unavailable",
+    "trap event count": "No separate counter. The bound testbench fatals on TrapM with !StallW, and the acceptance gate requires clean success."
+  },
+  "build_jobs": 4,
+  "canonical_group": "8,16,32,64 KiB \u00d7 2x4,4x2,mixed at 0 extra cycles",
+  "command_record": "Every full-model run.json records simulator command, plusargs, linked scopes/retirements and Verilator release.",
+  "eligible_pointwise_macs": 338537472,
+  "event_dictionary_sha256": "4ab39532f6f962b9f549f6af9fd09b4943f86acad1b09b13a14f4e8997b29b55",
+  "geometry_source_inventory": "results/experiments/post-x5/stage-5/host_identity.json",
+  "independent_status": "PASS",
+  "input_sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b",
+  "integration_status": "separate Section 9 cohort",
+  "logical_macs": 385187552,
+  "mixed_policy_sha256": "cab36f3c88b0ecd0b750e8b0153457b223ed7e7436bd13858fd73afaeb7f80ad",
+  "output_bytes": 1000,
+  "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "pins": {
+    "cvw": "712ee9719467e9e9987cebd55926ae8e01b08770",
+    "verilator-src": "24b2ac24c721fdad89bba75a492e02c6aa63f32e"
+  },
+  "primary_worker_commit": "c8bbbc0",
+  "remote_project": "/home/mat/code/arch_project-post-x5-s5-joint-a01",
+  "repeats_rule": "All twelve cells considered; repeat fastest and each with C <= 1.005*C_fastest",
+  "schema_version": 1,
+  "simulator_host": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "simulator_workers": 2,
+  "simultaneous_builds": 1,
+  "software_identities": "results/experiments/post-x5/stage-5/software_identities.json",
+  "software_regressions": "Frozen Stage 4 two independent Spike captures, ordinary Spike, seed 42, native intermediates, ISA audit, sanitizer and checkpoint evidence retained by original ELF identity.",
+  "source_policy": "results/experiments/post-x5/stage-4/tile_selection.json",
+  "source_programs": "Original Stage 2 and Stage 4 frozen WSL/linked full-model exports. All 64 unit windows are in each per-variant units.txt.",
+  "source_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
+  "time_window": "committed M-stage entry inclusive to caller return exclusive",
+  "verilator": "Verilator 5.046 2026-02-28 rev v5.046"
+}

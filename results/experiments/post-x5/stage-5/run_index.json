@@ -1,0 +1,207 @@
+{
+  "independent_status": "PASS",
+  "runs": [
+    {
+      "capacity_kib": 16,
+      "cycles": 239303116,
+      "events_sha256": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-2/receipts/X5-d16k-w4-l64/runs/run.json",
+      "status": "PASS",
+      "tile": "2x4"
+    },
+    {
+      "capacity_kib": 32,
+      "cycles": 235697226,
+      "events_sha256": "8f916187b70068f79d88ed148f25995572de54b04d664de0d697d5fedcea8036",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-2/receipts/X5-d32k-w4-l64/runs/run.json",
+      "status": "PASS",
+      "tile": "2x4"
+    },
+    {
+      "capacity_kib": 4,
+      "cycles": 267672306,
+      "events_sha256": "6af006bc3c1e731e64acd072cc6bf9f0ad82daf7b1e84c67ba7c35a5f25bf7e9",
+      "kind": "historical context",
+      "receipt": "results/experiments/post-x5/stage-2/receipts/X5-d4k-w4-l64/runs/run.json",
+      "status": "PASS",
+      "tile": "2x4"
+    },
+    {
+      "capacity_kib": 64,
+      "cycles": 227859751,
+      "events_sha256": "02e5013ee9135135e83f7e0ec7255ed2d8d05f94db046b3d0ffe73e81c3488eb",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-2/receipts/X5-d64k-w4-l64/runs/run.json",
+      "status": "PASS",
+      "tile": "2x4"
+    },
+    {
+      "capacity_kib": 8,
+      "cycles": 246523716,
+      "events_sha256": "0f20be3a98a276033b624b378e23c2f9a74d1713fbec3ef1de549c462057c271",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-2/receipts/X5-d8k-w4-l64/runs/run.json",
+      "status": "PASS",
+      "tile": "2x4"
+    },
+    {
+      "capacity_kib": 16,
+      "cycles": 228842810,
+      "events_sha256": "691b0a2a5dcfa7a8d17538fe928667340e8fc47542a9eedeec24f8a3359a740b",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-4/full-rtl/global-wsl-a01/runs/run.json",
+      "status": "PASS",
+      "tile": "4x2"
+    },
+    {
+      "capacity_kib": 32,
+      "cycles": 225651059,
+      "events_sha256": "a8f8bbd205fa9f0f7d47b815cf7d82c25460d6a02732876bd82b44fb11e53454",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-5/remote/attempts/4x2-32-a01/runs/run.json",
+      "status": "PASS",
+      "tile": "4x2"
+    },
+    {
+      "capacity_kib": 64,
+      "cycles": 220419171,
+      "events_sha256": "fd17b4f6c21b453ecb87fd751e2c1e37983f1474a3fc96e0a68ec523226394ce",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-5/remote/attempts/4x2-64-a01/runs/run.json",
+      "status": "PASS",
+      "tile": "4x2"
+    },
+    {
+      "capacity_kib": 8,
+      "cycles": 235155977,
+      "events_sha256": "647f599a0c4d17afc10bbd9d0a3cdacdbc1b551d4152aa23b7b9c1f0f3333982",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-5/remote/attempts/4x2-8-a01/runs/run.json",
+      "status": "PASS",
+      "tile": "4x2"
+    },
+    {
+      "capacity_kib": 16,
+      "cycles": 228185786,
+      "events_sha256": "aa1930218eab624ae356de2ada960be974c165b0d44aa0078fc940b6425abbac",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-16-a01/runs/run.json",
+      "status": "PASS",
+      "tile": "mixed"
+    },
+    {
+      "capacity_kib": 32,
+      "cycles": 225002978,
+      "events_sha256": "e89c948e921346492a2d442f330d04d3a986a17436d9432c7e5de85c6fcb9060",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-32-a01/runs/run.json",
+      "status": "PASS",
+      "tile": "mixed"
+    },
+    {
+      "capacity_kib": 64,
+      "cycles": 219802800,
+      "events_sha256": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-64-a01/runs/run.json",
+      "status": "PASS",
+      "tile": "mixed"
+    },
+    {
+      "capacity_kib": 8,
+      "cycles": 234848632,
+      "events_sha256": "a3613e3cf92caaf0c01ba135b3fb8d638b3cde492bd9bb73b18ff948298f4fd3",
+      "kind": "required matrix",
+      "receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-8-a01/runs/run.json",
+      "status": "PASS",
+      "tile": "mixed"
+    },
+    {
+      "capacity_kib": 64,
+      "cycles": 220419171,
+      "events_sha256": "fd17b4f6c21b453ecb87fd751e2c1e37983f1474a3fc96e0a68ec523226394ce",
+      "kind": "independent near-tie/winner repeat",
+      "receipt": "results/experiments/post-x5/stage-5/remote/attempts/4x2-64-repeat-a01/runs/run.json",
+      "status": "PASS",
+      "tile": "4x2"
+    },
+    {
+      "capacity_kib": 64,
+      "cycles": 219802800,
+      "events_sha256": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17",
+      "kind": "independent near-tie/winner repeat",
+      "receipt": "results/experiments/post-x5/stage-5/remote/attempts/mixed-64-repeat-a01/runs/run.json",
+      "status": "PASS",
+      "tile": "mixed"
+    },
+    {
+      "capacity_kib": 8,
+      "kind": "geometry fixture",
+      "receipt": "results/experiments/post-x5/stage-5/remote/fixtures/8/accepted.json",
+      "status": "PASS"
+    },
+    {
+      "capacity_kib": 16,
+      "kind": "geometry fixture",
+      "receipt": "results/experiments/post-x5/stage-5/remote/fixtures/16/accepted.json",
+      "status": "PASS"
+    },
+    {
+      "capacity_kib": 32,
+      "kind": "geometry fixture",
+      "receipt": "results/experiments/post-x5/stage-5/remote/fixtures/32/accepted.json",
+      "status": "PASS"
+    },
+    {
+      "capacity_kib": 64,
+      "kind": "geometry fixture",
+      "receipt": "results/experiments/post-x5/stage-5/remote/fixtures/64/accepted.json",
+      "status": "PASS"
+    },
+    {
+      "capacity_kib": 4,
+      "kind": "optional matrix",
+      "reason": "outside required matrix; original historical 4 KiB retained",
+      "status": "SKIPPED",
+      "tile": "4x2"
+    },
+    {
+      "capacity_kib": 4,
+      "kind": "optional matrix",
+      "reason": "outside required matrix; original historical 4 KiB retained",
+      "status": "SKIPPED",
+      "tile": "mixed"
+    },
+    {
+      "kind": "optional geometry-specific tile policy",
+      "reason": "Fixed Stage 4 ELF comparison retained",
+      "status": "SKIPPED"
+    },
+    {
+      "kind": "initial 16 KiB fixture identity",
+      "reason": "Whole ELF digest changed with linked symbol-table path; exact allocated/PT_LOAD and event verified in a subsequent attempt.",
+      "receipt": "results/experiments/post-x5/stage-5/remote/rejected/a01/matrix-a01.log",
+      "status": "REJECTED"
+    },
+    {
+      "kind": "initial overlay regression environment",
+      "reason": "Pinned Wally source missing from fresh worktree.",
+      "receipt": "results/experiments/post-x5/stage-5/tests/overlay-preflight-missing-source.log",
+      "status": "REJECTED"
+    },
+    {
+      "kind": "existing CV-Wally regressions",
+      "receipt": "results/experiments/post-x5/stage-5/tests/overlay-regression.log",
+      "status": "PASS",
+      "tests": 22
+    },
+    {
+      "kind": "Stage 5 receipt regressions",
+      "receipt": "results/experiments/post-x5/stage-5/tests/collector-regression.log",
+      "status": "PASS",
+      "tests": 7
+    }
+  ]
+}

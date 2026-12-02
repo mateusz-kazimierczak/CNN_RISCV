@@ -1,0 +1,2 @@
+policy,dcache_kib,from_delay,to_delay,cycle_delta,cycles_per_additional_wait_cycle,delta_ram_wait_edges
+mixed,16,10,20,166182880,16618288.0,166182880

@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "reviewed_commit": "50ffb101aa11b7962dbab63c03afa19a1e762b86",
+  "cells": 13,
+  "nominal_operator_windows": 832,
+  "fastest": [
+    64,
+    "mixed"
+  ],
+  "best_small": [
+    16,
+    "mixed"
+  ],
+  "near_ties": [
+    [
+      64,
+      "mixed"
+    ],
+    [
+      64,
+      "4x2"
+    ]
+  ],
+  "repeated": [
+    [
+      64,
+      "4x2"
+    ],
+    [
+      64,
+      "mixed"
+    ]
+  ],
+  "raw_events": {
+    "2x4-4": "6af006bc3c1e731e64acd072cc6bf9f0ad82daf7b1e84c67ba7c35a5f25bf7e9",
+    "2x4-8": "0f20be3a98a276033b624b378e23c2f9a74d1713fbec3ef1de549c462057c271",
+    "4x2-8": "647f599a0c4d17afc10bbd9d0a3cdacdbc1b551d4152aa23b7b9c1f0f3333982",
+    "mixed-8": "a3613e3cf92caaf0c01ba135b3fb8d638b3cde492bd9bb73b18ff948298f4fd3",
+    "2x4-16": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+    "4x2-16": "691b0a2a5dcfa7a8d17538fe928667340e8fc47542a9eedeec24f8a3359a740b",
+    "mixed-16": "aa1930218eab624ae356de2ada960be974c165b0d44aa0078fc940b6425abbac",
+    "2x4-32": "8f916187b70068f79d88ed148f25995572de54b04d664de0d697d5fedcea8036",
+    "4x2-32": "a8f8bbd205fa9f0f7d47b815cf7d82c25460d6a02732876bd82b44fb11e53454",
+    "mixed-32": "e89c948e921346492a2d442f330d04d3a986a17436d9432c7e5de85c6fcb9060",
+    "2x4-64": "02e5013ee9135135e83f7e0ec7255ed2d8d05f94db046b3d0ffe73e81c3488eb",
+    "4x2-64": "fd17b4f6c21b453ecb87fd751e2c1e37983f1474a3fc96e0a68ec523226394ce",
+    "mixed-64": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17"
+  }
+}

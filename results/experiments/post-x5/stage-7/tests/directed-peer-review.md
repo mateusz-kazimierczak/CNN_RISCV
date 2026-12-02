@@ -1,0 +1,3 @@
+# Reciprocal directed protocol review
+
+Stage 5 specialist `/root/joint_cache` independently reviewed frozen Stage 7 commit `531baade29352ec386278351e8c849860752bd6d`. The review audited the pinned RAM FSM and read-after-write gating, the passive address/data observer, the fixture assembly and all 48 raw bus traces. The independent script did not import the Stage 7 validator. It counted 9,696 read beats and 288 write beats and reconciled the completion distance, burst addresses and directions, dirty-line write/reload data, positive wait-edge totals, coherent output, hit contrast and dependent-consumer contrast. The directed cohort passed. The reviewer’s numerical receipt is `directed-peer-review.json`.

@@ -1,0 +1,12 @@
+test_historical_cell (tools.cvw.post_x5.stage5.test_collect.EvidenceTests.test_historical_cell) ... ok
+test_incomplete_run (tools.cvw.post_x5.stage5.test_collect.EvidenceTests.test_incomplete_run) ... ok
+test_wrong_contract (tools.cvw.post_x5.stage5.test_collect.EvidenceTests.test_wrong_contract) ... ok
+test_wrong_directed_geometry (tools.cvw.post_x5.stage5.test_collect.EvidenceTests.test_wrong_directed_geometry) ... ok
+test_wrong_loaded_program (tools.cvw.post_x5.stage5.test_collect.EvidenceTests.test_wrong_loaded_program) ... ok
+test_wrong_oracle (tools.cvw.post_x5.stage5.test_collect.EvidenceTests.test_wrong_oracle) ... ok
+test_wrong_raw_custom_count (tools.cvw.post_x5.stage5.test_collect.EvidenceTests.test_wrong_raw_custom_count) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.046s
+
+OK

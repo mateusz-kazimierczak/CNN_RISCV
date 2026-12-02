@@ -1,0 +1,30 @@
+{
+  "capture_id": "358e2863cf74bf6168a696e91475c40bcb984f20820224f5a80e744207ed3c4d",
+  "individual_custom_counts": {
+    "xdwget0": 288316,
+    "xdwget1": 288316,
+    "xdwget2": 288316,
+    "xdwget3": 288316,
+    "xdwmac8": 3831052,
+    "xdwset0": 288316,
+    "xdwset1": 288316,
+    "xdwset2": 288316,
+    "xdwset3": 288316,
+    "xlbpi": 0,
+    "xlbupi": 0,
+    "xldpi": 12623324,
+    "xlhpi": 0,
+    "xlhupi": 0,
+    "xlwpi": 0,
+    "xlwupi": 0,
+    "xqmac8": 43922816,
+    "xrequant": 7369032,
+    "xsbpi": 2313504,
+    "xsdpi": 0,
+    "xshpi": 0,
+    "xswpi": 0
+  },
+  "input_sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b",
+  "metadata_sha256": "413a0a444bc51f4cb1b7b3ad5f30f4956e4bebfd5ffbcc44f5c93de6317038dd",
+  "unit_map_sha256": "5f1a56e0e83e1a30cc8792a17dc04f829a0f4ef62d617a6ab0beff02d4cda37c"
+}

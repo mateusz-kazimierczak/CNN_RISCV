@@ -1,0 +1,32 @@
+{
+  "bus_sequence_sha256": "3ea36f253f059a713c389f7746b53816bb1f81ad417cdcad8af94bceaea710a6",
+  "command": [
+    "python3",
+    "/home/mat/code/arch_project-post-x5-s7-20261202-a01/builds/B1-k16-l10/overlay/bin/wsim",
+    "arch_project_rv64imc",
+    "/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/B1-k16-l10/cache-cold/fixture.elf",
+    "--sim",
+    "verilator",
+    "--name",
+    "stage7-cache-cold",
+    "--args",
+    "+PROJECT_ENTRY=0000000080000084 +PROJECT_RETURN=0000000080000010 +PROJECT_OUTPUT_POINTER_PC=000000008000001a +PROJECT_EXPECTED=26 +PROJECT_MAX_CYCLES=500000 +PROJECT_METRICS=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/B1-k16-l10/cache-cold/metrics.json +PROJECT_OUTPUT_FILE=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/B1-k16-l10/cache-cold/output.bin +PROJECT_PROFILE=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/B1-k16-l10/cache-cold/events.json +STAGE7_TRACE=/home/mat/code/arch_project-post-x5-s7-20261202-a01/proofs-a02/B1-k16-l10/cache-cold/beats.csv"
+  ],
+  "completed_beats": 192,
+  "delay": 10,
+  "elf_sha256": "598d23e90c0161ee200ef0cb4fac1482acadb1b6069775350b15018365c39c5d",
+  "events_sha256": "ecc4d2744129a00ebeaab60710d6a373c19489b67d6f3678551a36fa138f2cd4",
+  "fixture": "cache-cold",
+  "hardware": "B1-k16-l10",
+  "output_bytes_compared": 1000,
+  "output_sha256": "c2eaa93c11360f2442343e1183c7cbb252d3623d329d9e6e552b5621bc3a4f89",
+  "read_beats": 192,
+  "simulator_sha256": "627d984f0e267aba60ac97f413b8c0469afb1117feb1343b8a84e21879d73b22",
+  "source_sha256": "90d4159dce803ab1eb381a5bb282b7152ed1118236cddf521a29060460666f9c",
+  "status": "PASS",
+  "trace_sha256": "80467a258bdad5003833af386dcae97898252558241f94b39d68ea6dd29bd984",
+  "wait_histogram": {
+    "10": 192
+  },
+  "write_beats": 0
+}
