@@ -1,0 +1,362 @@
+"""Collect matched pre-layout area and cycle evidence at the shared clock."""
+
+import argparse
+import csv
+from decimal import Decimal
+from pathlib import Path
+import re
+
+from tools import nthu_synth as dc
+from .hierarchy import partition
+from .prepare import BUILD, JOBS, RESULTS, ROOT, digest, read, require, save
+from .queue import PRIMARY, SWEEP
+from .reload import REVIEW, commands, final_checkpoint
+
+POST = ROOT / "results/experiments/post-x5"
+GOLDEN = "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e"
+
+
+def write_table(path, rows):
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def synthesis(archive, attempt):
+    state = read(attempt / "queue.json")
+    rows, parts, arrays, run_index = [], [], [], []
+    primary = ["B0-d16k-w4-l64-25ns", "X4-d16k-w4-l64-25ns", *PRIMARY]
+    for label in primary + SWEEP:
+        hw, kib, ns = re.fullmatch(r"(B0|X4)-d(\d+)k-w4-l64-([\d.]+)ns", label).groups()
+        geo_name = label.rsplit("-", 1)[0]
+        identity = read(RESULTS / "inputs" / (geo_name + ".json"))
+        historical = label in primary[:2]
+        q = state["rows"].get(label, {})
+        job = JOBS[hw] if historical else q.get("job_id")
+        status = "PASS" if historical else q.get("status", "QUEUED")
+        row = {
+            "hardware": hw,
+            "dcache_kib": int(kib),
+            "ways": 4,
+            "line_bytes": 64,
+            "clock_ns": ns,
+            "job_id": job,
+            "status": status,
+            "evidence": "historical independent reload" if historical else "new run",
+            "hardware_sha256": identity["hardware_sha256"],
+            "config_sha256": identity["configuration_sha256"],
+            "area": None,
+            "slack_ns": None,
+            "reloaded_slack_ns": None,
+            "exploratory_area": None,
+            "exploratory_slack_ns": None,
+            "arrival_ns": None,
+            "required_ns": None,
+            "startpoint": None,
+            "endpoint": None,
+            "cell_count": None,
+            "electrical_timing_violations": None,
+            "final_ddc_sha256": None,
+            "sdc_commands": None,
+            "reason": q.get("reason"),
+        }
+        ri = {
+            "label": label,
+            "job_id": job,
+            "status": status,
+            "historical": historical,
+            "setup_sha256": digest(
+                (RESULTS / "inputs" / (geo_name + ".json")).read_bytes()
+            ),
+        }
+        if status == "PASS":
+            raw = (archive / "synth/results" if historical else dc.RESULTS) / job
+            folder = raw / ("diagnostics/review" if historical else REVIEW)
+            cfg = read(raw / "manifest.json")
+            require(
+                cfg["config"]["configuration_sha256"]
+                == identity["configuration_sha256"]
+                and cfg["setup"]
+                == identity["setup"]
+                | {"clock": identity["setup"]["clock"] | {"period_ns": float(ns)}},
+                "accepted setup mismatch",
+            )
+            fetched = read(raw / "summary.json")
+            metrics = dc.parse_reports(raw)
+            require(
+                fetched["state"] == "SUCCEEDED"
+                and metrics["drc_checked"] == 1
+                and metrics["constraint_violations"] == 0
+                and metrics["blackbox_count"] == 0
+                and metrics["slack_ns"] >= 0,
+                "unclean result",
+            )
+            if historical:
+                public = read(
+                    ROOT
+                    / "results/synthesis"
+                    / ("baseline" if hw == "B0" else "x4")
+                    / "summary.json"
+                )
+                for name, h in public["evidence_sha256"].items():
+                    require(
+                        digest((raw / name).read_bytes()) == h,
+                        "retained source changed " + name,
+                    )
+            else:
+                seal = read(RESULTS / "receipts" / (label + ".json"))
+                require(
+                    seal["status"] == "PASS"
+                    and seal["job_id"] == job
+                    and seal["final_ddc_sha256"] == final_checkpoint(fetched)
+                    and digest((raw / "manifest.json").read_bytes())
+                    == seal["input_manifest_sha256"],
+                    "unverified final DDC",
+                )
+                for name, h in seal["files_sha256"].items():
+                    require(
+                        digest((raw / name).read_bytes()) == h,
+                        "changed reload evidence " + name,
+                    )
+            serialized = commands(raw / "outputs/mapped.sdc")
+            require(
+                serialized == commands(folder / "reloaded.sdc"), "final SDC mismatch"
+            )
+            control = commands(
+                archive / "synth/results" / JOBS["X4"] / "outputs/mapped.sdc"
+            )
+            if ns == "25":
+                require(control == serialized, "changed serialized 25 ns commands")
+            else:
+                # DC serializes create_clock using the target's full and half-period.
+                # Every other constraint, including driver, load and I/O, must match exactly.
+                separate = lambda ls: [
+                    cmd for cmd in ls if not cmd.startswith("create_clock ")
+                ]
+                require(
+                    len(control) == len(serialized) == 701
+                    and separate(control) == separate(serialized)
+                    and sum(cmd.startswith("create_clock ") for cmd in serialized) == 1,
+                    "clock sweep changes unrelated SDC",
+                )
+                clock = next(
+                    cmd for cmd in serialized if cmd.startswith("create_clock ")
+                )
+                require(
+                    Decimal(re.search(r"-period\s+([\d.]+)", clock)[1]) == Decimal(ns),
+                    "unexpected tested target",
+                )
+            timing = (folder / "timing_max.rpt").read_text()
+            value = lambda pattern: re.search(pattern, timing, re.M)[1]
+            positive = value(r"slack\s*\(MET\)\s*([\d.eE+\-]+)")
+            area, changes, ram = partition(folder / "area_hierarchy.rpt", hw)
+            require(
+                area == Decimal(str(metrics["area"]))
+                and abs(float(positive) - metrics["slack_ns"]) < 0.0001,
+                "raw-vs-DDC area/timing",
+            )
+            row.update(
+                area=str(area),
+                slack_ns=metrics["slack_ns"],
+                reloaded_slack_ns=positive,
+                startpoint=value(r"^  Startpoint: (\S+)"),
+                endpoint=value(r"^  Endpoint: (\S+)"),
+                arrival_ns=value(r"^\s*data arrival time\s+([\d.]+)\s*$"),
+                required_ns=value(r"^\s*data required time\s+([\d.]+)\s*$"),
+                cell_count=int(metrics["cell_count"]),
+                electrical_timing_violations=0,
+                final_ddc_sha256=final_checkpoint(fetched),
+                sdc_commands=len(serialized),
+            )
+            ri["raw_sha256"] = {
+                str(f.relative_to(raw)): digest(f.read_bytes())
+                for f in [
+                    raw / "manifest.json",
+                    raw / "reports/metrics.tsv",
+                    raw / "reports/checkpoints.tsv",
+                    raw / "outputs/mapped.sdc",
+                    raw / "outputs/mapped.v",
+                    folder / "area_hierarchy.rpt",
+                    folder / "timing_max.rpt",
+                    folder / "reloaded.sdc",
+                ]
+            }
+            compact = RESULTS / "reports" / job
+            compact.mkdir(parents=True, exist_ok=True)
+            for archive_file in [
+                folder / "area_hierarchy.rpt",
+                folder / "timing_max.rpt",
+                folder / "constraints.rpt",
+                raw / "reports/metrics.tsv",
+                raw / "reports/checkpoints.tsv",
+            ]:
+                copy = compact / archive_file.name
+                data = archive_file.read_bytes()
+                if copy.exists():
+                    require(copy.read_bytes() == data, "immutable raw report changed")
+                else:
+                    copy.write_bytes(data)
+            if ns == "25":
+                for k, v in changes.items():
+                    parts.append(
+                        {
+                            "job_id": job,
+                            "hardware": hw,
+                            "dcache_kib": int(kib),
+                            "clock_ns": ns,
+                            "partition": k,
+                            "area": str(v),
+                            "area_fraction": str(v / area),
+                        }
+                    )
+                arrays.append(
+                    {
+                        "job_id": job,
+                        "hardware": hw,
+                        "dcache_kib": int(kib),
+                        "whole_area": str(area),
+                        "data_and_tag_subtrees": len(ram),
+                        "data_and_tag_area": str(sum(ram.values())),
+                        "array_excluded_area": str(area - sum(ram.values())),
+                    }
+                )
+        elif status == "FAIL":
+            raw = dc.RESULTS / job
+            require(
+                read(raw / "summary.json")["state"] == "FAILED",
+                "terminal failure snapshot absent",
+            )
+            # Some DRC/timing failures occur after the final reports were written.
+            # Do not use these observations for closure, normalized area or Pareto comparisons.
+            for name, regex, column in [
+                ("area.rpt", r"Total cell area:\s*([\d.]+)", "exploratory_area"),
+                (
+                    "timing.rpt",
+                    r"slack\s*\([A-Z]+\)\s*([+\-\d.eE]+)",
+                    "exploratory_slack_ns",
+                ),
+            ]:
+                report = raw / "reports" / name
+                if report.is_file():
+                    match = re.search(regex, report.read_text())
+                    if match:
+                        row[column] = match[1]
+                        ri.setdefault("exploratory_report_sha256", {})[name] = digest(
+                            report.read_bytes()
+                        )
+        rows.append(row)
+        run_index.append(ri)
+    write_table(RESULTS / "cache_synthesis.csv", rows[: len(primary)])
+    write_table(
+        RESULTS / "timing_sweep.csv", [r for r in rows if r["dcache_kib"] == 16]
+    )
+    write_table(RESULTS / "area_breakdown.csv", parts)
+    write_table(RESULTS / "array_exclusion.csv", arrays)
+    save(
+        RESULTS / "run_index.json",
+        {"primary": primary, "optional": SWEEP, "jobs": run_index},
+    )
+    return rows[: len(primary)]
+
+
+def performance(synth):
+    measured = []
+
+    def add(label, hw, kib, name, base=POST):
+        p = base / name
+        run = read(p)
+        events = read(p.with_name("events.json"))
+        row = next(r for r in synth if r["hardware"] == hw and r["dcache_kib"] == kib)
+        require(
+            run["status"] == "PASS"
+            and run["output_bytes_compared"] == 1000
+            and run["output_sha256"]
+            == digest(p.with_name("output.bin").read_bytes())
+            == GOLDEN
+            and run["events_sha256"] == digest(p.with_name("events.json").read_bytes())
+            and run["integration"]["config_sha256"] == row["config_sha256"],
+            "simulation or geometry changed",
+        )
+        identity = read(RESULTS / "inputs" / (f"{hw}-d{kib}k-w4-l64.json"))
+        require(
+            run["integration"]["wally_revision"] == identity["wally_revision"],
+            "Wally revision mismatch",
+        )
+        for source, h in run["integration"]["files_sha256"].items():
+            if source.startswith(("config/shared/", "src/")):
+                require(
+                    identity["source_sha256"][source] == h,
+                    "compared different core sources " + source,
+                )
+        require(
+            events["geometry"] == identity["geometry"]["elaborated"],
+            "observed geometry differs",
+        )
+        n = events["total"]
+        require(
+            n["cycles"] == int(run["metrics"]["cycles"])
+            and n["instructions"] == int(run["metrics"]["instructions"]),
+            "cycle window mismatch",
+        )
+        measured.append(
+            {
+                "policy": label,
+                "hardware": hw,
+                "dcache_kib": kib,
+                "clock_ns": 25,
+                "added_ram_cycles": 0,
+                "cycles": n["cycles"],
+                "retired": n["instructions"],
+                "elf_sha256": run["elf_sha256"],
+                "hardware_sha256": row["hardware_sha256"],
+                "simulator_sha256": run["simulator_sha256"],
+                "rtl_receipt": str(p.relative_to(base)),
+                "rtl_receipt_sha256": digest(p.read_bytes()),
+                "area_status": row["status"],
+                "area": row["area"],
+                "synthesis_job": row["job_id"],
+            }
+        )
+
+    add("B1", "B0", 16, "stage-1/receipts/B1/run.json")
+    for kib in [8, 16, 32, 64]:
+        add("2x4", "X4", kib, f"stage-2/receipts/X5-d{kib}k-w4-l64/runs/run.json")
+    for policy, attempt in [("4x2", "local-global-a01"), ("mixed", "local-mixed-a01")]:
+        add(policy, "X4", 16, f"stage-4/full-rtl/{attempt}/runs/run.json")
+    for refkey in ("X5", "B1"):
+        ref = next(
+            r
+            for r in measured
+            if r["dcache_kib"] == 16
+            and r["policy"] == ("2x4" if refkey == "X5" else "B1")
+        )
+        for r in measured:
+            relative = Decimal(ref["cycles"]) / r["cycles"]
+            r["speedup_vs_" + refkey] = str(relative)
+            r["area_ratio_vs_" + refkey] = r["throughput_per_area_vs_" + refkey] = None
+            if r["area"] is not None:
+                a = Decimal(r["area"]) / Decimal(ref["area"])
+                r["area_ratio_vs_" + refkey] = str(a)
+                r["throughput_per_area_vs_" + refkey] = str(relative / a)
+    for r in measured:
+        r["pareto_among_qualified"] = None
+        if r["area"] is not None:
+            a = Decimal(r["area"])
+            r["pareto_among_qualified"] = not any(
+                q["area"] is not None
+                and Decimal(q["area"]) <= a
+                and q["cycles"] <= r["cycles"]
+                and (Decimal(q["area"]) < a or q["cycles"] < r["cycles"])
+                for q in measured
+            )
+    write_table(RESULTS / "performance_area.csv", measured)
+    return measured
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--archive", type=Path, required=True)
+    cli.add_argument("--attempt", type=Path, default=BUILD / "a01")
+    args = cli.parse_args()
+    performance(synthesis(args.archive.resolve(), args.attempt.resolve()))

@@ -1,0 +1,8 @@
+area	4338801.608518
+cell_count	1158210
+arrival_ns	24.8686
+required_ns	24.8687
+slack_ns	6.86646e-05
+blackbox_count	0
+drc_checked	1
+constraint_violations	0

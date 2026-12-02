@@ -40,3 +40,16 @@ The smoke qualifies only the matching course setup and this licensed flow. Site 
 The local queue lock excludes duplicate supervisors. The worker's existing course-account lock serializes mapping. Each review claims the same lock while running an independently launched DC on the same final DDC. A durable local submit intent without a unique ID, lost remote worker identity, or incomplete reload requires inspection. Leave all locks and job directories in place. A resumed supervisor inspects known job IDs and fetches terminal states. A core requires strict closure, an unchanged checkpoint, reloaded netlist checks, matching area/slack and reloaded SDC. Each new primary must also match all historical SDC commands. Diagnostic artifacts stay in the worktree's `synth/results/<job-id>` with large DDCs remaining on ws24.
 
 The primary order is 8, 64 and 32 KiB at 25 ns. After all three qualify, the bounded optional cohort uses 22.5 and 20 ns on B0 and X4, in that order at each period. Each submission retains the existing single-core, 16 CPU-hour, 24 wall-hour and 16 GiB limits.
+
+## Regenerate tables, figures and reciprocal review
+
+```sh
+python3 -m tools.cvw.post_x5.stage8.results --archive ../arch_project
+/opt/anaconda3/envs/cnn-lob/bin/python -m tools.cvw.post_x5.stage8.plots
+python3 -m tools.cvw.post_x5.stage8.review_stage6 --stage6 ../arch_project-stage6 \
+  --out build/experiments/post-x5/stage-8/a01/independent-stage6-recheck.json
+cmp build/experiments/post-x5/stage-8/a01/independent-stage6-recheck.json \
+  results/experiments/post-x5/stage-8/receipts/stage6-full-review.json
+```
+
+The Stage 6 peer audit reads complete raw Spike PC histograms, compares each executed instruction word to the linked ELF, recomputes all custom/post-increment/bank retirements and the two replay rankings, and verifies both full-model attempts for the selected layer policy. The immutable primary controls and negative zero-point case are included. In the reciprocal direction, B's Stage 8 control review recomputed the partition from local hierarchy columns, checked the frozen candidate input sets, and identified a final-checkpoint dictionary key error prior to first candidate reload. The corrected lookup was exercised against the fresh smoke and both historical final DDC records.
