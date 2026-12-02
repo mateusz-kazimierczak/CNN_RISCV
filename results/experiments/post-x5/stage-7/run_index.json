@@ -51,11 +51,17 @@
     },
     {
       "attempt": "B1-k16-l20-a01",
-      "status": "PENDING"
+      "events_sha256": "a4c1db6dca31059e861687bd4970ab7a83d6027295f5c669b7ace5ab31a1b6f2",
+      "path": "receipts/B1-k16-l20-a01",
+      "status": "PASS",
+      "validation_sha256": "25674d6ac678a1b4c678efc10a551e77ab4df5f923e8939e9a44ab5835ddb98f"
     },
     {
       "attempt": "B1-k16-l10-a01",
-      "status": "PENDING"
+      "events_sha256": "5e92a3ca56fa14ea0ba3d1f84572bb79294d9fb494a1ff52c3d1441930c02c7f",
+      "path": "receipts/B1-k16-l10-a01",
+      "status": "PASS",
+      "validation_sha256": "9def34b7121e1e417b7dc9b58f231b4b37adfd51813a2c06010a5a6f9dae950b"
     },
     {
       "attempt": "mixed-k16-l10-a01",
@@ -66,34 +72,55 @@
     },
     {
       "attempt": "mixed-k64-l10-a01",
-      "status": "PENDING"
+      "events_sha256": "c6bf7b18bc06b92f1c5eb18f02edd858a2e042e3a1ef42de7ff1b0f61d3a6bab",
+      "path": "receipts/mixed-k64-l10-a01",
+      "status": "PASS",
+      "validation_sha256": "488b2d8519d7a5e80fc1f89bf78668494935bb6c50708de1e3c6d439e779d0ba"
     },
     {
       "attempt": "original-k16-l10-a01",
-      "status": "PENDING"
+      "events_sha256": "512c29b42941ed36a380e2149474b2cd982a4245e765365cd102d08742d26844",
+      "path": "receipts/original-k16-l10-a01",
+      "status": "PASS",
+      "validation_sha256": "c9c91c1e7871e0f8f0a50d286f53c91043fb33abfbeef25059f0315e83bdbd9b"
     },
     {
       "attempt": "B1-k16-l5-a01",
-      "status": "PENDING"
+      "events_sha256": "05e7a704f75fd8cf0e418961de9059ddd37037211cc38a60eb9afe68ed2bf1a3",
+      "path": "receipts/B1-k16-l5-a01",
+      "status": "PASS",
+      "validation_sha256": "f99c18ee2f2f2e83a27c1260ff074448acf3893ba4f3f41960dac38b4b984b66"
     },
     {
       "attempt": "mixed-k16-l5-a01",
-      "status": "PENDING"
+      "events_sha256": "d471773a5c8c4784427719ecbc96dde59d84398b7397ecda9d318cdb866bce14",
+      "path": "receipts/mixed-k16-l5-a01",
+      "status": "PASS",
+      "validation_sha256": "adc5b17a4994bfda190cbc4b42ef8811cff027cac0b48fc0c5259a5611cfb920"
     },
     {
       "attempt": "mixed-k64-l5-a01",
-      "status": "PENDING"
+      "events_sha256": "f688f4c5a72d9f111f1ff5284f6121e0b840d92182dbd4016868e1412643b64d",
+      "path": "receipts/mixed-k64-l5-a01",
+      "status": "PASS",
+      "validation_sha256": "68c853dc124356b93d0f043c4a06c80670ddf71efe21ef95ea18cc8819661c9b"
     },
     {
       "attempt": "original-k16-l5-a01",
-      "status": "PENDING"
+      "events_sha256": "cc09bb44079ad15d16ad5b3132247c336c80c0ffd06d051dd9295a232838ddde",
+      "path": "receipts/original-k16-l5-a01",
+      "status": "PASS",
+      "validation_sha256": "b528f9a60c419d36e816db30db402161453da1b68b3a111d6c4e777876ffa759"
     },
     {
       "attempt": "mixed-k16-l20-a02",
-      "status": "PENDING"
+      "events_sha256": "53abf722714c0ba86c65a5329c6de8e234005b0c7f2aae00086cc9614acb6409",
+      "path": "receipts/mixed-k16-l20-a02",
+      "status": "PASS",
+      "validation_sha256": "fe2ef7482ad078f72a274a9ec0403abab0c1996a58ac75abf6b369aa8fdeaadb"
     }
   ],
-  "nominal_cells": 8,
+  "nominal_cells": 16,
   "planned_nominal_cells": 16,
-  "status": "PARTIAL"
+  "status": "PASS"
 }
