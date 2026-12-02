@@ -1,0 +1,16 @@
+{
+  "version": "5.046",
+  "release_tag": "v5.046",
+  "annotated_tag_object": "d121a673d89d2324a5a49bb4768eed0cebb1819a",
+  "peeled_commit": "24b2ac24c721fdad89bba75a492e02c6aa63f32e",
+  "verification_command": [
+    "git",
+    "ls-remote",
+    "https://github.com/verilator/verilator.git",
+    "refs/tags/v5.046*"
+  ],
+  "macos_package": "Homebrew stable 5.046",
+  "upstream_tarball_sha256": "002bc6d92b203eb8b4612e1d198d8108517d4ec9859e131ef328015352fe6d0c",
+  "source_formula_sha256": "cfd4c4da45248337ad4236d0cfa58701835d1308700a8c7e1e7389a2e1433621",
+  "installed_verilator_bin_sha256": "6173e8de9adf77a467f2ab5c04a11f1d76a7b1948a5075bd25e792873c823f5f"
+}

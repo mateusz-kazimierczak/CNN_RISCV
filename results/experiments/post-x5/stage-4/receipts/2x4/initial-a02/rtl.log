@@ -1,0 +1,33 @@
+WINDOW slot=0 cycles=13136984 instructions=9853341 qmac=2408448 requant=1204224
+CUSTOM slot=0 postload=602112 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":0,"status":0,"guards":true,"bytes_compared":1204224,"first_difference":null}
+WINDOW slot=1 cycles=3869842 instructions=2888285 qmac=1354752 requant=75264
+CUSTOM slot=1 postload=338688 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":1,"status":0,"guards":true,"bytes_compared":75264,"first_difference":null}
+WINDOW slot=2 cycles=3355508 instructions=2591541 qmac=940800 requant=188160
+CUSTOM slot=2 postload=235200 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":2,"status":0,"guards":true,"bytes_compared":188160,"first_difference":null}
+WINDOW slot=3 cycles=3056292 instructions=1833707 qmac=940800 requant=15680
+CUSTOM slot=3 postload=235200 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":3,"status":0,"guards":true,"bytes_compared":15680,"first_difference":null}
+WINDOW slot=4 cycles=6425487 instructions=4034787 qmac=1843968 requant=131712
+CUSTOM slot=4 postload=460992 poststore=0 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":4,"status":0,"guards":true,"bytes_compared":131712,"first_difference":null}
+WINDOW slot=5 cycles=2571054 instructions=1534837 qmac=790272 requant=9408
+CUSTOM slot=5 postload=201600 poststore=192 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":5,"status":0,"guards":true,"bytes_compared":9408,"first_difference":null}
+WINDOW slot=6 cycles=7281787 instructions=4637147 qmac=2257920 requant=15680
+CUSTOM slot=6 postload=576000 poststore=320 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":6,"status":0,"guards":true,"bytes_compared":15680,"first_difference":null}
+WINDOW slot=7 cycles=8048044 instructions=5012557 qmac=2508800 requant=62720
+CUSTOM slot=7 postload=640000 poststore=1280 bank=0 0 0 0 0 0 0 0 0 
+{"fixture":7,"status":0,"guards":true,"bytes_compared":62720,"first_difference":null}
+WINDOW slot=8 cycles=10973803 instructions=8394233 qmac=0 requant=451584
+CUSTOM slot=8 postload=47232 poststore=451584 bank=496008 56448 56448 56448 56448 56448 56448 56448 56448 
+{"fixture":8,"status":0,"guards":true,"bytes_compared":451584,"first_difference":null}
+compiler replay: PASS
+RTL_EXIT_PASS
+- /Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/soc/kernel_window_tb.sv:127: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 1ms; walltime 190.521 s; speed 6.196 us/s
+- Verilator: cpu 177.727 s on 1 threads; allocated 130 MB

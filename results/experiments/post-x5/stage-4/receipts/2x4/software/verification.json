@@ -1,0 +1,149 @@
+{
+  "verification": {
+    "oracle_golden_sha256": "bc6e18b0e2e32af4e1614e61b1303dfdd71553f03d2bf708a5f2f02a5a52bafc",
+    "builds": [
+      {
+        "kind": "native",
+        "binary_sha256": "c97f9be2416794e8195f064fa08003f463f5d89987b0f85a2df1c2fb497abb45",
+        "differential_sha256": "c453f90431e7c64afe984f73de16e9cae5df8c34eb33b362a5bdc379039c6d4f",
+        "cases": [
+          {
+            "name": "baseline",
+            "status": 0,
+            "nodes_compared": 0
+          },
+          {
+            "name": "zeros",
+            "status": 0,
+            "nodes_compared": 0
+          },
+          {
+            "name": "maximum",
+            "status": 0,
+            "nodes_compared": 0
+          },
+          {
+            "name": "zero_point",
+            "status": 2,
+            "nodes_compared": 0
+          },
+          {
+            "name": "alternating",
+            "status": 0,
+            "nodes_compared": 0
+          },
+          {
+            "name": "ramp",
+            "status": 0,
+            "nodes_compared": 0
+          },
+          {
+            "name": "random_42",
+            "status": 0,
+            "nodes_compared": 0
+          },
+          {
+            "name": "random_deadbeef",
+            "status": 0,
+            "nodes_compared": 0
+          }
+        ]
+      },
+      {
+        "kind": "capture",
+        "binary_sha256": "edc4a8fbf90194620fd4341f4621dcbfd0e974844d141983bef1aa907c46734f",
+        "differential_sha256": "7a5796517b8f182d9f1d2c3e7c4ee403cd38528953c68ff0a7de2bbce7288898",
+        "cases": [
+          {
+            "name": "baseline",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "zeros",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "maximum",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "zero_point",
+            "status": 2,
+            "nodes_compared": 62
+          },
+          {
+            "name": "alternating",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "ramp",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "random_42",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "random_deadbeef",
+            "status": 0,
+            "nodes_compared": 64
+          }
+        ]
+      },
+      {
+        "kind": "sanitized",
+        "binary_sha256": "a2fe40e52bf66b41f8a2a35254bfd44add48dbdb3ac763bd0d27f727ac7a20fd",
+        "differential_sha256": "aaab09c3db36c26f6e30b7e1b6bd21d4885920459293636441f20c42dc77a2cf",
+        "cases": [
+          {
+            "name": "baseline",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "zeros",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "maximum",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "zero_point",
+            "status": 2,
+            "nodes_compared": 62
+          },
+          {
+            "name": "alternating",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "ramp",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "random_42",
+            "status": 0,
+            "nodes_compared": 64
+          },
+          {
+            "name": "random_deadbeef",
+            "status": 0,
+            "nodes_compared": 64
+          }
+        ]
+      }
+    ]
+  },
+  "elf_sha256": "6d4ab7a0ccf76eb4316d8aa2e9622900de1cc9bbc1202707b45c1e31fe86a1f0"
+}

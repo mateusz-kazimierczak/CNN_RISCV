@@ -1,0 +1,9 @@
+{
+  "error": "check_events() got an unexpected keyword argument 'whole_invocation'",
+  "host_platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "locally_rebuilt": true,
+  "simulator_sha256": "80b1dcb577a095cf2a4845090240594735942bffc4e74134bd7c3290fd0cf4e0",
+  "stage1_simulator_sha256": "6c2ea9ea187a69ee2b56ff964b0f2214688c0f55c7cf2d1ab858dd0b1efb1c5a",
+  "status": "FAIL",
+  "variant": "2x4"
+}

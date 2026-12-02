@@ -1,0 +1,109 @@
+[
+  {
+    "id": "2x4/initial-a02/rtl-a01",
+    "state": "PASS",
+    "receipt": "receipts/2x4/initial-a02/receipt.json"
+  },
+  {
+    "id": "2x4/remaining-a01/rtl-a01",
+    "state": "PASS",
+    "receipt": "receipts/2x4/remaining-a01/receipt.json"
+  },
+  {
+    "id": "2x2/initial-a02/rtl-a01",
+    "state": "PASS",
+    "receipt": "receipts/2x2/initial-a02/receipt.json"
+  },
+  {
+    "id": "2x2/remaining-a01/rtl-a01",
+    "state": "PASS",
+    "receipt": "receipts/2x2/remaining-a01/receipt.json"
+  },
+  {
+    "id": "1x4/initial-a02/rtl-a01",
+    "state": "PASS",
+    "receipt": "receipts/1x4/initial-a02/receipt.json"
+  },
+  {
+    "id": "1x4/remaining-a01/rtl-a01",
+    "state": "PASS",
+    "receipt": "receipts/1x4/remaining-a01/receipt.json"
+  },
+  {
+    "id": "1x2/initial-a02/rtl-a01",
+    "state": "PASS",
+    "receipt": "receipts/1x2/initial-a02/receipt.json"
+  },
+  {
+    "id": "1x2/remaining-a01/rtl-a01",
+    "state": "PASS",
+    "receipt": "receipts/1x2/remaining-a01/receipt.json"
+  },
+  {
+    "id": "4x2/initial-a02/rtl-a01",
+    "state": "PASS",
+    "receipt": "receipts/4x2/initial-a02/receipt.json"
+  },
+  {
+    "id": "4x2/remaining-a01/rtl-a01",
+    "state": "PASS",
+    "receipt": "receipts/4x2/remaining-a01/receipt.json"
+  },
+  {
+    "id": "2x4/initial-a02/repeat-a01",
+    "state": "PASS",
+    "receipt": "receipts/2x4/initial-repeat/receipt.json"
+  },
+  {
+    "id": "2x4/initial-a01",
+    "state": "FAIL",
+    "reason": "The pointwise-only replay ELF contained no bank instruction. X5 static audit correctly rejected it before measurement. Added real depthwise node 8 as a checked control to every batch."
+  },
+  {
+    "id": "1x1",
+    "state": "SKIPPED",
+    "reason": "Accepted X5 postincrement selection rejects an unblocked output channel."
+  },
+  {
+    "id": "baseline-a01",
+    "state": "PASS",
+    "supervisor_state": "FAIL",
+    "receipt": "full-rtl/baseline-a01/validation.json"
+  },
+  {
+    "id": "global-wsl-a01",
+    "state": "PASS",
+    "supervisor_state": "PASS",
+    "receipt": "full-rtl/global-wsl-a01/validation.json"
+  },
+  {
+    "id": "local-baseline-a01",
+    "state": "PASS",
+    "supervisor_state": "FAIL",
+    "receipt": "full-rtl/local-baseline-a01/validation.json"
+  },
+  {
+    "id": "local-baseline-a02",
+    "state": "PASS",
+    "supervisor_state": "PASS",
+    "receipt": "full-rtl/local-baseline-a02/validation.json"
+  },
+  {
+    "id": "local-global-a01",
+    "state": "PASS",
+    "supervisor_state": "PASS",
+    "receipt": "full-rtl/local-global-a01/validation.json"
+  },
+  {
+    "id": "local-mixed-a01",
+    "state": "PASS",
+    "supervisor_state": "PASS",
+    "receipt": "full-rtl/local-mixed-a01/validation.json"
+  },
+  {
+    "id": "mixed-wsl-a01",
+    "state": "PASS",
+    "supervisor_state": "PASS",
+    "receipt": "full-rtl/mixed-wsl-a01/validation.json"
+  }
+]

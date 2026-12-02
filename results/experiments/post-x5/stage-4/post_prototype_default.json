@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "all_allocated_sections_and_pt_loads_equal": true,
+  "original_elf": "6d4ab7a0ccf76eb4316d8aa2e9622900de1cc9bbc1202707b45c1e31fe86a1f0",
+  "post_prototype_elf": "1a295222be7c4da6a6c855b7ecd5e0da9a16549a9190d3ea707703db84ab351e",
+  "identical_generated_artifacts": {
+    "constants.cc": "9786af0915020c3aa64312fcd1b2b1803b47c0443e65013726135f639c070994",
+    "constants.h": "58639ff8c8f865db1ea8c8ff53257f6154b7dc49c370880ddd26c0b9a5deb43e",
+    "execution_plan.json": "45db58c1c0da69e0a5b172ecce7db4dfcef34a5b3e75c90b3ef099b7906de8ff",
+    "graph_ir.json": "5afa686d665249173b43ce174d04a48e83414c5f3ae4939ed984031b9bab2bab",
+    "kernel_memory_contracts.json": "cd417eae7019ce06e7ea2381dae85ad2c3b8693a46d78c0b73e32d89d8ab09bb",
+    "kernel_plan.json": "844913c0647a9aa93e783cece9b64f68b8dfef0e32ae25ec768d8299b114db41",
+    "memory_plan.json": "448d6a0fa1d6e7e531b4b3c3203e84ba77b77bfd012866a401159a2af791a98a",
+    "model.cc": "5bcda2c4eef04bc17e773cb323509426667082aedc83b8a5f5329aa187a16b73",
+    "model.h": "3365c182acdadaa7cc3c605499dfa6ee8873e669b6d2ceb5707390ba9f715d87",
+    "prepared_ir.json": "55a115c46a8718ff2c410d80582806bac5af7ced1e553f94b961db8667e1b41c",
+    "source_map.json": "e5dde65c0c2ce22c9fbbbbb0a31d414e9da12930404cafb2284f6beab17f89ad"
+  }
+}

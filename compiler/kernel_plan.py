@@ -29,6 +29,7 @@ from .requantization import (
 
 REFERENCE_BACKEND = "pinned_reference_integer_rv64imc"
 B1_POINTWISE = "rv64imc/pointwise_dot8/int8"
+X5_SPATIAL4 = "rv64imc/pointwise_dot8_spatial4_oc2/int8"
 POINTWISE_KERNELS = {
     (1, 1): B1_POINTWISE,
     (1, 2): "rv64imc/pointwise_dot8_oc2/int8",
@@ -40,6 +41,7 @@ POINTWISE_BLOCKS = {
     implementation: channels
     for (_, channels), implementation in POINTWISE_KERNELS.items()
 }
+POINTWISE_BLOCKS[X5_SPATIAL4] = 2
 SPATIAL_POINTWISE = {
     channels: implementation
     for (pixels, channels), implementation in POINTWISE_KERNELS.items()
@@ -246,9 +248,9 @@ class KernelPlan:
                 if n["implementation"] in POINTWISE_BLOCKS
             },
             pointwise_tiles={
-                n["node"]: (2, POINTWISE_BLOCKS[n["implementation"]])
+                n["node"]: (4 if n["implementation"] == X5_SPATIAL4 else 2, POINTWISE_BLOCKS[n["implementation"]])
                 for n in data["nodes"]
-                if n["implementation"] in SPATIAL_POINTWISE.values()
+                if n["implementation"] in (*SPATIAL_POINTWISE.values(), X5_SPATIAL4)
             },
         )
         require(
@@ -373,6 +375,8 @@ def pointwise_block_size(selection: KernelSelection) -> int:
 
 
 def pointwise_pixels(selection: KernelSelection) -> int:
+    if selection.implementation == X5_SPATIAL4:
+        return 4
     if selection.implementation in SPATIAL_POINTWISE.values():
         return 2
     return 1 if pointwise_block_size(selection) else 0
@@ -380,10 +384,37 @@ def pointwise_pixels(selection: KernelSelection) -> int:
 
 def selected_pointwise_tiles(plan: KernelPlan) -> dict[int, tuple[int, int]]:
     return {
-        n.node: (2, pointwise_block_size(n))
+        n.node: (pointwise_pixels(n), pointwise_block_size(n))
         for n in plan.nodes
-        if pointwise_pixels(n) == 2
+        if pointwise_pixels(n) > 1
     }
+
+
+def select_spatial4(plan, default_pixels, requested_tiles):
+    """Upgrade eligible X5 2×2 blocked reductions to their explicit 4×2 variant."""
+    nodes = []
+    for node in plan.nodes:
+        requested = requested_tiles.get(node.node)
+        pixels = requested[0] if requested else default_pixels
+        count = math.prod(node.geometry.output_shape[:3])
+        if pixels == 4 and pointwise_block_size(node) and count >= 4:
+            require(pointwise_pixels(node) == pointwise_block_size(node) == 2,
+                    "X5 four-pixel tiling requires two output channels")
+            require(node.requantization_backend == "xrequant_v1",
+                    "X5 four-pixel tiling requires packed requantization")
+            tail = count % 4
+            choices = {
+                "spatial_pixel_tile_2": "spatial_pixel_tile_4",
+                "odd_pixel_tail_single_pixel": f"spatial_tail_{tail}_pixels",
+                "no_spatial_tail": f"spatial_tail_{tail}_pixels" if tail else "no_spatial_tail",
+            }
+            node = replace(node, implementation=X5_SPATIAL4,
+                           reduction_backend="xqmac8_spatial4",
+                           choices=tuple(choices.get(c, c) for c in node.choices),
+                           memory=replace(node.memory, implementation=X5_SPATIAL4,
+                                          stack_policy="fixed 8 scalar accumulators and pointers; no scratch"))
+        nodes.append(node)
+    return replace(plan, nodes=tuple(nodes))
 
 
 def validate_pointwise_request(
@@ -507,6 +538,21 @@ def select_kernels(
         require(
             xqmac8_weight_alignment == 8, "X3 requires 8-byte packed weight alignment"
         )
+        # Four-pixel selection reuses the validated two-channel X5 layout and
+        # post-increment policy. Only X5 exposes the experimental template.
+        default_pixels = pointwise_pixels
+        requested_tiles = pointwise_tiles or {}
+        spatial4 = configuration == "X5" and (
+            default_pixels == 4 or isinstance(requested_tiles, dict)
+            and (4, 2) in requested_tiles.values()
+        )
+        if spatial4:
+            if default_pixels == 4:
+                require(pointwise_block == 2 or bool(pointwise_blocks),
+                        "X5 four-pixel tiling requires two output channels")
+                pointwise_pixels = 2
+            pointwise_tiles = {n: (2, 2) if tile == (4, 2) else tile
+                               for n, tile in requested_tiles.items()}
         parent = select_x3(
             select_kernels(
                 graph,
@@ -540,7 +586,8 @@ def select_kernels(
         if configuration == "X5":
             from .stem import select_stem
 
-            return select_stem(result, graph, prepared)
+            result = select_stem(result, graph, prepared)
+            return select_spatial4(result, default_pixels, requested_tiles) if spatial4 else result
         return result
     require(
         depthwise_zero_point == "none", "depthwise zero-point hoisting requires X3/X4"

@@ -1,0 +1,12 @@
++ /Users/mateusz/.cache/uv/builds-v0/.tmp6RLzFo/bin/python -m compiler generate models/efficientnet-lite0-int8.tflite --config X5 --output-dir /Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/1x1 --stem-unroll --runtime standalone --requantization nonpositive --depthwise-kernels 3 5 --pointwise-pixels 1 --pointwise-block 1 --xqmac8-weight-alignment 8 --xqmac8-accumulator-bits 64 --xrequant-depthwise-outlining selected --xrequant-add-register-bits 64 --xpostinc-depthwise selected --depthwise-zero-point regions --requantization-inline-nodes 1 2 3 4 5 6 7 8 9 11 12 14 15 18 19 20 21 22 25 26 29 41 44 48 52
+generate failed: X3 requires blocked pointwise reductions
+Traceback (most recent call last):
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage4/tools/cvw/post_x5/stage4/software.py", line 81, in <module>
+    generate(
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage4/tools/cvw/post_x5/stage4/software.py", line 32, in generate
+    run(
+  File "/Users/mateusz/Documents/code/Repos/arch_project-stage4/tools/cvw/post_x5/stage4/software.py", line 21, in run
+    subprocess.run(cmd, cwd=ROOT, check=True, timeout=3600)
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/mateusz/.cache/uv/builds-v0/.tmp6RLzFo/bin/python', '-m', 'compiler', 'generate', 'models/efficientnet-lite0-int8.tflite', '--config', 'X5', '--output-dir', '/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/1x1', '--stem-unroll', '--runtime', 'standalone', '--requantization', 'nonpositive', '--depthwise-kernels', '3', '5', '--pointwise-pixels', '1', '--pointwise-block', '1', '--xqmac8-weight-alignment', '8', '--xqmac8-accumulator-bits', '64', '--xrequant-depthwise-outlining', 'selected', '--xrequant-add-register-bits', '64', '--xpostinc-depthwise', 'selected', '--depthwise-zero-point', 'regions', '--requantization-inline-nodes', '1', '2', '3', '4', '5', '6', '7', '8', '9', '11', '12', '14', '15', '18', '19', '20', '21', '22', '25', '26', '29', '41', '44', '48', '52']' returned non-zero exit status 1.

@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "shapes": 8,
+  "calls_per_binary": 8,
+  "seed": "0x582504",
+  "paths": [
+    "4\u00d72 aligned post-increment"
+  ],
+  "commands": [
+    [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-isysroot",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+      "-std=c++17",
+      "-I",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/tools/cvw/post_x5/stage4_validation",
+      "-I",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4",
+      "-I",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/spatial-four-a01",
+      "-DSTAGE4_TEST_SPATIAL4=1",
+      "-O1",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/spatial-four-a01/main.cc",
+      "-o",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/spatial-four-a01/native"
+    ],
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/spatial-four-a01/native"
+    ],
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/.deps/xpack-riscv/bin/riscv-none-elf-g++",
+      "-std=c++17",
+      "-I",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/tools/cvw/post_x5/stage4_validation",
+      "-I",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4",
+      "-I",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/spatial-four-a01",
+      "-DSTAGE4_TEST_SPATIAL4=1",
+      "-O2",
+      "-march=rv64imc",
+      "-mabi=lp64",
+      "-mcmodel=medany",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-nostdlib",
+      "-nostartfiles",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/spatial-four-a01/main.cc",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/xqmac8/acc64-tests/start.S",
+      "-T",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/tflm/platform/rv64imc/link.ld",
+      "-Wl,--no-relax",
+      "-o",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/spatial-four-a01/tiles.elf"
+    ],
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/.deps/spike/bin/spike",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/xqmac8/ordinary/libxqmac8.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/xrequant/ordinary/libxrequant.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/xpostinc/ordinary/libxpostinc.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/xdwmac8/ordinary/libxdwmac8.dylib",
+      "--isa=rv64imc_xqmac8_xrequant_xpostinc_xdwmac8",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/spatial-four-a01/tiles.elf"
+    ],
+    [
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/.deps/spike-profile/bin/spike",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/xqmac8/profile/libxqmac8.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/xrequant/profile/libxrequant.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/xpostinc/profile/libxpostinc.dylib",
+      "--extlib=/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/xdwmac8/profile/libxdwmac8.dylib",
+      "--isa=rv64imc_xqmac8_xrequant_xpostinc_xdwmac8",
+      "/Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/spatial-four-a01/tiles.elf"
+    ]
+  ],
+  "sha256": {
+    "tools/cvw/post_x5/stage4_validation/directed.py": "b598c7362629b8ebb105e4f3952352851cd10f73e5e253f21f1172e499ecac8c",
+    "tools/cvw/post_x5/stage4_validation/pointwise_fixture.cc": "9a0fdc75e27590e150e34bc6b4b704ded344d08063d0bfd1c84dba6b4fab481a",
+    "build/xqmac8/acc64-tests/start.S": "0475cff6a412f44604a6e136382aa43c172e9fefe40c46f65f838ba5b7c3695c",
+    "build/experiments/post-x5/stage-4/spatial-four-a01/main.cc": "f0c84583e87bd0cc4fe8c211c0e19caeb86c105970c68cb668141fc344043290",
+    "build/experiments/post-x5/stage-4/spatial-four-a01/vectors.h": "02a86f5f380bbc707fe3c0ed21b0b33f248b7a7a7129404f30beee919e325601",
+    "build/experiments/post-x5/stage-4/spatial-four-a01/tiles.elf": "38a79f462e3c337c4055d4c75435b348aaefa9b4e92c99c6782990b29d6f8ad5",
+    "kernels/rv64imc/pointwise.h": "afc6afdbabf42b29bc37137fc8b080dcaf51782478518a358d13d7a289ea70ef",
+    "kernels/xpostinc/pointwise.h": "c82df8b5bfe222cd214ae6609a0a83f7243610edd4a1a410c58e4960ea442519",
+    "kernels/xpostinc/memory.h": "3e2e7c89e8737efa4de82d8ab54f265877f05676f568851bed7c86daf82f69f9",
+    "kernels/xqmac8/dot8.h": "c4dc95984704d0fd3f6cb21ed6f015d112b27680bf0790ff67a7e77a5ce8beca",
+    "kernels/xrequant/requant.h": "b976ca21a09c09e748be17a6ef1b045e810a5869c8fc68a5c568cd9a75cd202a",
+    "tools/xrequant/contract.py": "c8f0dec81675fe36f91467ce579a65efb3e7e3f1b9afc8690eb2f41521b539b0",
+    "kernels/xpostinc/pointwise_spatial4.h": "10572355f699078170801f58a9cf39fe0cce0392b7d058f0f2e022a0ad3c7ead"
+  }
+}
