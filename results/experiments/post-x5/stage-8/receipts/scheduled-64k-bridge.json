@@ -1,0 +1,21 @@
+{
+  "attempts": [
+    {
+      "attempt": "layer-64-a01",
+      "cycles": 198024445,
+      "events_sha256": "eee6009e7b92ada6d80f127330d0cb9d48fbe4f0c1feb309bd670eda6da8ae71",
+      "instructions": 165948342,
+      "run_sha256": "dc96105135eb495b720164ab6777b11b7dc24c826639b73e2debac5e4fdde6e0",
+      "simulator_sha256": "9210e2364b06f06867408a211971dd85551961649e92f15778126a7bed905a79",
+      "validation_sha256": "96ee01292e2026feddad9cbfda67d51ae59358d3cba71b0954e54013837ba2a8"
+    }
+  ],
+  "cad_hardware_sha256": "e03a80aca2b7e694102a52d9a254d88c92d2bf465d3de48ddc79b8efd920f765",
+  "dcache_kib": 64,
+  "same_elf_sha256": "74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029",
+  "software": "scheduled mixed",
+  "source_geometry_control_sha256": "4556dc83d78935288bafa693baa450a80211633d5206f74565962e33654a1ac1",
+  "source_scheduled_control_sha256": "c2513375f857543f37346d56f89ccafecb29281f8c3499c1e48d514f2905d171",
+  "status": "PENDING_REPEAT",
+  "zero_added_latency": true
+}

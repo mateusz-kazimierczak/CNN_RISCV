@@ -2,7 +2,7 @@
 
 ## Independent cohort
 
-Stage 8 is **PARTIAL** at the 2026-12-02 15:59:57 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
+Stage 8 is **PARTIAL** at the 2026-12-02 16:30:45 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
 
 | Hardware | D-cache | Job state | Mapped area | Setup slack (ns) |
 |---|---:|---|---:|---:|
@@ -13,6 +13,8 @@ Stage 8 is **PARTIAL** at the 2026-12-02 15:59:57 UTC queue checkpoint. 3 of fiv
 | X4 | 32 KiB | Queued | — | — |
 
 The [geometry-indexed matrix](../../results/experiments/post-x5/stage-8/cache_synthesis.csv) records exact hardware identities, arrival times and job IDs. The historical B0 job is a DRC-only continuation. X4 and new geometries use fresh mappings followed by the same final incremental DRC policy.
+
+B independently verified the 8 KiB mapped netlist and final DDC evidence, all 701 SDC commands, hierarchy partition and nine qualifying performance joins. [Signed 8 KiB review](../../results/experiments/post-x5/stage-8/receipts/stage8-8k-by-stage6.json)
 
 The 8 KiB result contains 948,201 cells including intrinsic constants, with 701 matched SDC commands and zero electrical/timing violations. The reloaded critical path runs from `dut/ieu/c/BaseRdWReg/q_reg[0]` to `dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[24][63]` and arrives at 24.344635 ns.
 
@@ -47,7 +49,7 @@ The memory-only exclusion separately sums each cache's four `CacheWays[i]/CacheT
 
 ## Performance and area at the common clock
 
-The current table contains 15 distinct zero-delay software/hardware pairings, including 9 with qualified area. The reference is original 2×4 X5 at 16 KiB and 239,303,116 cycles. Each joined run matches the synthesizable hardware by its configuration and source identity.
+The current table contains 16 distinct zero-delay software/hardware pairings, including 9 with qualified area. The reference is original 2×4 X5 at 16 KiB and 239,303,116 cycles. Each joined run matches the synthesizable hardware by its configuration and source identity.
 
 | Policy on the qualified frontier | D-cache | Inference cycles | Mapped area | Throughput/area vs original X5 |
 |---|---:|---:|---:|---:|
@@ -59,6 +61,8 @@ The highest measured throughput per area is **mixed at 8 KiB**. The fewest cycle
 With original 2×4 software on both geometries, the break-even 64/16 KiB area ratio is 1.050221. Against frozen 16 KiB mixed, original 64 KiB has a 1.001431× break-even area ratio. The latter comparison changes both capacity and software.
 
 The 8 KiB mixed design saves 18.9264% of default X4 whole-core area. At 16 KiB, the independently repeated layer schedule takes 206,417,543 cycles, 9.5397% fewer than frozen mixed on the same hardware.
+
+The scheduled 64 KiB zero-delay result is 198,024,445 cycles and 165,948,342 retirements, awaiting its independent repeat. The same verified ELF is 1.042384× faster at 64 than at 16 KiB. At a fixed 64 KiB, scheduling gives 1.109978× over frozen mixed. The same-ELF speedup also sets the break-even 64/16 area ratio. [Bridge identity and repeat](../../results/experiments/post-x5/stage-8/receipts/scheduled-64k-bridge.json)
 
 The [performance table](../../results/experiments/post-x5/stage-8/performance_area.csv) contains raw receipt hashes, B1/B0 and X5 normalizations, and all feasible Pareto rows. Figures show [cycles and area](../../results/experiments/post-x5/stage-8/cycles-vs-area.pdf), [normalized throughput/area](../../results/experiments/post-x5/stage-8/normalized-throughput-area.pdf) and [area composition](../../results/experiments/post-x5/stage-8/matched-area-composition.pdf).
 

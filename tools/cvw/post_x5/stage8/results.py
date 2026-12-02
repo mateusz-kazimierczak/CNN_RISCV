@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from tools import nthu_synth as dc
+from .bridge import verify as verify_scheduled_bridge
 from .hierarchy import partition
 from .prepare import BUILD, JOBS, RESULTS, ROOT, digest, read, require, save
 from .queue import PRIMARY, SWEEP
@@ -302,6 +303,7 @@ def performance(synth, integration=None):
         measured.append(
             {
                 "policy": label,
+                "repeat_gate": "NOT_REQUIRED_FOR_THIS_JOIN",
                 "hardware": hw,
                 "dcache_kib": kib,
                 "clock_ns": 25,
@@ -381,6 +383,8 @@ def performance(synth, integration=None):
             ("layer-a01", "scheduled mixed"),
         ]:
             add(label, "X4", 16, f"stage-6/full-rtl/{attempt}/runs/run.json", cross)
+            if label == "scheduled mixed":
+                measured[-1]["repeat_gate"] = "PASS"
             require(
                 measured[-1]["cycles"] == review["whole_model"][attempt]["cycles"]
                 and measured[-1]["elf_sha256"]
@@ -396,7 +400,12 @@ def performance(synth, integration=None):
                 continue
             k = int(entry["dcache_kib"])
             receipt = integration / entry["receipt"]
+            bridge = verify_scheduled_bridge(receipt, cross, stage5, stage6, k)
             add("scheduled mixed", "X4", k, receipt.relative_to(cross), cross)
+            measured[-1]["repeat_gate"] = bridge["status"]
+            if bridge["status"] != "PASS":
+                measured[-1]["area"] = None
+                measured[-1]["area_status"] = "PENDING_REPEAT"
             require(
                 measured[-1]["elf_sha256"] == review["selected"]["elf_sha256"]
                 and measured[-1]["retired"] == review["selected"]["retired"],
@@ -454,6 +463,8 @@ def conditional_time(rows):
     )
     timed = []
     for row in rows:
+        if row["repeat_gate"] == "PENDING_REPEAT":
+            continue
         for j in passing:
             if row["hardware_sha256"] != j["hardware_sha256"]:
                 continue

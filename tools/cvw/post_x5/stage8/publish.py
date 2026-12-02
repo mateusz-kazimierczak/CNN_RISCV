@@ -67,6 +67,18 @@ def publish(attempt):
         "\nThe [geometry-indexed matrix](../../results/experiments/post-x5/stage-8/cache_synthesis.csv) records exact hardware identities, arrival times and job IDs. "
         "The historical B0 job is a DRC-only continuation. X4 and new geometries use fresh mappings followed by the same final incremental DRC policy.\n"
     )
+    peer = RESULTS / "receipts/stage8-8k-by-stage6.json"
+    if peer.exists():
+        signed = read(peer)
+        require(
+            signed["status"] == "PASS"
+            and signed["mapping"]["seal_sha256"]
+            == digest((RESULTS / "receipts/X4-d8k-w4-l64-25ns.json").read_bytes()),
+            "8 KiB peer review identity",
+        )
+        hdr.append(
+            "B independently verified the 8 KiB mapped netlist and final DDC evidence, all 701 SDC commands, hierarchy partition and nine qualifying performance joins. [Signed 8 KiB review](../../results/experiments/post-x5/stage-8/receipts/stage8-8k-by-stage6.json)\n"
+        )
     for r in accepted_trials:
         hdr.append(
             f"The {r['dcache_kib']} KiB result contains {int(r['cell_count']):,} cells including intrinsic constants, "
@@ -128,6 +140,31 @@ def publish(attempt):
             f"At 16 KiB, the independently repeated layer schedule takes {int(layer['cycles']):,} cycles, "
             f"{(100*(1-Decimal(layer['cycles'])/Decimal(mx16['cycles']))):.4f}% fewer than frozen mixed on the same hardware.\n"
         )
+    scheduled64 = next(
+        (
+            r
+            for r in perf
+            if r["policy"] == "scheduled mixed" and r["dcache_kib"] == "64"
+        ),
+        None,
+    )
+    if scheduled64 and layer:
+        bridge = read(RESULTS / "receipts/scheduled-64k-bridge.json")
+        same_elf_ratio = Decimal(layer["cycles"]) / Decimal(scheduled64["cycles"])
+        frozen64 = next(
+            r for r in perf if r["policy"] == "mixed" and r["dcache_kib"] == "64"
+        )
+        matched_policy = Decimal(frozen64["cycles"]) / Decimal(scheduled64["cycles"])
+        state = (
+            "matched by the independent repeat"
+            if bridge["status"] == "PASS"
+            else "awaiting its independent repeat"
+        )
+        body.append(
+            f"The scheduled 64 KiB zero-delay result is {int(scheduled64['cycles']):,} cycles and {int(scheduled64['retired']):,} retirements, {state}. "
+            f"The same verified ELF is {same_elf_ratio:.6f}× faster at 64 than at 16 KiB. At a fixed 64 KiB, scheduling gives {matched_policy:.6f}× over frozen mixed. "
+            "The same-ELF speedup also sets the break-even 64/16 area ratio. [Bridge identity and repeat](../../results/experiments/post-x5/stage-8/receipts/scheduled-64k-bridge.json)\n"
+        )
     body.extend(
         [
             "The [performance table](../../results/experiments/post-x5/stage-8/performance_area.csv) contains raw receipt hashes, B1/B0 and X5 normalizations, and all feasible Pareto rows. "
@@ -173,6 +210,7 @@ def publish(attempt):
         status=status,
         status_as_of_utc=q["updated_utc"],
         qualified_primary_points=len(joined),
+        reviewed_scope="five geometry inputs, fresh smoke, historical B0/X4, new 8 KiB CAD and nine feasible joins",
         execution_state=(
             "IN_PROGRESS"
             if any(
