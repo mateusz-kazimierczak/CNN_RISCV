@@ -47,7 +47,13 @@
     "QUEUED"
   ],
   "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "peer_reviewed_job_ids": [
+    "20261117T024602Z-de7378a9bd08",
+    "20261119T003058Z-126ad3376ab5",
+    "20261202T131500Z-51b69a0208a4"
+  ],
   "performance_area_sha256": "e2af534eebac3ce98a9bfadb47973a185e37d3e7b034b7c53ffdf4f21e25f5fc",
+  "primary_jobs_awaiting_peer_review": [],
   "qualified_frontier": [
     {
       "area": "3543568.242297",
@@ -65,12 +71,12 @@
   "qualified_primary_points": 3,
   "reasoning_effort_selector": "high",
   "receipt_index_sha256": "da0c2025a8b89cf25dac0f0bc37ea347dc1aa9dd44e91d04149992972547a8db",
-  "reviewed_scope": "five geometry inputs, fresh smoke, historical B0/X4, new 8 KiB CAD and nine feasible joins",
+  "reviewed_scope": "frozen hardware identities, licensed smoke, historical controls and individually signed new CAD rows",
   "s6_winner_evidence_sha256": "6702ddd2c437816f8a1a17a5105fd33bc174c284ec11637eabe300e63427f275",
   "stage": 8,
   "start_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
   "status": "PARTIAL",
-  "status_as_of_utc": "2026-12-02T17:28:51.518436+00:00",
+  "status_as_of_utc": "2026-12-02T18:13:22.409543+00:00",
   "tests": {
     "failed": 0,
     "skipped_final": 0,

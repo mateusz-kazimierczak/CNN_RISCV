@@ -31,12 +31,38 @@ def publish(attempt):
     accepted_trials = [
         r for r in matrix if r["status"] == "PASS" and r["dcache_kib"] != "16"
     ]
-    independent_proof = RESULTS / "receipts/stage8-cohort-by-stage6.json"
-    reviewed = (
-        set(read(independent_proof)["accepted_primary_job_ids"])
-        if independent_proof.exists()
-        else set()
+    job_rows = {r["job_id"]: r for r in matrix + sweep if r["status"] == "PASS"}
+    controls = read(RESULTS / "receipts/stage8-controls-by-stage6.json")
+    require(
+        controls["reviewer"] == "/root/load_schedule"
+        and controls["status"].startswith("PASS"),
+        "historical CAD review missing",
     )
+    reviewed = set()
+    for v in controls["historical"].values():
+        hit = job_rows[v["job"]]
+        require(
+            v["final_ddc_sha256"] == hit["final_ddc_sha256"]
+            and Decimal(v["area"]) == Decimal(hit["area"]),
+            "historical peer evidence changed",
+        )
+        reviewed.add(v["job"])
+    for f in sorted((RESULTS / "receipts").glob("stage8-*-by-stage6.json")):
+        rec = read(f)
+        if "mapping" not in rec:
+            continue
+        m = rec["mapping"]
+        hit = job_rows[m["job_id"]]
+        require(
+            rec["status"] == "PASS"
+            and rec["reviewer"] == "/root/load_schedule"
+            and Decimal(m["area"]) == Decimal(hit["area"])
+            and m["checkpoint_sha256"] == hit["final_ddc_sha256"]
+            and m["seal_sha256"]
+            == digest((RESULTS / "receipts" / (rec["subject"] + ".json")).read_bytes()),
+            "new geometry peer review does not match its sealed measurement",
+        )
+        reviewed.add(m["job_id"])
     status = (
         "PASS"
         if len(joined) == len(matrix) and joined.issubset(reviewed)
@@ -226,7 +252,9 @@ def publish(attempt):
         status=status,
         status_as_of_utc=q["updated_utc"],
         qualified_primary_points=len(joined),
-        reviewed_scope="five geometry inputs, fresh smoke, historical B0/X4, new 8 KiB CAD and nine feasible joins",
+        reviewed_scope="frozen hardware identities, licensed smoke, historical controls and individually signed new CAD rows",
+        peer_reviewed_job_ids=sorted(reviewed),
+        primary_jobs_awaiting_peer_review=sorted(joined - reviewed),
         execution_state=(
             "IN_PROGRESS"
             if any(
