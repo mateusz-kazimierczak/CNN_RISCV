@@ -1,0 +1,27 @@
+test_decodes_call_and_negative_output_offset (tools.cvw.test_full_custom.LinkedEvidenceTests.test_decodes_call_and_negative_output_offset) ... ok
+test_accepts_complete_consistent_evidence (tools.cvw.test_full_custom.RunAcceptanceTests.test_accepts_complete_consistent_evidence) ... ok
+test_reconciles_each_bank_transfer_form (tools.cvw.test_full_custom.RunAcceptanceTests.test_reconciles_each_bank_transfer_form) ... ok
+test_rejects_mismatched_binary_counts_cycles_and_cpi (tools.cvw.test_full_custom.RunAcceptanceTests.test_rejects_mismatched_binary_counts_cycles_and_cpi) ... ok
+test_rejects_postincrement_counts_even_if_their_sum_matches (tools.cvw.test_full_custom.RunAcceptanceTests.test_rejects_postincrement_counts_even_if_their_sum_matches) ... ok
+test_rejects_truncated_and_corrupted_output (tools.cvw.test_full_custom.RunAcceptanceTests.test_rejects_truncated_and_corrupted_output) ... ok
+test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xqmac8.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources) ... ok
+test_refuses_to_discard_changed_rtl (tools.cvw.xqmac8.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl) ... ok
+test_refuses_unrelated_output_directory (tools.cvw.xqmac8.test_overlay.OverlayTests.test_refuses_unrelated_output_directory) ... ok
+test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xrequant.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources) ... ok
+test_refuses_to_discard_changed_configuration (tools.cvw.xrequant.test_overlay.OverlayTests.test_refuses_to_discard_changed_configuration) ... ok
+test_refuses_to_discard_changed_rtl (tools.cvw.xrequant.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl) ... ok
+test_refuses_unrelated_output_directory (tools.cvw.xrequant.test_overlay.OverlayTests.test_refuses_unrelated_output_directory) ... ok
+test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xpostinc.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources) ... ok
+test_refuses_to_discard_changed_configuration (tools.cvw.xpostinc.test_overlay.OverlayTests.test_refuses_to_discard_changed_configuration) ... ok
+test_refuses_to_discard_changed_rtl (tools.cvw.xpostinc.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl) ... ok
+test_refuses_unrelated_output_directory (tools.cvw.xpostinc.test_overlay.OverlayTests.test_refuses_unrelated_output_directory) ... ok
+test_decode_matches_independent_isa_contract (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_decode_matches_independent_isa_contract) ... ok
+test_idempotent_overlay_preserves_pinned_and_baseline_sources (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_idempotent_overlay_preserves_pinned_and_baseline_sources) ... ok
+test_refuses_to_discard_changed_configuration (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_refuses_to_discard_changed_configuration) ... ok
+test_refuses_to_discard_changed_rtl (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_refuses_to_discard_changed_rtl) ... ok
+test_refuses_unrelated_output_directory (tools.cvw.xdwmac8.test_overlay.OverlayTests.test_refuses_unrelated_output_directory) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.297s
+
+OK

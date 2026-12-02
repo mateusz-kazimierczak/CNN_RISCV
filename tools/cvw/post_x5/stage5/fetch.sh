@@ -8,7 +8,7 @@ ssh -o BatchMode=yes -o LogLevel=ERROR -T "$host" "wsl.exe -d Ubuntu-22.04 --exe
 set -euo pipefail
 cd "$1"
 shopt -s nullglob
-files=(matrix*.log attempts/*/status.json attempts/*/runs attempts/*/inputs/{capture.json,contract.json,units.json,units.txt} fixtures/*.S fixtures/*.log fixtures/*/{accepted.json,verification.json,events.json,correct-output.bin,*.log})
+files=(matrix*.log all-cells-repeat.json attempts/*/status.json attempts/*/runs attempts/*/inputs/{capture.json,contract.json,units.json,units.txt} fixtures/*.S fixtures/*.log fixtures/*/{accepted.json,verification.json,events.json,correct-output.bin,*.log})
 for path in rejected/*; do
     for file in "$path"/*.log "$path"/*.py "$path"/*/{events.json,verification.json}; do files+=("$file"); done
 done
