@@ -104,8 +104,38 @@ def profile(stage6):
     )
 
 
-def verify(dest, stage6, zero16, zero64=None):
-    sw = profile(stage6)
+def frozen_profile(stage6):
+    selected = read(stage6 / "schedule_selection.json")
+    anchor = stage6 / "full-rtl/layer-a01"
+    evidence = read(anchor / "validation.json")
+    inputs = anchor / "inputs"
+    cap = read(inputs / "capture.json")
+    workload = read(inputs / "contract.json")["X5"]
+    units = read(inputs / "units.json")
+    require(
+        selected["status"] == evidence["status"] == "PASS"
+        and selected["choice"] == "layer"
+        and selected["checkpoint"] == workload
+        and cap["capture_id"] == evidence["capture_id"] == workload["capture_id"]
+        and cap["individual_custom_counts"] == evidence["verified_custom_counts"]
+        and digest(inputs / "units.json") == cap["metadata_sha256"]
+        and digest(inputs / "units.txt") == cap["unit_map_sha256"]
+        and len(units) == 64,
+        "unmatched published Stage 6 choice or unit map",
+    )
+    return dict(
+        elf_sha256=workload["elf_sha256"],
+        capture_id=cap["capture_id"],
+        input_sha256=cap["input_sha256"],
+        instructions=int(workload["expected_instructions"]),
+        linked_postincrement_sites=evidence["linked_postincrement_sites"],
+        custom_forms=evidence["verified_custom_counts"],
+        units=units,
+    )
+
+
+def verify(dest, stage6, zero16, zero64=None, *, archived=False):
+    sw = frozen_profile(stage6) if archived else profile(stage6)
     zero_dirs = {16: zero16, 64: zero64}
     rows = []
     units = []
@@ -245,8 +275,23 @@ if __name__ == "__main__":
     check.add_argument("stage6", type=Path)
     check.add_argument("zero16", type=Path)
     check.add_argument("--zero64", type=Path)
+    public = sub.add_parser(
+        "check-published",
+        help="Check the bridge from committed Stage 6/7 evidence without private builds or WSL access",
+    )
+    public.add_argument("dest", type=Path)
+    public.add_argument("--stage6", type=Path, default=OUT.parent / "stage-6")
     a = p.parse_args()
     if a.action == "fetch":
         fetch(a.host, a.project, a.dest, a.names)
+    elif a.action == "check-published":
+        zero64 = a.dest / "anchors/layer-k64/runs"
+        verify(
+            a.dest,
+            a.stage6,
+            a.dest / "anchors/layer-k16/runs",
+            zero64 if zero64.exists() else None,
+            archived=True,
+        )
     else:
         verify(a.dest, a.stage6, a.zero16, a.zero64)
