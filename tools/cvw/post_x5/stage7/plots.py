@@ -24,7 +24,13 @@ def load(file):
 
 def export(fig, basename):
     for ext in ["pdf", "svg", "png"]:
-        fig.savefig(OUT / (basename + "." + ext), dpi=160, bbox_inches="tight")
+        path = OUT / (basename + "." + ext)
+        fig.savefig(path, dpi=160, bbox_inches="tight")
+        if ext == "svg":
+            path.write_text(
+                "\n".join(line.rstrip() for line in path.read_text().splitlines())
+                + "\n"
+            )
     plt.close(fig)
 
 

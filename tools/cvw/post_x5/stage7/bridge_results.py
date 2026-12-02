@@ -95,6 +95,8 @@ def profile(stage6):
         "scheduled unit map",
     )
     return dict(
+        checkpoint=contract,
+        unit_map_sha256=digest(source / "units.txt"),
         elf_sha256=contract["elf_sha256"],
         capture_id=cap.name,
         instructions=roi["total"],
@@ -125,6 +127,8 @@ def frozen_profile(stage6):
         "unmatched published Stage 6 choice or unit map",
     )
     return dict(
+        checkpoint=workload,
+        unit_map_sha256=digest(inputs / "units.txt"),
         elf_sha256=workload["elf_sha256"],
         capture_id=cap["capture_id"],
         input_sha256=cap["input_sha256"],
@@ -157,7 +161,8 @@ def verify(dest, stage6, zero16, zero64=None, *, archived=False, output=None):
             == len((stock / "output.bin").read_bytes())
             == 1000
             and ref["events_sha256"] == digest(stock / "events.json")
-            and ref["workload"]["capture_id"] == sw["capture_id"]
+            and ref["workload"] == sw["checkpoint"]
+            and ref["profile_units_sha256"] == sw["unit_map_sha256"]
             and ref["metrics"] == metric | {"custom_instructions": custom}
             and ref["workload"]["custom_instructions"] == custom
             and int(metric["instructions"])

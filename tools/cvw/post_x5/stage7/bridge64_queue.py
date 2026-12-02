@@ -49,7 +49,7 @@ def main(a):
     ids = read(project / "exports/layer/contract.json")["X5"]
     args = [
         sys.executable,
-        str(project / "runner/bridge.py"),
+        str(a.runner.resolve() if a.runner else project / "runner/bridge.py"),
         str(project),
         str(qualified),
         str(qualified / "proofs-a02"),
@@ -73,7 +73,7 @@ def main(a):
         )
         with (project / "logs" / (zero + ".log")).open("x") as out:
             subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT, check=True)
-    jobs = [(20, "a01"), (10, "a01"), (5, "a01"), (20, "a02")]
+    jobs = [(20, "a01"), (20, "a02"), (10, "a01"), (5, "a01")]
     live = {}
     while jobs or live:
         for n, p in list(live.items()):
@@ -87,11 +87,6 @@ def main(a):
                 del live[n]
         while jobs and len(live) < pool_size(project, qualified, stock, anchor):
             delay, repeat = jobs[0]
-            if (
-                repeat == "a02"
-                and not (project / "attempts/layer-k64-l20-a01/bridge.json").is_file()
-            ):
-                break
             name = f"layer-k64-l{delay}-{repeat}"
             jobs.pop(0)
             if (project / "attempts" / name / "bridge.json").is_file():
@@ -110,4 +105,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for field in ["project", "qualified", "stock_attempts", "geometry_runs"]:
         p.add_argument(field, type=Path)
+    p.add_argument("--runner", type=Path, help="Exact bridge.py for this launch")
     main(p.parse_args())

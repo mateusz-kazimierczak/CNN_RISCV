@@ -1,0 +1,48 @@
+{
+  "matched_units": 64,
+  "stage5_controls": {
+    "mixed-64-a01": {
+      "config_sha256": "51b46a1ed6a568574d5be8da3a77320d86093b4ea93f000b01d0bb32739f11b6",
+      "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+      "raw_content_sha256": {
+        "bank-metrics.json": "39d57fa6edcbd1c940d9e655a759e650fb6d1b2457fc8bb8b557b33a4342be80",
+        "custom-metrics.json": "a0821d2b21f185137c3de3622b4b57de25d35dff03d59418b7b813c7f3a205ec",
+        "events.json": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17",
+        "metrics.json": "275eee25cab4459e94d9a1cb890ef485cca6408d3b2a9c2f19cc09aa95f310d0",
+        "output.bin": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e"
+      },
+      "simulator_sha256": "9210e2364b06f06867408a211971dd85551961649e92f15778126a7bed905a79",
+      "unit_map_sha256": "9335a1feba6f942d16e61644dd8bf755e045f00005b20e89998668d67ef2f1a7"
+    },
+    "mixed-64-repeat-a01": {
+      "config_sha256": "51b46a1ed6a568574d5be8da3a77320d86093b4ea93f000b01d0bb32739f11b6",
+      "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+      "raw_content_sha256": {
+        "bank-metrics.json": "39d57fa6edcbd1c940d9e655a759e650fb6d1b2457fc8bb8b557b33a4342be80",
+        "custom-metrics.json": "a0821d2b21f185137c3de3622b4b57de25d35dff03d59418b7b813c7f3a205ec",
+        "events.json": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17",
+        "metrics.json": "275eee25cab4459e94d9a1cb890ef485cca6408d3b2a9c2f19cc09aa95f310d0",
+        "output.bin": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e"
+      },
+      "simulator_sha256": "9210e2364b06f06867408a211971dd85551961649e92f15778126a7bed905a79",
+      "unit_map_sha256": "9335a1feba6f942d16e61644dd8bf755e045f00005b20e89998668d67ef2f1a7"
+    }
+  },
+  "stage5_reviewed_commit": "ce3b94da0d252264821d88136686d4c0ab5a81ea",
+  "stage7": {
+    "config_sha256": "51b46a1ed6a568574d5be8da3a77320d86093b4ea93f000b01d0bb32739f11b6",
+    "elf_sha256": "c5d8b3bf0f60fd9aa0d36587b86b497dc20603948209c01f6feefe546bc0aab8",
+    "raw_content_sha256": {
+      "bank-metrics.json": "39d57fa6edcbd1c940d9e655a759e650fb6d1b2457fc8bb8b557b33a4342be80",
+      "custom-metrics.json": "a0821d2b21f185137c3de3622b4b57de25d35dff03d59418b7b813c7f3a205ec",
+      "events.json": "a52e6f48ea7d0f2d82199efef56ff6e61485fa3145497af9cb30a77d2d8bcd17",
+      "metrics.json": "275eee25cab4459e94d9a1cb890ef485cca6408d3b2a9c2f19cc09aa95f310d0",
+      "output.bin": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e"
+    },
+    "simulator_sha256": "57884bd3a031879cba0366a0289121ca62670b3ca9964ca090b30b557cdc69a6",
+    "unit_map_sha256": "9335a1feba6f942d16e61644dd8bf755e045f00005b20e89998668d67ef2f1a7"
+  },
+  "stage7_attempt": "mixed-k64-l0-a01",
+  "status": "PASS",
+  "total_cycles": 219802800
+}

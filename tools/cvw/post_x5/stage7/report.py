@@ -65,7 +65,7 @@ def render():
         "",
         "The observed B1/original X5 speedup at the same per-beat wait was "
         + ", ".join(f"{speedy(b1,orig,d):.3f}× at L={d}" for d in LEVELS)
-        + ". B1 and X5 here hold cache geometry, memory model and workload semantics fixed. The software image and the ISA extension hardware differ.",
+        + f". Raising L from 0 to 20 increased scalar B1 cycles by {num(b1,20)-num(b1,0):,} ({num(b1,20)/num(b1,0):.3f}×) and original X5 cycles by {num(orig,20)-num(orig,0):,} ({num(orig,20)/num(orig,0):.3f}×). Each extra RAM wait therefore consumes a larger share of the shorter X5 inference. B1 and X5 hold cache geometry, memory model and workload semantics fixed. The software image and the ISA extension hardware differ.",
         "",
         f"At L=20, switching from original to mixed tiling on the same 16 KiB hardware saved {num(orig,20)-num(m16,20):,} cycles ({speedy(orig,m16,20):.3f}×). "
         f"Keeping the mixed ELF fixed and increasing D-cache capacity from 16 to 64 KiB saved {num(m16,20)-num(m64,20):,} cycles ({speedy(m16,m64,20):.3f}×), "
@@ -91,6 +91,13 @@ def render():
             )
             + " |"
         )
+    balanced_waits = all(
+        num(c, d, "ram_wait_edges")
+        == d * (num(c, d, "ahb_read_beats") + num(c, d, "ahb_write_beats"))
+        for c in COHORTS
+        for d in LEVELS
+        if d
+    )
     stable = []
     changed = []
     for k in [
@@ -111,7 +118,12 @@ def render():
         target.append(k)
     output += [
         "",
-        "Within each fixed ELF/geometry, all four waits produced identical counts for "
+        (
+            "At each of the 12 positive fixed-cohort points, the observed RAM wait edges equal the configured delay multiplied by all accepted read and write beats in the invocation. "
+            if balanced_waits
+            else "The invocation boundaries can cut through an active transfer. "
+        )
+        + "Within each fixed ELF/geometry, all four waits produced identical counts for "
         + ", ".join(f"`{k}`" for k in stable)
         + "."
         + (
@@ -149,6 +161,8 @@ def render():
             f"| {f} | {int(a['cycles_vs_zero']):,} | {float(a['slowdown_vs_zero']):.3f}× | {int(b['cycles_vs_zero']):,} | {float(b['slowdown_vs_zero']):.3f}× |"
         )
     output += [
+        "",
+        f"Pointwise and depthwise operators together account for {(int(fam[16,'pointwise']['cycles_vs_zero'])+int(fam[16,'depthwise']['cycles_vs_zero']))/(num(m16,20)-num(m16,0)):.1%} of the mixed 16 KiB inference’s additional cycles. At 64 KiB their contributions are {int(fam[64,'pointwise']['cycles_vs_zero']):,} and {int(fam[64,'depthwise']['cycles_vs_zero']):,} cycles, respectively. An address-stream study should start with these operators and retain separate results for each geometry.",
         "",
         "## Recommendation",
         "",

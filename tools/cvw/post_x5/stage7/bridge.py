@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 import re
+import time
 
 from build import digest, read, require, save
 from full import execute, INPUT_SHA, OUTPUT_SHA
@@ -144,6 +145,22 @@ def run(args):
             )
     if args.repeat_of:
         repeat = private / "attempts" / args.repeat_of
+        deadline = time.monotonic() + 12 * 3600
+        while not (repeat / "bridge.json").is_file():
+            state = repeat / "status.json"
+            require(
+                not state.exists() or read(state)["status"] != "FAIL",
+                "nominal bridge failed",
+            )
+            require(
+                time.monotonic() < deadline,
+                "nominal bridge did not finish within 12 hours",
+            )
+            time.sleep(15)
+        require(
+            read(repeat / "bridge.json")["status"] == "PASS",
+            "nominal bridge unqualified",
+        )
         for f in [
             "events.json",
             "output.bin",
