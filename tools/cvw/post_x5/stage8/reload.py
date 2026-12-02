@@ -1,10 +1,6 @@
 """Independently reload a completed final DDC using the verified X4 review scripts."""
-import io
 import math
 import re
-import shlex
-import tarfile
-from pathlib import Path
 
 from tools import nthu_synth as dc
 from .prepare import JOBS, RESULTS, ROOT, digest, read, require, save
@@ -29,12 +25,18 @@ def scripts(archive):
     return dc.archive(files)
 
 
+def final_checkpoint(summary):
+    item = summary["checkpoints"]["20-final"]
+    require(item["path"] == "checkpoints/20-final.ddc" and item["bytes"] > 0 and
+            re.fullmatch(r"[0-9a-f]{64}", item["sha256"]), "invalid final checkpoint record")
+    return item["sha256"]
+
+
 def review(job, archive, label):
     ssh = dc.job_ssh(job)
     local = dc.RESULTS / job
     summary = read(local / "summary.json")
-    expected = summary["checkpoints"]["checkpoints/20-final.ddc"]["sha256"]
-    require(re.fullmatch(r"[0-9a-f]{64}", expected), "invalid checkpoint hash")
+    expected = final_checkpoint(summary)
     entry = f"set -eu; umask 077; cd {ssh.job_path(job)}; . scripts/home_guard.sh; "
     exists = ssh.call(entry + f'test -d {REVIEW}', check=False)
     if exists.returncode == 1:
