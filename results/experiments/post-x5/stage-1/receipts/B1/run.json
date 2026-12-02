@@ -1,0 +1,92 @@
+{
+  "command": [
+    "python3",
+    "/home/mat/code/arch_project-post-x5-s1-20261202-a05/build/experiments/post-x5/stage-1/stage1-20261202-a05/overlays/B1/bin/wsim",
+    "arch_project_rv64imc",
+    "/home/mat/code/arch_project-post-x5-s1-20261202-a05/build/experiments/post-x5/stage-1/stage1-20261202-a05/inputs/B1/B1.elf",
+    "--sim",
+    "verilator",
+    "--name",
+    "B1",
+    "--args",
+    "+PROJECT_ENTRY=8000c1ce +PROJECT_RETURN=8000c9c4 +PROJECT_EXPECTED=1576585275 +PROJECT_MAX_CYCLES=50000000000 +PROJECT_METRICS=/home/mat/code/arch_project-post-x5-s1-20261202-a05/build/experiments/post-x5/stage-1/stage1-20261202-a05/runs/B1/metrics.json +PROJECT_OUTPUT_FILE=/home/mat/code/arch_project-post-x5-s1-20261202-a05/build/experiments/post-x5/stage-1/stage1-20261202-a05/runs/B1/output.bin +PROJECT_OUTPUT=804be060 +PROJECT_PROFILE=/home/mat/code/arch_project-post-x5-s1-20261202-a05/build/experiments/post-x5/stage-1/stage1-20261202-a05/runs/B1/events.json"
+  ],
+  "configuration": "B1",
+  "contract_sha256": "d2112f46a8848beec8261a386dc66235ccf697d052156de8c9d3cb79581ab1b8",
+  "cpi": {
+    "denominator": "1576585275",
+    "numerator": "1679179098"
+  },
+  "elf_sha256": "d9f1f72d52c386f39edb5f4b331c5d6b0351f26f18dfa50daa0d1e6fcc5914d9",
+  "events_sha256": "1d010539a394de9b93e82e632cc9de5c1be2df4ce9176fba5538d80ce50041c0",
+  "expected_output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "expected_simulator_sha256": "646604a70c56070c95ecd543ef43913f92d2a1a059b9c8a3a87e0b8f00d81c2e",
+  "integration": {
+    "base_configuration": "rv64i",
+    "caches": "16 KiB each, 4 ways, 64-byte lines; upstream RV64I defaults",
+    "clock": "testbench period only; no synthesized timing claim",
+    "config_sha256": "492989e18ecf6cd27aaed40f3f0ac0153c9dd41a2c336f9740c801e3cfdf4a21",
+    "configuration": "arch_project_rv64imc",
+    "files_sha256": {
+      "testbench/post_x5_events.svh": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+      "testbench/project_monitor.svh": "e58a7ff555d06d1578b5d07f98644750a1383d76e9bf1216f9a420a16bbd1459"
+    },
+    "memory": "128 MiB modeled uncore RAM at 0x80000000; not a physical RAM capacity claim",
+    "monitor_sha256": "e58a7ff555d06d1578b5d07f98644750a1383d76e9bf1216f9a420a16bbd1459",
+    "overrides": {
+      "BOOTROM_SUPPORTED": "1",
+      "BPRED_SUPPORTED": "1",
+      "BUS_SUPPORTED": "1",
+      "COUNTERS": "12'd32",
+      "DCACHE_SUPPORTED": "1",
+      "DTIM_SUPPORTED": "0",
+      "ICACHE_SUPPORTED": "1",
+      "IROM_SUPPORTED": "0",
+      "M_SUPPORTED": "1",
+      "UNCORE_RAM_SUPPORTED": "1",
+      "ZCA_SUPPORTED": "1",
+      "ZICNTR_SUPPORTED": "1",
+      "ZICSR_SUPPORTED": "1",
+      "ZIFENCEI_SUPPORTED": "1",
+      "ZIHPM_SUPPORTED": "1",
+      "ZMMUL_SUPPORTED": "1"
+    },
+    "profile_schema": 1,
+    "project_sources_sha256": {
+      "tools/cvw/post_x5/events.svh": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+      "tools/cvw/post_x5/stage1.py": "32a5f531d1e7bc7693e85ea3af776c96398320bd05b568712f2018a3a5e4d5cc",
+      "tools/cvw/prepare.py": "07f415de779e8599f7a3a9a5acb9c4a1cc5c6d60d2f08b7eddc26d26ad28bccb",
+      "tools/cvw/run.py": "d0f9e455dec01ff5313ecf5e1d3a92472dde699c8e860ccc50f0590b289d21bd",
+      "tools/cvw/smoke.py": "37b34e966891eabd51a636aa5958f439af85367d78b8bdcbaede50cae7718260",
+      "tools/cvw/windows_suite.sh": "faba1e1cac2904771a60b2c56d0cd0f026ecec03c983ee53ae4c3c1644118218"
+    },
+    "rtl_modified": false,
+    "schema_version": 1,
+    "testbench_sha256": "23d8339bddf7751cd9f12ccc7ea07c1363a12dd21305940d97784484090bcf1a",
+    "unprofiled_monitor_sha256": "8c32844878e67f730eab6db1c0805ac20e92440a4b78fd15126ff25530d56894",
+    "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+  },
+  "launcher_pid": 2345,
+  "metrics": {
+    "cycles": "1679179098",
+    "instructions": "1576585275",
+    "scope": "invocation M-stage entry commit inclusive to caller return-site commit exclusive"
+  },
+  "output_bytes_compared": 1000,
+  "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "runner_pid": 2322,
+  "schema_version": 1,
+  "simulator_sha256": "646604a70c56070c95ecd543ef43913f92d2a1a059b9c8a3a87e0b8f00d81c2e",
+  "status": "PASS",
+  "verilator": "Verilator 5.046 2026-02-28 rev v5.046",
+  "wall_seconds": 5339.044597295,
+  "workload": {
+    "elf_sha256": "d9f1f72d52c386f39edb5f4b331c5d6b0351f26f18dfa50daa0d1e6fcc5914d9",
+    "entry": "8000c1ce",
+    "expected_instructions": "1576585275",
+    "output_address": "804be060",
+    "output_pointer_evidence": "a0_output disassembly returns GuardedArena symbol 0x804be020 + proven data offset 64; final tensor is workspace offset zero.",
+    "pass_text": "B1 EfficientNet-Lite0 inference: PASS",
+    "return": "8000c9c4"
+  }
+}

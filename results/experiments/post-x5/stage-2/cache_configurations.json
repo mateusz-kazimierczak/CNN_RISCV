@@ -1,0 +1,346 @@
+{
+  "b1_comparison": "d4k-w4-l64",
+  "configurations": {
+    "d16k-w1-l64": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 16384,
+      "capacity_kib": 16,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 256,
+        "d_ways": 1,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 8,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 1,
+        "DCACHE_WAYSIZEINBYTES": 16384
+      },
+      "physical_address_bits": 56,
+      "replacement": "direct mapped",
+      "sets": 256,
+      "tag_bits": 42,
+      "way_bytes": 16384,
+      "ways": 1
+    },
+    "d16k-w2-l64": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 16384,
+      "capacity_kib": 16,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 128,
+        "d_ways": 2,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 7,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 2,
+        "DCACHE_WAYSIZEINBYTES": 8192
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 128,
+      "tag_bits": 43,
+      "way_bytes": 8192,
+      "ways": 2
+    },
+    "d16k-w4-l128": {
+      "ahb_beats_per_d_line": 16,
+      "capacity_bytes": 16384,
+      "capacity_kib": 16,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 128,
+        "d_sets": 32,
+        "d_ways": 4,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 5,
+      "line_bytes": 128,
+      "offset_bits": 7,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 1024,
+        "DCACHE_NUMWAYS": 4,
+        "DCACHE_WAYSIZEINBYTES": 4096
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 32,
+      "tag_bits": 44,
+      "way_bytes": 4096,
+      "ways": 4
+    },
+    "d16k-w4-l32": {
+      "ahb_beats_per_d_line": 4,
+      "capacity_bytes": 16384,
+      "capacity_kib": 16,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 32,
+        "d_sets": 128,
+        "d_ways": 4,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 7,
+      "line_bytes": 32,
+      "offset_bits": 5,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 256,
+        "DCACHE_NUMWAYS": 4,
+        "DCACHE_WAYSIZEINBYTES": 4096
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 128,
+      "tag_bits": 44,
+      "way_bytes": 4096,
+      "ways": 4
+    },
+    "d16k-w4-l64": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 16384,
+      "capacity_kib": 16,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 64,
+        "d_ways": 4,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 6,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 4,
+        "DCACHE_WAYSIZEINBYTES": 4096
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 64,
+      "tag_bits": 44,
+      "way_bytes": 4096,
+      "ways": 4
+    },
+    "d16k-w8-l64": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 16384,
+      "capacity_kib": 16,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 32,
+        "d_ways": 8,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 5,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 8,
+        "DCACHE_WAYSIZEINBYTES": 2048
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 32,
+      "tag_bits": 45,
+      "way_bytes": 2048,
+      "ways": 8
+    },
+    "d32k-w4-l64": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 32768,
+      "capacity_kib": 32,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 128,
+        "d_ways": 4,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 7,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 4,
+        "DCACHE_WAYSIZEINBYTES": 8192
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 128,
+      "tag_bits": 43,
+      "way_bytes": 8192,
+      "ways": 4
+    },
+    "d4k-w4-l64": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 4096,
+      "capacity_kib": 4,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 16,
+        "d_ways": 4,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 4,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 4,
+        "DCACHE_WAYSIZEINBYTES": 1024
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 16,
+      "tag_bits": 46,
+      "way_bytes": 1024,
+      "ways": 4
+    },
+    "d64k-w4-l64": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 65536,
+      "capacity_kib": 64,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 256,
+        "d_ways": 4,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 8,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 4,
+        "DCACHE_WAYSIZEINBYTES": 16384
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 256,
+      "tag_bits": 42,
+      "way_bytes": 16384,
+      "ways": 4
+    },
+    "d8k-w4-l64": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 8192,
+      "capacity_kib": 8,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 32,
+        "d_ways": 4,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 5,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 4,
+        "DCACHE_WAYSIZEINBYTES": 2048
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 32,
+      "tag_bits": 45,
+      "way_bytes": 2048,
+      "ways": 4
+    }
+  },
+  "default": "d16k-w4-l64",
+  "sweeps": {
+    "associativity": [
+      "d16k-w1-l64",
+      "d16k-w2-l64",
+      "d16k-w4-l64",
+      "d16k-w8-l64"
+    ],
+    "capacity": [
+      "d4k-w4-l64",
+      "d8k-w4-l64",
+      "d16k-w4-l64",
+      "d32k-w4-l64",
+      "d64k-w4-l64"
+    ],
+    "line_size": [
+      "d16k-w4-l32",
+      "d16k-w4-l64",
+      "d16k-w4-l128"
+    ]
+  }
+}

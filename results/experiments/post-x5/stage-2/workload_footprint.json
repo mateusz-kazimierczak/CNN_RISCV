@@ -1,0 +1,64 @@
+{
+  "X5": {
+    "activation_scratch_workspace": {
+      "evidence": "derived",
+      "scope": "static_memory_plan",
+      "unit": "bytes",
+      "value": "1505280"
+    },
+    "bss": {
+      "evidence": "derived",
+      "scope": "allocated_nobits_sections",
+      "unit": "bytes",
+      "value": "1505424"
+    },
+    "executable_code": {
+      "evidence": "derived",
+      "scope": "allocated_executable_sections",
+      "unit": "bytes",
+      "value": "38140"
+    },
+    "hardware_cycles": {
+      "evidence": "unavailable",
+      "scope": "CV-Wally",
+      "unit": "cycles",
+      "value": null
+    },
+    "initialized_writable": {
+      "evidence": "derived",
+      "scope": "allocated_writable_sections",
+      "unit": "bytes",
+      "value": "20"
+    },
+    "peak_live_activations": {
+      "evidence": "derived",
+      "scope": "static_memory_plan",
+      "unit": "bytes",
+      "value": "1505280"
+    },
+    "planned_constants_and_parameters": {
+      "evidence": "derived",
+      "scope": "static_memory_plan",
+      "unit": "bytes",
+      "value": "5723752"
+    },
+    "readonly": {
+      "evidence": "derived",
+      "scope": "allocated_readonly_sections",
+      "unit": "bytes",
+      "value": "5724248"
+    }
+  },
+  "dynamic_unique_working_set": {
+    "reason": "Simulation samples aggregate events without a physical data-address trace.",
+    "value": null
+  },
+  "effective_d_line_traffic": {
+    "definition": "Line installations or writebacks multiplied by configured D-cache line bytes",
+    "fields": [
+      "d_fill_line_bytes",
+      "d_writeback_line_bytes"
+    ],
+    "file": "cache_sweep.csv"
+  }
+}

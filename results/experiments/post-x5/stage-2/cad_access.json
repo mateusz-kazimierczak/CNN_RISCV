@@ -1,0 +1,27 @@
+{
+  "archived_default": "results/synthesis/x4/summary.json",
+  "archived_default_sha256": "2f84f5dfaab15fd38262ccce5cb47cbc55ffe3c29fd6e599ba5322ab26ec09ce",
+  "candidate_area": null,
+  "candidate_timing": null,
+  "checks": [
+    {
+      "failures": [
+        "FAIL_GROUP_ee6455",
+        "FAIL_LIBRARY_READABLE"
+      ],
+      "log": "build/experiments/post-x5/stage-2/cad-doctor.log",
+      "sha256": "472f4ea5ae02b096fb5ca79b3768bd6b81633c32115a073aca5d9db5b17b6cf7"
+    },
+    {
+      "failures": [
+        "FAIL_GROUP_ee6455",
+        "FAIL_LIBRARY_READABLE"
+      ],
+      "log": "build/experiments/post-x5/stage-2/cad-doctor-after-x5.log",
+      "sha256": "65250a34d0b5e36eef814f7efc5c4c1b56175af636c68ce35131d09c3d2f2e69"
+    }
+  ],
+  "dc_version_detected": "X-2025.06",
+  "reason": "Both probes lacked ee6455 membership and could not read the matched SAED32 library.",
+  "status": "BLOCKED"
+}

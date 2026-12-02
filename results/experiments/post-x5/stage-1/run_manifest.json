@@ -1,0 +1,195 @@
+{
+  "accepted": {
+    "B1": {
+      "attempt": "a05-complete",
+      "events": "receipts/B1/events.json",
+      "events_sha256": "1d010539a394de9b93e82e632cc9de5c1be2df4ce9176fba5538d80ce50041c0",
+      "receipt": "receipts/B1/run.json",
+      "status": "PASS"
+    },
+    "X1": {
+      "attempt": "a06-complete",
+      "events": "receipts/X1/events.json",
+      "events_sha256": "ac3eb91e5ccb6a5745c6cf3f3f60d1d46adf6f02df40444c2f10dde9227ad3b2",
+      "receipt": "receipts/X1/run.json",
+      "status": "PASS"
+    },
+    "X2": {
+      "attempt": "a06-complete",
+      "events": "receipts/X2/events.json",
+      "events_sha256": "fb04d12d86a98a1095ddea6062a62be2484cc282662e896bb2e39a515c594b51",
+      "receipt": "receipts/X2/run.json",
+      "status": "PASS"
+    },
+    "X3": {
+      "attempt": "a06-complete",
+      "events": "receipts/X3/events.json",
+      "events_sha256": "2813b4b13ad4108b9ceb87199dabd64fedf6799f29770d28ffe458c6cad5addd",
+      "receipt": "receipts/X3/run.json",
+      "status": "PASS"
+    },
+    "X4": {
+      "attempt": "a05-complete",
+      "events": "receipts/X4/events.json",
+      "events_sha256": "a8c8eebebd3215efcda9e38cdabe3203cccd3f9c2d96139160f71ac01f3a2c51",
+      "receipt": "receipts/X4/run.json",
+      "status": "PASS"
+    },
+    "X5": {
+      "attempt": "a05-complete",
+      "events": "receipts/X5/events.json",
+      "events_sha256": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+      "receipt": "receipts/X5/run.json",
+      "status": "PASS"
+    },
+    "X5-repeat": {
+      "attempt": "a05-complete",
+      "events": "receipts/X5-repeat/events.json",
+      "events_sha256": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+      "receipt": "receipts/X5-repeat/run.json",
+      "status": "PASS"
+    }
+  },
+  "attempts": {
+    "a05-complete": {
+      "directed_tests": {
+        "profile_disabled_equals_enabled": true,
+        "status": "PASS"
+      },
+      "environment": {
+        "cpus": 24,
+        "meminfo": [
+          "MemTotal:       32571528 kB",
+          "MemFree:        31613560 kB",
+          "MemAvailable:   31770188 kB"
+        ],
+        "uname": [
+          "Linux",
+          "laptop",
+          "6.6.87.2-microsoft-standard-WSL2",
+          "#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025",
+          "x86_64"
+        ]
+      },
+      "jobs": 4,
+      "operator_map_sha256": "eb19a7e36bf67297b06501da337a950b6eb6d5c1c4541210ff4c3f8452d5cc38",
+      "runs": {
+        "B1": {
+          "events": "runs/B1/events.json",
+          "events_sha256": "1d010539a394de9b93e82e632cc9de5c1be2df4ce9176fba5538d80ce50041c0",
+          "receipt": "runs/B1/run.json",
+          "status": "PASS"
+        },
+        "X1": {
+          "error": "X1 differs from historical monitor_sha256",
+          "status": "FAIL"
+        },
+        "X2": {
+          "error": "X2 differs from historical monitor_sha256",
+          "status": "FAIL"
+        },
+        "X3": {
+          "error": "X3 differs from historical monitor_sha256",
+          "status": "FAIL"
+        },
+        "X4": {
+          "events": "runs/X4/events.json",
+          "events_sha256": "a8c8eebebd3215efcda9e38cdabe3203cccd3f9c2d96139160f71ac01f3a2c51",
+          "receipt": "runs/X4/run.json",
+          "status": "PASS"
+        },
+        "X5": {
+          "events": "runs/X5/events.json",
+          "events_sha256": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+          "receipt": "runs/X5/run.json",
+          "status": "PASS"
+        },
+        "X5-repeat": {
+          "events": "runs/X5-repeat/events.json",
+          "events_sha256": "12f082f22b51352a7241220f423f465846a4ae6856ae321404198ba5beb6bd2c",
+          "receipt": "runs/X5-repeat/run.json",
+          "status": "PASS"
+        }
+      },
+      "starting_commit": "0d947879305e94d10a9d38e1b6269173d3202de6",
+      "status": "PARTIAL",
+      "supervisor_pid": 390,
+      "verilator_binary_sha256": "cb6ddcec39613a72e3547ddf0f389e3f5f920981605e9bbd75656ec907bffe97",
+      "verilator_revision": "24b2ac24c721fdad89bba75a492e02c6aa63f32e",
+      "x5_repeat_exact": true
+    },
+    "a06-complete": {
+      "directed_tests": {
+        "reused_x5_directed_tests": true,
+        "status": "PASS"
+      },
+      "environment": {
+        "cpus": 24,
+        "meminfo": [
+          "MemTotal:       32571528 kB",
+          "MemFree:        30342604 kB",
+          "MemAvailable:   31188384 kB"
+        ],
+        "uname": [
+          "Linux",
+          "laptop",
+          "6.6.87.2-microsoft-standard-WSL2",
+          "#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025",
+          "x86_64"
+        ]
+      },
+      "jobs": 4,
+      "reference_attempt": "/home/mat/code/arch_project-post-x5-s1-20261202-a05/build/experiments/post-x5/stage-1/stage1-20261202-a05",
+      "runs": {
+        "X1": {
+          "events": "runs/X1/events.json",
+          "events_sha256": "ac3eb91e5ccb6a5745c6cf3f3f60d1d46adf6f02df40444c2f10dde9227ad3b2",
+          "receipt": "runs/X1/run.json",
+          "status": "PASS"
+        },
+        "X2": {
+          "events": "runs/X2/events.json",
+          "events_sha256": "fb04d12d86a98a1095ddea6062a62be2484cc282662e896bb2e39a515c594b51",
+          "receipt": "runs/X2/run.json",
+          "status": "PASS"
+        },
+        "X3": {
+          "events": "runs/X3/events.json",
+          "events_sha256": "2813b4b13ad4108b9ceb87199dabd64fedf6799f29770d28ffe458c6cad5addd",
+          "receipt": "runs/X3/run.json",
+          "status": "PASS"
+        }
+      },
+      "starting_commit": "0d947879305e94d10a9d38e1b6269173d3202de6",
+      "status": "PASS",
+      "supervisor_pid": 1412,
+      "verilator_binary_sha256": "cb6ddcec39613a72e3547ddf0f389e3f5f920981605e9bbd75656ec907bffe97",
+      "verilator_revision": "24b2ac24c721fdad89bba75a492e02c6aa63f32e",
+      "x5_repeat_exact": true
+    }
+  },
+  "evidence_checks": {
+    "independent_spike_match": [
+      "B1",
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "X5"
+    ],
+    "partition_cycle_sum": [
+      "B1",
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "X5"
+    ],
+    "x5_spike_memory_branch_and_ahb": true,
+    "x5_unit_conservation": true
+  },
+  "outstanding": [],
+  "stage": 1,
+  "status": "PASS",
+  "x5_repeat_exact": true
+}

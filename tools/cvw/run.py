@@ -115,6 +115,12 @@ def run(args):
         plusargs.append(
             f"+PROJECT_OUTPUT_POINTER_PC={workload['output_pointer_load_pc']}"
         )
+    if args.profile_events:
+        if "profile_schema" not in integration:
+            raise ValueError("profiling requires a verified profiling overlay")
+        plusargs.append(f"+PROJECT_PROFILE={output / 'events.json'}")
+        if args.profile_units:
+            plusargs.append(f"+PROJECT_PROFILE_UNITS={args.profile_units.resolve()}")
     if "custom_instructions" in workload:
         plusargs += [
             f"+PROJECT_EXPECTED_QMAC={workload['custom_instructions']['xqmac8']}",
@@ -137,7 +143,7 @@ def run(args):
         "--sim",
         "verilator",
         "--name",
-        args.configuration,
+        output.name if args.profile_events else args.configuration,
         "--args",
         " ".join(plusargs),
     ]
@@ -158,6 +164,8 @@ def run(args):
     }
     if args.expected_simulator_sha256:
         record["expected_simulator_sha256"] = args.expected_simulator_sha256
+    if args.profile_units:
+        record["profile_units_sha256"] = digest(args.profile_units)
     write_json(output / "run.json", record)
     started = time.monotonic()
     try:
@@ -200,6 +208,13 @@ def run(args):
         actual = (output / "output.bin").read_bytes()
         if actual != expected_output.read_bytes():
             raise ValueError("complete output mismatch")
+        if args.profile_events:
+            events = json.loads((output / "events.json").read_text())
+            if events["total"]["cycles"] != int(metrics["cycles"]) or events["total"]["instructions"] != int(metrics["instructions"]):
+                raise ValueError("profiling and invocation metrics disagree")
+            if args.profile_units and digest(args.profile_units) != record["profile_units_sha256"]:
+                raise ValueError("operator boundaries changed during inference")
+            record["events_sha256"] = digest(output / "events.json")
         record.update(
             status="PASS",
             metrics=metrics,
@@ -238,4 +253,9 @@ if __name__ == "__main__":
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--timeout", type=int, default=86400)
     parser.add_argument("--max-cycles", type=int, default=50000000000)
-    run(parser.parse_args())
+    parser.add_argument("--profile-events", action="store_true")
+    parser.add_argument("--profile-units", type=Path)
+    args = parser.parse_args()
+    if args.profile_units and not args.profile_events:
+        parser.error("--profile-units requires --profile-events")
+    run(args)

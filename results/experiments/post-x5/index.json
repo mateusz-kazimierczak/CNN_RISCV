@@ -1,0 +1,12 @@
+{
+  "stage": 1,
+  "status": "PASS",
+  "report": "docs/post-x5/stage-1.md",
+  "proposed_report_text": "docs/post-x5/stage-1-report-text.md",
+  "manifest": "results/experiments/post-x5/stage-1/run_manifest.json",
+  "dictionary": "results/experiments/post-x5/stage-1/event_dictionary.json",
+  "full_model_counters": "results/experiments/post-x5/stage-1/full_model_counters.csv",
+  "operator_counters": "results/experiments/post-x5/stage-1/operator_counters.csv",
+  "receipts": "results/experiments/post-x5/stage-1/receipts",
+  "outstanding": []
+}

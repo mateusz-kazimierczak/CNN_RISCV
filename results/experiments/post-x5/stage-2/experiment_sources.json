@@ -1,0 +1,15 @@
+{
+  "bundle": {
+    "path": "build/experiments/post-x5/stage-2/source-a01.tar.gz",
+    "sha256": "9e90712a8d4cd4aa0c92f616f3d1691a04f561d79011293d2a474d8dc66aab41"
+  },
+  "source": {
+    "verilator": "24b2ac24c721fdad89bba75a492e02c6aa63f32e",
+    "wally": "712ee9719467e9e9987cebd55926ae8e01b08770"
+  },
+  "stage1_controls": {
+    "B1": "2000f8913472c0be717a46a9ae2d93f19781b918179efe6d329e0cbb39edae65",
+    "X5": "bd2282e8edbfebba352cee4726aa170d0eba276618c187bfca44e202e9a431c7"
+  },
+  "starting_commit": "0d947879305e94d10a9d38e1b6269173d3202de6"
+}

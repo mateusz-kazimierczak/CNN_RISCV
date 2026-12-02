@@ -1,0 +1,147 @@
+{
+  "command": [
+    "python3",
+    "/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/overlays/X2/bin/wsim",
+    "arch_project_xrequant",
+    "/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/inputs/X2/X2.elf",
+    "--sim",
+    "verilator",
+    "--name",
+    "X2",
+    "--args",
+    "+PROJECT_ENTRY=80007260 +PROJECT_RETURN=800079b0 +PROJECT_EXPECTED=436158109 +PROJECT_MAX_CYCLES=50000000000 +PROJECT_METRICS=/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/runs/X2/metrics.json +PROJECT_OUTPUT_FILE=/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/runs/X2/output.bin +PROJECT_OUTPUT=804b9060 +PROJECT_PROFILE=/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/runs/X2/events.json +PROJECT_EXPECTED_QMAC=42317184 +PROJECT_EXPECTED_REQUANT=7369032 +PROJECT_CUSTOM_METRICS=/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/runs/X2/custom-metrics.json"
+  ],
+  "configuration": "X2",
+  "contract_sha256": "e4f68dca3ff2762354b73a1be8f40f4860eefde7d8f2d7a027629fbb196c4dcf",
+  "cpi": {
+    "denominator": "436158109",
+    "numerator": "517650202"
+  },
+  "elf_sha256": "585fdb35d053c13a63806b6236b7402f629f0739e872ebfa245a41d926d46f42",
+  "events_sha256": "fb04d12d86a98a1095ddea6062a62be2484cc282662e896bb2e39a515c594b51",
+  "expected_output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "expected_simulator_sha256": "d80ae2e904ecaef9cca0f3ad2f7f471ac5164661497cda0f03ad7f031e267030",
+  "integration": {
+    "config_sha256": "b98fe0c07938dcc87a35a3344ba4480efcb0e06a1b7a976a3a58fffaa6d16c89",
+    "configuration": "arch_project_xrequant",
+    "configurations": {
+      "arch_project_xrequant": {
+        "sha256": "b98fe0c07938dcc87a35a3344ba4480efcb0e06a1b7a976a3a58fffaa6d16c89",
+        "xlen": 64,
+        "xqmac8": true,
+        "xrequant": true
+      },
+      "arch_project_xrequant_off": {
+        "sha256": "8d7ab915a2cfab3d4df29f770ec734432ba1b0d84a39185ffe3654c8d10ddd70",
+        "xlen": 64,
+        "xqmac8": true,
+        "xrequant": false
+      },
+      "arch_project_xrequant_only": {
+        "sha256": "2907e129601078eb2d2df5c3a8b0f38b67b0f2878e11e336da9868e8f7d11a54",
+        "xlen": 64,
+        "xqmac8": false,
+        "xrequant": true
+      },
+      "arch_project_xrequant_rv32": {
+        "sha256": "28e79dee8fde18bc88d071da2ee7c9cd139cce02df018964902760f739e4bff1",
+        "xlen": 32,
+        "xqmac8": true,
+        "xrequant": true
+      }
+    },
+    "extension": "Xqmac8-Xrequant-v1",
+    "files_sha256": {
+      "config/shared/parameter-defs.vh": "eb8e445208a64086ef27ce0e6744bd55a0f3e806ae88a0035ee63eb3f2acc868",
+      "src/cvw.sv": "31896b4ffa6bde463f4bfb96d9eccf511477fe882ccafc47c917a2cbe4416b11",
+      "src/ieu/controller.sv": "e35f626f9815b87a9f7192f2662cbc9f9b96ddb8c606be481588e74d00bed386",
+      "src/ieu/datapath.sv": "1777ec2db4c20b38dfb31888272b0b93968c09a82545d0877eda8abae40c800a",
+      "src/ieu/ieu.sv": "92d04289c636d0244e93566b031fd887a65d2c79e02b2d2891844fe06ea93a29",
+      "src/ieu/regfile.sv": "166eae711a82a7752592f188efac8925c278bd1954d4ae78b52ea07915072354",
+      "src/ieu/xqmac8.sv": "551f4f0a802828c73b20fb0d4f8d8647fd80df735303a10dc3010a9bda07aa5a",
+      "src/ieu/xrequant.sv": "124c6b721b53665204611c48b2956a4f325bef67663a8c275b65ca62a45b1de9",
+      "src/privileged/privileged.sv": "fdb2680738a6ea6ede2a023d5a456476d1778308a206045941faa5be8cfec511",
+      "src/privileged/privpiperegs.sv": "e71bef2fc6897023caf82592e583064c037ba3c45299e1d6b412c1abaa53fa02",
+      "src/wally/wallypipelinedcore.sv": "2ee803400f80f0fe36db7d6913cb42b586732a02f8a268ac34424d7563991ad5",
+      "testbench/post_x5_events.svh": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+      "testbench/project_monitor.svh": "5a6e6052071263b1b1e21b23bd56d716754e350b4a807613a98f5bb9ea178ee9",
+      "testbench/testbench.sv": "23d8339bddf7751cd9f12ccc7ea07c1363a12dd21305940d97784484090bcf1a"
+    },
+    "generator_sha256": "2ac45bbee240b9c8345754284d057585965e45fd939540c707d2a799ce56049f",
+    "historical_monitor_sha256": "d1203b981c1ec080267ba409da21eaa20d7f3d47719ac125409b2115daeaa724",
+    "implementation": "combinational E-stage units, forwarded descriptor validation, precise M-stage illegal trap",
+    "instruction_mask": "0xfe00707f",
+    "instruction_matches": {
+      "xqmac8": "0x0000000b",
+      "xrequant": "0x0000100b"
+    },
+    "measurement": "same full-inference boundary as B0/B1; separate custom retirement counts",
+    "monitor_sha256": "5a6e6052071263b1b1e21b23bd56d716754e350b4a807613a98f5bb9ea178ee9",
+    "patches_sha256": {
+      "rtl/cvw/xqmac8.patch": "3d6a35da46ddccf01d38b62486d57c9d052882266c37f9f886d2971daa267ef6",
+      "rtl/cvw/xrequant.patch": "232f32250e008589b50c1d00153d5868987c227e78afd49ecb7dc2f51f7bf294"
+    },
+    "profile_schema": 1,
+    "project_sources_sha256": {
+      "rtl/cvw/xqmac8.patch": "3d6a35da46ddccf01d38b62486d57c9d052882266c37f9f886d2971daa267ef6",
+      "rtl/cvw/xqmac8.sv": "551f4f0a802828c73b20fb0d4f8d8647fd80df735303a10dc3010a9bda07aa5a",
+      "rtl/cvw/xrequant.patch": "232f32250e008589b50c1d00153d5868987c227e78afd49ecb7dc2f51f7bf294",
+      "rtl/cvw/xrequant.sv": "124c6b721b53665204611c48b2956a4f325bef67663a8c275b65ca62a45b1de9",
+      "tools/cvw/custom_monitor.svh": "c9ab03b547e23b6adb0adb4334144775190dc87b05c730574a90223f565a2239",
+      "tools/cvw/post_x5/events.svh": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+      "tools/cvw/post_x5/stage1.py": "c9568e56ae8015dd7047fb7425080e9c51d5c6d1db5f3991c6213cc13689a998",
+      "tools/cvw/prepare.py": "07f415de779e8599f7a3a9a5acb9c4a1cc5c6d60d2f08b7eddc26d26ad28bccb",
+      "tools/cvw/prepare_full_custom.py": "af482e80e37ab7294267e71a3e62b6574fa834b0da0ad1b0b3d9878bfdb11634",
+      "tools/cvw/prepare_xrequant.py": "2ac45bbee240b9c8345754284d057585965e45fd939540c707d2a799ce56049f",
+      "tools/cvw/project_monitor.svh": "8c32844878e67f730eab6db1c0805ac20e92440a4b78fd15126ff25530d56894",
+      "tools/cvw/run.py": "d0f9e455dec01ff5313ecf5e1d3a92472dde699c8e860ccc50f0590b289d21bd",
+      "tools/cvw/smoke.py": "37b34e966891eabd51a636aa5958f439af85367d78b8bdcbaede50cae7718260",
+      "tools/cvw/windows_suite.sh": "81a5080e17d6e4eca90ddfe0c35ddfb31d00e3683ef5c208e120185e364d866a"
+    },
+    "rtl_modified": true,
+    "schema_version": 1,
+    "testbench_sha256": "23d8339bddf7751cd9f12ccc7ea07c1363a12dd21305940d97784484090bcf1a",
+    "unprofiled_monitor_sha256": "b0ad59fe2544c15e56799d557473d2ff067f3be6d95e2b9784273b4484d35583",
+    "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+  },
+  "launcher_pid": 2422,
+  "metrics": {
+    "custom_instructions": {
+      "xqmac8": "42317184",
+      "xrequant": "7369032"
+    },
+    "cycles": "517650202",
+    "instructions": "436158109",
+    "scope": "invocation M-stage entry commit inclusive to caller return-site commit exclusive"
+  },
+  "output_bytes_compared": 1000,
+  "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "runner_pid": 2370,
+  "schema_version": 1,
+  "simulator_sha256": "d80ae2e904ecaef9cca0f3ad2f7f471ac5164661497cda0f03ad7f031e267030",
+  "status": "PASS",
+  "verilator": "Verilator 5.046 2026-02-28 rev v5.046",
+  "wall_seconds": 1696.2582876969998,
+  "workload": {
+    "build_evidence_sha256": "fe837c42d0523815976728f0abc21e4957b917abf150a97f1b023a73e8adf7ac",
+    "capture_id": "7f3f4938613c6b9fe38dbd586c10bbd897190c9e4e9ba6eef291f7fd2119e5fb",
+    "checkpoint": "X2-optimized",
+    "custom_instructions": {
+      "xqmac8": "42317184",
+      "xrequant": "7369032"
+    },
+    "elf_sha256": "585fdb35d053c13a63806b6236b7402f629f0739e872ebfa245a41d926d46f42",
+    "entry": "80007260",
+    "expected_instructions": "436158109",
+    "extension": "Xqmac8-Xrequant-v1",
+    "output_address": "804b9060",
+    "output_address_instructions": {
+      "addi": "e1a50513",
+      "auipc": "004b2517",
+      "pc": "80007246"
+    },
+    "output_pointer_evidence": "Unique AUIPC/ADDI pair returning a0_output; decoded from hash-bound linked ELF.",
+    "pass_text": "X2 EfficientNet-Lite0 inference: PASS",
+    "return": "800079b0"
+  }
+}

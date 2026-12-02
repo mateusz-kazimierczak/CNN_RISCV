@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "sampling": {
+    "edge": "posedge clk before RTL nonblocking updates; same as invocation monitor",
+    "window": "committed entry inclusive; committed caller return PC exclusive",
+    "width_bits": 64,
+    "availability": "Host signals are available in the Stage 1 RV64IMC overlays. Numerical measurements require an accepted run.",
+    "boundary_rule": "Front-end, cache and AHB events are time-window events. An event can belong to a different instruction or cross an invocation/operator boundary."
+  },
+  "wally_hpm": {
+    "revision": "712ee9719467e9e9987cebd55926ae8e01b08770",
+    "source": "src/privileged/csrc.sv",
+    "runtime_use": "RV64 registers are 64 bits. On this Wally revision the counter index fixes the event; a nonzero mhpmevent CSR enables it, subject to inhibit. Reset clears programmable event CSRs. Stage 1 samples signals directly without programming CSRs.",
+    "event_by_counter": {
+      "0": "mcycle",
+      "1": "reserved",
+      "2": "minstret",
+      "3": "conditional branches",
+      "4": "non-return jumps",
+      "5": "returns",
+      "6": "predictor wrong",
+      "7": "wrong direction",
+      "8": "wrong target",
+      "9": "return-address prediction wrong",
+      "10": "instruction class wrong",
+      "11": "pipelined LoadStallM",
+      "12": "pipelined StoreStallM",
+      "13": "DCacheAccess",
+      "14": "DCacheMiss (line installation)",
+      "15": "DCacheStallM",
+      "16": "ICacheAccess",
+      "17": "ICacheMiss (line installation)",
+      "18": "ICacheStallF",
+      "19": "CSR writes",
+      "20": "I-cache invalidate",
+      "21": "sfence.vma",
+      "22": "interrupts",
+      "23": "exceptions",
+      "24": "integer or FP division busy",
+      "25": "hardwired zero",
+      "26": "hardwired zero",
+      "27": "hardwired zero",
+      "28": "hardwired zero",
+      "29": "hardwired zero",
+      "30": "hardwired zero",
+      "31": "hardwired zero"
+    }
+  },
+  "events": [
+    {
+      "name": "cycles",
+      "source": "tools/cvw/project_monitor.svh",
+      "signal": "1'b1",
+      "definition": "One clock per in-window edge."
+    },
+    {
+      "name": "instructions",
+      "source": "tools/cvw/project_monitor.svh",
+      "signal": "project_commit",
+      "definition": "M-stage commit with InstrValidM, !StallW and !FlushW."
+    },
+    {
+      "name": "i_accesses",
+      "source": "src/cache/cachefsm.sv",
+      "signal": "dut.core.ICacheAccess",
+      "definition": "Consumed cache service pulse in ACCESS or ADDRESS_SETUP with nonzero CacheRW, no Stall and no FlushStage. Includes speculative fetches and both pieces of a spilled fetch."
+    },
+    {
+      "name": "i_fills",
+      "source": "src/cache/cachefsm.sv",
+      "signal": "dut.core.ICacheMiss",
+      "definition": "Installed instruction-cache line (STATE_WRITE_LINE is one edge per line). A speculative fetch can cause a fill."
+    },
+    {
+      "name": "d_read_accesses",
+      "source": "src/cache/cachefsm.sv; src/lsu/lsu.sv",
+      "signal": "dut.core.DCacheAccess && profile_d_rw[1]",
+      "definition": "Consumed D-cache service pulse with CacheRWM[1]. Cacheability and HoldAccessM suppress uncached and reissued accesses."
+    },
+    {
+      "name": "d_write_accesses",
+      "source": "src/cache/cachefsm.sv; src/lsu/lsu.sv",
+      "signal": "dut.core.DCacheAccess && profile_d_rw[0]",
+      "definition": "Consumed D-cache service pulse with CacheRWM[0]. The studied RV64IMC configurations exclude AMOs and split misaligned data accesses."
+    },
+    {
+      "name": "d_read_fills",
+      "source": "src/cache/cachefsm.sv; src/lsu/lsu.sv",
+      "signal": "dut.core.DCacheMiss && profile_d_rw[1]",
+      "definition": "One installed line gated by CacheRWM[1]."
+    },
+    {
+      "name": "d_write_fills",
+      "source": "src/cache/cachefsm.sv; src/lsu/lsu.sv",
+      "signal": "dut.core.DCacheMiss && profile_d_rw[0]",
+      "definition": "One installed line gated by CacheRWM[0]. A write takes the write-allocate path."
+    },
+    {
+      "name": "d_unclassified_fills",
+      "source": "src/cache/cachefsm.sv; src/lsu/lsu.sv",
+      "signal": "dut.core.DCacheMiss && !(|profile_d_rw)",
+      "definition": "Installed D-cache line with neither CacheRWM bit set at sampling."
+    },
+    {
+      "name": "i_line_bus_completions",
+      "source": "src/ebu/buscachefsm.sv; src/ifu/ifu.sv",
+      "signal": "profile_i_bus_ack",
+      "definition": "ICacheBusAck on final ready data beat. A read completion precedes installation."
+    },
+    {
+      "name": "d_line_bus_completions",
+      "source": "src/ebu/buscachefsm.sv; src/lsu/lsu.sv",
+      "signal": "profile_d_bus_ack",
+      "definition": "DCacheBusAck on final ready data beat. Includes writeback completions and refill completions."
+    },
+    {
+      "name": "d_writebacks",
+      "source": "src/ebu/buscachefsm.sv; src/ebu/ahbcacheinterface.sv",
+      "signal": "profile_d_writeback",
+      "definition": "DCacheBusAck without CaptureEn. During CacheAccess the fetch path asserts CaptureEn on each ready data beat. The writeback path does not."
+    },
+    {
+      "name": "uncached_i_address_beats",
+      "source": "src/ifu/ifu.sv; src/ebu/ebu.sv",
+      "signal": "profile_i_uncached",
+      "definition": "Accepted IFU address beat while the uncached bypass BusRW is asserted."
+    },
+    {
+      "name": "uncached_d_address_beats",
+      "source": "src/lsu/lsu.sv; src/ebu/ebu.sv",
+      "signal": "profile_d_uncached",
+      "definition": "Accepted LSU address beat while the uncached bypass BusRW is asserted."
+    },
+    {
+      "name": "ahb_read_beats",
+      "source": "testbench/testbench.sv; src/ebu/ebu.sv",
+      "signal": "profile_ahb_accept && !HWRITE",
+      "definition": "Accepted read address beat on the SoC AHB link. HCLK equals clk."
+    },
+    {
+      "name": "ahb_write_beats",
+      "source": "testbench/testbench.sv; src/ebu/ebu.sv",
+      "signal": "profile_ahb_accept && HWRITE",
+      "definition": "Accepted write address beat on the SoC AHB link."
+    },
+    {
+      "name": "ahb_read_transactions",
+      "source": "testbench/testbench.sv; src/ebu/buscachefsm.sv",
+      "signal": "profile_ahb_accept && !HWRITE && !HTRANS[0]",
+      "definition": "Accepted NONSEQ read address, one per burst or single."
+    },
+    {
+      "name": "ahb_write_transactions",
+      "source": "testbench/testbench.sv; src/ebu/buscachefsm.sv",
+      "signal": "profile_ahb_accept && HWRITE && !HTRANS[0]",
+      "definition": "Accepted NONSEQ write address, one per burst or single."
+    },
+    {
+      "name": "ahb_read_bytes",
+      "source": "testbench/testbench.sv; src/ebu/ebu.sv",
+      "signal": "HREADY && HTRANS[1] && !HWRITE; accumulate 1 << HSIZE",
+      "definition": "Nominal bytes in accepted AHB read addresses. Data completion can cross the boundary."
+    },
+    {
+      "name": "ahb_write_bytes",
+      "source": "testbench/testbench.sv; src/ebu/ebu.sv",
+      "signal": "HREADY && HTRANS[1] && HWRITE; accumulate 1 << HSIZE",
+      "definition": "Nominal bytes in accepted AHB write addresses. Transfer size may differ from population of data-phase write strobes."
+    },
+    {
+      "name": "i_cache_busy",
+      "source": "src/cache/cachefsm.sv; src/ifu/ifu.sv",
+      "signal": "dut.core.ICacheStallF",
+      "definition": "Raw cache stall pin, including speculative fetches and refill bookkeeping."
+    },
+    {
+      "name": "d_cache_busy",
+      "source": "src/cache/cachefsm.sv; src/lsu/lsu.sv",
+      "signal": "dut.core.DCacheStallM",
+      "definition": "Raw cache stall pin. Includes lookup miss, refill bookkeeping and dirty eviction."
+    },
+    {
+      "name": "ifu_wait",
+      "source": "src/hazard/hazard.sv; src/ifu/ifu.sv",
+      "signal": "profile_ifu_wait",
+      "definition": "IFU contribution to StallWCause. Includes bus wait, cache busy, fetch spill and translation conditions. Suppressed by FlushDCause."
+    },
+    {
+      "name": "lsu_wait",
+      "source": "src/hazard/hazard.sv; src/lsu/lsu.sv",
+      "signal": "profile_lsu_wait",
+      "definition": "LSU contribution to StallWCause, gated by !FlushW. Includes cache, bus and LSU spill/page-walk sources."
+    },
+    {
+      "name": "i_cache_wait",
+      "source": "src/hazard/hazard.sv; src/cache/cachefsm.sv",
+      "signal": "profile_ifu_wait && dut.core.ICacheStallF",
+      "definition": "Intersection of IFU pipeline-blocking wait and I-cache busy."
+    },
+    {
+      "name": "d_cache_wait",
+      "source": "src/hazard/hazard.sv; src/cache/cachefsm.sv",
+      "signal": "profile_lsu_wait && dut.core.DCacheStallM",
+      "definition": "Intersection of LSU pipeline-blocking wait and D-cache busy."
+    },
+    {
+      "name": "ifu_lsu_overlap",
+      "source": "src/hazard/hazard.sv",
+      "signal": "profile_ifu_wait && profile_lsu_wait",
+      "definition": "Both global wait causes active on the same edge."
+    },
+    {
+      "name": "load_use",
+      "source": "src/ieu/controller.sv; src/hazard/hazard.sv",
+      "signal": "profile_load_use",
+      "definition": "Decode held and Execute advances with valid Decode and Execute instructions and LoadStallD. Wally matches a nonzero producer rd against decoded consumer sources. A later M-stage bubble can land on a different edge."
+    },
+    {
+      "name": "store_load_interlock",
+      "source": "src/ieu/controller.sv; src/hazard/hazard.sv",
+      "signal": "profile_store_load",
+      "definition": "Decode held and Execute advances with valid Decode and Execute instructions and StoreStallD."
+    },
+    {
+      "name": "div_busy",
+      "source": "src/wally/wallypipelinedcore.sv",
+      "signal": "dut.core.DivBusyE",
+      "definition": "Raw integer DivBusyE status."
+    },
+    {
+      "name": "branches",
+      "source": "src/ifu/bpred/bpred.sv",
+      "signal": "project_commit && dut.core.IClassM[0]",
+      "definition": "Retired conditional branches, using IClassM[0]."
+    },
+    {
+      "name": "branch_mispredicts",
+      "source": "src/ifu/bpred/bpred.sv",
+      "signal": "project_commit && dut.core.IClassM[0] && dut.core.BPWrongM",
+      "definition": "Retired conditional branches with carried BPWrongM."
+    },
+    {
+      "name": "control_mispredicts",
+      "source": "src/ifu/bpred/bpred.sv",
+      "signal": "project_commit && dut.core.BPWrongM",
+      "definition": "Committed M-stage BPWrongM including target/class/control mistakes outside conditional branches."
+    },
+    {
+      "name": "redirects",
+      "source": "src/ifu/bpred/bpred.sv; src/hazard/hazard.sv",
+      "signal": "dut.core.BPWrongE && !dut.core.StallE && !dut.core.FlushM",
+      "definition": "Valid BPWrongE that advances out of Execute and is not squashed at M. An event per accepted predictor redirect. Younger wrong-path instructions neither retire nor count as branches."
+    },
+    {
+      "name": "stall_decode",
+      "source": "src/hazard/hazard.sv",
+      "signal": "dut.core.StallD",
+      "definition": "Decode stage hold. Includes downstream holds."
+    },
+    {
+      "name": "stall_execute",
+      "source": "src/hazard/hazard.sv",
+      "signal": "dut.core.StallE",
+      "definition": "Execute stage hold. Includes downstream holds."
+    },
+    {
+      "name": "stall_writeback",
+      "source": "src/hazard/hazard.sv",
+      "signal": "dut.core.StallW",
+      "definition": "Global hold on StallW."
+    },
+    {
+      "name": "flush_any",
+      "source": "src/hazard/hazard.sv",
+      "signal": "dut.core.FlushD || dut.core.FlushE || dut.core.FlushM || dut.core.FlushW",
+      "definition": "Union of D/E/M/W flush flags. Includes dependency bubble insertion."
+    },
+    {
+      "name": "stall_flush_union",
+      "source": "src/hazard/hazard.sv",
+      "signal": "dut.core.StallD || dut.core.FlushD || dut.core.FlushE || dut.core.FlushM || dut.core.FlushW",
+      "definition": "Decode hold or any stage flush."
+    },
+    {
+      "name": "retire_busy",
+      "source": "tools/cvw/project_monitor.svh",
+      "signal": "project_commit",
+      "definition": "The commit bucket in the disjoint partition."
+    },
+    {
+      "name": "no_retire_lsu_only",
+      "source": "src/hazard/hazard.sv",
+      "signal": "!project_commit && profile_lsu_wait && !profile_ifu_wait",
+      "definition": "No commit, LSU is the only active measured global wait source."
+    },
+    {
+      "name": "no_retire_ifu_only",
+      "source": "src/hazard/hazard.sv",
+      "signal": "!project_commit && profile_ifu_wait && !profile_lsu_wait",
+      "definition": "No commit, IFU is the only active measured global wait source."
+    },
+    {
+      "name": "no_retire_ifu_lsu",
+      "source": "src/hazard/hazard.sv",
+      "signal": "!project_commit && profile_ifu_wait && profile_lsu_wait",
+      "definition": "No commit, both measured global wait sources active."
+    },
+    {
+      "name": "no_retire_other_global",
+      "source": "src/hazard/hazard.sv",
+      "signal": "!project_commit && dut.core.StallW && !profile_ifu_wait && !profile_lsu_wait",
+      "definition": "No commit, StallW active without an IFU or LSU contribution."
+    },
+    {
+      "name": "no_retire_decode_wait",
+      "source": "src/hazard/hazard.sv",
+      "signal": "!project_commit && !dut.core.StallW && dut.core.StallD",
+      "definition": "No commit, no global hold, Decode held."
+    },
+    {
+      "name": "no_retire_flush",
+      "source": "src/hazard/hazard.sv",
+      "signal": "!project_commit && !dut.core.StallD && profile_flush",
+      "definition": "No commit or Decode hold, at least one pipeline flush asserted."
+    },
+    {
+      "name": "no_retire_residual",
+      "source": "src/hazard/hazard.sv",
+      "signal": "!project_commit && !dut.core.StallD && !profile_flush",
+      "definition": "Remaining cycles with neither a commit nor a same-edge Decode hold or flush. May include older bubbles propagating through M."
+    },
+    {
+      "name": "xqmac8",
+      "source": "tools/cvw/custom_monitor.svh",
+      "signal": "project_commit && (InstrM & 32'hfe00707f) == 32'h0000000b",
+      "definition": "Committed exact Xqmac8 opcode. Arithmetic retirements, not multiplier activity."
+    },
+    {
+      "name": "xrequant",
+      "source": "tools/cvw/custom_monitor.svh",
+      "signal": "project_commit && (InstrM & 32'hfe00707f) == 32'h0000100b",
+      "definition": "Committed exact Xrequant opcode."
+    },
+    {
+      "name": "xdwmac8",
+      "source": "tools/cvw/custom_monitor.svh; tools/cvw/bank_monitor.svh",
+      "signal": "project_commit && (InstrM & 32'hfe007fff) == 32'h0000200b",
+      "definition": "Committed exact bank MAC opcode, excluding all bank set/get forms."
+    }
+  ],
+  "unavailable": {
+    "custom_lane_utilization": {
+      "value": null,
+      "reason": "Combinational packed datapaths and the bank update logic expose no independent lane-active event. Opcode retirements are available."
+    },
+    "physical_dram_traffic": {
+      "value": null,
+      "reason": "The simulation exposes accepted AHB addresses into the modeled SoC and RAM. Physical DRAM and off-chip traffic are absent."
+    },
+    "exact_root_cause_of_every_no_commit_cycle": {
+      "value": null,
+      "reason": "Hold and flush flags describe their active phase. Delayed bubbles can reach M after the initiating event. The partition retains a residual bucket."
+    }
+  }
+}

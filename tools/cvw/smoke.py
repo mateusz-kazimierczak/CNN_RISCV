@@ -17,13 +17,18 @@ def main():
     parser.add_argument("--wally", type=Path, default=ROOT / "build/cvw/wally")
     parser.add_argument("--output", type=Path, default=ROOT / "build/cvw/smoke")
     parser.add_argument("--custom", choices=("X1", "X2", "X3", "X4"))
+    parser.add_argument("--profile", action="store_true")
+    parser.add_argument("--fixture", type=Path)
+    parser.add_argument("--replay-elf", type=Path, help="Run an already linked smoke fixture byte for byte")
+    parser.add_argument("--extra-instructions", type=int, default=0)
+    parser.add_argument("--jobs", type=int, default=8)
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     source = ROOT / ".deps/cvw"
     overlay = args.wally.resolve()
     configuration = json.loads((overlay / "integration.json").read_text())["configuration"]
-    env = dict(os.environ, WALLY=str(overlay), RISCV=str(ROOT / ".deps"), JOBS="8")
+    env = dict(os.environ, WALLY=str(overlay), RISCV=str(ROOT / ".deps"), JOBS=str(args.jobs))
     env["PATH"] = os.pathsep.join(
         (str(ROOT / ".deps/verilator/bin"), str(overlay / "bin"), env["PATH"])
     )
@@ -32,8 +37,8 @@ def main():
     if not assembler or not linker:
         raise RuntimeError("install binutils-riscv64-unknown-elf first")
     elf = output / "smoke.elf"
-    assembly = ROOT / "tools/cvw/smoke.S"
-    expected_count = 19
+    assembly = args.fixture or ROOT / "tools/cvw/smoke.S"
+    expected_count = 19 + args.extra_instructions
     if args.custom:
         # Zero packed products preserve old rd=-1. A zero requant descriptor
         # produces zero, exercising cross-unit forwarding on the combined core.
@@ -55,30 +60,34 @@ def main():
             for pair in range(1, 4):
                 extra += f"  .insn r 0x0b, 4, {pair}, a3, x0, x0\n  bnez a3, 6f\n"
             expected_count += 16
+        fixture = assembly.read_text()
         assembly = output / "smoke.S"
-        assembly.write_text((ROOT / "tools/cvw/smoke.S").read_text().replace("smoke_invoke:\n", "smoke_invoke:\n" + extra))
-    subprocess.run(
-        [
-            assembler,
-            "-march=rv64imc",
-            "-mabi=lp64",
-            assembly,
-            "-o",
-            output / "smoke.o",
-        ],
-        check=True,
-    )
-    subprocess.run(
-        [
-            linker,
-            "-T",
-            ROOT / "tflm/platform/rv64imc/link.ld",
-            output / "smoke.o",
-            "-o",
-            elf,
-        ],
-        check=True,
-    )
+        assembly.write_text(fixture.replace("smoke_invoke:\n", "smoke_invoke:\n" + extra))
+    if args.replay_elf:
+        shutil.copyfile(args.replay_elf, elf)
+    else:
+        subprocess.run(
+            [
+                assembler,
+                "-march=rv64imc",
+                "-mabi=lp64",
+                assembly,
+                "-o",
+                output / "smoke.o",
+            ],
+            check=True,
+        )
+        subprocess.run(
+            [
+                linker,
+                "-T",
+                ROOT / "tflm/platform/rv64imc/link.ld",
+                output / "smoke.o",
+                "-o",
+                elf,
+            ],
+            check=True,
+        )
     subprocess.run(
         ["python3", source / "bin/elf2hex", elf, str(elf) + ".memfile"],
         env=env,
@@ -139,6 +148,8 @@ def main():
                 plusargs += f" +PROJECT_BANK +PROJECT_BANK_METRICS={output / (case + '-bank.json')}"
                 for name in bank_names:
                     plusargs += f" +PROJECT_EXPECTED_{name}={2 if case == 'wrong-bank' and name == 'xdwget1' else 1}"
+        if args.profile and case == "correct":
+            plusargs += f" +PROJECT_PROFILE={output / 'events.json'}"
         command = [
             "python3",
             str(overlay / "bin/wsim"),

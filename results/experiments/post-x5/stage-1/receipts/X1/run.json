@@ -1,0 +1,126 @@
+{
+  "command": [
+    "python3",
+    "/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/overlays/X1/bin/wsim",
+    "arch_project_xqmac8",
+    "/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/inputs/X1/X1.elf",
+    "--sim",
+    "verilator",
+    "--name",
+    "X1",
+    "--args",
+    "+PROJECT_ENTRY=8000b516 +PROJECT_RETURN=8000bd0c +PROJECT_EXPECTED=594975670 +PROJECT_MAX_CYCLES=50000000000 +PROJECT_METRICS=/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/runs/X1/metrics.json +PROJECT_OUTPUT_FILE=/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/runs/X1/output.bin +PROJECT_OUTPUT=804bd060 +PROJECT_PROFILE=/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/runs/X1/events.json +PROJECT_EXPECTED_QMAC=42317184 +PROJECT_EXPECTED_REQUANT=0 +PROJECT_CUSTOM_METRICS=/home/mat/code/arch_project-post-x5-s1-20261202-a06/build/experiments/post-x5/stage-1/stage1-20261202-a06/runs/X1/custom-metrics.json"
+  ],
+  "configuration": "X1",
+  "contract_sha256": "e4f68dca3ff2762354b73a1be8f40f4860eefde7d8f2d7a027629fbb196c4dcf",
+  "cpi": {
+    "denominator": "594975670",
+    "numerator": "687052832"
+  },
+  "elf_sha256": "f271a3d9d4726824e395b3f728b608026f74d42c988253252a4cbe671d5f0e5c",
+  "events_sha256": "ac3eb91e5ccb6a5745c6cf3f3f60d1d46adf6f02df40444c2f10dde9227ad3b2",
+  "expected_output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "expected_simulator_sha256": "56fe0a25cf3db3ba95e4c8876b79746d2026723710e62745ca799764714f17d0",
+  "integration": {
+    "config_sha256": "316dd32fd7507a46d5ad95de59fc7aed4ebb85a8e9c67669e0af0fdaabb9e51d",
+    "configuration": "arch_project_xqmac8",
+    "configurations": {
+      "arch_project_xqmac8": {
+        "enabled": true,
+        "sha256": "316dd32fd7507a46d5ad95de59fc7aed4ebb85a8e9c67669e0af0fdaabb9e51d",
+        "xlen": 64
+      },
+      "arch_project_xqmac8_off": {
+        "enabled": false,
+        "sha256": "216a0d61e76dea896adc5f2023fa5b3b28587155e2e307855632b7a8ccb39b97",
+        "xlen": 64
+      },
+      "arch_project_xqmac8_rv32": {
+        "enabled": true,
+        "sha256": "fb5be76d99b2f3d517ffea9c5ee5df7768f4f9578ed9a054b75500fcb3cac8f5",
+        "xlen": 32
+      }
+    },
+    "extension": "Xqmac8-v1",
+    "files_sha256": {
+      "config/shared/parameter-defs.vh": "fb3dad58afc07565c34b4b2462b334832584531c859807e05e03c6439339d89f",
+      "src/cvw.sv": "ba56c8b8c0945bc8e6758bd6370ce3945fabfdec6a24ba981cdfdbd86c233209",
+      "src/ieu/controller.sv": "8b5014883e7d766fb3e6326a26ad3ddd5344d628e4589dd63194a8a0f8a8cde8",
+      "src/ieu/datapath.sv": "a5cafb3cc737ed9121cef6deb197aabce5bef92bd017737076dc93a6f485c587",
+      "src/ieu/ieu.sv": "8d208970df98e10f58d993b004e63b13da7603ad56d2b86e4c76da47d2ba3573",
+      "src/ieu/regfile.sv": "166eae711a82a7752592f188efac8925c278bd1954d4ae78b52ea07915072354",
+      "src/ieu/xqmac8.sv": "551f4f0a802828c73b20fb0d4f8d8647fd80df735303a10dc3010a9bda07aa5a",
+      "testbench/post_x5_events.svh": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+      "testbench/project_monitor.svh": "5a6e6052071263b1b1e21b23bd56d716754e350b4a807613a98f5bb9ea178ee9",
+      "testbench/testbench.sv": "23d8339bddf7751cd9f12ccc7ea07c1363a12dd21305940d97784484090bcf1a"
+    },
+    "generator_sha256": "e0d01eb690695b67d9cc49575234589328f837c607f2299db06c08c3509a928a",
+    "historical_monitor_sha256": "d1203b981c1ec080267ba409da21eaa20d7f3d47719ac125409b2115daeaa724",
+    "implementation": "combinational execute stage, third source read and M/W forwarding",
+    "instruction_mask": "0xfe00707f",
+    "instruction_match": "0x0000000b",
+    "measurement": "same full-inference boundary as B0/B1; separate custom retirement counts",
+    "monitor_sha256": "5a6e6052071263b1b1e21b23bd56d716754e350b4a807613a98f5bb9ea178ee9",
+    "patch_sha256": "3d6a35da46ddccf01d38b62486d57c9d052882266c37f9f886d2971daa267ef6",
+    "profile_schema": 1,
+    "project_sources_sha256": {
+      "rtl/cvw/xqmac8.patch": "3d6a35da46ddccf01d38b62486d57c9d052882266c37f9f886d2971daa267ef6",
+      "rtl/cvw/xqmac8.sv": "551f4f0a802828c73b20fb0d4f8d8647fd80df735303a10dc3010a9bda07aa5a",
+      "tools/cvw/custom_monitor.svh": "c9ab03b547e23b6adb0adb4334144775190dc87b05c730574a90223f565a2239",
+      "tools/cvw/post_x5/events.svh": "d9779209da735c5e1744dccc13c7bb590bc2779a7402b761b61eb3c66c5f75b7",
+      "tools/cvw/post_x5/stage1.py": "c9568e56ae8015dd7047fb7425080e9c51d5c6d1db5f3991c6213cc13689a998",
+      "tools/cvw/prepare.py": "07f415de779e8599f7a3a9a5acb9c4a1cc5c6d60d2f08b7eddc26d26ad28bccb",
+      "tools/cvw/prepare_full_custom.py": "af482e80e37ab7294267e71a3e62b6574fa834b0da0ad1b0b3d9878bfdb11634",
+      "tools/cvw/prepare_xqmac8.py": "e0d01eb690695b67d9cc49575234589328f837c607f2299db06c08c3509a928a",
+      "tools/cvw/project_monitor.svh": "8c32844878e67f730eab6db1c0805ac20e92440a4b78fd15126ff25530d56894",
+      "tools/cvw/run.py": "d0f9e455dec01ff5313ecf5e1d3a92472dde699c8e860ccc50f0590b289d21bd",
+      "tools/cvw/smoke.py": "37b34e966891eabd51a636aa5958f439af85367d78b8bdcbaede50cae7718260",
+      "tools/cvw/windows_suite.sh": "81a5080e17d6e4eca90ddfe0c35ddfb31d00e3683ef5c208e120185e364d866a"
+    },
+    "rtl_modified": true,
+    "schema_version": 1,
+    "testbench_sha256": "23d8339bddf7751cd9f12ccc7ea07c1363a12dd21305940d97784484090bcf1a",
+    "unprofiled_monitor_sha256": "b0ad59fe2544c15e56799d557473d2ff067f3be6d95e2b9784273b4484d35583",
+    "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+  },
+  "launcher_pid": 2424,
+  "metrics": {
+    "custom_instructions": {
+      "xqmac8": "42317184",
+      "xrequant": "0"
+    },
+    "cycles": "687052832",
+    "instructions": "594975670",
+    "scope": "invocation M-stage entry commit inclusive to caller return-site commit exclusive"
+  },
+  "output_bytes_compared": 1000,
+  "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "runner_pid": 2368,
+  "schema_version": 1,
+  "simulator_sha256": "56fe0a25cf3db3ba95e4c8876b79746d2026723710e62745ca799764714f17d0",
+  "status": "PASS",
+  "verilator": "Verilator 5.046 2026-02-28 rev v5.046",
+  "wall_seconds": 2286.229519634,
+  "workload": {
+    "build_evidence_sha256": "270fb81798e38571f9f8535f628b771136d5367d187cd0d845ee85313222c71e",
+    "capture_id": "48d6af2695dc7d80bab4c5ecb5c4ef0caa900ca47e8467a7112609f87d74bf1d",
+    "checkpoint": "X1-tile2x4",
+    "custom_instructions": {
+      "xqmac8": "42317184",
+      "xrequant": "0"
+    },
+    "elf_sha256": "f271a3d9d4726824e395b3f728b608026f74d42c988253252a4cbe671d5f0e5c",
+    "entry": "8000b516",
+    "expected_instructions": "594975670",
+    "extension": "Xqmac8-v1",
+    "output_address": "804bd060",
+    "output_address_instructions": {
+      "addi": "e8c50513",
+      "auipc": "004bc517",
+      "pc": "800011d4"
+    },
+    "output_pointer_evidence": "Unique AUIPC/ADDI pair returning a0_output; decoded from hash-bound linked ELF.",
+    "pass_text": "X1 EfficientNet-Lite0 inference: PASS",
+    "return": "8000bd0c"
+  }
+}

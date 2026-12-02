@@ -15,14 +15,15 @@ from tools.cvw.prepare_xpostinc import prepare as postinc
 from tools.cvw.prepare_xdwmac8 import prepare as dwmac
 
 
-def prepare(configuration):
+def prepare(configuration, output=None):
     name, generator = {
         "X1": ("xqmac8", qmac),
         "X2": ("xrequant", requant),
         "X3": ("xpostinc", postinc),
         "X4": ("xdwmac8", dwmac),
     }[configuration]
-    output = ROOT / f"build/cvw/full-{name}"
+    if output is None:
+        output = ROOT / f"build/cvw/full-{name}"
     record = generator(ROOT / ".deps/cvw", output)
     monitor = output / "testbench/project_monitor.svh"
     save(monitor, monitor.read_bytes() + b"\n" + (ROOT / "tools/cvw/custom_monitor.svh").read_bytes())

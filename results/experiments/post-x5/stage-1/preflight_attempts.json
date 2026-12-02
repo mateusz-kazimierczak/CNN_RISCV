@@ -1,0 +1,237 @@
+{
+  "stage1-20261202-a01": {
+    "directed_tests": {
+      "status": "PLANNED"
+    },
+    "environment": {
+      "cpus": 24,
+      "meminfo": [
+        "MemTotal:       32571528 kB",
+        "MemFree:        31629468 kB",
+        "MemAvailable:   31782372 kB"
+      ],
+      "uname": [
+        "Linux",
+        "laptop",
+        "6.6.87.2-microsoft-standard-WSL2",
+        "#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025",
+        "x86_64"
+      ]
+    },
+    "error": "linked top-level calls differ from independently profiled execution units",
+    "fixture_commands": [],
+    "jobs": 4,
+    "runs": {
+      "B1": {
+        "reason": "linked top-level calls differ from independently profiled execution units",
+        "status": "BLOCKED"
+      },
+      "X1": {
+        "reason": "linked top-level calls differ from independently profiled execution units",
+        "status": "BLOCKED"
+      },
+      "X2": {
+        "reason": "linked top-level calls differ from independently profiled execution units",
+        "status": "BLOCKED"
+      },
+      "X3": {
+        "reason": "linked top-level calls differ from independently profiled execution units",
+        "status": "BLOCKED"
+      },
+      "X4": {
+        "reason": "linked top-level calls differ from independently profiled execution units",
+        "status": "BLOCKED"
+      },
+      "X5": {
+        "reason": "linked top-level calls differ from independently profiled execution units",
+        "status": "BLOCKED"
+      },
+      "X5-repeat": {
+        "reason": "linked top-level calls differ from independently profiled execution units",
+        "status": "BLOCKED"
+      }
+    },
+    "starting_commit": "0d947879305e94d10a9d38e1b6269173d3202de6",
+    "status": "PARTIAL",
+    "supervisor_pid": 407,
+    "verilator_binary_sha256": "cb6ddcec39613a72e3547ddf0f389e3f5f920981605e9bbd75656ec907bffe97",
+    "verilator_revision": "24b2ac24c721fdad89bba75a492e02c6aa63f32e"
+  },
+  "stage1-20261202-a02": {
+    "directed_tests": {
+      "error": "refusing to replace an unrelated overlay",
+      "status": "FAIL"
+    },
+    "environment": {
+      "cpus": 24,
+      "meminfo": [
+        "MemTotal:       32571528 kB",
+        "MemFree:        31620980 kB",
+        "MemAvailable:   31773220 kB"
+      ],
+      "uname": [
+        "Linux",
+        "laptop",
+        "6.6.87.2-microsoft-standard-WSL2",
+        "#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025",
+        "x86_64"
+      ]
+    },
+    "error": "refusing to replace an unrelated overlay",
+    "jobs": 4,
+    "operator_map_sha256": "eb19a7e36bf67297b06501da337a950b6eb6d5c1c4541210ff4c3f8452d5cc38",
+    "runs": {
+      "B1": {
+        "reason": "refusing to replace an unrelated overlay",
+        "status": "BLOCKED"
+      },
+      "X1": {
+        "reason": "refusing to replace an unrelated overlay",
+        "status": "BLOCKED"
+      },
+      "X2": {
+        "reason": "refusing to replace an unrelated overlay",
+        "status": "BLOCKED"
+      },
+      "X3": {
+        "reason": "refusing to replace an unrelated overlay",
+        "status": "BLOCKED"
+      },
+      "X4": {
+        "reason": "refusing to replace an unrelated overlay",
+        "status": "BLOCKED"
+      },
+      "X5": {
+        "reason": "refusing to replace an unrelated overlay",
+        "status": "BLOCKED"
+      },
+      "X5-repeat": {
+        "reason": "refusing to replace an unrelated overlay",
+        "status": "BLOCKED"
+      }
+    },
+    "starting_commit": "0d947879305e94d10a9d38e1b6269173d3202de6",
+    "status": "PARTIAL",
+    "supervisor_pid": 384,
+    "verilator_binary_sha256": "cb6ddcec39613a72e3547ddf0f389e3f5f920981605e9bbd75656ec907bffe97",
+    "verilator_revision": "24b2ac24c721fdad89bba75a492e02c6aa63f32e"
+  },
+  "stage1-20261202-a03": {
+    "directed_tests": {
+      "error": "[Errno 2] No such file or directory: '/home/mat/code/arch_project-post-x5-s1-20261202-a03/tools/xdwmac8/contract.py'",
+      "status": "FAIL"
+    },
+    "environment": {
+      "cpus": 24,
+      "meminfo": [
+        "MemTotal:       32571528 kB",
+        "MemFree:        31637972 kB",
+        "MemAvailable:   31789604 kB"
+      ],
+      "uname": [
+        "Linux",
+        "laptop",
+        "6.6.87.2-microsoft-standard-WSL2",
+        "#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025",
+        "x86_64"
+      ]
+    },
+    "error": "[Errno 2] No such file or directory: '/home/mat/code/arch_project-post-x5-s1-20261202-a03/tools/xdwmac8/contract.py'",
+    "jobs": 4,
+    "operator_map_sha256": "eb19a7e36bf67297b06501da337a950b6eb6d5c1c4541210ff4c3f8452d5cc38",
+    "runs": {
+      "B1": {
+        "reason": "[Errno 2] No such file or directory: '/home/mat/code/arch_project-post-x5-s1-20261202-a03/tools/xdwmac8/contract.py'",
+        "status": "BLOCKED"
+      },
+      "X1": {
+        "reason": "[Errno 2] No such file or directory: '/home/mat/code/arch_project-post-x5-s1-20261202-a03/tools/xdwmac8/contract.py'",
+        "status": "BLOCKED"
+      },
+      "X2": {
+        "reason": "[Errno 2] No such file or directory: '/home/mat/code/arch_project-post-x5-s1-20261202-a03/tools/xdwmac8/contract.py'",
+        "status": "BLOCKED"
+      },
+      "X3": {
+        "reason": "[Errno 2] No such file or directory: '/home/mat/code/arch_project-post-x5-s1-20261202-a03/tools/xdwmac8/contract.py'",
+        "status": "BLOCKED"
+      },
+      "X4": {
+        "reason": "[Errno 2] No such file or directory: '/home/mat/code/arch_project-post-x5-s1-20261202-a03/tools/xdwmac8/contract.py'",
+        "status": "BLOCKED"
+      },
+      "X5": {
+        "reason": "[Errno 2] No such file or directory: '/home/mat/code/arch_project-post-x5-s1-20261202-a03/tools/xdwmac8/contract.py'",
+        "status": "BLOCKED"
+      },
+      "X5-repeat": {
+        "reason": "[Errno 2] No such file or directory: '/home/mat/code/arch_project-post-x5-s1-20261202-a03/tools/xdwmac8/contract.py'",
+        "status": "BLOCKED"
+      }
+    },
+    "starting_commit": "0d947879305e94d10a9d38e1b6269173d3202de6",
+    "status": "PARTIAL",
+    "supervisor_pid": 392,
+    "verilator_binary_sha256": "cb6ddcec39613a72e3547ddf0f389e3f5f920981605e9bbd75656ec907bffe97",
+    "verilator_revision": "24b2ac24c721fdad89bba75a492e02c6aa63f32e"
+  },
+  "stage1-20261202-a04": {
+    "directed_tests": {
+      "error": "active profiling changed the X4 smoke fixture receipt",
+      "status": "FAIL"
+    },
+    "environment": {
+      "cpus": 24,
+      "meminfo": [
+        "MemTotal:       32571528 kB",
+        "MemFree:        31629836 kB",
+        "MemAvailable:   31783660 kB"
+      ],
+      "uname": [
+        "Linux",
+        "laptop",
+        "6.6.87.2-microsoft-standard-WSL2",
+        "#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025",
+        "x86_64"
+      ]
+    },
+    "error": "active profiling changed the X4 smoke fixture receipt",
+    "jobs": 4,
+    "operator_map_sha256": "eb19a7e36bf67297b06501da337a950b6eb6d5c1c4541210ff4c3f8452d5cc38",
+    "runs": {
+      "B1": {
+        "reason": "active profiling changed the X4 smoke fixture receipt",
+        "status": "BLOCKED"
+      },
+      "X1": {
+        "reason": "active profiling changed the X4 smoke fixture receipt",
+        "status": "BLOCKED"
+      },
+      "X2": {
+        "reason": "active profiling changed the X4 smoke fixture receipt",
+        "status": "BLOCKED"
+      },
+      "X3": {
+        "reason": "active profiling changed the X4 smoke fixture receipt",
+        "status": "BLOCKED"
+      },
+      "X4": {
+        "reason": "active profiling changed the X4 smoke fixture receipt",
+        "status": "BLOCKED"
+      },
+      "X5": {
+        "reason": "active profiling changed the X4 smoke fixture receipt",
+        "status": "BLOCKED"
+      },
+      "X5-repeat": {
+        "reason": "active profiling changed the X4 smoke fixture receipt",
+        "status": "BLOCKED"
+      }
+    },
+    "starting_commit": "0d947879305e94d10a9d38e1b6269173d3202de6",
+    "status": "PARTIAL",
+    "supervisor_pid": 398,
+    "verilator_binary_sha256": "cb6ddcec39613a72e3547ddf0f389e3f5f920981605e9bbd75656ec907bffe97",
+    "verilator_revision": "24b2ac24c721fdad89bba75a492e02c6aa63f32e"
+  }
+}

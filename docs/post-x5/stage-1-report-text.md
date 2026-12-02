@@ -1,0 +1,5 @@
+# Proposed report text for Stage 1
+
+Two simulations of the preserved X5 executable reproduced 239,303,116 invocation cycles and 167,729,178 instructions (1.4267 CPI), with matching output bytes and identical hardware counter records. The D-cache contributed 30,714,970 blocking cycles (12.84%) and installed 2,964,248 lines across 78,491,584 serviced accesses (3.78%, 17.67 fills per 1,000 retirements). I-cache busy coincided with only 6,412 blocking cycles. The core also injected 30,378,816 load-use interlocks and 6,206,066 store-to-load interlocks. These are event counts at the point of bubble insertion. Some bubbles propagate into later no-commit cycles.
+
+Commit-delimited windows around the 64 linked execution units show that pointwise and depthwise convolutions consumed 217,391,370 cycles (90.84%) and 149,004,672 retirements (88.84%). Pointwise convolution alone accounted for 61.52% of total cycles, 72.41% of D-cache wait and 75.48% of observed load-use interlocks. The results support testing the D-cache geometry while keeping the accepted X5 ELF and instruction cache fixed.

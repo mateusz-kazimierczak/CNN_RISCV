@@ -1,0 +1,4 @@
+point,status,configuration_sha256,cell_area_library_units,setup_slack_ns,clock_target_ns,evidence,reason
+X5-d16k-w4-l64,PASS,9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e,4370805.708606,0.510475,25.0,historical accepted X4/X5 default,
+X5-d64k-w4-l64,BLOCKED,51b46a1ed6a568574d5be8da3a77320d86093b4ea93f000b01d0bb32739f11b6,,,25.0,,CAD course group and SAED32 library checks failed
+X5-d8k-w4-l64,BLOCKED,3acfcf2d099400c16cb3c0b7ae6cafa18b1f8cc85413627df3de74e41292e065,,,25.0,,CAD course group and SAED32 library checks failed

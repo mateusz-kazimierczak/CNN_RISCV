@@ -1,0 +1,19 @@
+{
+  "b1_contrast": "results/experiments/post-x5/stage-2/cache_b1_contrast.csv",
+  "checksums": "results/experiments/post-x5/stage-2/SHA256SUMS",
+  "configuration_matrix": "results/experiments/post-x5/stage-2/cache_configurations.json",
+  "default_vs_winner": "results/experiments/post-x5/stage-2/winner_comparison.json",
+  "manifest": "results/experiments/post-x5/stage-2/run_manifest.json",
+  "proposed_report_text": "docs/post-x5/stage-2-report-text.md",
+  "receipts": "results/experiments/post-x5/stage-2/receipts",
+  "report": "docs/post-x5/stage-2.md",
+  "speedup_figure": "results/experiments/post-x5/stage-2/cache-speedup.pdf",
+  "stage": 2,
+  "stage_1_control": "results/experiments/post-x5/stage-1/run_manifest.json",
+  "status": "PASS",
+  "sweep": "results/experiments/post-x5/stage-2/cache_sweep.csv",
+  "synthesis": "results/experiments/post-x5/stage-2/cache_synthesis.csv",
+  "unresolved": [
+    "Candidate area and timing unavailable because matched SAED32 access failed"
+  ]
+}

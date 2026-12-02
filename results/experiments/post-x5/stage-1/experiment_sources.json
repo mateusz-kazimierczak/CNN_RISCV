@@ -1,0 +1,40 @@
+{
+  "artifact_revisions": "Attempt source bundles are ignored build artifacts. Each run receipt gives the exact monitor, generated config, testbench, RTL and simulator hashes.",
+  "environment": {
+    "host_cxx": "GCC 11.4.0",
+    "make": "4.3",
+    "os": "Ubuntu 22.04 WSL2 x86_64",
+    "python": "3.10.12",
+    "riscv_binutils": "2.35.1",
+    "verilator": "5.046",
+    "verilator_source_revision": "24b2ac24c721fdad89bba75a492e02c6aa63f32e",
+    "wally_source_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+  },
+  "source_archives": {
+    "stage1-20261202-a01": {
+      "archive": "build/experiments/post-x5/stage-1/source-attempt-01.tar.gz",
+      "sha256": "ba59cf5e032a8ceb0ad8d869bf5da0e9caf39abd4a358196732b1abea386c9b9"
+    },
+    "stage1-20261202-a02": {
+      "archive": "build/experiments/post-x5/stage-1/source-attempt-02.tar.gz",
+      "sha256": "3597de8c84011efc8211f1fe1d34ae81fcfed7134ec471d1a5371707f7c4d5dd"
+    },
+    "stage1-20261202-a03": {
+      "archive": "build/experiments/post-x5/stage-1/source-attempt-03.tar.gz",
+      "sha256": "ab9b85f0c7331562db0540a32baecae35dfa90cac06162864376fe44963a6fdc"
+    },
+    "stage1-20261202-a04": {
+      "archive": "build/experiments/post-x5/stage-1/source-attempt-04.tar.gz",
+      "sha256": "6cf113ed0f0336c2c149aa895c7869c27e72a43627a1ce731ceb0fb77ccef446"
+    },
+    "stage1-20261202-a05": {
+      "archive": "build/experiments/post-x5/stage-1/source-attempt-05.tar.gz",
+      "sha256": "3ffd60261dac73363ace39e51db5a70da0afda6635ecb723dc21031c94f43ee4"
+    },
+    "stage1-20261202-a06": {
+      "archive": "build/experiments/post-x5/stage-1/source-attempt-06.tar.gz",
+      "sha256": "b27b6e3be3c74603d8af39a8658aa4afd99de08f29906624163627f6563e8095"
+    }
+  },
+  "starting_commit": "0d947879305e94d10a9d38e1b6269173d3202de6"
+}

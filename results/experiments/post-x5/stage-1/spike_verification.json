@@ -1,0 +1,165 @@
+{
+  "captures": {
+    "B1": {
+      "archived_contract_sha256": "d2112f46a8848beec8261a386dc66235ccf697d052156de8c9d3cb79581ab1b8",
+      "build_evidence_sha256": "e29aae2e2003cec8ab4e141077a7b11920e4d7d47199b2e4b2f1be6adc6e3910",
+      "capture_id": "b7e50120ac92412db58bed2d0ccf321a66cc4f44612e366913101bcfd3d0524c",
+      "custom": {},
+      "hash_bound_elf": "d9f1f72d52c386f39edb5f4b331c5d6b0351f26f18dfa50daa0d1e6fcc5914d9",
+      "input": {
+        "case": "baseline",
+        "seed": 1,
+        "sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b"
+      },
+      "instructions": 1576585275,
+      "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+      "run1_events_sha256": "2007d47ace47eabbd536d668ab141d91dd4ad639560d5c9fabf6fc4c56397168",
+      "run1_pcs_sha256": "4c5e6ce71aa7675bb31fe8da98b33610e733e34f79d68db990a395044c3ebf4f",
+      "run2_events_sha256": "2007d47ace47eabbd536d668ab141d91dd4ad639560d5c9fabf6fc4c56397168",
+      "run2_pcs_sha256": "4c5e6ce71aa7675bb31fe8da98b33610e733e34f79d68db990a395044c3ebf4f",
+      "status": "PASS",
+      "summary_sha256": "ad3d6c2c5dc98c274721a78ee0acb23065b16aafea31dfe397df84a604bb39d8"
+    },
+    "X1": {
+      "archived_contract_sha256": "e4f68dca3ff2762354b73a1be8f40f4860eefde7d8f2d7a027629fbb196c4dcf",
+      "build_evidence_sha256": "270fb81798e38571f9f8535f628b771136d5367d187cd0d845ee85313222c71e",
+      "capture_id": "48d6af2695dc7d80bab4c5ecb5c4ef0caa900ca47e8467a7112609f87d74bf1d",
+      "custom": {
+        "xqmac8": "42317184",
+        "xrequant": "0"
+      },
+      "hash_bound_elf": "f271a3d9d4726824e395b3f728b608026f74d42c988253252a4cbe671d5f0e5c",
+      "input": {
+        "case": "baseline",
+        "seed": 1,
+        "sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b"
+      },
+      "instructions": 594975670,
+      "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+      "run1_events_sha256": "c2d22b407b8d4177b6c6c26d80c8a3f8737c43b785796d0f4a36a63d33f03e88",
+      "run1_pcs_sha256": "f84f135a7134e00db2ba4bbde8c01f3950ae7d4438800c0007d5afd116e53921",
+      "run2_events_sha256": "c2d22b407b8d4177b6c6c26d80c8a3f8737c43b785796d0f4a36a63d33f03e88",
+      "run2_pcs_sha256": "f84f135a7134e00db2ba4bbde8c01f3950ae7d4438800c0007d5afd116e53921",
+      "status": "PASS",
+      "summary_sha256": "fe1fe81b7942adcb089b33a89c80832aa9f633f312a8d6bb4adce5f18e5261ec"
+    },
+    "X2": {
+      "archived_contract_sha256": "e4f68dca3ff2762354b73a1be8f40f4860eefde7d8f2d7a027629fbb196c4dcf",
+      "build_evidence_sha256": "fe837c42d0523815976728f0abc21e4957b917abf150a97f1b023a73e8adf7ac",
+      "capture_id": "7f3f4938613c6b9fe38dbd586c10bbd897190c9e4e9ba6eef291f7fd2119e5fb",
+      "custom": {
+        "xqmac8": "42317184",
+        "xrequant": "7369032"
+      },
+      "hash_bound_elf": "585fdb35d053c13a63806b6236b7402f629f0739e872ebfa245a41d926d46f42",
+      "input": {
+        "case": "baseline",
+        "seed": 1,
+        "sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b"
+      },
+      "instructions": 436158109,
+      "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+      "run1_events_sha256": "b6eda371a994ca44d0c6bd7f0da82da21823290e2e523b44a7432ff16a8e54f7",
+      "run1_pcs_sha256": "f7f4297776422d0128e9d0461c8ff58a0094bcef009a270794fe202de29c4259",
+      "run2_events_sha256": "b6eda371a994ca44d0c6bd7f0da82da21823290e2e523b44a7432ff16a8e54f7",
+      "run2_pcs_sha256": "f7f4297776422d0128e9d0461c8ff58a0094bcef009a270794fe202de29c4259",
+      "status": "PASS",
+      "summary_sha256": "cf4fc7d364df5ebfbb8bedc9568a8a82c416652341d82ee0791086bcf7707e7d"
+    },
+    "X3": {
+      "archived_contract_sha256": "ce1732dda20117225873f1fd52e08e5e26f317b01b4a5bf33c1884bbd4d32a12",
+      "build_evidence_sha256": "532acd92e2f57de06e579dfc8039cd0252c95714c3275abcb4375f17e21b7937",
+      "capture_id": "e988e5a7030bf21f78d33af39706e193ed26996d47bed5414c173785ef3e67c1",
+      "custom": {
+        "xpostinc_load": "12228384",
+        "xpostinc_store": "1405632",
+        "xqmac8": "42317184",
+        "xrequant": "7369032"
+      },
+      "hash_bound_elf": "638d7096b8fce3fffddf041c778a9d23635db22aaf90fea4150dee2be495b8c0",
+      "input": {
+        "case": "baseline",
+        "seed": 1,
+        "sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b"
+      },
+      "instructions": 423520020,
+      "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+      "run1_events_sha256": "4b5c6bb1c182539c40dbface9e8ccb9c16d209831d4ee2616a533cc94060e7b2",
+      "run1_pcs_sha256": "2dd41a705036f0b844a8dcc7e46d7448028157c9b82d4881bd2d6ffe2199ba32",
+      "run2_events_sha256": "4b5c6bb1c182539c40dbface9e8ccb9c16d209831d4ee2616a533cc94060e7b2",
+      "run2_pcs_sha256": "2dd41a705036f0b844a8dcc7e46d7448028157c9b82d4881bd2d6ffe2199ba32",
+      "status": "PASS",
+      "summary_sha256": "3263bf60dad9a5738c4aa3b0933737d3ac77ac50b67839f75902ccc40a946b5b"
+    },
+    "X4": {
+      "archived_contract_sha256": "c778d81c85f011bfb2d09222f7af6134bc66530390b6279d6edc04651b552c60",
+      "build_evidence_sha256": "1edef63ae2f16fcf4f788a9e40f1e71fc7b3d73233a6ff34037300ecbe3c2a31",
+      "capture_id": "94ce4612237aa113e5e42baed7a7b2211a9f76adad4977fafb02b85051c10a7b",
+      "custom": {
+        "xdwget0": "288316",
+        "xdwget1": "288316",
+        "xdwget2": "288316",
+        "xdwget3": "288316",
+        "xdwmac8": "3831052",
+        "xdwset0": "288316",
+        "xdwset1": "288316",
+        "xdwset2": "288316",
+        "xdwset3": "288316",
+        "xpostinc_load": "12469852",
+        "xpostinc_store": "2313504",
+        "xqmac8": "42317184",
+        "xrequant": "7369032"
+      },
+      "hash_bound_elf": "81efdf6e7f268559a881c5f20a5c307f30fd983d050980f355f8236fccd03b2a",
+      "input": {
+        "case": "baseline",
+        "seed": 1,
+        "sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b"
+      },
+      "instructions": 229114977,
+      "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+      "run1_events_sha256": "f5c416a17f2d8a7969a2bd0b8747a75acd7ad329ea9f9aabb8f18c5a103fad1f",
+      "run1_pcs_sha256": "6f52682cb9471ed31c2b37742c5c4715da801bee98149068f00389f32cb2fedf",
+      "run2_events_sha256": "f5c416a17f2d8a7969a2bd0b8747a75acd7ad329ea9f9aabb8f18c5a103fad1f",
+      "run2_pcs_sha256": "6f52682cb9471ed31c2b37742c5c4715da801bee98149068f00389f32cb2fedf",
+      "status": "PASS",
+      "summary_sha256": "24f7849c00cbc7a7250807425cf39d6d55e4e5637c4acb31d38d64fea756f5e5"
+    },
+    "X5": {
+      "archived_contract_sha256": "2d47b179ac6bcc44d5a4ea4622630720b6c99d31c3770d64b3afc180306aeb91",
+      "build_evidence_sha256": "2a5b265c24485aa6e799571af993f050d36f357cfceda82bc7385cb3fe56cf65",
+      "capture_id": "507135ccfc8d2b9644ca00b0380393938e63bc86b0bb8fce5f71c6a80ba78b77",
+      "custom": {
+        "xdwget0": "288316",
+        "xdwget1": "288316",
+        "xdwget2": "288316",
+        "xdwget3": "288316",
+        "xdwmac8": "3831052",
+        "xdwset0": "288316",
+        "xdwset1": "288316",
+        "xdwset2": "288316",
+        "xdwset3": "288316",
+        "xpostinc_load": "12469852",
+        "xpostinc_store": "2313504",
+        "xqmac8": "43922816",
+        "xrequant": "7369032"
+      },
+      "hash_bound_elf": "75f2eddf7de3b165b7ab80733f18eafa3b197315622686289ab5ccaa8d16f8d6",
+      "input": {
+        "case": "baseline",
+        "seed": 1,
+        "sha256": "656c4935ee43649bf2d57b7b82e4394ea1c9a528b6c0c63148b8c787362d976b"
+      },
+      "instructions": 167729178,
+      "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+      "run1_events_sha256": "d073563b38583f8f6e13fc797a191d9536e2b8501a3fc45f43caffae8343ca94",
+      "run1_pcs_sha256": "a3b11e80929f93438fa9abbddf4659f5e87b1710bdf566ec196f97030e1c3c66",
+      "run2_events_sha256": "d073563b38583f8f6e13fc797a191d9536e2b8501a3fc45f43caffae8343ca94",
+      "run2_pcs_sha256": "a3b11e80929f93438fa9abbddf4659f5e87b1710bdf566ec196f97030e1c3c66",
+      "status": "PASS",
+      "summary_sha256": "15ee9960c51fa6054f237aadece7d0fe1768720747934636f23e8d31ee56c80c"
+    }
+  },
+  "command": "tools.cvw.export_custom_inputs for X1\u2013X5; tools.profile_compiler.verify_capture for B1\u2013X5",
+  "schema_version": 1
+}

@@ -1,0 +1,57 @@
+{
+  "cases": {
+    "correct": {
+      "custom_instructions": {
+        "xdwget0": "1",
+        "xdwget1": "1",
+        "xdwget2": "1",
+        "xdwget3": "1",
+        "xdwmac8": "1",
+        "xdwset0": "1",
+        "xdwset1": "1",
+        "xdwset2": "1",
+        "xdwset3": "1",
+        "xpostinc_load": "1",
+        "xpostinc_store": "1",
+        "xqmac8": "1",
+        "xrequant": "1"
+      },
+      "expected_rejection": false,
+      "metrics": {
+        "cycles": "245",
+        "instructions": "82",
+        "scope": "invocation M-stage entry commit inclusive to caller return-site commit exclusive"
+      },
+      "output_bytes_compared": 1000,
+      "process_exit": 0,
+      "status": "PASS"
+    },
+    "incomplete": {
+      "expected_rejection": true,
+      "process_exit": 1,
+      "status": "PASS"
+    },
+    "wrong-bank": {
+      "expected_rejection": true,
+      "process_exit": 1,
+      "status": "PASS"
+    },
+    "wrong-count": {
+      "expected_rejection": true,
+      "process_exit": 1,
+      "status": "PASS"
+    },
+    "wrong-custom": {
+      "expected_rejection": true,
+      "process_exit": 1,
+      "status": "PASS"
+    },
+    "wrong-postinc": {
+      "expected_rejection": true,
+      "process_exit": 1,
+      "status": "PASS"
+    }
+  },
+  "elf_sha256": "84e3ef7d6bdab953f309167697534a782f8be6c540e8fc5e0b24efa291addd88",
+  "schema_version": 1
+}
