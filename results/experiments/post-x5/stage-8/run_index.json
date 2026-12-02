@@ -55,60 +55,65 @@
       "status": "PASS"
     },
     {
+      "exploratory_report_sha256": {
+        "area.rpt": "d9473e2cbf9e0d452386f913f6535f99d7c7066264f6fa7830a8f409d17aac7d",
+        "timing.rpt": "9d534cff89f730d59317b3c570b2511111ab9f4a39817e5b7d76b2770a60ff58"
+      },
+      "failure_receipt_sha256": "46332d42500470ad34be8c087512409ef09e3e4fa8c59a0763640b19e96d5c5c",
       "historical": false,
       "job_id": "20261202T155259Z-feef2ff8fdf9",
       "label": "X4-d64k-w4-l64-25ns",
       "setup_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
-      "status": "RUNNING"
+      "status": "FAIL"
     },
     {
       "historical": false,
       "job_id": null,
       "label": "X4-d32k-w4-l64-25ns",
       "setup_sha256": "f492f2ea87120641839d687bc30823fc6718e77561db67c61e0148e84872d57c",
-      "status": "QUEUED"
+      "status": "BLOCKED"
     },
     {
       "historical": false,
       "job_id": null,
       "label": "B0-d16k-w4-l64-22.5ns",
       "setup_sha256": "033a6af0ef9e1fbe81be784cef09a8112cfc91a132e33831b99c4634e3cb4023",
-      "status": "QUEUED"
+      "status": "SKIPPED"
     },
     {
       "historical": false,
       "job_id": null,
       "label": "X4-d16k-w4-l64-22.5ns",
       "setup_sha256": "31e4b49c20dda61454e68fc4514a21507c6e6ca848c03e52808bb6d19ec3fa18",
-      "status": "QUEUED"
+      "status": "SKIPPED"
     },
     {
       "historical": false,
       "job_id": null,
       "label": "B0-d16k-w4-l64-20ns",
       "setup_sha256": "033a6af0ef9e1fbe81be784cef09a8112cfc91a132e33831b99c4634e3cb4023",
-      "status": "QUEUED"
+      "status": "SKIPPED"
     },
     {
       "historical": false,
       "job_id": null,
       "label": "X4-d16k-w4-l64-20ns",
       "setup_sha256": "31e4b49c20dda61454e68fc4514a21507c6e6ca848c03e52808bb6d19ec3fa18",
-      "status": "QUEUED"
+      "status": "SKIPPED"
     },
     {
       "historical": false,
       "job_id": null,
       "label": "X4-d64k-w4-l64-22.5ns",
       "setup_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
-      "status": "QUEUED"
+      "status": "SKIPPED"
     },
     {
       "historical": false,
       "job_id": null,
       "label": "X4-d64k-w4-l64-20ns",
       "setup_sha256": "20812864e04cf8fa11ffdd728d8b5c37e34cb51d1fc7c6e76212579fbc99ce6b",
-      "status": "QUEUED"
+      "status": "SKIPPED"
     }
   ],
   "optional": [

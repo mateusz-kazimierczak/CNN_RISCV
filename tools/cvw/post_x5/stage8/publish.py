@@ -105,6 +105,27 @@ def publish(attempt):
         hdr.append(
             "B independently verified the 8 KiB mapped netlist and final DDC evidence, all 701 SDC commands, hierarchy partition and nine qualifying performance joins. [Signed 8 KiB review](../../results/experiments/post-x5/stage-8/receipts/stage8-8k-by-stage6.json)\n"
         )
+    for r in matrix:
+        if r["status"] == "FAIL" and r["reason"] == "constraints":
+            label = next(j["label"] for j in idx["jobs"] if j["job_id"] == r["job_id"])
+            receipt = read(RESULTS / "receipts" / (label + "-failure.json"))
+            after = receipt["violations_after_cleanup"]
+            hdr.append(
+                f"The {r['dcache_kib']} KiB run stopped after its incremental DRC cleanup. "
+                f"The final constraint report contains {after.get('max_capacitance', 0):,} maximum-capacitance violations "
+                f"and a maximum-transition violation count of {after.get('max_transition', 0):,}. "
+                f"The diagnostic map occupied {Decimal(r['exploratory_area']):,.6f} cell-area units "
+                f"and the setup report showed {Decimal(r['exploratory_slack_ns']):+f} ns slack. "
+                "The electrical failure prevented a final DDC and disqualified the map from area and conditional-time comparisons. "
+                f"[Failed mapping evidence](../../results/experiments/post-x5/stage-8/receipts/{label}-failure.json)\n"
+            )
+        elif r["status"] == "BLOCKED":
+            hdr.append(
+                f"The {r['dcache_kib']} KiB run stopped before submission. Fresh course-host checks found that the account "
+                "had lost its ee6455 group and read access to the prescribed SAED32 RVT library. The CAD tool and work directory "
+                "were accessible. The site administrator must restore the course group and library entitlement before this row can run. "
+                "[Access evidence](../../results/experiments/post-x5/stage-8/receipts/32k-access-a01.json)\n"
+            )
     for r in accepted_trials:
         hdr.append(
             f"The {r['dcache_kib']} KiB result contains {int(r['cell_count']):,} cells including intrinsic constants, "
@@ -133,7 +154,7 @@ def publish(attempt):
     body.append(
         f"\nThe highest measured throughput per area is **{optimum['policy']} at {optimum['dcache_kib']} KiB**. "
         f"The fewest cycles among costed configurations are **{fastest['policy']} at {fastest['dcache_kib']} KiB**. "
-        "These are opt-in alternatives. A policy with unqualified area can be compared by cycles alone.\n"
+        "Retain the default 16 KiB hardware and use the layer schedule as the opt-in choice for inference latency. The 8 KiB frozen mixed design is the opt-in choice when throughput per mapped area takes priority.\n"
     )
     base64 = next(r for r in perf if r["policy"] == "2x4" and r["dcache_kib"] == "64")
     mx16 = next(r for r in perf if r["policy"] == "mixed" and r["dcache_kib"] == "16")
@@ -216,6 +237,10 @@ def publish(attempt):
             "## Clock sensitivity\n",
         ]
     )
+    optional = [r for r in sweep if Decimal(r["clock_ns"]) < 25]
+    if optional and all(r["status"] == "SKIPPED" for r in optional):
+        body.append("The 64 KiB primary electrical failure closed the eligibility gate for all six optional clock points. "
+                    "No tighter clock was submitted.\n")
     for hw, kib in (("B0", 16), ("X4", 16), ("X4", 64)):
         ok = [
             r
@@ -241,12 +266,18 @@ def publish(attempt):
     report = (
         f"Including both standard-cell-mapped caches, 16 KiB X4/X5 has 4,370,805.708606 mapped area units and +0.510475 ns setup slack at 25 ns. "
         "Whole-core area exceeds B0 by 0.737625%, rising to 3.067720% of the remainder after excluding the same forty data/tag memory subtrees from both designs. "
-        f"{len(joined)} of five primary hardware rows have qualified. Among costed configurations, "
+        f"{len(joined)} of the five primary hardware rows qualified. Among costed configurations, "
         f"{optimum['policy']} at {optimum['dcache_kib']} KiB delivers {Decimal(optimum['throughput_per_area_vs_X5']):.6f}× original 16 KiB X5 throughput per area. "
         f"{fastest['policy'].capitalize()} at {fastest['dcache_kib']} KiB is the fastest costed policy at {int(fastest['cycles']):,} invocation cycles. "
         "The comparison uses independently closed, pre-layout area and zero-extra-latency simulation.\n"
     )
-    (DOC / "stage-8-report-text.md").write_text(report)
+    for r in matrix:
+        if r["status"] == "FAIL" and r["reason"] == "constraints":
+            report += (f"The {r['dcache_kib']} KiB map failed post-cleanup electrical closure on "
+                       f"{int(r['electrical_timing_violations']):,} nets. Its performance claim is limited to simulated cycles. ")
+        if r["status"] == "BLOCKED":
+            report += f"The {r['dcache_kib']} KiB row awaits restoration of the course library entitlement. "
+    (DOC / "stage-8-report-text.md").write_text(report.rstrip() + "\n")
     manifest = read(RESULTS / "run_manifest.json")
     manifest.update(
         status=status,
@@ -256,7 +287,8 @@ def publish(attempt):
         peer_reviewed_job_ids=sorted(reviewed),
         primary_jobs_awaiting_peer_review=sorted(joined - reviewed),
         execution_state=(
-            "IN_PROGRESS"
+            "BLOCKED"
+            if any(r["status"] == "BLOCKED" for r in matrix) else "IN_PROGRESS"
             if any(
                 r["status"] not in ("PASS", "FAIL", "SKIPPED") for r in matrix + sweep
             )

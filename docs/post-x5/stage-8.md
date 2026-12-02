@@ -2,19 +2,23 @@
 
 ## Independent cohort
 
-Stage 8 is **PARTIAL** at the 2026-12-02 18:31:46 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
+Stage 8 is **PARTIAL** at the 2026-12-02 22:13:29 UTC queue checkpoint. 3 of five required 25 ns hardware points have passed strict closure and final checkpoint reload. The fresh licensed registered-adder smoke measured 440.431557 area units and +21.0129 ns slack. All 37 synthesis workflow tests passed.
 
 | Hardware | D-cache | Job state | Mapped area | Setup slack (ns) |
 |---|---:|---|---:|---:|
 | B0 | 16 KiB | Qualified | 4,338,801.608518 | +0.0000686646 |
 | X4 | 16 KiB | Qualified | 4,370,805.708606 | +0.510475 |
 | X4 | 8 KiB | Qualified | 3,543,568.242297 | +0.524025 |
-| X4 | 64 KiB | Running | — | — |
-| X4 | 32 KiB | Queued | — | — |
+| X4 | 64 KiB | Fail | — | — |
+| X4 | 32 KiB | Blocked | — | — |
 
 The [geometry-indexed matrix](../../results/experiments/post-x5/stage-8/cache_synthesis.csv) records exact hardware identities, arrival times and job IDs. The historical B0 job is a DRC-only continuation. X4 and new geometries use fresh mappings followed by the same final incremental DRC policy.
 
 B independently verified the 8 KiB mapped netlist and final DDC evidence, all 701 SDC commands, hierarchy partition and nine qualifying performance joins. [Signed 8 KiB review](../../results/experiments/post-x5/stage-8/receipts/stage8-8k-by-stage6.json)
+
+The 64 KiB run stopped after its incremental DRC cleanup. The final constraint report contains 911 maximum-capacitance violations and a maximum-transition violation count of 1. The diagnostic map occupied 9,313,876.875101 cell-area units and the setup report showed +0.03 ns slack. The electrical failure prevented a final DDC and disqualified the map from area and conditional-time comparisons. [Failed mapping evidence](../../results/experiments/post-x5/stage-8/receipts/X4-d64k-w4-l64-25ns-failure.json)
+
+The 32 KiB run stopped before submission. Fresh course-host checks found that the account had lost its ee6455 group and read access to the prescribed SAED32 RVT library. The CAD tool and work directory were accessible. The site administrator must restore the course group and library entitlement before this row can run. [Access evidence](../../results/experiments/post-x5/stage-8/receipts/32k-access-a01.json)
 
 The 8 KiB result contains 948,201 cells including intrinsic constants, with 701 matched SDC commands and zero electrical/timing violations. The reloaded critical path runs from `dut/ieu/c/BaseRdWReg/q_reg[0]` to `dut/priv.priv/csr/counters/HPMCOUNTER_REGW_reg[24][63]` and arrives at 24.344635 ns.
 
@@ -56,7 +60,7 @@ The current table contains 16 distinct zero-delay software/hardware pairings, in
 | mixed | 8 KiB | 234,848,632 | 3,543,568.242297 | 1.256843× |
 | scheduled mixed | 16 KiB | 206,417,543 | 4,370,805.708606 | 1.159316× |
 
-The highest measured throughput per area is **mixed at 8 KiB**. The fewest cycles among costed configurations are **scheduled mixed at 16 KiB**. These are opt-in alternatives. A policy with unqualified area can be compared by cycles alone.
+The highest measured throughput per area is **mixed at 8 KiB**. The fewest cycles among costed configurations are **scheduled mixed at 16 KiB**. Retain the default 16 KiB hardware and use the layer schedule as the opt-in choice for inference latency. The 8 KiB frozen mixed design is the opt-in choice when throughput per mapped area takes priority.
 
 With original 2×4 software on both geometries, the break-even 64/16 KiB area ratio is 1.050221. Against frozen 16 KiB mixed, original 64 KiB has a 1.001431× break-even area ratio. The latter comparison changes both capacity and software.
 
@@ -69,6 +73,8 @@ For the 64 KiB scheduled candidate to match the 8 KiB frozen mixed policy in thr
 The [performance table](../../results/experiments/post-x5/stage-8/performance_area.csv) contains raw receipt hashes, B1/B0 and X5 normalizations, and all feasible Pareto rows. Figures show [cycles and area](../../results/experiments/post-x5/stage-8/cycles-vs-area.pdf), [normalized throughput/area](../../results/experiments/post-x5/stage-8/normalized-throughput-area.pdf) and [area composition](../../results/experiments/post-x5/stage-8/matched-area-composition.pdf).
 
 ## Clock sensitivity
+
+The 64 KiB primary electrical failure closed the eligibility gate for all six optional clock points. No tighter clock was submitted.
 
 For B0 at 16 KiB, the tightest verified target so far is 25 ns. The final DDC setup slack is +0.0000686646 ns.
 

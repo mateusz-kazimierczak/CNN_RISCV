@@ -30,7 +30,7 @@ python3 tools/nthu_synth.py submit --config synth/configs/smoke.json
 python3 tools/nthu_synth.py fetch 20261202T131204Z-1727d84c2017
 ```
 
-The smoke qualifies only the matching course setup and this licensed flow. Site library and credentials stay on the server/user account. The serial supervisor is running on the Mac under a sleep assertion. If it terminates, inspect `queue.json`, `queue-error.json` when present, the immutable `*.submit.log` files and the current remote job's status. Once connectivity is restored, this command continues the same attempt:
+The smoke qualifies only the matching course setup and this licensed flow. Site library and credentials stay on the server/user account. The serial supervisor stopped at the 32 KiB preflight after the course account lost library access. Restore site membership and verify the standard doctor. Inspect `queue.json`, `queue-error.json` when present, the immutable `*.submit.log` files and the current remote job's status. Once both `PASS_GROUP_ee6455` and `PASS_LIBRARY_READABLE` return on ws24, use the original serial queue to submit its outstanding 32 KiB row. It will retain the 64 KiB failure and skip the six conditional clock points.
 
 ```sh
 /usr/bin/caffeinate -i python3 -u -m tools.cvw.post_x5.stage8.queue \
@@ -40,7 +40,7 @@ The smoke qualifies only the matching course setup and this licensed flow. Site 
 
 The local queue lock excludes duplicate supervisors. The worker's existing course-account lock serializes mapping. Each review claims the same lock while running an independently launched DC on the same final DDC. A durable local submit intent without a unique ID, lost remote worker identity, or incomplete reload requires inspection. Leave all locks and job directories in place. A resumed supervisor inspects known job IDs and fetches terminal states. A core requires strict closure, an unchanged checkpoint, reloaded netlist checks, matching area/slack and reloaded SDC. Each new primary must also match all historical SDC commands. Diagnostic artifacts stay in the worktree's `synth/results/<job-id>` with large DDCs remaining on ws24.
 
-The primary order is 8, 64 and 32 KiB at 25 ns. After all three qualify, the bounded optional cohort uses 22.5 and 20 ns on default B0 and X4, in that order at each period. Two additional 22.5 and 20 ns points on the selected 64 KiB X4 use the same limits, after the default sweep. When a previous supervisor used the original four-point optional plan, resume the same locked queue once it exits to process the two added cells. Each submission retains the existing single-core, 16 CPU-hour, 24 wall-hour and 16 GiB limits.
+The primary order is 8, 64 and 32 KiB at 25 ns. The optional cohort required every primary to qualify. Each submission is restricted to one core, 16 CPU-hours, 24 wall-hours and 16 GiB. The 64 KiB run completed within these limits and stopped on electrical violations.
 
 ## Regenerate tables, figures and reciprocal review
 

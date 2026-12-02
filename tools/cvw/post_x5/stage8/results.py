@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 import re
@@ -39,6 +40,46 @@ def library_signature(report):
     return digest(cleaned)
 
 
+def failed_constraints(raw, identity, label, row, gold_lib):
+    job = raw.name
+    summary = read(raw / "summary.json")
+    manifest = read(raw / "manifest.json")
+    require(summary["job_id"] == job and summary["failure_reason"] == "constraints", "failed job identity")
+    require(manifest["config"]["configuration_sha256"] == identity["configuration_sha256"]
+            and manifest["setup"] == identity["setup"] | {
+                "clock": identity["setup"]["clock"] | {"period_ns": float(row["clock_ns"])}
+            }, "failed job configuration mismatch")
+    require(library_signature(raw / "reports/library.rpt") == gold_lib, "failed job library mismatch")
+    paths = ["summary.json", "manifest.json", "reports/library.rpt", "reports/checkpoints.tsv",
+             "reports/constraints_before_cleanup.rpt", "reports/constraints.rpt", "reports/qor.rpt",
+             "reports/area.rpt", "reports/timing.rpt", "logs/dc.log", "status/ended_at", "status/exit_code"]
+    hashes = {name: digest((raw / name).read_bytes()) for name in paths}
+    def count_rules(name):
+        report = (raw / "reports" / name).read_text()
+        return dict(Counter(re.findall(r"^    (max_capacitance|max_transition)\s+[\d.]+", report, re.M)))
+    before = count_rules("constraints_before_cleanup.rpt")
+    after = count_rules("constraints.rpt")
+    qor = (raw / "reports/qor.rpt").read_text()
+    nets = int(re.search(r"Nets With Violations:\s*(\d+)", qor)[1])
+    for name, key in (("Max Cap", "max_capacitance"), ("Max Trans", "max_transition")):
+        require(int(re.search(name + r" Violations:\s*(\d+)", qor)[1]) == after.get(key, 0),
+                "QoR and final electrical constraints disagree")
+    checkpoints = {t[0]: {"path": t[1], "bytes": int(t[2]), "sha256": t[3]}
+                   for t in csv.reader((raw / "reports/checkpoints.tsv").read_text().splitlines(), delimiter="\t")}
+    log = (raw / "logs/dc.log").read_text()
+    require(nets > 0 and "SYNTH_FATAL: constraint violations remain" in log
+            and "20-final" not in checkpoints and "15-drc" in checkpoints,
+            "unverified post-cleanup electrical failure")
+    return dict(status="FAIL", subject=label, job_id=job, reason=summary["failure_reason"],
+                hardware_sha256=identity["hardware_sha256"], normalized_library_report_sha256=gold_lib,
+                ended_at=(raw / "status/ended_at").read_text().strip(),
+                violations_before_cleanup=before, violations_after_cleanup=after,
+                violating_nets=nets, setup_paths_violated=int(float(re.search(r"No. of Violating Paths:\s*([\d.]+)", qor)[1])),
+                diagnostic_cell_area=row["exploratory_area"], diagnostic_setup_slack_ns=row["exploratory_slack_ns"],
+                reported_cpu_seconds=int(re.search(r"CPU usage for this session (\d+) seconds", log)[1]),
+                checkpoints=checkpoints, final_ddc_available=False, qualified_area=None, files_sha256=hashes)
+
+
 def synthesis(archive, attempt):
     state = read(attempt / "queue.json")
     gold_lib = library_signature(
@@ -54,6 +95,19 @@ def synthesis(archive, attempt):
         q = state["rows"].get(label, {})
         job = JOBS[hw] if historical else q.get("job_id")
         status = "PASS" if historical else q.get("status", "QUEUED")
+        reason = q.get("reason")
+        access = RESULTS / "receipts/32k-access-a01.json"
+        if label == "X4-d32k-w4-l64-25ns" and status == "QUEUED" and access.exists() and not (
+            attempt / (label + ".submit.log")
+        ).exists():
+            receipt = read(access)
+            require(receipt["subject"] == label and receipt["status"] == "BLOCKED"
+                    and "FAIL_LIBRARY_READABLE" in receipt["after"], "unverified access block")
+            status, reason = "BLOCKED", "ee6455 group and SAED32 RVT library unavailable at preflight"
+        if label in SWEEP and status == "QUEUED" and any(
+            state["rows"].get(n, {}).get("status") == "FAIL" for n in PRIMARY
+        ):
+            status, reason = "SKIPPED", "primary 25 ns cohort did not qualify"
         row = {
             "hardware": hw,
             "dcache_kib": int(kib),
@@ -78,7 +132,7 @@ def synthesis(archive, attempt):
             "electrical_timing_violations": None,
             "final_ddc_sha256": None,
             "sdc_commands": None,
-            "reason": q.get("reason"),
+            "reason": reason,
         }
         ri = {
             "label": label,
@@ -276,6 +330,12 @@ def synthesis(archive, attempt):
                         ri.setdefault("exploratory_report_sha256", {})[name] = digest(
                             report.read_bytes()
                         )
+            if row["reason"] == "constraints":
+                rec = failed_constraints(raw, identity, label, row, gold_lib)
+                receipt_path = RESULTS / "receipts" / (label + "-failure.json")
+                save(receipt_path, rec)
+                ri["failure_receipt_sha256"] = digest(receipt_path.read_bytes())
+                row["electrical_timing_violations"] = rec["violating_nets"]
         rows.append(row)
         run_index.append(ri)
     write_table(RESULTS / "cache_synthesis.csv", rows[: len(primary)])

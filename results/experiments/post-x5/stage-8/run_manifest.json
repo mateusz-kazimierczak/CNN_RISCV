@@ -34,7 +34,7 @@
       "8": "/Users/mateusz/Documents/code/Repos/arch_project-stage8"
     }
   },
-  "execution_state": "IN_PROGRESS",
+  "execution_state": "BLOCKED",
   "fresh_smoke_job": "20261202T131204Z-1727d84c2017",
   "historical_16kib_reverified": true,
   "independent_reviewer": "/root/load_schedule",
@@ -43,8 +43,8 @@
   "model_selector": "gpt-6.2-astra",
   "new_25ns_geometry_rows": [
     "PASS",
-    "RUNNING",
-    "QUEUED"
+    "FAIL",
+    "BLOCKED"
   ],
   "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
   "peer_reviewed_job_ids": [
@@ -52,7 +52,7 @@
     "20261119T003058Z-126ad3376ab5",
     "20261202T131500Z-51b69a0208a4"
   ],
-  "performance_area_sha256": "e2af534eebac3ce98a9bfadb47973a185e37d3e7b034b7c53ffdf4f21e25f5fc",
+  "performance_area_sha256": "89f356b6aacb645aef2436fe3dd55a2f91d027e6cf1e8113893d0aec0c716f2f",
   "primary_jobs_awaiting_peer_review": [],
   "qualified_frontier": [
     {
@@ -70,13 +70,13 @@
   ],
   "qualified_primary_points": 3,
   "reasoning_effort_selector": "high",
-  "receipt_index_sha256": "a56456de84157cf11a5d23c37ed6da7551b18304184f669357d2d025ec38af5c",
+  "receipt_index_sha256": "2d73b768f71b128a49e4f88c841d549c42b3747326d7e65f8e2b6d0e4f946dc8",
   "reviewed_scope": "frozen hardware identities, licensed smoke, historical controls and individually signed new CAD rows",
   "s6_winner_evidence_sha256": "6702ddd2c437816f8a1a17a5105fd33bc174c284ec11637eabe300e63427f275",
   "stage": 8,
   "start_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
   "status": "PARTIAL",
-  "status_as_of_utc": "2026-12-02T18:31:46.756364+00:00",
+  "status_as_of_utc": "2026-12-02T22:13:29.844068+00:00",
   "tests": {
     "failed": 0,
     "skipped_final": 0,

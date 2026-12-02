@@ -1,0 +1,55 @@
+{
+  "checkpoints": {
+    "00-constrained": {
+      "bytes": 29786112,
+      "path": "checkpoints/00-constrained.ddc",
+      "sha256": "b45d1229bb612d2e6d361724465a117917d05de4036850e757e5e8e2f2dc5517"
+    },
+    "10-mapped": {
+      "bytes": 122093568,
+      "path": "checkpoints/10-mapped.ddc",
+      "sha256": "cb7dd7223b5a167c22d6364e9d882f057352f3a62aa283e6923ea9c4cec63f83"
+    },
+    "15-drc": {
+      "bytes": 122216448,
+      "path": "checkpoints/15-drc.ddc",
+      "sha256": "91af5ef66ac921c4a9b41e0816e05fc9ca799766c298a4a77c44c069078fa46d"
+    }
+  },
+  "diagnostic_cell_area": "9313876.875101",
+  "diagnostic_setup_slack_ns": "0.03",
+  "ended_at": "2026-12-02T22:11:52Z",
+  "files_sha256": {
+    "logs/dc.log": "f3dcfc7d22f3b67701dc76b363eb706f315caccfbf1b52a99ef06b2cf174111a",
+    "manifest.json": "88915f34297e7b873cb7f22b5ce95e965133a58c6b9d1148f59eaf1126f23067",
+    "reports/area.rpt": "d9473e2cbf9e0d452386f913f6535f99d7c7066264f6fa7830a8f409d17aac7d",
+    "reports/checkpoints.tsv": "35a379f534f1d6c2d521e2be386a6a3f6501e135aed1445357b38202d8247547",
+    "reports/constraints.rpt": "eaac430d30d0e058afd2ff64fa5f8e1507af0de591cc56783fa441a5dc25fde1",
+    "reports/constraints_before_cleanup.rpt": "12a5ccda96897d1a7d4599843f50642d55c77eddb740b2bddd76ce0d479d28e2",
+    "reports/library.rpt": "11c9a703e8266c7c35c120f762bd42ea9d3bbd4eb7a0a0f765c82e08cfb58567",
+    "reports/qor.rpt": "29b4243a97c2b0df488972550bb0469d6dee833adcdda818eed9655b8df2f5b5",
+    "reports/timing.rpt": "9d534cff89f730d59317b3c570b2511111ab9f4a39817e5b7d76b2770a60ff58",
+    "status/ended_at": "c183d0d291fe73e89e6d6280173561face969fa800e1217c27c17a8ca1ec572c",
+    "status/exit_code": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "summary.json": "08c3e68b355f5a63fb003068b9701452b70d8cce61fd0eab2fc25ee068dcb091"
+  },
+  "final_ddc_available": false,
+  "hardware_sha256": "e03a80aca2b7e694102a52d9a254d88c92d2bf465d3de48ddc79b8efd920f765",
+  "job_id": "20261202T155259Z-feef2ff8fdf9",
+  "normalized_library_report_sha256": "055c1d07bf5f73e28a42612faef17eefcbdd532bb57bb7e97ba07cb61b3a53fa",
+  "qualified_area": null,
+  "reason": "constraints",
+  "reported_cpu_seconds": 22112,
+  "setup_paths_violated": 0,
+  "status": "FAIL",
+  "subject": "X4-d64k-w4-l64-25ns",
+  "violating_nets": 912,
+  "violations_after_cleanup": {
+    "max_capacitance": 911,
+    "max_transition": 1
+  },
+  "violations_before_cleanup": {
+    "max_capacitance": 1141,
+    "max_transition": 1
+  }
+}
