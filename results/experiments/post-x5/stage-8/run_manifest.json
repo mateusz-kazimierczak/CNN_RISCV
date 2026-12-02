@@ -47,7 +47,7 @@
     "QUEUED"
   ],
   "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
-  "performance_area_sha256": "4c6233c6a2a5471e5a6cbc69d4cd5664391d80695c7460ccd1fcdac9e7d55533",
+  "performance_area_sha256": "e2af534eebac3ce98a9bfadb47973a185e37d3e7b034b7c53ffdf4f21e25f5fc",
   "qualified_frontier": [
     {
       "area": "3543568.242297",
@@ -70,7 +70,7 @@
   "stage": 8,
   "start_revision": "f189906926d1acc5fccc17016f5647647634f4c3",
   "status": "PARTIAL",
-  "status_as_of_utc": "2026-12-02T16:30:45.648706+00:00",
+  "status_as_of_utc": "2026-12-02T17:26:33.379210+00:00",
   "tests": {
     "failed": 0,
     "skipped_final": 0,

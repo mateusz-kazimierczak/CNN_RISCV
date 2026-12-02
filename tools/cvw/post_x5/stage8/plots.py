@@ -35,7 +35,16 @@ def table(name):
 def save(fig, name):
     fig.set_facecolor("white")
     for ext in ("pdf", "svg", "png"):
-        fig.savefig(RESULTS / (name + "." + ext), dpi=180, bbox_inches="tight")
+        metadata = {
+            "pdf": {"CreationDate": None, "ModDate": None},
+            "svg": {"Date": None},
+        }
+        fig.savefig(
+            RESULTS / (name + "." + ext),
+            dpi=180,
+            bbox_inches="tight",
+            metadata=metadata.get(ext),
+        )
     plt.close(fig)
 
 
