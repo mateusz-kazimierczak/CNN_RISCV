@@ -51,11 +51,17 @@
     },
     {
       "attempt": "B1-k16-l20-a01",
-      "status": "PENDING"
+      "events_sha256": "a4c1db6dca31059e861687bd4970ab7a83d6027295f5c669b7ace5ab31a1b6f2",
+      "path": "receipts/B1-k16-l20-a01",
+      "status": "PASS",
+      "validation_sha256": "25674d6ac678a1b4c678efc10a551e77ab4df5f923e8939e9a44ab5835ddb98f"
     },
     {
       "attempt": "B1-k16-l10-a01",
-      "status": "PENDING"
+      "events_sha256": "5e92a3ca56fa14ea0ba3d1f84572bb79294d9fb494a1ff52c3d1441930c02c7f",
+      "path": "receipts/B1-k16-l10-a01",
+      "status": "PASS",
+      "validation_sha256": "9def34b7121e1e417b7dc9b58f231b4b37adfd51813a2c06010a5a6f9dae950b"
     },
     {
       "attempt": "mixed-k16-l10-a01",
@@ -66,11 +72,17 @@
     },
     {
       "attempt": "mixed-k64-l10-a01",
-      "status": "PENDING"
+      "events_sha256": "c6bf7b18bc06b92f1c5eb18f02edd858a2e042e3a1ef42de7ff1b0f61d3a6bab",
+      "path": "receipts/mixed-k64-l10-a01",
+      "status": "PASS",
+      "validation_sha256": "488b2d8519d7a5e80fc1f89bf78668494935bb6c50708de1e3c6d439e779d0ba"
     },
     {
       "attempt": "original-k16-l10-a01",
-      "status": "PENDING"
+      "events_sha256": "512c29b42941ed36a380e2149474b2cd982a4245e765365cd102d08742d26844",
+      "path": "receipts/original-k16-l10-a01",
+      "status": "PASS",
+      "validation_sha256": "c9c91c1e7871e0f8f0a50d286f53c91043fb33abfbeef25059f0315e83bdbd9b"
     },
     {
       "attempt": "B1-k16-l5-a01",
@@ -78,7 +90,10 @@
     },
     {
       "attempt": "mixed-k16-l5-a01",
-      "status": "PENDING"
+      "events_sha256": "d471773a5c8c4784427719ecbc96dde59d84398b7397ecda9d318cdb866bce14",
+      "path": "receipts/mixed-k16-l5-a01",
+      "status": "PASS",
+      "validation_sha256": "adc5b17a4994bfda190cbc4b42ef8811cff027cac0b48fc0c5259a5611cfb920"
     },
     {
       "attempt": "mixed-k64-l5-a01",
@@ -93,7 +108,7 @@
       "status": "PENDING"
     }
   ],
-  "nominal_cells": 8,
+  "nominal_cells": 13,
   "planned_nominal_cells": 16,
   "status": "PARTIAL"
 }

@@ -111,7 +111,7 @@ def render():
         target.append(k)
     output += [
         "",
-        "Within each fixed ELF/geometry, the following events were constant across all four waits: "
+        "Within each fixed ELF/geometry, all four waits produced identical counts for "
         + ", ".join(f"`{k}`" for k in stable)
         + "."
         + (
@@ -152,9 +152,9 @@ def render():
         "",
         "## Recommendation",
         "",
-        "Retain the frozen mixed ELF as the independent latency reference and compare scheduled software against it at the same cache and wait. At longer modeled waits, less line traffic has a substantially larger measured payoff. A later prefetch experiment is justified if address-stream measurements first demonstrate predictable lines early enough to hide latency. Measure accuracy, coverage, additional traffic, area and timing against both the 16 and 64 KiB controls. The current runs quantify exposed waits. They do not measure prefetch behavior or physical DRAM timing.",
+        "Retain the frozen mixed ELF as the independent latency reference and compare scheduled software against it at the same cache and wait. At longer modeled waits, less line traffic has a substantially larger measured payoff. A later prefetch experiment is justified if address-stream measurements first demonstrate predictable lines early enough to hide latency. Measure accuracy, coverage, additional traffic, area and timing against both the 16 and 64 KiB controls. The current runs quantify exposed waits. Prefetch behavior and physical DRAM timing require separate measurements.",
         "",
-        "The absolute-cycle and slowdown figure, same-delay B1 speedup, overlapping counters, bus traffic and family curves are archived as PDF, SVG and PNG under the Stage 7 results directory. The exact machine-readable contrasts are in `matched_contrasts.csv`; the independent peer verdict and repeat are in `tests/` and `run_index.json`.",
+        "The absolute-cycle and slowdown figure, same-delay B1 speedup, overlapping counters, bus traffic and family curves are archived as PDF, SVG and PNG under the Stage 7 results directory. The exact machine-readable contrasts are in `matched_contrasts.csv`. The independent peer verdict and repeat are in `tests/` and `run_index.json`.",
     ]
     doc = ROOT / "docs/post-x5/stage-7.md"
     original = doc.read_text().split("\n## Fixed-cohort sensitivity")[0].rstrip()

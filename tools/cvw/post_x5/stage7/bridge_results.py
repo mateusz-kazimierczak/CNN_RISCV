@@ -4,10 +4,11 @@ import argparse
 from collections import Counter
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 from build import digest, read, require, save
 from collect import csv_file
 from fetch import archive
-from verify import OUT, ROOT, verify_run
+from verify import OUT, ROOT, GEOMETRY, check_events, verify_run
 from full import INPUT_SHA, OUTPUT_SHA
 
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
@@ -134,7 +135,8 @@ def frozen_profile(stage6):
     )
 
 
-def verify(dest, stage6, zero16, zero64=None, *, archived=False):
+def verify(dest, stage6, zero16, zero64=None, *, archived=False, output=None):
+    output = dest if output is None else output
     sw = frozen_profile(stage6) if archived else profile(stage6)
     zero_dirs = {16: zero16, 64: zero64}
     rows = []
@@ -146,11 +148,44 @@ def verify(dest, stage6, zero16, zero64=None, *, archived=False):
         stock = zero_dirs[cap]
         ref = read(stock / "run.json")
         base = read(stock / "events.json")
+        metric = read(stock / "metrics.json")
+        custom = read(stock / "custom-metrics.json") | read(stock / "bank-metrics.json")
+        require(
+            ref["status"] == "PASS"
+            and ref["simulator_sha256"] == ref["expected_simulator_sha256"]
+            and ref["output_bytes_compared"]
+            == len((stock / "output.bin").read_bytes())
+            == 1000
+            and ref["events_sha256"] == digest(stock / "events.json")
+            and ref["workload"]["capture_id"] == sw["capture_id"]
+            and ref["metrics"] == metric | {"custom_instructions": custom}
+            and ref["workload"]["custom_instructions"] == custom
+            and int(metric["instructions"])
+            == base["total"]["instructions"]
+            == sw["instructions"]
+            and int(metric["cycles"]) == base["total"]["cycles"]
+            and base["geometry"] == GEOMETRY | dict(d_sets=cap * 4, ram_latency=0)
+            and len(base["units"]) == 64
+            and "SUCCESS! All tests ran without failures."
+            in (stock / "simulation.log").read_text()
+            and ref["workload"]["pass_text"] in (stock / "simulation.log").read_text(),
+            "invalid stock raw measurements",
+        )
+        check_events(base["total"])
+        for event in base["units"]:
+            check_events(event, whole_invocation=False)
         for path in sorted((dest / "receipts").glob(f"layer-k{cap}-l*")):
             b = read(path / "bridge.json")
             l = b["delay"]
+            is_repeat = path.name == "layer-k64-l20-a02"
             require(
-                b["status"] == "PASS"
+                l in (0, 5, 10, 20)
+                and b["policy"] == "layer"
+                and b["attempt"] == path.name
+                and path.name == f"layer-k{cap}-l{l}-" + ("a02" if is_repeat else "a01")
+                and b["repeat_of"] == ("layer-k64-l20-a01" if is_repeat else None)
+                and b["source"] == ("fresh RTL" if l else "matched upstream zero")
+                and b["status"] == "PASS"
                 and b["capacity_kib"] == cap
                 and b["capture_id"] == sw["capture_id"]
                 and b["elf_sha256"] == sw["elf_sha256"] == ref["elf_sha256"]
@@ -163,7 +198,14 @@ def verify(dest, stage6, zero16, zero64=None, *, archived=False):
                 validated, events, _ = verify_run(path, {"layer": sw})
                 require(
                     b["events_sha256"] == validated["events_sha256"]
-                    and validated["cycles"] == b["cycles"],
+                    and validated["cycles"] == b["cycles"]
+                    and validated["attempt"] == path.name
+                    and (
+                        validated["policy"],
+                        validated["capacity_kib"],
+                        validated["delay"],
+                    )
+                    == ("layer", cap, l),
                     "bridge result identity",
                 )
                 waits = validated["ram_wait_edges"]
@@ -240,11 +282,11 @@ def verify(dest, stage6, zero16, zero64=None, *, archived=False):
                     )
                 )
     rows.sort(key=lambda r: (r["dcache_kib"], r["delay"]))
-    csv_file(dest / "scheduled_latency.csv", rows)
-    csv_file(dest / "scheduled_latency_operators.csv", units)
+    csv_file(output / "scheduled_latency.csv", rows)
+    csv_file(output / "scheduled_latency_operators.csv", units)
     status = "PASS" if len(rows) == 8 and len(repeats) == 1 else "PARTIAL"
     save(
-        dest / "bridge_manifest.json",
+        output / "bridge_manifest.json",
         dict(
             status=status,
             elf_sha256=sw["elf_sha256"],
@@ -260,6 +302,7 @@ def verify(dest, stage6, zero16, zero64=None, *, archived=False):
         ),
     )
     print(status, len(rows), len(repeats))
+    return status
 
 
 if __name__ == "__main__":
@@ -286,12 +329,27 @@ if __name__ == "__main__":
         fetch(a.host, a.project, a.dest, a.names)
     elif a.action == "check-published":
         zero64 = a.dest / "anchors/layer-k64/runs"
-        verify(
-            a.dest,
-            a.stage6,
-            a.dest / "anchors/layer-k16/runs",
-            zero64 if zero64.exists() else None,
-            archived=True,
-        )
+        with TemporaryDirectory() as temporary:
+            regenerated = Path(temporary)
+            status = verify(
+                a.dest,
+                a.stage6,
+                a.dest / "anchors/layer-k16/runs",
+                zero64 if zero64.exists() else None,
+                archived=True,
+                output=regenerated,
+            )
+            require(status == "PASS", "published bridge is incomplete")
+            for filename in (
+                "scheduled_latency.csv",
+                "scheduled_latency_operators.csv",
+                "bridge_manifest.json",
+            ):
+                require(
+                    (regenerated / filename).read_bytes()
+                    == (a.dest / filename).read_bytes(),
+                    "published table or manifest differs from raw evidence: "
+                    + filename,
+                )
     else:
         verify(a.dest, a.stage6, a.zero16, a.zero64)

@@ -8,10 +8,9 @@ import time
 from build import read, require
 
 
-def pool_size(bridge, stock, anchor):
-    # The orchestrator allocates one bridge lane initially, then two after
-    # the stock zero repeat qualifies. The separate 16 KiB chain owns one
-    # of those lanes until its final (5-cycle) validation has completed.
+def pool_size(bridge, qualified, stock, anchor):
+    # Reserve active and queued independent work, including its final repeat.
+    # Keep a stock lane through the zero repeat and one for the 16 KiB chain.
     second = False
     for p in stock.glob("*/validation.json"):
         if p.parent == anchor or "repeat" not in p.parent.name:
@@ -25,7 +24,18 @@ def pool_size(bridge, stock, anchor):
         ):
             second = True
     small_done = (bridge / "attempts/layer-k16-l5-a01/bridge.json").is_file()
-    return 1 + int(second) - int(not small_done)
+    planned = {
+        f"{policy}-k{cap}-l{delay}-a01"
+        for policy, cap in (("B1", 16), ("original", 16), ("mixed", 16), ("mixed", 64))
+        for delay in (0, 5, 10, 20)
+    } | {"mixed-k16-l20-a02"}
+    finished = {
+        p.parent.name
+        for p in (qualified / "attempts").glob("*/validation.json")
+        if read(p)["status"] == "PASS"
+    }
+    independent_lanes = min(4, len(planned - finished))
+    return 6 - independent_lanes - int(not second) - int(not small_done)
 
 
 def main(a):
@@ -75,7 +85,7 @@ def main(a):
                 )
                 print(n, "PASS", flush=True)
                 del live[n]
-        while jobs and len(live) < pool_size(project, stock, anchor):
+        while jobs and len(live) < pool_size(project, qualified, stock, anchor):
             delay, repeat = jobs[0]
             if (
                 repeat == "a02"

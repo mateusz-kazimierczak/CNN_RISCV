@@ -1,7 +1,7 @@
 """Create standalone sensitivity figures from the accepted nominal runs."""
 
 import csv
-from pathlib import Path
+import os
 import matplotlib
 
 matplotlib.use("Agg")
@@ -29,6 +29,7 @@ def export(fig, basename):
 
 
 def plot():
+    os.environ.setdefault("SOURCE_DATE_EPOCH", "1796204386")
     raw = [r for r in load("memory_latency_sweep.csv") if r["status"] == "PASS"]
     series = [
         [r for r in raw if r["policy"] == policy and int(r["dcache_kib"]) == cap]
@@ -40,6 +41,7 @@ def plot():
             "axes.spines.top": False,
             "axes.spines.right": False,
             "svg.fonttype": "none",
+            "svg.hashsalt": "post-x5-stage7-f189906",
             "pdf.fonttype": 42,
             "font.family": "DejaVu Sans",
         }

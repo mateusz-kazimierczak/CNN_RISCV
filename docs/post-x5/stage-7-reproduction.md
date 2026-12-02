@@ -9,8 +9,12 @@ Use Python 3.10 or newer for receipt checks and Matplotlib 3.7 or newer for the 
 ```sh
 s=tools/cvw/post_x5/stage7
 python3 "$s/verify.py"
+python3 "$s/test_verify.py"
 python3 "$s/collect.py"
+python3 "$s/report.py"
 uv run --offline --python 3.12 --with matplotlib python "$s/plots.py"
+python3 "$s/manifest.py" --peer-reviewed
+(cd results/experiments/post-x5/stage-7 && shasum -a 256 -c SHA256SUMS)
 ```
 
 `verify.py` opens every compressed beat trace, checks the actual request/completion edges and bus values, and decodes each complete eight-beat burst. It compares each full-model run to its archived software and hardware, checks all 64 linked units against the repeated Spike capture, and checks the oracle, clean application/testbench exit, cycle partition and custom-form counts. `collect.py` keeps the independent repeat separate and checks event identity before building the nominal CSVs. Missing cells have empty measurements.
