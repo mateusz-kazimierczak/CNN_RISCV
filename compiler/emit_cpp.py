@@ -305,7 +305,7 @@ def _project_call(model, node, selection, tensor, parameter):
     raise ValueError(f"unsupported project emission: {node.kind}")
 
 
-def _node_code(model: LoweredModel, node):
+def _node_code(model: LoweredModel, node, schedule=None):
     graph, prepared, memory = (
         model.graph,
         model.prepared.nodes[node.index],
@@ -478,6 +478,9 @@ def _node_code(model: LoweredModel, node):
                     "Qmac8PostincSpatial4Block" if pixel_tile == 4 else
                     "Qmac8PostincSpatialBlock" if spatial else "Qmac8PostincBlock"
                 )
+            if schedule:
+                reduction = f"ScheduledPointwise{pixel_tile}"
+                alignment_arguments = f"arch_project::PointwiseSchedule::{schedule}, {alignment_arguments}"
             arguments = [(k, v) for k, v in arguments if k != "Reduction"]
             if block != 1:
                 arguments.append(
@@ -733,7 +736,7 @@ def _node_code(model: LoweredModel, node):
     return "\n".join([*lines, "  return 0;", "}"]) + "\n"
 
 
-def _execution(model: LoweredModel):
+def _execution(model: LoweredModel, schedules):
     graph, memory = model.graph, model.memory
     guard_bytes = max(64, memory.arena_alignment)
     standalone = runtime_mode(model.kernels) == "standalone"
@@ -752,6 +755,8 @@ def _execution(model: LoweredModel):
         source += '#include "kernels/xpostinc/pointwise.h"\n'
     if any(pointwise_pixels(n) == 4 for n in model.kernels.nodes):
         source += '#include "kernels/xpostinc/pointwise_spatial4.h"\n'
+    if schedules:
+        source += '#include "kernels/xpostinc/pointwise_schedule.h"\n'
     if any(depthwise_filter_size(n) for n in model.kernels.nodes):
         source += '#include "kernels/rv64imc/depthwise.h"\n'
     if any(DW_ZERO in n.choices for n in model.kernels.nodes):
@@ -803,7 +808,7 @@ A0Capture capture = nullptr;
     mapping = []
     for node in graph.nodes:
         start = source.count("\n") + 1
-        source += _node_code(model, node)
+        source += _node_code(model, node, schedules.get(node.index))
         mapping.append(
             {
                 "node": node.index,
@@ -884,11 +889,20 @@ extern "C" A0_NOINLINE int a0_invoke() {{
     }
 
 
-def emit_cpp(model: LoweredModel, output: Path) -> dict:
+def emit_cpp(model: LoweredModel, output: Path, *, pointwise_schedules=None) -> dict:
     # Revalidate caller-supplied immutable objects before producing any file.
     validate_lowered_model(model)
     constants_h, constants_cc = _constants(model)
-    execution, mapping = _execution(model)
+    schedules = pointwise_schedules or {}
+    for node, schedule in schedules.items():
+        if schedule not in ("S1", "S2") or not (0 <= node < len(model.kernels.nodes)):
+            raise ValueError(f"invalid pointwise schedule {node}:{schedule}")
+        kernel = model.kernels.nodes[node]
+        if (model.kernels.configuration != "X5" or POSTINC_POINTWISE not in kernel.choices
+                or XQMAC8_ACCUMULATOR_CHOICE not in kernel.choices
+                or (pointwise_pixels(kernel), pointwise_block_size(kernel)) not in ((4, 2), (2, 4))):
+            raise ValueError(f"scheduled node {node} requires X5 aligned 64-bit 2x4 or 4x2")
+    execution, mapping = _execution(model, schedules)
     artifacts = {
         "model.h": (TEMPLATES / "a0_model.h").read_text(),
         "constants.h": constants_h,
@@ -984,7 +998,10 @@ def emit_cpp(model: LoweredModel, output: Path) -> dict:
         ]
     if model.kernels.configuration == "X5":
         sources += ["compiler/stem.py", "kernels/xqmac8/stem.h"]
+    if schedules:
+        sources.append("kernels/xpostinc/pointwise_schedule.h")
     manifest = {
+        **({"pointwise_schedules": schedules} if schedules else {}),
         "schema_version": 1,
         "stage": 12
         if model.kernels.configuration == "X5"
