@@ -97,3 +97,16 @@ The [integrated Stages 5–8 report](docs/post-x5/stages-5-8-integrated.md) comp
 | 7 · Modeled RAM latency | [Memory sensitivity](docs/post-x5/stage-7.md) | [Stage 7 procedure](docs/post-x5/stage-7-reproduction.md) |
 | 8 · Matched synthesis | [Qualified and rejected geometries](docs/post-x5/stage-8.md) | [Stage 8 procedure](docs/post-x5/stage-8-reproduction.md) |
 | Combined experiments | [Machine-readable results](results/experiments/post-x5/integration-5-8/status.json) | [Bridge procedures and verification](docs/post-x5/stages-5-8-reproduction.md) |
+
+## Final RV64IMC experiment round
+
+The final round starts from the integrated Stages 5–8 baseline. It adds scheduled cache and latency cells, residual kernel experiments, pointwise locality measurements and a hardware feasibility decision. The combined policy is opt-in.
+
+| Investigation | Evidence | Reproduction |
+|---|---|---|
+| Scheduled cache matrix | [Stage 9 measurements](docs/post-x5/stage-9.md) | [Stage 9 procedure](docs/post-x5/stage-9-reproduction.md) |
+| Residual kernels | [Stage 10 replay and full inference](docs/post-x5/stage-10.md) | [Stage 10 procedure](docs/post-x5/stage-10-reproduction.md) |
+| Cache-level blocking | [Stage 11 trace and matched measurements](docs/post-x5/stage-11.md) | [Stage 11 procedure](docs/post-x5/stage-11-reproduction.md) |
+| Pinned Wally feasibility | [Stage 12 probes and decision](docs/post-x5/stage-12.md) | [Directed probes](docs/post-x5/stage-12.md#reproduction) |
+| Combined policy | [Final report](docs/post-x5/stages-9-12-integrated.md) | [Combined procedure](docs/post-x5/stages-9-12-reproduction.md) |
+| Synthesis on the course network | [Deferred jobs and archive diagnosis](docs/post-x5/stages-9-12-deferred-synthesis.md) | [Qualified Stage 8 procedure](docs/post-x5/stage-8-reproduction.md) |

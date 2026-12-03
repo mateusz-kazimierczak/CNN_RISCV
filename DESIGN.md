@@ -45,3 +45,9 @@ configuration manifests in `experiments/software.json` and
 `experiments/hardware.json` specify code-generation options and comparison
 parents. Capture identities and build hashes bind measurements to the executed
 programs.
+
+## Final X5 experiment controls
+
+The experimental build retains the measured mixed register tile and S3/S4 pointwise schedule. It can add a two-level pointwise loop order through `--pointwise-macros`. Each iteration of the register tile completes its input-channel reduction and requantization before its stores. The outer blocks reorder independent outputs. An independent `--residual-policy` selects the two-tap depthwise path at individual nodes, the paired RGB stem and signed INT8 packed fully connected with corrected biases.
+
+The RAM wait control and address-stream observer run in the testbench. The hardware feasibility study retained the existing store/load interlock and the pinned prefetch behavior. The committed compiler manifests and full-run receipts bind the optional policies to their tested executables and geometry. [Final experiment report](docs/post-x5/stages-9-12-integrated.md) · [Combined policy procedure](docs/post-x5/stages-9-12-reproduction.md)
