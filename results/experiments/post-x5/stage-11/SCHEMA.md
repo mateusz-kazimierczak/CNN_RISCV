@@ -1,0 +1,11 @@
+# Stage 11 evidence schema
+
+`macro_screen.csv` contains one row per nominated macro shape and its matched reference window. Candidate dimensions are output pixels and channels. A blank shape means the original loop order. Every row reports the complete operator's cycles, retirements, load-use events, D-cache wait, accepted AHB read beats and cache fill counts. The stage-local guarded replay inputs, calibrated event windows and Spike counts are in `replay/`.
+
+`selection.json` records the replay-based decision before full inference. A macro shape advances only when its complete-operator cycles improve by more than 1%. The selected policy uses one executable across both measured capacities and waits. `full_cache_comparison.csv` uses control, blocked and saved columns for each counter at matched geometry and modeled wait. A positive saved counter is a reduction.
+
+`trace/events.json` is the full invocation counter record from the instrumented build. `trace/analysis.json` contains window-level timestamp bounds, the count and completeness of cache accesses, Wally-vs-model comparisons, tensor-region statistics and idealized predictor counts. The recorded first touch is the first appearance within that window. Reuse buckets express the minimum of 8, 32, 128, 256 and 512 entries in which an initially empty fully associative LRU shadow held the referenced line. Replacement-state, tags and dirty state for the actual four-way cache model come from the separate warm snapshots.
+
+A predictor issues a prospective cache-line read. `covered_misses` counts demand misses that would find the line in its four-entry buffer. `covered_at_Ncycle_lead` additionally requires the observed zero-delay demand to be at least N cycles after issuance. `covered_with_idle_Ncycle_span` further requires a locally available RAM-idle interval of that length in the baseline trace. Candidate spans are independent. Coverage estimates exclude additional arbitration, buffer scheduling and hardware timing effects.
+
+The 75 MiB compressed trace remains on the private experiment host and local build tree. `trace/trace_manifest.json` records its SHA-256, byte length, simulator result and checks. The committed `trace-control-prefix.txt.gz` is a small input excerpt for inspecting record formats or testing parser changes.
