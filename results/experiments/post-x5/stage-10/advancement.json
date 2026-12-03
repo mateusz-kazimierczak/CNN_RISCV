@@ -1,0 +1,19 @@
+{
+  "depthwise_aggregate_cycles": {
+    "control": 50487378,
+    "ordered": 51598433,
+    "paired": 50073517,
+    "store32": 55562318,
+    "store64": 54496764,
+    "spatial4": 67366048,
+    "combined": 73429628
+  },
+  "advanced": [
+    "paired"
+  ],
+  "stem_and_fc": {
+    "1": "stem-pair",
+    "61": "packed-fc"
+  },
+  "basis": "matched complete-operator replay; ties retain earlier candidate"
+}
