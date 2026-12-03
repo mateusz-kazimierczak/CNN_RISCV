@@ -1,0 +1,80 @@
+{
+  "job_id": "20261202T155259Z-feef2ff8fdf9",
+  "status": "FAIL",
+  "before_cleanup": {
+    "source_sha256": "12a5ccda96897d1a7d4599843f50642d55c77eddb740b2bddd76ce0d479d28e2",
+    "max_capacitance": {
+      "violations": 1141,
+      "hierarchy_groups": {
+        "Core-level nets": 62,
+        "D-cache data array": 705,
+        "D-cache tag array": 1,
+        "Other D-cache": 77,
+        "ebu": 5,
+        "ieu": 46,
+        "ifu": 62,
+        "lsu": 18,
+        "mdu": 158,
+        "priv": 7
+      },
+      "worst": {
+        "limit": "32.000000",
+        "observed": "59.074245",
+        "slack": "-27.074245",
+        "net_count": 1,
+        "example": "dut/ifu/Spill.spill/pcnextspillmux/n10"
+      }
+    },
+    "max_transition": {
+      "violations": 1,
+      "hierarchy_groups": {
+        "ifu": 1
+      },
+      "worst": {
+        "limit": "0.056590",
+        "observed": "0.056615",
+        "slack": "-0.000025",
+        "net_count": 1,
+        "example": "dut/ifu/bpred.bpred/RASPredictor/Ptr[0]"
+      }
+    }
+  },
+  "after_cleanup": {
+    "source_sha256": "eaac430d30d0e058afd2ff64fa5f8e1507af0de591cc56783fa441a5dc25fde1",
+    "max_capacitance": {
+      "violations": 911,
+      "hierarchy_groups": {
+        "Core-level nets": 62,
+        "D-cache data array": 479,
+        "D-cache tag array": 1,
+        "Other D-cache": 77,
+        "ebu": 5,
+        "ieu": 45,
+        "ifu": 56,
+        "lsu": 18,
+        "mdu": 161,
+        "priv": 7
+      },
+      "worst": {
+        "limit": "8.000000",
+        "observed": "12.544500",
+        "slack": "-4.544500",
+        "net_count": 174,
+        "example": "dut/lsu/bus.dcache.dcache/CacheWays[0]/word[2].wordram.CacheDataMem/n48233"
+      }
+    },
+    "max_transition": {
+      "violations": 1,
+      "hierarchy_groups": {
+        "ifu": 1
+      },
+      "worst": {
+        "limit": "0.056590",
+        "observed": "0.056615",
+        "slack": "-0.000025",
+        "net_count": 1,
+        "example": "dut/ifu/bpred.bpred/RASPredictor/Ptr[0]"
+      }
+    }
+  }
+}
