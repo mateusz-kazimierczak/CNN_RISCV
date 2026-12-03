@@ -1,0 +1,21 @@
+{
+  "baseline_receipt_sha256": "a51535de84c6172060a1d33cac893a9a40d57b769197c0a965690cb72a32d090",
+  "capacity_kib": 8,
+  "command": [
+    "make",
+    "-C",
+    "/home/mat/code/arch_project-post-x5-s9-20261203-a01/builds/X5-k8-l0/overlay/sim/verilator",
+    "WALLYCONF=arch_project_xdwmac8",
+    "TESTBENCH=testbench",
+    "PARAM_ARGS=",
+    "DEFINE_ARGS=",
+    "BUILD_HASH=",
+    "JOBS=4"
+  ],
+  "core": "X5",
+  "delay": 0,
+  "integration_sha256": "bbe28da32f828b60b2b1d664d66b35d786c3d6e7c18954b762e33f87133137c1",
+  "simulator_sha256": "2bed45d3d589b1e1a07805abe3266181d5217a18e28f0def324ba933e19f2ce0",
+  "status": "PASS",
+  "verilator": "Verilator 5.046 2026-02-28 rev v5.046"
+}
