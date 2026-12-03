@@ -31,6 +31,10 @@ def main():
             == replay.digest(input_dir / "X5.elf")
             and capture["original_elf_sha256"] == export["elf_sha256"]
             and capture["case"] == name
+            and replay.digest(input_dir / "run1.pcs.csv")
+            == replay.digest(input_dir / "run2.pcs.csv") == capture["capture_id"]
+            and replay.digest(input_dir / "run1.events.csv")
+            == replay.digest(input_dir / "run2.events.csv")
             and replay.digest(root / "runs/output.bin")
             == run["output_sha256"] == contract["expected_output_sha256"]
             and run["output_bytes_compared"] == 1000
@@ -44,7 +48,8 @@ def main():
         copy_set(root, dest, ATTEMPT_FILES)
         copy_set(input_dir, dest / "spike", (
             "target.cc", "regions.txt", "ordinary.log", "run1.log", "run2.log",
-            "run1.events.csv", "run2.events.csv", "expected-output.bin",
+            "run1.events.csv", "run2.events.csv", "run1.pcs.csv", "run2.pcs.csv",
+            "expected-output.bin",
         ))
         results[name] = {"status": "PASS", "input_sha256": capture["input_sha256"],
                          "output_sha256": run["output_sha256"], "linked_units": len(units),
