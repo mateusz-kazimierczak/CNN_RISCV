@@ -78,7 +78,7 @@ def main():
                 run("tools/build_a0.py", action, "--kind", kind,
                     "--generated-dir", directory)
     elif args.action == "prepare":
-        nodes = tuple(n for n in DEPTHWISE if n != 8) if args.all_depthwise else SCREEN
+        nodes = (*[n for n in DEPTHWISE if n != 8], 1) if args.all_depthwise else SCREEN
         label = "D0" if args.label == "control" else args.label
         replay.prepare(label, replay_dir, nodes)
     elif args.action == "measure":
