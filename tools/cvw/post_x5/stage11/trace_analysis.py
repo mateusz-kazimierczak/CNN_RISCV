@@ -1,6 +1,7 @@
 """Validate Wally's cache trace and replay bounded next-line/stride predictors."""
 
 import argparse
+from bisect import bisect_left
 from collections import Counter, OrderedDict
 import gzip
 import json
@@ -62,12 +63,13 @@ def remember(entries, key, value, limit):
 
 
 class Window:
-    def __init__(self, sets, ways, start, limit, spans, detailed):
+    def __init__(self, sets, ways, start, limit, spans, detailed, idle):
         self.start = start
         self.limit = limit
         self.cache = Cache(sets, ways)
         self.spans = spans
         self.detailed = detailed
+        self.idle = idle
         self.count = Counter()
         self.types = Counter()
         self.first_disagreements = []
@@ -116,8 +118,9 @@ class Window:
             remember(self.victim, evicted, None, 4)
 
         for name, entries in self.buffers.items():
-            lead = tick - entries.pop(line) if line in entries else None
-            if lead is not None:
+            issued = entries.pop(line, None)
+            if issued is not None:
+                lead = tick - issued
                 stat = self.prefetch[name]
                 stat["used"] += 1
                 if observed:
@@ -126,6 +129,10 @@ class Window:
                         stat["covered_at_8cycle_lead"] += 1
                     if lead >= 168:
                         stat["covered_at_168cycle_lead"] += 1
+                    for cost, (starts, ends) in self.idle.items():
+                        gap = bisect_left(ends, issued + cost)
+                        if gap < len(starts) and max(issued, starts[gap]) + cost <= tick:
+                            stat[f"covered_with_idle_{cost}cycle_span"] += 1
         if write:
             return
         previous, old_stride = self.stride.get(pc, (line, 0))
@@ -159,8 +166,56 @@ class Window:
         }
 
 
+def idle_intervals(path, opener):
+    """Find observed RAM-free intervals for the detailed windows."""
+    busy = {}
+    bounds = {}
+    detailed = set()
+    with opener(path, "rt") as stream:
+        next(stream)
+        for line in stream:
+            action = line[0]
+            if action not in "UBE":
+                continue
+            row = line.split()
+            node = int(row[1])
+            if action == "U" and int(row[3]) > 8192:
+                detailed.add(node)
+                bounds[node] = [int(row[2]), None]
+                busy[node] = []
+            elif action == "E" and node in detailed:
+                bounds[node][1] = int(row[2])
+            elif action == "B" and node in detailed:
+                start, end = map(int, row[2:4])
+                spans = busy[node]
+                if spans and start <= spans[-1][1]:
+                    spans[-1][1] = max(end, spans[-1][1])
+                else:
+                    spans.append([start, end])
+    windows = {}
+    for node, spans in busy.items():
+        start, end = bounds[node]
+        if end is None:
+            continue
+        left = start
+        gaps = []
+        for begin, stop in spans:
+            if begin > left:
+                gaps.append((left, min(begin, end)))
+            left = max(left, stop)
+        if left < end:
+            gaps.append((left, end))
+        windows[node] = {
+            cycles: ([a for a,b in gaps if b-a >= cycles],
+                     [b for a,b in gaps if b-a >= cycles])
+            for cycles in (8, 168)
+        }
+    return windows
+
+
 def analyze(path, spans, sample=False):
     opener = gzip.open if path.suffix == ".gz" else open
+    idle = idle_intervals(path, opener)
     results = {}
     active = None
     ended = set()
@@ -179,7 +234,7 @@ def analyze(path, spans, sample=False):
             if action == "U":
                 active_index = index
                 active = Window(sets, ways, int(row[2]), int(row[3]),
-                                spans.get(str(index), []), int(row[3]) > 8192)
+                                spans.get(str(index), []), int(row[3]) > 8192, idle.get(index, {}))
             elif action == "S":
                 active.cache.snapshot(row[2:])
             elif action == "A":

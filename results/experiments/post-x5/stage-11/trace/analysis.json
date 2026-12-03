@@ -872,14 +872,18 @@
           "used": 55473,
           "covered_misses": 55473,
           "covered_at_8cycle_lead": 55473,
-          "covered_at_168cycle_lead": 18512
+          "covered_with_idle_8cycle_span": 47220,
+          "covered_at_168cycle_lead": 18512,
+          "covered_with_idle_168cycle_span": 36
         },
         "pc_stride": {
           "issued": 14323,
           "used": 14223,
           "covered_misses": 14223,
           "covered_at_8cycle_lead": 14223,
-          "covered_at_168cycle_lead": 14218
+          "covered_at_168cycle_lead": 14218,
+          "covered_with_idle_8cycle_span": 14223,
+          "covered_with_idle_168cycle_span": 52
         }
       }
     },
@@ -928,14 +932,18 @@
           "used": 16603,
           "covered_misses": 16603,
           "covered_at_8cycle_lead": 16603,
-          "covered_at_168cycle_lead": 16180
+          "covered_with_idle_8cycle_span": 16603,
+          "covered_at_168cycle_lead": 16180,
+          "covered_with_idle_168cycle_span": 16045
         },
         "pc_stride": {
           "issued": 76387,
           "used": 23828,
           "covered_misses": 23828,
           "covered_at_8cycle_lead": 23828,
-          "covered_at_168cycle_lead": 21648
+          "covered_with_idle_8cycle_span": 23828,
+          "covered_at_168cycle_lead": 21648,
+          "covered_with_idle_168cycle_span": 19612
         }
       }
     },
@@ -1442,14 +1450,18 @@
           "used": 77912,
           "covered_misses": 77912,
           "covered_at_8cycle_lead": 77912,
-          "covered_at_168cycle_lead": 10805
+          "covered_at_168cycle_lead": 10805,
+          "covered_with_idle_8cycle_span": 77911,
+          "covered_with_idle_168cycle_span": 4
         },
         "pc_stride": {
           "issued": 54170,
           "used": 50975,
           "covered_misses": 50975,
           "covered_at_8cycle_lead": 50975,
-          "covered_at_168cycle_lead": 8770
+          "covered_at_168cycle_lead": 8770,
+          "covered_with_idle_8cycle_span": 50975,
+          "covered_with_idle_168cycle_span": 1
         }
       }
     },
