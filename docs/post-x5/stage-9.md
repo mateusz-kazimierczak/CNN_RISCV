@@ -9,10 +9,12 @@ The scheduled mixed ELF at 8 KiB took **212,772,128 cycles** at zero added RAM w
 | 10 | 430,070,203 | 372,476,188 | 343,949,828 | 296,780,619 | 1.068267× |
 | 20 | 647,504,363 | 538,649,708 | 484,755,028 | 395,649,499 | 1.026088× |
 
-The 8 KiB core retains a throughput-per-area lead across the four sampled delays. Its break-even time at zero added wait is 254,605,221 cycles. The 16 KiB core offers lower inference latency at every sampled wait. Both execute the same scheduled ELF. The 8 KiB results retain 165,948,342 retirements and 20,653,856 AHB read beats across the sweep. The 20-wait point is near the area-efficiency crossover and has an independent repeat in the queue.
+The 8 KiB core retains a throughput-per-area lead across the four sampled delays. Its break-even time at zero added wait is 254,605,221 cycles. The 16 KiB core offers lower inference latency at every sampled wait. Both execute the same scheduled ELF. The 8 KiB results retain 165,948,342 retirements and 20,653,856 AHB read beats across the sweep. The 20-wait point is near the area-efficiency crossover and reproduced on a second run.
 
 Increasing from 16 to 32 KiB saved 3,159,484 cycles (1.53%) at zero added wait and 53,894,680 cycles (10.01%) at 20 waits. The 32 KiB scheduled ELF issued 13,172,504 AHB read beats at every delay. The larger capacities were faster across all four delays, with qualified cost available only for 8 and 16 KiB.
 
-All 32 directed fixtures passed local verification across 8 and 32 KiB. The eight new nominal inferences match the independent Spike counts across all 64 operator windows and the canonical 1,000 output bytes. The zero-wait and highest-wait 8 KiB repeats are in progress. [Evidence](../../results/experiments/post-x5/stage-9/) · [Reproduction](stage-9-reproduction.md)
+All 32 directed fixtures passed local verification across 8 and 32 KiB. The eight new nominal inferences match the independent Spike counts across all 64 operator windows and the canonical 1,000 output bytes. The zero-wait and highest-wait 8 KiB repeats matched complete event files, custom counters and output bytes. [Evidence](../../results/experiments/post-x5/stage-9/) · [Reproduction](stage-9-reproduction.md)
+
+![Scheduled cache cycles and 25 ns throughput per area](../../results/experiments/post-x5/stage-9/scheduled-cache-matrix.png)
 
 The course-network synthesis runs are deferred. The 32 KiB geometry is awaiting a qualified mapped checkpoint. The prior 64 KiB run failed electrical closure. [Prior synthesis and recovery procedure](stage-8-reproduction.md)

@@ -1,0 +1,23 @@
+{
+  "rtl_status": "PASS",
+  "synthesis_status": "DEFERRED",
+  "qualified_25ns_cost_geometries_kib": [
+    8,
+    16
+  ],
+  "new_nominal_cells": 8,
+  "repeats": [
+    [
+      8,
+      0
+    ],
+    [
+      8,
+      20
+    ]
+  ],
+  "verified_fixture_runs": 32,
+  "elf_sha256": "74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029",
+  "capture_id": "b3d51862d158fbe4a4236f6d45c53a84b765e13bc226c6af3c77f699c3fdfe48",
+  "total_nominal_cells": 16
+}
