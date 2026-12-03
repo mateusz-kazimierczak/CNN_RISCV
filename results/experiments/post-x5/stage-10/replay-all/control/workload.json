@@ -1,0 +1,838 @@
+{
+  "cases": [
+    "baseline"
+  ],
+  "configuration": "X5",
+  "fixture_pack_sha256": "a54b230f8c7cd3765e7387194e598f2a844f5f9e5cbb419d524ae3a777311e39",
+  "fixtures": [
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 50176,
+        "xdwget1": 50176,
+        "xdwget2": 50176,
+        "xdwget3": 50176,
+        "xdwmac8": 446224,
+        "xdwset0": 50176,
+        "xdwset1": 50176,
+        "xdwset2": 50176,
+        "xdwset3": 50176
+      },
+      "expected_xpostinc_instructions": {
+        "load": 21248,
+        "store": 401408
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 401408,
+      "id": "baseline/node:2",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 401408,
+          "offset": 0,
+          "sha256": "3b73f43bc0b038a39e62f1c9c240943d572c31544ec0402e3b39e21b7b0c953f",
+          "tensor": 102
+        }
+      ],
+      "kind": "kernel",
+      "node": 2,
+      "output": {
+        "arena_offset": 401408,
+        "bytes": 401408,
+        "offset": 401408,
+        "sha256": "d3e4d9a27f7ac12659986121c8ccca2fe269b2207d74e79769781c06487303d2",
+        "tensor": 103
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_02",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 3569792,
+        "logical_macs": 3612672,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 37632,
+        "xdwget1": 37632,
+        "xdwget2": 37632,
+        "xdwget3": 37632,
+        "xdwmac8": 334668,
+        "xdwset0": 37632,
+        "xdwset1": 37632,
+        "xdwset2": 37632,
+        "xdwset3": 37632
+      },
+      "expected_xpostinc_instructions": {
+        "load": 15936,
+        "store": 301056
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 301056,
+      "id": "baseline/node:5",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 1204224,
+          "offset": 802816,
+          "sha256": "dfef8a66d4ff295717657e1efc2cb6dede05a82f4b731e51ae4803b37cf1ec50",
+          "tensor": 105
+        }
+      ],
+      "kind": "kernel",
+      "node": 5,
+      "output": {
+        "arena_offset": 1204224,
+        "bytes": 301056,
+        "offset": 2007040,
+        "sha256": "311a4fc284b3c2a621d8b37be73357548f19e37e1951086efe357a6dfd966112",
+        "tensor": 106
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_05",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 2677344,
+        "logical_macs": 2709504,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 14112,
+        "xdwget1": 14112,
+        "xdwget2": 14112,
+        "xdwget3": 14112,
+        "xdwmac8": 337842,
+        "xdwset0": 14112,
+        "xdwset1": 14112,
+        "xdwset2": 14112,
+        "xdwset3": 14112
+      },
+      "expected_xpostinc_instructions": {
+        "load": 67284,
+        "store": 112896
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 112896,
+      "id": "baseline/node:12",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 451584,
+          "offset": 2308096,
+          "sha256": "9a41df0e4a9db84761f040a447dd7ac0b8193e068a5611fad22941f8ad743fa6",
+          "tensor": 112
+        }
+      ],
+      "kind": "kernel",
+      "node": 12,
+      "output": {
+        "arena_offset": 451584,
+        "bytes": 112896,
+        "offset": 2759680,
+        "sha256": "ef7dc563505b39752b8a2689dda3c30632b8a1b102142a941469930814ce474f",
+        "tensor": 113
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_12",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 2702736,
+        "logical_macs": 2822400,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 23520,
+        "xdwget1": 23520,
+        "xdwget2": 23520,
+        "xdwget3": 23520,
+        "xdwmac8": 538680,
+        "xdwset0": 23520,
+        "xdwset1": 23520,
+        "xdwset2": 23520,
+        "xdwset3": 23520
+      },
+      "expected_xpostinc_instructions": {
+        "load": 213360,
+        "store": 188160
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 188160,
+      "id": "baseline/node:15",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 188160,
+          "offset": 2872576,
+          "sha256": "1585729af2846543f37604487064a606b4b426e6723aad88e505c92a2178972f",
+          "tensor": 115
+        }
+      ],
+      "kind": "kernel",
+      "node": 15,
+      "output": {
+        "arena_offset": 188160,
+        "bytes": 188160,
+        "offset": 3060736,
+        "sha256": "99ff354653c432605f812749594ffe1d1dd2acdbffa5cfd74b52d5aee3b12f18",
+        "tensor": 116
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_15",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 4309440,
+        "logical_macs": 4704000,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 5880,
+        "xdwget1": 5880,
+        "xdwget2": 5880,
+        "xdwget3": 5880,
+        "xdwmac8": 50430,
+        "xdwset0": 5880,
+        "xdwset1": 5880,
+        "xdwset2": 5880,
+        "xdwset3": 5880
+      },
+      "expected_xpostinc_instructions": {
+        "load": 9600,
+        "store": 47040
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 47040,
+      "id": "baseline/node:19",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 188160,
+          "offset": 3248896,
+          "sha256": "f12ecda64758644186bb88653999f95a8030d902e08a3714ecb450432bc35ec8",
+          "tensor": 119
+        }
+      ],
+      "kind": "kernel",
+      "node": 19,
+      "output": {
+        "arena_offset": 188160,
+        "bytes": 47040,
+        "offset": 3437056,
+        "sha256": "0a131f6d18975340da21198bc205487b877894ecf9330910ae5829b7018bee4c",
+        "tensor": 120
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_19",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 403440,
+        "logical_macs": 423360,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 11760,
+        "xdwget1": 11760,
+        "xdwget2": 11760,
+        "xdwget3": 11760,
+        "xdwmac8": 96000,
+        "xdwset0": 11760,
+        "xdwset1": 11760,
+        "xdwset2": 11760,
+        "xdwset3": 11760
+      },
+      "expected_xpostinc_instructions": {
+        "load": 36480,
+        "store": 94080
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 94080,
+      "id": "baseline/node:22",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 94080,
+          "offset": 3484096,
+          "sha256": "a2cc91123529a8a29448d92e0a27762c721792ef7575f70d674b38ecad77df3c",
+          "tensor": 122
+        }
+      ],
+      "kind": "kernel",
+      "node": 22,
+      "output": {
+        "arena_offset": 94080,
+        "bytes": 94080,
+        "offset": 3578176,
+        "sha256": "ae39ab8a759bdf425e60ef51bdce3bca7724d10f2de07b8b1b09ae15171ae0af",
+        "tensor": 123
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_22",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 768000,
+        "logical_macs": 846720,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 11760,
+        "xdwget1": 11760,
+        "xdwget2": 11760,
+        "xdwget3": 11760,
+        "xdwmac8": 96000,
+        "xdwset0": 11760,
+        "xdwset1": 11760,
+        "xdwset2": 11760,
+        "xdwset3": 11760
+      },
+      "expected_xpostinc_instructions": {
+        "load": 36480,
+        "store": 94080
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 94080,
+      "id": "baseline/node:26",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 94080,
+          "offset": 3672256,
+          "sha256": "ab541d25b79037cae0631e025ddcf6e68fe05b6a5577fcfaa53cc4a228d24644",
+          "tensor": 126
+        }
+      ],
+      "kind": "kernel",
+      "node": 26,
+      "output": {
+        "arena_offset": 94080,
+        "bytes": 94080,
+        "offset": 3766336,
+        "sha256": "d279303945e7f11c0fae62010252a3e4fc9987fad53b4e71264f0e9d19cae6cc",
+        "tensor": 127
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_26",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 768000,
+        "logical_macs": 846720,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 11760,
+        "xdwget1": 11760,
+        "xdwget2": 11760,
+        "xdwget3": 11760,
+        "xdwmac8": 245760,
+        "xdwset0": 11760,
+        "xdwset1": 11760,
+        "xdwset2": 11760,
+        "xdwset3": 11760
+      },
+      "expected_xpostinc_instructions": {
+        "load": 191520,
+        "store": 94080
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 94080,
+      "id": "baseline/node:30",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 94080,
+          "offset": 3860416,
+          "sha256": "3c5bb93e20beeb1a8b531a8962ac585d428802c026548be401487cd999aed34f",
+          "tensor": 130
+        }
+      ],
+      "kind": "kernel",
+      "node": 30,
+      "output": {
+        "arena_offset": 94080,
+        "bytes": 94080,
+        "offset": 3954496,
+        "sha256": "5175a19cda778f8cde8f303cd821e24d744e8695beff3122531b0a56b138041a",
+        "tensor": 131
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_30",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 1966080,
+        "logical_macs": 2352000,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 16464,
+        "xdwget1": 16464,
+        "xdwget2": 16464,
+        "xdwget3": 16464,
+        "xdwmac8": 344064,
+        "xdwset0": 16464,
+        "xdwset1": 16464,
+        "xdwset2": 16464,
+        "xdwset3": 16464
+      },
+      "expected_xpostinc_instructions": {
+        "load": 268128,
+        "store": 131712
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 131712,
+      "id": "baseline/node:33",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 131712,
+          "offset": 4048576,
+          "sha256": "862ec379523b4831241b207d63dc5072cfac427f680644a32e5303fb0f848cbf",
+          "tensor": 133
+        }
+      ],
+      "kind": "kernel",
+      "node": 33,
+      "output": {
+        "arena_offset": 131712,
+        "bytes": 131712,
+        "offset": 4180288,
+        "sha256": "437358297e6a139e27cd8b6c47ee96782a9a4f8c8c8030c45c640087dfb2e5ea",
+        "tensor": 134
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_33",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 2752512,
+        "logical_macs": 3292800,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 16464,
+        "xdwget1": 16464,
+        "xdwget2": 16464,
+        "xdwget3": 16464,
+        "xdwmac8": 344064,
+        "xdwset0": 16464,
+        "xdwset1": 16464,
+        "xdwset2": 16464,
+        "xdwset3": 16464
+      },
+      "expected_xpostinc_instructions": {
+        "load": 268128,
+        "store": 131712
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 131712,
+      "id": "baseline/node:37",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 131712,
+          "offset": 4312000,
+          "sha256": "479bb75dd11f2e8b3638b9f05cd19ec63f654ba8eeb407f761dbbc13f48fa9a2",
+          "tensor": 137
+        }
+      ],
+      "kind": "kernel",
+      "node": 37,
+      "output": {
+        "arena_offset": 131712,
+        "bytes": 131712,
+        "offset": 4443712,
+        "sha256": "e2a396c8d807f90e2e0787e34f88d80b59e522fedeb1496d08153e0f9ea1c287",
+        "tensor": 138
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_37",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 2752512,
+        "logical_macs": 3292800,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 4116,
+        "xdwget1": 4116,
+        "xdwget2": 4116,
+        "xdwget3": 4116,
+        "xdwmac8": 86016,
+        "xdwset0": 4116,
+        "xdwset1": 4116,
+        "xdwset2": 4116,
+        "xdwset3": 4116
+      },
+      "expected_xpostinc_instructions": {
+        "load": 67032,
+        "store": 32928
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 32928,
+      "id": "baseline/node:41",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 131712,
+          "offset": 4575424,
+          "sha256": "deb19e66b222dcd4a51c9ec7d8b5ce172de229a1372387441f7f281bda3c3698",
+          "tensor": 141
+        }
+      ],
+      "kind": "kernel",
+      "node": 41,
+      "output": {
+        "arena_offset": 131712,
+        "bytes": 32928,
+        "offset": 4707136,
+        "sha256": "79f9c41b4c614e7e63b9ef3b80e8f5a210b50b25b9d70f175da233945b3c12ad",
+        "tensor": 142
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_41",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 688128,
+        "logical_macs": 823200,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 7056,
+        "xdwget1": 7056,
+        "xdwget2": 7056,
+        "xdwget3": 7056,
+        "xdwmac8": 121104,
+        "xdwset0": 7056,
+        "xdwset1": 7056,
+        "xdwset2": 7056,
+        "xdwset3": 7056
+      },
+      "expected_xpostinc_instructions": {
+        "load": 177408,
+        "store": 56448
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 56448,
+      "id": "baseline/node:44",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 56448,
+          "offset": 4740064,
+          "sha256": "509db955aeb11d39cdc51221041f821717bb21a5fc67222d06fa4ff616d5c4c9",
+          "tensor": 144
+        }
+      ],
+      "kind": "kernel",
+      "node": 44,
+      "output": {
+        "arena_offset": 56448,
+        "bytes": 56448,
+        "offset": 4796512,
+        "sha256": "7d7ae406adc5d37647f228b2276a8bbb8d98be0188ea1a518cef2b979f068ca9",
+        "tensor": 145
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_44",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 968832,
+        "logical_macs": 1411200,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 7056,
+        "xdwget1": 7056,
+        "xdwget2": 7056,
+        "xdwget3": 7056,
+        "xdwmac8": 121104,
+        "xdwset0": 7056,
+        "xdwset1": 7056,
+        "xdwset2": 7056,
+        "xdwset3": 7056
+      },
+      "expected_xpostinc_instructions": {
+        "load": 177408,
+        "store": 56448
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 56448,
+      "id": "baseline/node:48",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 56448,
+          "offset": 4852960,
+          "sha256": "cba0c0d30ec45193f7630113e8793e43f29a31aab6e6195811fe32bbbb03c648",
+          "tensor": 148
+        }
+      ],
+      "kind": "kernel",
+      "node": 48,
+      "output": {
+        "arena_offset": 56448,
+        "bytes": 56448,
+        "offset": 4909408,
+        "sha256": "d1ca4b214a5a0bb97ceee34ed8090a77dec40d6a6224e17b107e0110fce72094",
+        "tensor": 149
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_48",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 968832,
+        "logical_macs": 1411200,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 7056,
+        "xdwget1": 7056,
+        "xdwget2": 7056,
+        "xdwget3": 7056,
+        "xdwmac8": 121104,
+        "xdwset0": 7056,
+        "xdwset1": 7056,
+        "xdwset2": 7056,
+        "xdwset3": 7056
+      },
+      "expected_xpostinc_instructions": {
+        "load": 177408,
+        "store": 56448
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 56448,
+      "id": "baseline/node:52",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 56448,
+          "offset": 4965856,
+          "sha256": "e7c3fc0be7c97cec272d63efe3a85fb2493a89fa4fb7f932832fbb7dc836b2cc",
+          "tensor": 152
+        }
+      ],
+      "kind": "kernel",
+      "node": 52,
+      "output": {
+        "arena_offset": 56448,
+        "bytes": 56448,
+        "offset": 5022304,
+        "sha256": "b3287c7bfa2eb0f56ed3122f126ff7030109cf46131c37bfe68a7dad9ad3617c",
+        "tensor": 153
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_52",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 968832,
+        "logical_macs": 1411200,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 7056,
+        "xdwget1": 7056,
+        "xdwget2": 7056,
+        "xdwget3": 7056,
+        "xdwmac8": 51984,
+        "xdwset0": 7056,
+        "xdwset1": 7056,
+        "xdwset2": 7056,
+        "xdwset3": 7056
+      },
+      "expected_xpostinc_instructions": {
+        "load": 39168,
+        "store": 56448
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 56448,
+      "id": "baseline/node:56",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 56448,
+          "offset": 5078752,
+          "sha256": "c5a662086ae5bc7bf6e8e23ddb70fc65571019398d735932c14a55715249965c",
+          "tensor": 156
+        }
+      ],
+      "kind": "kernel",
+      "node": 56,
+      "output": {
+        "arena_offset": 56448,
+        "bytes": 56448,
+        "offset": 5135200,
+        "sha256": "2d43c980f15b974d3b68d05adeff2577cdcf2230e7ad4c5bcbbe44c362648780",
+        "tensor": 157
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_56",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 415872,
+        "logical_macs": 508032,
+        "policy": "depthwise_static_valid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {},
+      "expected_xpostinc_instructions": {
+        "load": 0,
+        "store": 0
+      },
+      "expected_xqmac8_instructions": 1605632,
+      "expected_xrequant_instructions": 401408,
+      "id": "baseline/node:1",
+      "inputs": [
+        {
+          "arena_offset": 401408,
+          "bytes": 150528,
+          "offset": 5191648,
+          "sha256": "bb27b7fd8a9954eeea11062bea904da9167c7e10c6fdc89798b3c903532c93a9",
+          "tensor": 0
+        }
+      ],
+      "kind": "kernel",
+      "node": 1,
+      "output": {
+        "arena_offset": 0,
+        "bytes": 401408,
+        "offset": 0,
+        "sha256": "3b73f43bc0b038a39e62f1c9c240943d572c31544ec0402e3b39e21b7b0c953f",
+        "tensor": 102
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_01",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 12845056,
+        "logical_macs": 10838016,
+        "policy": "stem_patch27_zero_padded32_including_invalid_taps"
+      }
+    },
+    {
+      "aliases_input": false,
+      "expected_status": 0,
+      "expected_xdwmac8_instructions": {
+        "xdwget0": 56448,
+        "xdwget1": 56448,
+        "xdwget2": 56448,
+        "xdwget3": 56448,
+        "xdwmac8": 496008,
+        "xdwset0": 56448,
+        "xdwset1": 56448,
+        "xdwset2": 56448,
+        "xdwset3": 56448
+      },
+      "expected_xpostinc_instructions": {
+        "load": 47232,
+        "store": 451584
+      },
+      "expected_xqmac8_instructions": 0,
+      "expected_xrequant_instructions": 451584,
+      "id": "baseline/node:8",
+      "inputs": [
+        {
+          "arena_offset": 0,
+          "bytes": 451584,
+          "offset": 5342176,
+          "sha256": "3b8a96b97fa7da6e16e7a47ec001c163a69490259ced1d8f9139c2870c8d8cb4",
+          "tensor": 108
+        }
+      ],
+      "kind": "kernel",
+      "node": 8,
+      "output": {
+        "arena_offset": 451584,
+        "bytes": 451584,
+        "offset": 5793760,
+        "sha256": "10d2018eb7bc125e9910160ceabfe735f1fbcdf210a92589c1bdf20e23dbb386",
+        "tensor": 109
+      },
+      "output_comparison": "complete reference tensor",
+      "symbol": "a0_node_08",
+      "work": {
+        "evidence": "derived",
+        "executed_products": 3968064,
+        "logical_macs": 4064256,
+        "policy": "depthwise_static_valid_taps"
+      }
+    }
+  ],
+  "model_sha256": "31c18ecf5cfb7bddf182e450e4029834271fc70e15b5fae6ddb5995ac2a6de51",
+  "nodes": [
+    2,
+    5,
+    12,
+    15,
+    19,
+    22,
+    26,
+    30,
+    33,
+    37,
+    41,
+    44,
+    48,
+    52,
+    56,
+    1,
+    8
+  ],
+  "oracle_golden_sha256": "bc6e18b0e2e32af4e1614e61b1303dfdd71553f03d2bf708a5f2f02a5a52bafc",
+  "oracle_manifest_sha256": "d10a7ed0923a321a3a4bf3d58a7223932b799b908447d07f822bbfe548cc7f44",
+  "schema_version": 2
+}
