@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "policy": {
+    "32": [
+      32,
+      32
+    ],
+    "36": [
+      32,
+      32
+    ]
+  },
+  "nodes": {
+    "7": {
+      "winner": "control",
+      "advance": false,
+      "control_cycles": 4746943,
+      "winner_cycles": 4746943
+    },
+    "11": {
+      "winner": "control",
+      "advance": false,
+      "control_cycles": 4803437,
+      "winner_cycles": 4803437
+    },
+    "16": {
+      "winner": "control",
+      "advance": false,
+      "control_cycles": 2018207,
+      "winner_cycles": 2018207
+    },
+    "20": {
+      "winner": "control",
+      "advance": false,
+      "control_cycles": 1159198,
+      "winner_cycles": 1159198
+    },
+    "32": {
+      "winner": "roomy",
+      "advance": true,
+      "control_cycles": 4765962,
+      "winner_cycles": 4335361
+    },
+    "36": {
+      "winner": "roomy",
+      "advance": true,
+      "control_cycles": 4766213,
+      "winner_cycles": 4335665
+    },
+    "58": {
+      "winner": "control",
+      "advance": false,
+      "control_cycles": 6050474,
+      "winner_cycles": 6050474
+    }
+  }
+}
