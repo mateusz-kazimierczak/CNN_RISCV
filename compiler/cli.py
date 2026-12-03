@@ -109,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="pixels per pointwise tile (X5 also supports 4 pixels × 2 channels)",
                 )
                 command.add_argument(
+                    "--residual-policy", type=Path,
+                    help="opt-in X5 node-to-policy JSON for residual kernel experiments",
+                )
+                command.add_argument(
                     "--pointwise-schedule", action="append", default=[],
                     metavar="NODE:SCHEDULE",
                     help="opt-in X5 load/MAC ordering for a 2x4 or 4x2 node (S1 through S4)",
@@ -396,9 +400,18 @@ def main(argv: list[str] | None = None) -> int:
                 if node in schedules:
                     raise ModelError("duplicate pointwise schedule node")
                 schedules[node] = schedule
+            residual = None
+            if args.residual_policy is not None:
+                try:
+                    raw = json.loads(args.residual_policy.read_text())
+                    residual = {int(node): policy for node, policy in raw.items()}
+                    if len(residual) != len(raw) or any(not isinstance(v, str) for v in residual.values()):
+                        raise ValueError("ambiguous node or non-string policy")
+                except (OSError, ValueError, AttributeError) as error:
+                    raise ModelError("residual policy must be a JSON node-to-policy object") from error
             manifest = emit_cpp(
                 lower_graph(graph, prepared, memory, kernels=kernels), args.output_dir,
-                pointwise_schedules=schedules,
+                pointwise_schedules=schedules, residual_policies=residual,
             )
             print(
                 f"Generated {kernels.configuration} model ({len(graph.nodes)} nodes): {args.output_dir.resolve()}"
