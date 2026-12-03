@@ -8,7 +8,7 @@ The starting revision was `f9c2838b18057de7ecc3115cc936f947c96136f1`. The refere
 | 10 · Residual kernels | The 16 KiB selected policy reproduced **196,841,891 cycles**, down 4.64% from Stage 6. Stem interleaving and packed fully connected delivered the largest gains. |
 | 11 · Pointwise locality | Two macro blocks survived replay screening. At 16 KiB they cut read beats by 5.47% and reduced full-inference cycles by 0.38% at zero added wait and 3.31% at 20 waits. |
 | 12 · Hardware feasibility | The directed store/load and hint probes passed. The measured results support retaining the pinned core. No hardware candidate met the implementation gate. |
-| Combined software | The first 16 KiB inference passed at **196,070,224 cycles**. The repeat, remaining cache/wait cells and alternate-input checks are in progress. |
+| Combined software | The 16 KiB run repeated at **196,070,224 cycles**. The 8 KiB run passed at **203,002,550 cycles**. The high-wait cells and alternate-input RTL checks are in progress. |
 
 ## What the experiments changed
 
@@ -20,7 +20,9 @@ The existing store/load interlock protects the synchronous cache-data path, incl
 
 ## First combined full inference
 
-At 16 KiB and zero added RAM wait, the combined ELF completed in **196,070,224 cycles**, 10,347,319 fewer than the frozen Stage 6 scheduled control (5.01%). That is 771,667 fewer cycles than Stage 10 alone on the same geometry. The full inference retired 159,899,002 instructions and matched the independent Spike counts in all 64 operator windows. Load-use events fell from 8,672,736 to 5,947,016. Accepted AHB reads fell from 15,697,072 to 14,843,480 beats. [Primary combined receipt](../../results/experiments/post-x5/final-9-12/full-rtl/layer-k16-l0-a01/validation.json)
+At 16 KiB and zero added RAM wait, the combined ELF completed in **196,070,224 cycles**, 10,347,319 fewer than the frozen Stage 6 scheduled control (5.01%). That is 771,667 fewer cycles than Stage 10 alone on the same geometry. The full inference retired 159,899,002 instructions and matched the independent Spike counts in all 64 operator windows. The repeat matched the complete event stream and output. Load-use events fell from 8,672,736 to 5,947,016. Accepted AHB reads fell from 15,697,072 to 14,843,480 beats. [Primary combined receipt](../../results/experiments/post-x5/final-9-12/full-rtl/layer-k16-l0-a01/validation.json)
+
+At 8 KiB and zero added wait, the same ELF delivered 1.19133× the qualified 25 ns throughput per area of the 16 KiB combined point and 1.45401× that of production X5 at 16 KiB. [8 KiB combined receipt](../../results/experiments/post-x5/final-9-12/full-rtl/layer-k8-l0-a01/validation.json)
 
 ## Synopsys and qualification
 
