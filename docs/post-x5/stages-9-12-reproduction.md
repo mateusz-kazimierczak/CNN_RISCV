@@ -38,10 +38,17 @@ python3 "$s/remote.py" "$host" "$target/exports/combined" \
 From the private project directory on WSL, run `bash runner/run.sh`. It executes the scheduled capacity/wait cells in sequence, including an independent repeat of the zero-wait 16 KiB run. The original run used `/home/mat/code/arch_project-post-x5-final-a01`. Once the repeat and all nominal cells have passed, fetch the compact receipts.
 
 ```sh
-python3 -m tools.cvw.post_x5.final_round.collect --fetch "$host" "$target"
+python3 -m tools.cvw.post_x5.final_round.collect --fetch "$host" "$target" \
+    --software "$w/exports/combined" --output "$w/reproduced-evidence"
 ```
 
-This command also checks that all 64 operator windows and the full target output agree with the exact executable's independent capture. The first and second 16 KiB zero-wait runs must match byte-for-byte across full events, custom counts and the 1,000 output bytes.
+This command also checks that all 64 operator windows and the full target output agree with the exact executable's independent capture. The first and second 16 KiB zero-wait runs must match byte-for-byte across full events, custom counts and the 1,000 output bytes. To recheck the published table and operator deltas, use the default local evidence paths.
+
+```sh
+python3 -m tools.cvw.post_x5.final_round.collect
+python3 -m tools.cvw.post_x5.final_round.operators
+uv run --offline --python 3.12 --with matplotlib==3.10.8 python -m tools.cvw.post_x5.final_round.plots
+```
 
 ## Verify two additional reference-valid inputs
 

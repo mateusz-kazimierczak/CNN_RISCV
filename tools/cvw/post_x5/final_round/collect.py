@@ -15,12 +15,12 @@ REPEAT = "layer-k16-l0-a02"
 PAYLOAD = ("events.json", "output.bin", "custom-metrics.json", "bank-metrics.json")
 
 
-def fetch(host, project, names):
+def fetch(host, project, names, destination=OUT):
     paths = {}
     for name in names:
         for suffix in ("status.json", "validation.json", *("runs/" + f for f in RUN),
                        *("inputs/" + f for f in INPUTS)):
-            paths[f"attempts/{name}/{suffix}"] = OUT / "full-rtl" / name / suffix
+            paths[f"attempts/{name}/{suffix}"] = destination / "full-rtl" / name / suffix
     with archive(host, project, list(paths)) as tar:
         members = tar.getmembers()
         replay.require(sorted(m.name for m in members) == sorted(paths), "missing final receipts")
@@ -35,8 +35,8 @@ def fetch(host, project, names):
                 path.write_bytes(content)
 
 
-def verified_rows(software):
-    root = OUT / "full-rtl"
+def verified_rows(software, destination=OUT):
+    root = destination / "full-rtl"
     area = {}
     with (HIST / "stage-8/cache_synthesis.csv").open() as file:
         for row in csv.DictReader(file):
@@ -71,13 +71,13 @@ def verified_rows(software):
     return rows
 
 
-def write_table(rows, software):
-    with (OUT / "combined_cache_matrix.csv").open("w", newline="") as file:
+def write_table(rows, software, destination=OUT):
+    with (destination / "combined_cache_matrix.csv").open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     data = replay.read(software / "contract.json")["X5"]
-    replay.write(OUT / "combined_manifest.json", {
+    replay.write(destination / "combined_manifest.json", {
         "status": "PASS", "nominal_cells": len(rows),
         "repeated_cell": {"dcache_kib": 16, "added_wait": 0, "attempt": REPEAT},
         "elf_sha256": data["elf_sha256"], "capture_id": data["capture_id"],
@@ -92,7 +92,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", nargs=2, metavar=("HOST", "PROJECT"))
     parser.add_argument("--software", type=Path, default=OUT / "software")
+    parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()
     if args.fetch:
-        fetch(*args.fetch, [*(case(*p) for p in POINTS), REPEAT])
-    write_table(verified_rows(args.software), args.software)
+        fetch(*args.fetch, [*(case(*p) for p in POINTS), REPEAT], args.output)
+    write_table(verified_rows(args.software, args.output), args.software, args.output)
