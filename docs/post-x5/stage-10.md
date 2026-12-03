@@ -20,4 +20,14 @@ Four-pixel blocking reduced AHB read beats from 3,748,976 to 2,365,944, a 36.89%
 
 ![Measured depthwise screening tradeoffs](../../results/experiments/post-x5/stage-10/depthwise-screen.png)
 
-The all-depthwise sweep and selected full inference are in progress. [Reproduction](stage-10-reproduction.md)
+## Selected full inference
+
+The frozen policy selects two-tap scheduling on 14 of 16 depthwise nodes, interleaves two RGB stem output channels, and packs the fully connected reduction. The primary run completed in **196,841,891 cycles**, 9,575,652 fewer than Stage 6 (4.64%). It matched 159,700,170 independent Spike retirements and all 64 window counts. The repeat is in progress.
+
+| Engineered operator group | Stage 6 full-run cycles | Selected full-run cycles |
+|---|---:|---:|
+| RGB stem | 10,700,617 | 8,355,416 |
+| Depthwise convolution | 70,178,596 | 69,038,182 |
+| Fully connected | 7,417,222 | 1,334,138 |
+
+Load-use interlocks fell from 8,672,736 to 5,944,664. Store-to-load interlocks rose from 5,490,282 to 5,609,198. D-cache blocking and accepted read traffic changed by less than 0.003% and 0.002% respectively. The full-model gain is measured separately from the replay gains. The verified default-control rebuild reproduced all five allocated sections and both loadable segments of the frozen software. [Full operator counters](../../results/experiments/post-x5/stage-10/full_model_operators.csv) · [Reproduction](stage-10-reproduction.md)
