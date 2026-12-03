@@ -1,0 +1,19 @@
+{
+  "tests_run": 264,
+  "tests_passed": 257,
+  "tests_skipped": 7,
+  "failures": 0,
+  "errors": 0,
+  "command": "uv run --offline --python 3.12 --with-requirements tools/compiler/requirements.txt --with matplotlib python -m unittest discover -s tests/compiler -v",
+  "skipped": [
+    "test_actual_corruption_detection_native_and_sanitized (test_investigation.ActualInvestigationTests.test_actual_corruption_detection_native_and_sanitized) ... skipped 'replay-correctness has not been built'",
+    "test_all_cases_multiinput_alias_and_softmax_diagnostic (test_investigation.ActualInvestigationTests.test_all_cases_multiinput_alias_and_softmax_diagnostic) ... skipped 'replay-correctness has not been built'",
+    "test_gcc_diagnostics_bound_to_measured_loaded_image (test_investigation.ActualInvestigationTests.test_gcc_diagnostics_bound_to_measured_loaded_image) ... skipped 'GCC investigation pending'",
+    "test_representatives_all_build_kinds_and_exact_repeat_profiles (test_investigation.ActualInvestigationTests.test_representatives_all_build_kinds_and_exact_repeat_profiles) ... skipped 'replay has not been built'",
+    "test_rv64_repeats_preserve_softmax_error_as_diagnostic (test_investigation.ActualInvestigationTests.test_rv64_repeats_preserve_softmax_error_as_diagnostic) ... skipped 'replay-edge has not been built'",
+    "test_saved_gcc_report_needs_no_live_project_or_compiler (test_investigation.ActualInvestigationTests.test_saved_gcc_report_needs_no_live_project_or_compiler) ... skipped 'GCC investigation pending'",
+    "test_saved_replay_report_with_no_live_project_tree (test_investigation.ActualInvestigationTests.test_saved_replay_report_with_no_live_project_tree) ... skipped 'replay has not been built'"
+  ],
+  "log_sha256": "4d62655cb5e0c2624248a63c12ae3a681dc1684a16078a737d83c7a2d587b49c",
+  "setup": "Rebuilt and verified A0 binaries and oracle comparisons. Used frozen B0, archived CV-Wally hardware captures and content-verified oracle prerequisites."
+}
