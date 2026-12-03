@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "nominal_cells": 4,
+  "repeated_cell": {
+    "dcache_kib": 16,
+    "added_wait": 0,
+    "attempt": "layer-k16-l0-a02"
+  },
+  "elf_sha256": "6b23041942380b9bd23f5b8f8150048a6ecc18256d01e81ae9ed5bb1ade1bb23",
+  "capture_id": "59800125c8d27e38e98a560e744dbeb6cb8a84e8d0b42eeca4a7dcde1508fae9",
+  "nominated_policies": {
+    "residual": "../stage-10/selected_residual_policy.json",
+    "macro": "../stage-11/selection.json"
+  },
+  "qualified_synthesis": "../stage-8/cache_synthesis.csv",
+  "synthesis_this_round": "DEFERRED"
+}

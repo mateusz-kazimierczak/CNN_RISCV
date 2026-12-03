@@ -1,0 +1,35 @@
+{
+  "X5": {
+    "capture_id": "41fa008fe3e238a6a411791ccc5e0e90b93e741ba14d50fc4504c6de8f8c8928",
+    "checkpoint": "Stage11-combined-random_42",
+    "custom_instructions": {
+      "xqmac8": "44082816",
+      "xrequant": "7369032",
+      "xdwmac8": "3831052",
+      "xdwset0": "288316",
+      "xdwset1": "288316",
+      "xdwset2": "288316",
+      "xdwset3": "288316",
+      "xdwget0": "288316",
+      "xdwget1": "288316",
+      "xdwget2": "288316",
+      "xdwget3": "288316",
+      "xpostinc_load": "12623324",
+      "xpostinc_store": "2313504"
+    },
+    "elf_sha256": "c172cd1fbc814d6e093222f1afe06bfdcc4d3557bc7b75689ee83c537c6c09ed",
+    "entry": "800089f6",
+    "expected_instructions": "159899498",
+    "extension": "Xqmac8-Xrequant-Xpostinc-Xdwmac8-v1",
+    "output_address": "80580060",
+    "output_address_instructions": {
+      "pc": "80002e6a",
+      "auipc": "0057d517",
+      "addi": "1f650513"
+    },
+    "pass_text": "X5 EfficientNet-Lite0 inference: PASS",
+    "return": "80009148"
+  },
+  "expected_output_sha256": "49d9d79d23d2d17ef001fc53223e80a292cf1a0b0fb9b36520eb2dc8775e1eb4",
+  "schema_version": 1
+}

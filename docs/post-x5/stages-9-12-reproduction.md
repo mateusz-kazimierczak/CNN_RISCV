@@ -56,7 +56,8 @@ On the Mac with the qualified Stage 6 full RTL control and private paths availab
 
 ```sh
 bash tools/cvw/post_x5/final_round/alternate.sh
-python3 -m tools.cvw.post_x5.final_round.alternate
+python3 -m tools.cvw.post_x5.final_round.alternate \
+    --output build/experiments/post-x5/final/reproduced-evidence
 ```
 
 The setup relinks only the stimulus harness, replacing the canonical seed with `42` and `0xDEADBEEF` independently. For each case it checks the reference oracle, the ordinary Spike output and two matching manual profiles on the exact alternate ELF before running the complete RTL inference. Alternate-input receipts are correctness measurements. The timed table uses canonical seed 1.

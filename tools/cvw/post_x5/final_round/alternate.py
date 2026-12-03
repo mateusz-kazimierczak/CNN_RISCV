@@ -1,5 +1,8 @@
 """Validate the independent full RTL correctness runs for two reference inputs."""
 
+import argparse
+from pathlib import Path
+
 from .collect import OUT, WORK, replay
 from tools.cvw.post_x5.stage10.collect import copy_set
 
@@ -12,7 +15,7 @@ ATTEMPT_FILES = (
 )
 
 
-def main():
+def main(output):
     export = replay.read(WORK / "exports/combined/contract.json")["X5"]
     results = {}
     project = WORK / "alternate"
@@ -44,7 +47,7 @@ def main():
                     for u, e in zip(units, events["units"], strict=True)),
             f"alternate full inference {name}",
         )
-        dest = OUT / "additional-inputs" / name
+        dest = output / "additional-inputs" / name
         copy_set(root, dest, ATTEMPT_FILES)
         copy_set(input_dir, dest / "spike", (
             "target.cc", "regions.txt", "ordinary.log", "run1.log", "run2.log",
@@ -54,8 +57,10 @@ def main():
         results[name] = {"status": "PASS", "input_sha256": capture["input_sha256"],
                          "output_sha256": run["output_sha256"], "linked_units": len(units),
                          "output_bytes": run["output_bytes_compared"]}
-    replay.write(OUT / "additional_input_status.json", results)
+    replay.write(output / "additional_input_status.json", results)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUT)
+    main(parser.parse_args().output)

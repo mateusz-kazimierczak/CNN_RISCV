@@ -1,0 +1,16 @@
+{
+  "random_42": {
+    "status": "PASS",
+    "input_sha256": "9b799a9be408bbc25e981e1451d8ceabca7c86c799090b21daf8ea13238de12a",
+    "output_sha256": "49d9d79d23d2d17ef001fc53223e80a292cf1a0b0fb9b36520eb2dc8775e1eb4",
+    "linked_units": 64,
+    "output_bytes": 1000
+  },
+  "random_deadbeef": {
+    "status": "PASS",
+    "input_sha256": "c8e846ae84b5ce03d21211e7883450a9e4c4afae67dc8de1f3ab2c9f2a1ae45d",
+    "output_sha256": "92e48f59c09789ba83f7aee0c60a3f72276a81c609f8d679ee3a179ccdfbdc64",
+    "linked_units": 64,
+    "output_bytes": 1000
+  }
+}

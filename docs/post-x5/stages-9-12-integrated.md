@@ -8,7 +8,7 @@ The starting revision was `f9c2838b18057de7ecc3115cc936f947c96136f1`. The refere
 | 10 · Residual kernels | The 16 KiB selected policy reproduced **196,841,891 cycles**, down 4.64% from Stage 6. Stem interleaving and packed fully connected delivered the largest gains. |
 | 11 · Pointwise locality | Two macro blocks survived replay screening. At 16 KiB they cut read beats by 5.47% and reduced full-inference cycles by 0.38% at zero added wait and 3.31% at 20 waits. |
 | 12 · Hardware feasibility | The directed store/load and hint probes passed. The measured results support retaining the pinned core. No hardware candidate met the implementation gate. |
-| Combined software | The 16 KiB run repeated at **196,070,224 cycles**. The 8 KiB run passed at **203,002,550 cycles**. The high-wait cells and alternate-input RTL checks are in progress. |
+| Combined software | All four matched capacity and wait cells passed. The 16 KiB zero-wait run repeated at **196,070,224 cycles**. |
 
 ## What the experiments changed
 
@@ -18,11 +18,28 @@ Pointwise macro blocks survived for nodes 32 and 36. Nodes 7, 11, 16, 20 and 58 
 
 The existing store/load interlock protects the synchronous cache-data path, including some different-address accesses. An independent instruction removed the interlock in the probes, but most pairs took the same total cycles. The pinned data-prefetch input has no LSU consumer. Enabling Zicbop and issuing a read-prefetch hint left the cold and warm probe counters identical to their NOP controls. The full scheduled pointwise register tiles retain operand reuse across all loaded packed groups. [Wally feasibility study](stage-12.md)
 
-## First combined full inference
+## Combined full inference
 
-At 16 KiB and zero added RAM wait, the combined ELF completed in **196,070,224 cycles**, 10,347,319 fewer than the frozen Stage 6 scheduled control (5.01%). That is 771,667 fewer cycles than Stage 10 alone on the same geometry. The full inference retired 159,899,002 instructions and matched the independent Spike counts in all 64 operator windows. The repeat matched the complete event stream and output. Load-use events fell from 8,672,736 to 5,947,016. Accepted AHB reads fell from 15,697,072 to 14,843,480 beats. [Primary combined receipt](../../results/experiments/post-x5/final-9-12/full-rtl/layer-k16-l0-a01/validation.json)
+| Added RAM wait per beat | D-cache | Scheduled control cycles | Combined cycles | Cycle reduction | Throughput per area vs 16 KiB at 25 ns |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 8 KiB | 212,772,128 | 203,002,550 | 4.59% | 1.191327× |
+| 0 | 16 KiB | 206,417,543 | 196,070,224 | 5.01% | 1.000000× |
+| 20 | 8 KiB | 647,504,363 | 630,195,313 | 2.67% | 1.000867× |
+| 20 | 16 KiB | 538,649,708 | 511,364,819 | 5.07% | 1.000000× |
 
-At 8 KiB and zero added wait, the same ELF delivered 1.19133× the qualified 25 ns throughput per area of the 16 KiB combined point and 1.45401× that of production X5 at 16 KiB. [8 KiB combined receipt](../../results/experiments/post-x5/final-9-12/full-rtl/layer-k8-l0-a01/validation.json)
+The 16 KiB combined configuration had the lowest latency at both waits among the measured, synthesis-qualified points. At zero added wait it saved 771,667 cycles over Stage 10 alone on the same geometry. It ran 27.53× faster in cycles than historical B0 and 8.56× faster than B1. The three stretch targets remain unmet. [Primary combined receipt](../../results/experiments/post-x5/final-9-12/full-rtl/layer-k16-l0-a01/validation.json)
+
+Load-use events fell from 8,672,736 to 5,947,016. Accepted AHB reads fell from 15,697,072 to 14,843,480 beats and D-cache wait fell from 20,693,771 to 19,636,029 cycles. Store-to-load interlocks rose from 5,490,282 to 5,642,126. The operator table gives separate counts for all 64 windows. [Operator counters](../../results/experiments/post-x5/final-9-12/combined_operator_counters.csv)
+
+Both capacities are on the measured latency–area frontier. At the shared qualified 25 ns clock, 8 KiB uses 3.544 million mapped area units versus 4.371 million for 16 KiB. Its throughput per area is 19.13% higher at zero added wait and 0.087% higher at 20 added waits. The zero-wait 8 KiB point achieves 1.45401× the throughput per area of production X5 at 16 KiB. Only the two wait endpoints were measured for the combined ELF. [Combined cache matrix and area joins](../../results/experiments/post-x5/final-9-12/combined_cache_matrix.csv)
+
+![Combined policy cycles and qualified throughput per area](../../results/experiments/post-x5/final-9-12/combined-cache-area.png)
+
+## Verification
+
+The 16 KiB zero-wait inference retired 159,899,002 instructions. All 64 operator windows matched the independent Spike retirements. The repeat matched the full event stream, custom-instruction counts, accumulator-bank counters and all 1,000 output bytes. Capture and sanitizer builds matched the intermediate tensors for all 64 operators on each of the seven reference-valid inputs. The frozen oracle rejects the zero-point stress case after 62 operators and both builds matched that disposition. The integrated compiler suite passed 257 tests, with seven optional cases skipped. [Software verification receipt](../../results/experiments/post-x5/final-9-12/software/verification.json) · [Compiler regression](../../results/experiments/post-x5/final-9-12/regressions/compiler.json)
+
+Two additional full-model RTL runs at 16 KiB used seeds `42` and `0xDEADBEEF`. Each matched its own 1,000-byte oracle and independent Spike retirements across all 64 operator windows. Each executable has a separate capture identity and two matching Spike PC histograms. [Alternate-input status and hashes](../../results/experiments/post-x5/final-9-12/additional_input_status.json) · [Final evidence checksums](../../results/experiments/post-x5/final-9-12/SHA256SUMS)
 
 ## Synopsys and qualification
 

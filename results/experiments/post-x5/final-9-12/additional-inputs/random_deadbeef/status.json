@@ -1,0 +1,29 @@
+{
+  "events_sha256": "587e691418e148ee2c3a6f6024205c0292f46c6484884c7fa1f65c775f290766",
+  "host_platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "locally_rebuilt": true,
+  "metrics": {
+    "custom_instructions": {
+      "xdwget0": "288316",
+      "xdwget1": "288316",
+      "xdwget2": "288316",
+      "xdwget3": "288316",
+      "xdwmac8": "3831052",
+      "xdwset0": "288316",
+      "xdwset1": "288316",
+      "xdwset2": "288316",
+      "xdwset3": "288316",
+      "xpostinc_load": "12623324",
+      "xpostinc_store": "2313504",
+      "xqmac8": "44082816",
+      "xrequant": "7369032"
+    },
+    "cycles": "196069158",
+    "instructions": "159897908",
+    "scope": "invocation M-stage entry commit inclusive to caller return-site commit exclusive"
+  },
+  "simulator_sha256": "80b1dcb577a095cf2a4845090240594735942bffc4e74134bd7c3290fd0cf4e0",
+  "stage1_simulator_sha256": "6c2ea9ea187a69ee2b56ff964b0f2214688c0f55c7cf2d1ab858dd0b1efb1c5a",
+  "status": "PASS",
+  "variant": "random_deadbeef"
+}
