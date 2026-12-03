@@ -77,9 +77,15 @@ def publish():
         frozen_cycles[key] = old
     results = []
     with (HIST / "stage-8/cache_synthesis.csv").open() as source:
-        area = {int(r["dcache_kib"]): float(r["area"]) for r in csv.DictReader(source)
-                if r["hardware"] == "X4" and r["status"] == "PASS"
-                and float(r["clock_ns"]) == 25}
+        cost_status = {
+            int(row["dcache_kib"]): row
+            for row in csv.DictReader(source)
+            if row["hardware"] == "X4" and float(row["clock_ns"]) == 25
+        }
+    area = {
+        kib: float(row["area"]) for kib, row in cost_status.items()
+        if row["status"] == "PASS"
+    }
     for capacity in (8, 16, 32, 64):
         for wait in WAITS:
             if capacity in CAPACITIES:
@@ -108,6 +114,7 @@ def publish():
                 "ahb_read_beats": int(total["ahb_read_beats"]),
                 "ahb_write_beats": int(total["ahb_write_beats"]),
                 "d_cache_wait": int(total["d_cache_wait"]),
+                "matched_25ns_synthesis_status": cost_status[capacity]["status"],
                 "qualified_area": cost if cost else "",
                 "inferences_per_second_per_area_25ns": 40e6 / (cycles * cost) if cost else "",
                 "throughput_per_area_vs_scheduled_16k": efficiency,
@@ -120,7 +127,10 @@ def publish():
         writer.writeheader()
         writer.writerows(results)
     (OUT / "scheduled_cache_manifest.json").write_text(json.dumps({
-        "status": "PASS", "new_nominal_cells": 8, "repeats": list(REPEATS),
+        "rtl_status": "PASS",
+        "synthesis_status": "DEFERRED",
+        "qualified_25ns_cost_geometries_kib": sorted(area),
+        "new_nominal_cells": 8, "repeats": list(REPEATS),
         "verified_fixture_runs": qualified_fixtures, "elf_sha256": scheduled["elf_sha256"],
         "capture_id": scheduled["capture_id"], "total_nominal_cells": len(results),
     }, indent=2) + "\n")
