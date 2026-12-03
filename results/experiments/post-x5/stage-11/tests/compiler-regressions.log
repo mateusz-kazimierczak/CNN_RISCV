@@ -1,0 +1,15 @@
+test_illegal_requests_remain_rejected (test_x5_spatial4.X5Spatial4Tests.test_illegal_requests_remain_rejected) ... ok
+test_mixed_policy_roundtrip_and_tail_counts (test_x5_spatial4.X5Spatial4Tests.test_mixed_policy_roundtrip_and_tail_counts) ... ok
+test_cli_saved_schedule_and_explicit_conflict (test_pointwise_blocking.PointwiseBlockingTests.test_cli_saved_schedule_and_explicit_conflict) ... ok
+test_emission_preserves_constants_and_publishes_backend_and_schedule (test_pointwise_blocking.PointwiseBlockingTests.test_emission_preserves_constants_and_publishes_backend_and_schedule) ... ok
+test_mixed_plan_roundtrip_uses_explicit_logical_id_overrides (test_pointwise_blocking.PointwiseBlockingTests.test_mixed_plan_roundtrip_uses_explicit_logical_id_overrides) ... ok
+test_nondivisible_channels_and_input_tail_keep_scalar_fallback (test_pointwise_blocking.PointwiseBlockingTests.test_nondivisible_channels_and_input_tail_keep_scalar_fallback) ... ok
+test_uniform_schedules_change_only_pointwise_choices (test_pointwise_blocking.PointwiseBlockingTests.test_uniform_schedules_change_only_pointwise_choices) ... ok
+test_unknown_blocks_overrides_and_forged_selection_are_rejected (test_pointwise_blocking.PointwiseBlockingTests.test_unknown_blocks_overrides_and_forged_selection_are_rejected) ... ok
+test_default_and_selected_node (test_load_schedule.PointwiseScheduleTests.test_default_and_selected_node) ... ok
+test_invalid_selection (test_load_schedule.PointwiseScheduleTests.test_invalid_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 115.809s
+
+OK

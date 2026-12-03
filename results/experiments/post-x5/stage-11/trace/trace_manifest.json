@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "trace_sha256": "d49a513981d0020ae59db25d8b283ab12ae06e4a46c96a2869a2ad84882ada13",
+  "trace_bytes_gzip": 78343338,
+  "remote_trace": "/home/mat/code/arch_project-post-x5-s11-a03/attempts/layer-16k-trace-a01/runs/events.json.trace.gz",
+  "windows": 64,
+  "detailed_windows": [
+    36,
+    37,
+    58
+  ],
+  "modeled_accesses": 6192670,
+  "model_disagreements": 0,
+  "events_sha256": "09c602d6fffc02b258998914bdefdd4e4e166c75c64c311f9148461283546e25",
+  "elf_sha256": "74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029"
+}

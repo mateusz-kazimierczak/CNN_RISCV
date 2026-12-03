@@ -306,7 +306,7 @@ def _project_call(model, node, selection, tensor, parameter):
     raise ValueError(f"unsupported project emission: {node.kind}")
 
 
-def _node_code(model: LoweredModel, node, schedule=None, residual=None):
+def _node_code(model: LoweredModel, node, schedule=None, residual=None, macro=None):
     graph, prepared, memory = (
         model.graph,
         model.prepared.nodes[node.index],
@@ -531,6 +531,10 @@ def _node_code(model: LoweredModel, node, schedule=None, residual=None):
             arguments.extend(policy_arguments(selection))
         if POSTINC_POINTWISE in selection.choices:
             arguments.append(("PostIncrement", "true"))
+        if macro:
+            call = "pointwise_dot8_macro"
+            arguments = (*_named_arguments("Spatial PixelBlock ChannelBlock", (pixel_tile, *macro)),
+                         *arguments)
         lines.append(
             _kernel_call(
                 f"arch_project::{call}",
@@ -773,7 +777,7 @@ def _node_code(model: LoweredModel, node, schedule=None, residual=None):
     return "\n".join([*lines, "  return 0;", "}"]) + "\n"
 
 
-def _execution(model: LoweredModel, schedules, residual):
+def _execution(model: LoweredModel, schedules, residual, macros):
     graph, memory = model.graph, model.memory
     guard_bytes = max(64, memory.arena_alignment)
     standalone = runtime_mode(model.kernels) == "standalone"
@@ -794,6 +798,8 @@ def _execution(model: LoweredModel, schedules, residual):
         source += '#include "kernels/xpostinc/pointwise_spatial4.h"\n'
     if schedules:
         source += '#include "kernels/xpostinc/pointwise_schedule.h"\n'
+    if macros:
+        source += '#include "kernels/xpostinc/pointwise_macro.h"\n'
     if any(depthwise_filter_size(n) for n in model.kernels.nodes):
         source += '#include "kernels/rv64imc/depthwise.h"\n'
     if any(DW_ZERO in n.choices for n in model.kernels.nodes):
@@ -851,7 +857,7 @@ A0Capture capture = nullptr;
     mapping = []
     for node in graph.nodes:
         start = source.count("\n") + 1
-        source += _node_code(model, node, schedules.get(node.index), residual.get(node.index))
+        source += _node_code(model, node, schedules.get(node.index), residual.get(node.index), macros.get(node.index))
         mapping.append(
             {
                 "node": node.index,
@@ -932,7 +938,10 @@ extern "C" A0_NOINLINE int a0_invoke() {{
     }
 
 
-def emit_cpp(model: LoweredModel, output: Path, *, pointwise_schedules=None, residual_policies=None) -> dict:
+def emit_cpp(
+    model: LoweredModel, output: Path, *, pointwise_schedules=None,
+    residual_policies=None, pointwise_macros=None,
+) -> dict:
     # Revalidate caller-supplied immutable objects before producing any file.
     validate_lowered_model(model)
     schedules = pointwise_schedules or {}
@@ -949,8 +958,14 @@ def emit_cpp(model: LoweredModel, output: Path, *, pointwise_schedules=None, res
     if residual:
         from .residual import validate
         validate(model, residual)
+    macros = pointwise_macros or {}
+    for node, shape in macros.items():
+        if (node not in schedules or not isinstance(shape, (tuple, list))
+                or len(shape) != 2 or any(type(size) is not int for size in shape)
+                or any(size not in (8, 16, 32, 64) for size in shape)):
+            raise ModelError(f"invalid pointwise macro block {node}:{shape}")
     constants_h, constants_cc = _constants(model)
-    execution, mapping = _execution(model, schedules, residual)
+    execution, mapping = _execution(model, schedules, residual, macros)
     artifacts = {
         "model.h": (TEMPLATES / "a0_model.h").read_text(),
         "constants.h": constants_h,
@@ -1055,8 +1070,11 @@ def emit_cpp(model: LoweredModel, output: Path, *, pointwise_schedules=None, res
             sources.append("kernels/xdwmac8/schedule.h")
         if "packed-fc" in residual.values():
             sources.append("kernels/xqmac8/fully_connected.h")
+    if macros:
+        sources.append("kernels/xpostinc/pointwise_macro.h")
     manifest = {
         **({"pointwise_schedules": schedules} if schedules else {}),
+        **({"pointwise_macros": macros} if macros else {}),
         **({"residual_policies": residual} if residual else {}),
         "schema_version": 1,
         "stage": 12
