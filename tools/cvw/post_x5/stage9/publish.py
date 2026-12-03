@@ -65,6 +65,16 @@ def publish():
     with prior_path.open() as source:
         anchors = {(int(r["dcache_kib"]), int(r["delay"])): r
                    for r in csv.DictReader(source)}
+    with (HIST / "stage-5/joint_cache_tiling.csv").open() as source:
+        frozen_cycles = {
+            (int(row["capacity_kib"]), 0): int(row["cycles"])
+            for row in csv.DictReader(source)
+            if row["tile"] == "mixed" and row["status"] == "PASS"
+        }
+    for key, row in anchors.items():
+        old = int(row["frozen_mixed_cycles_same_hardware_and_delay"])
+        require(frozen_cycles.get(key, old) == old, "frozen mixed anchor disagrees")
+        frozen_cycles[key] = old
     results = []
     with (HIST / "stage-8/cache_synthesis.csv").open() as source:
         area = {int(r["dcache_kib"]): float(r["area"]) for r in csv.DictReader(source)
@@ -89,16 +99,20 @@ def publish():
             baseline_cycles = int(anchors[16, wait]["cycles"])
             cost = area.get(capacity)
             efficiency = baseline_cycles * area[16] / (cycles * cost) if cost else ""
+            mixed = frozen_cycles.get((capacity, wait))
             results.append({
                 "dcache_kib": capacity, "added_wait_cycles": wait, "cycles": cycles,
                 "instructions": int(total["instructions"]), "events_sha256": event_hash,
+                "frozen_mixed_cycles_same_hardware_and_wait": mixed if mixed else "",
+                "cycles_saved_vs_frozen_mixed": mixed - cycles if mixed else "",
                 "ahb_read_beats": int(total["ahb_read_beats"]),
                 "ahb_write_beats": int(total["ahb_write_beats"]),
                 "d_cache_wait": int(total["d_cache_wait"]),
                 "qualified_area": cost if cost else "",
                 "inferences_per_second_per_area_25ns": 40e6 / (cycles * cost) if cost else "",
                 "throughput_per_area_vs_scheduled_16k": efficiency,
-                "8k_break_even_cycles_at_equal_clock": baseline_cycles * area[16] / area[8],
+                "8k_break_even_cycles_at_equal_clock":
+                    baseline_cycles * area[16] / area[8] if capacity == 8 else "",
                 "source": source,
             })
     with (OUT / "scheduled_cache_matrix.csv").open("w", newline="") as dest:
