@@ -90,6 +90,8 @@ def build(generated, reference, case, dest):
     groups.update(xpostinc_load=str(sum(forms[n] for n in LOADS)),
                   xpostinc_store=str(sum(forms[n] for n in STORES)))
     contract = replay.read(reference / "contract.json")
+    replay.require(contract["X5"]["elf_sha256"] == production_elf_sha256,
+                   "canonical companion export has a different ELF")
     identity = replay.digest(dest / "run1.pcs.csv")
     contract["expected_output_sha256"] = oracle_row["output_sha256"]
     parent_evidence = contract["X5"].pop("build_evidence_sha256")
