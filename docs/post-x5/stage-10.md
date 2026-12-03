@@ -22,9 +22,9 @@ Four-pixel blocking reduced AHB read beats from 3,748,976 to 2,365,944, a 36.89%
 
 ## Selected full inference
 
-The frozen policy selects two-tap scheduling on 14 of 16 depthwise nodes, interleaves two RGB stem output channels, and packs the fully connected reduction. The primary run completed in **196,841,891 cycles**, 9,575,652 fewer than Stage 6 (4.64%). It matched 159,700,170 independent Spike retirements and all 64 window counts. The repeat is in progress.
+The frozen policy selects two-tap scheduling on 14 of 16 depthwise nodes, interleaves two RGB stem output channels, and packs the fully connected reduction. The primary run completed in **196,841,891 cycles**, 9,575,652 fewer than Stage 6 (4.64%). It matched 159,700,170 independent Spike retirements and all 64 window counts. The repeat matched the complete event stream, custom counters and all output bytes.
 
-| Engineered operator group | Stage 6 full-run cycles | Selected full-run cycles |
+| Operator group | Stage 6 full-run cycles | Selected full-run cycles |
 |---|---:|---:|
 | RGB stem | 10,700,617 | 8,355,416 |
 | Depthwise convolution | 70,178,596 | 69,038,182 |

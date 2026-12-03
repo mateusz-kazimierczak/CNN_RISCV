@@ -41,6 +41,8 @@ screen export selected
 screen full selected --attempt selected-a01
 screen full selected --attempt selected-a02
 python3 -m tools.cvw.post_x5.stage10.collect
+python3 -m tools.cvw.post_x5.stage10.compare
+uv run --offline --python 3.12 --with matplotlib==3.10.8 python -m tools.cvw.post_x5.stage10.plots
 ```
 
 Only depthwise policies with lower aggregate screening cycles than the control advance. A maximum of two advance to all sixteen depthwise nodes. The policy for each node is chosen by lower complete-operator replay cycles, with ties retaining the reference. The selected policy is frozen before full RTL. Full validation compares the independent Spike and RTL counts, all canonical output bytes, and both repeat event streams. Packed post-increment stores are bound to their linked opcodes and individual retirement counts in Spike. The unmodified RTL monitor compares the aggregate store count.
