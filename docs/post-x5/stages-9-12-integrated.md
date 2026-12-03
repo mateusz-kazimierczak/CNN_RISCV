@@ -8,7 +8,7 @@ The starting revision was `f9c2838b18057de7ecc3115cc936f947c96136f1`. The refere
 | 10 · Residual kernels | The 16 KiB selected policy reproduced **196,841,891 cycles**, down 4.64% from Stage 6. Stem interleaving and packed fully connected delivered the largest gains. |
 | 11 · Pointwise locality | Two macro blocks survived replay screening. At 16 KiB they cut read beats by 5.47% and reduced full-inference cycles by 0.38% at zero added wait and 3.31% at 20 waits. |
 | 12 · Hardware feasibility | The directed store/load and hint probes passed. The measured results support retaining the pinned core. No hardware candidate met the implementation gate. |
-| Combined software | The 8 and 16 KiB full inference matrix, exact repeat and alternate-input checks are in progress. |
+| Combined software | The first 16 KiB inference passed at **196,070,224 cycles**. The repeat, remaining cache/wait cells and alternate-input checks are in progress. |
 
 ## What the experiments changed
 
@@ -17,6 +17,10 @@ Paired depthwise taps advanced on 14 nodes. The selected depthwise group saved 1
 Pointwise macro blocks survived for nodes 32 and 36. Nodes 7, 11, 16, 20 and 58 kept their original tile traversal. The cache model agreed with Wally on 6,192,670 traced accesses. Weight traffic dominated the misses in both complete pointwise traces. Next-line predictions offered high idealized coverage at these two nodes. Very few predictions fit a 168-cycle idle RAM interval in the measured zero-wait traces. Depthwise's lower prediction accuracy implied substantial additional traffic. [Macro-block and trace results](stage-11.md)
 
 The existing store/load interlock protects the synchronous cache-data path, including some different-address accesses. An independent instruction removed the interlock in the probes, but most pairs took the same total cycles. The pinned data-prefetch input has no LSU consumer. Enabling Zicbop and issuing a read-prefetch hint left the cold and warm probe counters identical to their NOP controls. The full scheduled pointwise register tiles retain operand reuse across all loaded packed groups. [Wally feasibility study](stage-12.md)
+
+## First combined full inference
+
+At 16 KiB and zero added RAM wait, the combined ELF completed in **196,070,224 cycles**, 10,347,319 fewer than the frozen Stage 6 scheduled control (5.01%). That is 771,667 fewer cycles than Stage 10 alone on the same geometry. The full inference retired 159,899,002 instructions and matched the independent Spike counts in all 64 operator windows. Load-use events fell from 8,672,736 to 5,947,016. Accepted AHB reads fell from 15,697,072 to 14,843,480 beats. [Primary combined receipt](../../results/experiments/post-x5/final-9-12/full-rtl/layer-k16-l0-a01/validation.json)
 
 ## Synopsys and qualification
 
