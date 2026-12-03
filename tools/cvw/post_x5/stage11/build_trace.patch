@@ -1,0 +1,20 @@
+--- stage7/build.py
++++ stage11/build.py
+@@ -79,7 +79,8 @@
+     monitor = overlay / "testbench/project_monitor.svh"
+     require(not monitor.is_symlink(), "private monitor")
+     with monitor.open("a") as out:
+-        out.write('\n`include "stage7_ram_bus.svh"\n')
++        out.write('\n`include "stage7_ram_bus.svh"\n`include "stage11_address_trace.svh"\n')
++    shutil.copyfile(HERE / "address_trace.svh", overlay / "testbench/stage11_address_trace.svh")
+     shutil.copyfile(HERE / "ram_bus.svh", overlay / "testbench/stage7_ram_bus.svh")
+     record["stage7_baseline_integration_sha256"] = digest(baseline / "integration.json")
+     record["stage7_configured_ram_latency"] = delay
+@@ -92,6 +93,7 @@
+                 config_rel,
+                 "testbench/project_monitor.svh",
+                 "testbench/stage7_ram_bus.svh",
++                "testbench/stage11_address_trace.svh",
+                 "src/uncore/ram_ahb.sv",
+             ]
+         }
