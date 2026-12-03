@@ -26,6 +26,20 @@ def archive_screen():
                                              "windows.txt"))
 
 
+def archive_all_depthwise():
+    path = RESULTS / "advancement.json"
+    advanced = replay.read(path)["advanced"]
+    if not advanced:
+        return
+    for label in ("control", *advanced):
+        base = WORK / "replay" / (("D0" if label == "control" else label) + "-all")
+        dest = RESULTS / "replay-all" / label
+        copy_set(base, dest, ("workload.json", "independent.json", "ordinary.out",
+                              "run1.events.csv", "run2.events.csv"))
+        copy_set(base / "rtl-a01", dest / "rtl", ("receipt.json", "events.json",
+                                               "rtl.log", "windows.txt"))
+
+
 def full(attempt, label):
     src = WORK / "full/attempts" / attempt
     status = replay.read(src / "status.json")
@@ -66,6 +80,7 @@ def main():
     parser.add_argument("--repeat", default="selected-a02")
     args = parser.parse_args()
     archive_screen()
+    archive_all_depthwise()
     if args.replay_only:
         return
     primary = full(args.primary, args.label)
