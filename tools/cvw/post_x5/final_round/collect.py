@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from pathlib import Path
 
 from tools.cvw.post_x5.stage11.measurements import (
     INPUTS, POINTS, RUN, archive, case, verify,
@@ -70,12 +71,12 @@ def verified_rows(software):
     return rows
 
 
-def write_table(rows):
+def write_table(rows, software):
     with (OUT / "combined_cache_matrix.csv").open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    data = replay.read(WORK / "exports/combined/contract.json")["X5"]
+    data = replay.read(software / "contract.json")["X5"]
     replay.write(OUT / "combined_manifest.json", {
         "status": "PASS", "nominal_cells": len(rows),
         "repeated_cell": {"dcache_kib": 16, "added_wait": 0, "attempt": REPEAT},
@@ -90,7 +91,8 @@ def write_table(rows):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", nargs=2, metavar=("HOST", "PROJECT"))
+    parser.add_argument("--software", type=Path, default=OUT / "software")
     args = parser.parse_args()
     if args.fetch:
         fetch(*args.fetch, [*(case(*p) for p in POINTS), REPEAT])
-    write_table(verified_rows(WORK / "exports/combined"))
+    write_table(verified_rows(args.software), args.software)
