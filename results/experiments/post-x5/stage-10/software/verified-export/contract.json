@@ -1,0 +1,36 @@
+{
+  "X5": {
+    "build_evidence_sha256": "14d705565326d7281a1e8c0df363aa4a7a28bcaa626d6cf8584a78d531ec5fed",
+    "capture_id": "2d67eed032107c2b7c05a8bb3c65da9fb1136e351078a78e68e1643a9d8d4953",
+    "checkpoint": "Stage10-selected",
+    "custom_instructions": {
+      "xdwget0": "288316",
+      "xdwget1": "288316",
+      "xdwget2": "288316",
+      "xdwget3": "288316",
+      "xdwmac8": "3831052",
+      "xdwset0": "288316",
+      "xdwset1": "288316",
+      "xdwset2": "288316",
+      "xdwset3": "288316",
+      "xpostinc_load": "12623324",
+      "xpostinc_store": "2313504",
+      "xqmac8": "44082816",
+      "xrequant": "7369032"
+    },
+    "elf_sha256": "792a53c9a6c134335ea49c27244371abed14cc461290bf60f82a39b081ee9608",
+    "entry": "800088f6",
+    "expected_instructions": "159700170",
+    "extension": "Xqmac8-Xrequant-Xpostinc-Xdwmac8-v1",
+    "output_address": "80580060",
+    "output_address_instructions": {
+      "addi": "2f650513",
+      "auipc": "0057d517",
+      "pc": "80002d6a"
+    },
+    "pass_text": "X5 EfficientNet-Lite0 inference: PASS",
+    "return": "80009046"
+  },
+  "expected_output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "schema_version": 1
+}

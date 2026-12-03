@@ -306,7 +306,7 @@ def _project_call(model, node, selection, tensor, parameter):
     raise ValueError(f"unsupported project emission: {node.kind}")
 
 
-def _node_code(model: LoweredModel, node, schedule=None):
+def _node_code(model: LoweredModel, node, schedule=None, residual=None):
     graph, prepared, memory = (
         model.graph,
         model.prepared.nodes[node.index],
@@ -380,6 +380,12 @@ def _node_code(model: LoweredModel, node, schedule=None):
                 g.padding[2],
             ),
         )
+        if residual:
+            from .residual import STEM
+            arguments += (
+                ("Requantization", "arch_project::XRequantization"),
+                ("Schedule", STEM[residual]),
+            )
         lines.append(
             _kernel_call(
                 "arch_project::stem_qmac8",
@@ -394,6 +400,31 @@ def _node_code(model: LoweredModel, node, schedule=None):
                 ),
             )
         )
+        return "\n".join([*lines, "  return 0;", "}"]) + "\n"
+    if residual == "packed-fc":
+        from .residual import corrected_fc
+
+        geometry = selection.geometry
+        batches = graph.tensors[output].elements // geometry.output_shape[-1]
+        alignment = tuple(
+            math.gcd(8, geometry.reduction_depth, base, memory.tensors[node.input(role)].offset)
+            for role, base in (("input", memory.arena_alignment), ("weights", memory.rodata_alignment))
+        )
+        settings = _named_arguments(
+            "Batches InputChannels OutputChannels OutputOffset OutputMultiplier OutputShift ActivationMin ActivationMax InputAlignment WeightAlignment",
+            (batches, geometry.reduction_depth, geometry.output_shape[-1],
+             *(scalars[name] for name in (
+                 "output_zero_point", "output_multiplier", "output_shift",
+                 "output_activation_min", "output_activation_max",
+             )), *alignment),
+        )
+        lines.append(f"  alignas(8) static constexpr int32_t bias[] = {{{corrected_fc(model, node)}}};")
+        lines.append(_kernel_call(
+            "arch_project::packed_fully_connected", settings,
+            (("input", tensor(node.input("input"))),
+             ("weights", tensor(node.input("weights"))),
+             ("corrected bias", "bias"), ("output", tensor(output))),
+        ))
         return "\n".join([*lines, "  return 0;", "}"]) + "\n"
     if selection.implementation.startswith("project/") and node.kind != "RESHAPE":
         lines.append(_project_call(model, node, selection, tensor, parameter))
@@ -542,6 +573,11 @@ def _node_code(model: LoweredModel, node, schedule=None):
         call = "arch_project::depthwise_fixed"
         if DW_BANK in selection.choices:
             call = "arch_project::depthwise_bank8"
+            if residual:
+                from .residual import DEPTHWISE
+                call = "arch_project::depthwise_scheduled"
+                arguments = (*_named_arguments("Order StoreBytes SpatialBlock", DEPTHWISE[residual]),
+                             *arguments)
 
             def alignment_for(role):
                 t = memory.tensors[node.input(role)]
@@ -737,7 +773,7 @@ def _node_code(model: LoweredModel, node, schedule=None):
     return "\n".join([*lines, "  return 0;", "}"]) + "\n"
 
 
-def _execution(model: LoweredModel, schedules):
+def _execution(model: LoweredModel, schedules, residual):
     graph, memory = model.graph, model.memory
     guard_bytes = max(64, memory.arena_alignment)
     standalone = runtime_mode(model.kernels) == "standalone"
@@ -766,6 +802,12 @@ def _execution(model: LoweredModel, schedules):
         source += '#include "kernels/xqmac8/stem.h"\n'
     if model.kernels.configuration in ("X4", "X5"):
         source += '#include "kernels/xdwmac8/depthwise.h"\n'
+    if residual:
+        from .residual import DEPTHWISE
+        if any(policy in DEPTHWISE for policy in residual.values()):
+            source += '#include "kernels/xdwmac8/schedule.h"\n'
+        if "packed-fc" in residual.values():
+            source += '#include "kernels/xqmac8/fully_connected.h"\n'
     if uses_stem_unroll(model.kernels):
         source += """// Target-only code-generation choice; native builds verify the same arithmetic.
 #if defined(__GNUC__) && !defined(__clang__) && defined(__riscv) && __riscv_xlen == 64
@@ -809,7 +851,7 @@ A0Capture capture = nullptr;
     mapping = []
     for node in graph.nodes:
         start = source.count("\n") + 1
-        source += _node_code(model, node, schedules.get(node.index))
+        source += _node_code(model, node, schedules.get(node.index), residual.get(node.index))
         mapping.append(
             {
                 "node": node.index,
@@ -890,7 +932,7 @@ extern "C" A0_NOINLINE int a0_invoke() {{
     }
 
 
-def emit_cpp(model: LoweredModel, output: Path, *, pointwise_schedules=None) -> dict:
+def emit_cpp(model: LoweredModel, output: Path, *, pointwise_schedules=None, residual_policies=None) -> dict:
     # Revalidate caller-supplied immutable objects before producing any file.
     validate_lowered_model(model)
     schedules = pointwise_schedules or {}
@@ -903,8 +945,12 @@ def emit_cpp(model: LoweredModel, output: Path, *, pointwise_schedules=None) -> 
                 or XQMAC8_ACCUMULATOR_CHOICE not in kernel.choices
                 or (pointwise_pixels(kernel), pointwise_block_size(kernel)) not in ((4, 2), (2, 4))):
             raise ModelError(f"scheduled node {node} requires X5 aligned 64-bit 2x4 or 4x2")
+    residual = residual_policies or {}
+    if residual:
+        from .residual import validate
+        validate(model, residual)
     constants_h, constants_cc = _constants(model)
-    execution, mapping = _execution(model, schedules)
+    execution, mapping = _execution(model, schedules, residual)
     artifacts = {
         "model.h": (TEMPLATES / "a0_model.h").read_text(),
         "constants.h": constants_h,
@@ -1002,8 +1048,16 @@ def emit_cpp(model: LoweredModel, output: Path, *, pointwise_schedules=None) -> 
         sources += ["compiler/stem.py", "kernels/xqmac8/stem.h"]
     if schedules:
         sources.append("kernels/xpostinc/pointwise_schedule.h")
+    if residual:
+        from .residual import DEPTHWISE
+        sources.append("compiler/residual.py")
+        if any(policy in DEPTHWISE for policy in residual.values()):
+            sources.append("kernels/xdwmac8/schedule.h")
+        if "packed-fc" in residual.values():
+            sources.append("kernels/xqmac8/fully_connected.h")
     manifest = {
         **({"pointwise_schedules": schedules} if schedules else {}),
+        **({"residual_policies": residual} if residual else {}),
         "schema_version": 1,
         "stage": 12
         if model.kernels.configuration == "X5"

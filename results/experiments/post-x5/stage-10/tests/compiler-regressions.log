@@ -1,0 +1,27 @@
+test_codegen_counts_and_saved_cli (test_stem_packed.PackedStemTests.test_codegen_counts_and_saved_cli) ... ok
+test_forged_tables_and_overflow_rejected (test_stem_packed.PackedStemTests.test_forged_tables_and_overflow_rejected) ... ok
+test_native_exact_accumulators_under_sanitizers (test_stem_packed.PackedStemTests.test_native_exact_accumulators_under_sanitizers) ... ok
+test_only_stem_changes_and_original_data_preserved (test_stem_packed.PackedStemTests.test_only_stem_changes_and_original_data_preserved) ... ok
+test_weights_and_every_border_correction_independent (test_stem_packed.PackedStemTests.test_weights_and_every_border_correction_independent) ... ok
+test_all_depthwise_nodes_only_and_legacy_contract (test_xdwmac8.DepthwiseBankTests.test_all_depthwise_nodes_only_and_legacy_contract) ... ok
+test_bank_counts_and_reserved_encodings (test_xdwmac8.DepthwiseBankTests.test_bank_counts_and_reserved_encodings) ... ok
+test_exact_accumulators_with_sanitizers (test_xdwmac8.DepthwiseBankTests.test_exact_accumulators_with_sanitizers) ... ok
+test_overflow_proof_rejects_unrepresentable_bias (test_xdwmac8.DepthwiseBankTests.test_overflow_proof_rejects_unrepresentable_bias) ... ok
+test_region_corrections_independent_valid_tap_sum (test_xdwmac8.DepthwiseBankTests.test_region_corrections_independent_valid_tap_sum) ... ok
+test_saved_plan_recomputes_all_tables (test_xdwmac8.DepthwiseBankTests.test_saved_plan_recomputes_all_tables) ... ok
+test_cli_saved_runtime_conflicts (test_project_runtime.ProjectRuntimeTests.test_cli_saved_runtime_conflicts) ... ok
+test_modes_roundtrip_and_keep_constants (test_project_runtime.ProjectRuntimeTests.test_modes_roundtrip_and_keep_constants) ... ok
+test_no_silent_reference_fallback (test_project_runtime.ProjectRuntimeTests.test_no_silent_reference_fallback) ... ok
+test_numerics_against_independent_pinned_oracle (test_project_runtime.ProjectRuntimeTests.test_numerics_against_independent_pinned_oracle) ... ok
+test_standalone_build_with_unavailable_upstream (test_project_runtime.ProjectRuntimeTests.test_standalone_build_with_unavailable_upstream) ... ok
+test_standalone_generation_has_no_framework_calls (test_project_runtime.ProjectRuntimeTests.test_standalone_generation_has_no_framework_calls) ... ok
+test_static_operators_against_pinned_oracle (test_project_runtime.ProjectRuntimeTests.test_static_operators_against_pinned_oracle) ... ok
+test_unknown_forged_and_conflicting_modes (test_project_runtime.ProjectRuntimeTests.test_unknown_forged_and_conflicting_modes) ... ok
+test_unsupported_project_geometry_rejected (test_project_runtime.ProjectRuntimeTests.test_unsupported_project_geometry_rejected) ... ok
+test_default_and_selected_node (test_load_schedule.PointwiseScheduleTests.test_default_and_selected_node) ... ok
+test_invalid_selection (test_load_schedule.PointwiseScheduleTests.test_invalid_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 215.906s
+
+OK

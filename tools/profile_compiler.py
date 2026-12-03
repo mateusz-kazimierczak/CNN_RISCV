@@ -678,12 +678,14 @@ def make_summary(directory, validated=None):
                 artifact_path(snapshot, evidence, "prepared_ir.json").read_text(), graph
             )
             selected = KernelPlan.from_json(json.dumps(kernels), graph, prepared)
+        residual_policies = evidence["generation"].get("residual_policies", {})
         expected_total = 0
         for unit, event, row in zip(plan.units, events, units):
             expected = sum(
                 unit.work["executed_products"] // 8
                 for n in unit.nodes
                 if kernels["nodes"][n]["reduction_backend"].startswith("xqmac8")
+                or residual_policies.get(str(n)) == "packed-fc"
             )
             req = sum(
                 graph.tensors[graph.nodes[n].outputs[0]].elements
@@ -714,6 +716,10 @@ def make_summary(directory, validated=None):
                 )
             if plan.configuration in ("X3", "X4", "X5"):
                 postinc = expected_counts(selected.nodes[unit.nodes[0]], unit.work)
+                policy = residual_policies.get(str(unit.nodes[0]))
+                if policy and policy.startswith("D"):
+                    from compiler.residual import DEPTHWISE
+                    postinc["store"] //= DEPTHWISE[policy][1]
                 if event["postincrement"] != postinc:
                     raise ValueError(
                         f"postincrement retirement mismatch: {unit.id}: {event['postincrement']} != {postinc}"

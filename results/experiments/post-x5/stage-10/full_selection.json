@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "frozen_stage6_cycles": 206417543,
+  "promote_experimental_candidate": true,
+  "primary": {
+    "cycles": 196841891,
+    "instructions": 159700170,
+    "sha256": {
+      "events.json": "da23a328ede64b90ffcf539a73441c0784105a1910865aa555ec9c9951d0e024",
+      "output.bin": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+      "custom-metrics.json": "11a33b66ad7b36a847200e99cdd07a9c3b8ac51a8e1eb95438cbc428c07cd01c",
+      "bank-metrics.json": "39d57fa6edcbd1c940d9e655a759e650fb6d1b2457fc8bb8b557b33a4342be80"
+    },
+    "elf_sha256": "792a53c9a6c134335ea49c27244371abed14cc461290bf60f82a39b081ee9608"
+  },
+  "repeat": "selected-a02"
+}

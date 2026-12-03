@@ -1,0 +1,40 @@
+{
+  "state": "PASS",
+  "elf_sha256": "3e9b334d770edc9cd5c725e71b65b5ef0c9ebdcd05ee3e3403a8e53e8d7bcffc",
+  "simulator_sha256": "c64665811112bc155d4c01a06b10958d405c751f4a613f14b5c6aa5205ef402f",
+  "windows_sha256": "748bc56e23214da77731f1dfc44833e0229f3ecf14250a71cb5d9ce2cd02351e",
+  "independent_sha256": "6dda4b2023f0770dc3263bdc63ac95754b9a6e99bc98bb4b8267feb9345d9b80",
+  "events_sha256": "0a53cf821e97b644b3db9e3038394c268ce16beba3bd55d98897c99eb5f61b44",
+  "log_sha256": "9a0b7a60eeadbfeac4ef3bad9510ce037a331b8cabf52c8cbad522451d092777",
+  "wall_seconds": 188.86902087500494,
+  "command": [
+    "/Users/mateusz/Documents/code/Repos/arch_project-stage10/build/experiments/post-x5/stage-10/soc/obj/Vkernel_window_tb",
+    "+IMAGE=/Users/mateusz/Documents/code/Repos/arch_project-stage10/build/experiments/post-x5/stage-10/replay/D0/rtl-a02/replay-rv64.mem",
+    "+TOHOST=80a15000",
+    "+RETURN=8000301a",
+    "+MAIN_ENTRY=80002fa2",
+    "+MAIN_RETURN=80000030",
+    "+PROJECT_PROFILE=/Users/mateusz/Documents/code/Repos/arch_project-stage10/build/experiments/post-x5/stage-10/replay/D0/rtl-a02/events.json",
+    "+PROJECT_PROFILE_UNITS=/Users/mateusz/Documents/code/Repos/arch_project-stage10/build/experiments/post-x5/stage-10/replay/D0/rtl-a02/windows.txt",
+    "+ENTRY0=800009b0",
+    "+ENTRY1=8000103c",
+    "+ENTRY2=800025d4",
+    "+ENTRY3=80002d5e",
+    "+ENTRY4=80002e4c",
+    "+ENTRY5=80001e4c",
+    "+ENTRY6=80000410",
+    "+ENTRY7=8000003a",
+    "+ENTRY8=800016bc"
+  ],
+  "nodes": [
+    2,
+    5,
+    15,
+    37,
+    33,
+    12,
+    1,
+    61,
+    8
+  ]
+}

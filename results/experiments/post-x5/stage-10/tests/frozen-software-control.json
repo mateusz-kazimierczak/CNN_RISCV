@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "original_elf_sha256": "74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029",
+  "rebuilt_elf_sha256": "51cfeddab98bb76d987d474c5ea36d9dc642d1069f5187b14e8b8178427e7965",
+  "identical_allocated_sections": 5,
+  "identical_loadable_segments": 2,
+  "model_cc_sha256": "72b4b85886c1010016ee8c4a7d2a99c57daebd18837b69d858390dfcf71cca84",
+  "constants_cc_sha256": "9786af0915020c3aa64312fcd1b2b1803b47c0443e65013726135f639c070994"
+}

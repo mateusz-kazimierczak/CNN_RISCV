@@ -79,6 +79,7 @@ def make_fixtures(snapshot, evidence, oracle, golden, nodes, cases):
                 artifact_path(snapshot, evidence, "prepared_ir.json").read_text(), graph
             ),
         )
+    residual = evidence['generation'].get('residual_policies', {})
     fixtures = []
     for name in cases:
         case = next(c for c in reference["cases"] if c["name"] == name)
@@ -164,6 +165,10 @@ def make_fixtures(snapshot, evidence, oracle, golden, nodes, cases):
                 postinc_counts["expected_xdwmac8_instructions"] = bank_counts(
                     selected.nodes[index], units[0].work
                 )
+            policy = residual.get(str(index))
+            if policy and policy.startswith("D"):
+                from .residual import DEPTHWISE
+                postinc_counts["expected_xpostinc_instructions"]["store"] //= DEPTHWISE[policy][1]
             fixtures.append(
                 {
                     **postinc_counts,
@@ -184,6 +189,7 @@ def make_fixtures(snapshot, evidence, oracle, golden, nodes, cases):
                             "expected_xqmac8_instructions": (
                                 units[0].work["executed_products"] // 8
                                 if units[0].arithmetic_backend.startswith("xqmac8")
+                                or policy == "packed-fc"
                                 else 0
                             ),
                             **(
