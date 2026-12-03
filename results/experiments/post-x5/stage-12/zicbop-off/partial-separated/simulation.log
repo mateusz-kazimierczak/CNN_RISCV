@@ -1,0 +1,14 @@
+Config=arch_project_xdwmac8 test=partial-separated elfs=1 sim=verilator gui=False args='+PROJECT_ENTRY=0000000080000084 +PROJECT_RETURN=0000000080000010 +PROJECT_OUTPUT_POINTER_PC=000000008000001a +PROJECT_MAX_CYCLES=500000 +PROJECT_CUSTOM_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage12/build/experiments/post-x5/stage-12/probes-off-a05/partial-separated/custom.json +PROJECT_EXPECTED_POSTLOAD=0 +PROJECT_EXPECTED_POSTSTORE=0 +PROJECT_BANK_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage12/build/experiments/post-x5/stage-12/probes-off-a05/partial-separated/bank.json +PROJECT_BANK +PROJECT_EXPECTED_xdwmac8=0 +PROJECT_EXPECTED_xdwset0=0 +PROJECT_EXPECTED_xdwset1=0 +PROJECT_EXPECTED_xdwset2=0 +PROJECT_EXPECTED_xdwset3=0 +PROJECT_EXPECTED_xdwget0=0 +PROJECT_EXPECTED_xdwget1=0 +PROJECT_EXPECTED_xdwget2=0 +PROJECT_EXPECTED_xdwget3=0 +PROJECT_PROFILE=/Users/mateusz/Documents/code/Repos/arch_project-stage12/build/experiments/post-x5/stage-12/probes-off-a05/partial-separated/events.json +PROJECT_METRICS=/Users/mateusz/Documents/code/Repos/arch_project-stage12/build/experiments/post-x5/stage-12/probes-off-a05/partial-separated/metrics.json +PROJECT_OUTPUT_FILE=/Users/mateusz/Documents/code/Repos/arch_project-stage12/build/experiments/post-x5/stage-12/probes-off-a05/partial-separated/output.bin' params='' define=''
+Running Verilator on arch_project_xdwmac8 partial-separated
+Running 1 test 
+PROJECT invocation entry cycle=30 pc=0000000080000084
+PROJECT custom complete xqmac8=0 xrequant=0 postload=0 poststore=0
+PROJECT bank complete mac=0 set0=0 get0=0
+PROJECT invocation complete cycles=22 instructions=11
+OK/Users/mateusz/Documents/code/Repos/arch_project-stage12/build/experiments/post-x5/stage-12/probes-off-a05/partial-separated/probe.elf succeeded.  Brilliant!!!
+SUCCESS! All tests ran without failures.
+- /Users/mateusz/Documents/code/Repos/arch_project-stage4/build/experiments/post-x5/stage-4/local-fallback/hardware/overlay/testbench/testbench.sv:405: Verilog $finish
+PROJECT saved 1000 output bytes at 000000008000014b
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 53ns; walltime 0.028 s; speed 3.675 us/s
+- Verilator: cpu 0.014 s on 1 threads; allocated 259 MB
