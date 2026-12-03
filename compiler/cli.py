@@ -109,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="pixels per pointwise tile (X5 also supports 4 pixels × 2 channels)",
                 )
                 command.add_argument(
+                    "--pointwise-macros", type=Path,
+                    help="opt-in scheduled X5 node-to-[pixel,channel] macro-block JSON",
+                )
+                command.add_argument(
                     "--pointwise-schedule", action="append", default=[],
                     metavar="NODE:SCHEDULE",
                     help="opt-in X5 load/MAC ordering for a 2x4 or 4x2 node (S1 through S4)",
@@ -396,9 +400,18 @@ def main(argv: list[str] | None = None) -> int:
                 if node in schedules:
                     raise ModelError("duplicate pointwise schedule node")
                 schedules[node] = schedule
+            macros = None
+            if args.pointwise_macros is not None:
+                try:
+                    raw = json.loads(args.pointwise_macros.read_text())
+                    macros = {int(node): shape for node, shape in raw.items()}
+                    if len(macros) != len(raw):
+                        raise ValueError("duplicate node")
+                except (OSError, ValueError, AttributeError) as error:
+                    raise ModelError("pointwise macros must be a JSON node-to-shape object") from error
             manifest = emit_cpp(
                 lower_graph(graph, prepared, memory, kernels=kernels), args.output_dir,
-                pointwise_schedules=schedules,
+                pointwise_schedules=schedules, pointwise_macros=macros,
             )
             print(
                 f"Generated {kernels.configuration} model ({len(graph.nodes)} nodes): {args.output_dir.resolve()}"
