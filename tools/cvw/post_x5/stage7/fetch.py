@@ -29,7 +29,7 @@ def archive(host, project, names):
     )
 
 
-def collect(host, project, mode, names):
+def collect(host, project, mode, names, dest_root=OUT):
     files = {}
     for n in names:
         if mode == "hardware":
@@ -83,11 +83,14 @@ def collect(host, project, mode, names):
             ]:
                 files[f"{prefix}/{f}"] = f"receipts/{n}/{f}"
     with archive(host, project, list(files)) as arc:
-        for item in arc.getmembers():
+        members = arc.getmembers()
+        if sorted(item.name for item in members) != sorted(files):
+            raise ValueError("archive contents differ from requested receipt set")
+        for item in members:
             if not item.isfile() or item.name not in files:
                 raise ValueError(item.name)
             data = arc.extractfile(item).read()
-            dest = OUT / files[item.name]
+            dest = dest_root / files[item.name]
             if dest.name == "beats.csv":
                 data = gzip.compress(data, mtime=0)
                 dest = dest.with_suffix(".csv.gz")

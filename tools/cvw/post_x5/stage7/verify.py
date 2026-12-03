@@ -21,10 +21,11 @@ HIST = OUT.parent
 CASES = ("cache-cold", "cache-warm", "cache-independent", "eviction")
 
 
-def verify_fixture_set(core, cap, delay):
+def verify_fixture_set(core, cap, delay, evidence=None):
+    evidence = OUT if evidence is None else evidence
     name = f"{core}-k{cap}-l{delay}"
-    root = OUT / "fixtures" / name
-    h = OUT / "hardware" / name
+    root = evidence / "fixtures" / name
+    h = evidence / "hardware" / name
     build = read(h / "build.json")
     integration = read(h / "integration.json")
     require(
@@ -36,7 +37,7 @@ def verify_fixture_set(core, cap, delay):
     ref = (
         HIST / "stage-1/receipts" / core / "run.json"
         if cap == 16
-        else HIST / "stage-2/receipts/X5-d64k-w4-l64/runs/run.json"
+        else HIST / f"stage-2/receipts/X5-d{cap}k-w4-l64/runs/run.json"
     )
     original = read(ref)["integration"]
     require(
@@ -53,7 +54,7 @@ def verify_fixture_set(core, cap, delay):
         digest(h / "config.vh") == integration["config_sha256"],
         "generated configuration identity",
     )
-    zero_config = OUT / "hardware" / f"{core}-k{cap}-l0" / "config.vh"
+    zero_config = evidence / "hardware" / f"{core}-k{cap}-l0" / "config.vh"
     require(
         digest(zero_config) == original["config_sha256"], "zero configuration changed"
     )
@@ -84,8 +85,7 @@ def verify_fixture_set(core, cap, delay):
             "fixture receipt",
         )
         source = (
-            OUT
-            / "fixture_sources"
+            (evidence / "fixture_sources")
             / (f"eviction-k{cap}.S" if case == "eviction" else case + ".S")
         )
         require(digest(source) == proof["source_sha256"], "fixture source")
@@ -151,7 +151,7 @@ def verify_fixture_set(core, cap, delay):
             "trace summary",
         )
         if delay:
-            zero = read(OUT / "fixtures" / f"{core}-k{cap}-l0" / case / "fixture.json")
+            zero = read(evidence / "fixtures" / f"{core}-k{cap}-l0" / case / "fixture.json")
             require(
                 all(
                     zero[k] == proof[k]
@@ -220,12 +220,13 @@ def verify_fixture_set(core, cap, delay):
     return rows
 
 
-def verify_run(path, workloads):
+def verify_run(path, workloads, evidence=None):
+    evidence = OUT if evidence is None else evidence
     row = read(path / "validation.json")
     policy, cap, delay = row["policy"], row["capacity_kib"], row["delay"]
     core = row["core"]
     sw = workloads[policy]
-    hw = OUT / "hardware" / f"{core}-k{cap}-l{delay}"
+    hw = evidence / "hardware" / f"{core}-k{cap}-l{delay}"
     r = read(path / "runs/run.json")
     h = read(hw / "build.json")
     inputs = path / "inputs"

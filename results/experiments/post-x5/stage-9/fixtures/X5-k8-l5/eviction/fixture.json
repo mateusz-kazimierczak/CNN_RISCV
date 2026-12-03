@@ -1,0 +1,32 @@
+{
+  "bus_sequence_sha256": "38683e5a552c4b35766238db173554b6ed2763352992a2831795bd011753ef10",
+  "command": [
+    "python3",
+    "/home/mat/code/arch_project-post-x5-s9-20261203-a01/builds/X5-k8-l5/overlay/bin/wsim",
+    "arch_project_xdwmac8",
+    "/home/mat/code/arch_project-post-x5-s9-20261203-a01/proofs-a02/X5-k8-l5/eviction/fixture.elf",
+    "--sim",
+    "verilator",
+    "--name",
+    "stage7-eviction",
+    "--args",
+    "+PROJECT_ENTRY=0000000080000084 +PROJECT_RETURN=0000000080000010 +PROJECT_OUTPUT_POINTER_PC=000000008000001a +PROJECT_EXPECTED=47 +PROJECT_MAX_CYCLES=500000 +PROJECT_METRICS=/home/mat/code/arch_project-post-x5-s9-20261203-a01/proofs-a02/X5-k8-l5/eviction/metrics.json +PROJECT_OUTPUT_FILE=/home/mat/code/arch_project-post-x5-s9-20261203-a01/proofs-a02/X5-k8-l5/eviction/output.bin +PROJECT_PROFILE=/home/mat/code/arch_project-post-x5-s9-20261203-a01/proofs-a02/X5-k8-l5/eviction/events.json +STAGE7_TRACE=/home/mat/code/arch_project-post-x5-s9-20261203-a01/proofs-a02/X5-k8-l5/eviction/beats.csv +PROJECT_CUSTOM_METRICS=/home/mat/code/arch_project-post-x5-s9-20261203-a01/proofs-a02/X5-k8-l5/eviction/custom.json +PROJECT_BANK +PROJECT_BANK_METRICS=/home/mat/code/arch_project-post-x5-s9-20261203-a01/proofs-a02/X5-k8-l5/eviction/bank.json +PROJECT_EXPECTED_xdwmac8=0 +PROJECT_EXPECTED_xdwset0=0 +PROJECT_EXPECTED_xdwset1=0 +PROJECT_EXPECTED_xdwset2=0 +PROJECT_EXPECTED_xdwset3=0 +PROJECT_EXPECTED_xdwget0=0 +PROJECT_EXPECTED_xdwget1=0 +PROJECT_EXPECTED_xdwget2=0 +PROJECT_EXPECTED_xdwget3=0"
+  ],
+  "completed_beats": 264,
+  "delay": 5,
+  "elf_sha256": "c721b5829db91606b236be735bf7124a5c8fb3d4fc5134d3e3a3e43bc0485e2c",
+  "events_sha256": "4f9a74cafd47e7978410f1bbfb268b90e169ca1c6e1afde6c18aaf3ca412a306",
+  "fixture": "eviction",
+  "hardware": "X5-k8-l5",
+  "output_bytes_compared": 1000,
+  "output_sha256": "c2eaa93c11360f2442343e1183c7cbb252d3623d329d9e6e552b5621bc3a4f89",
+  "read_beats": 240,
+  "simulator_sha256": "52b9c27a85a2c278faa5d65b1f4329f88fe4c71510ef650b49963b11bd9a58aa",
+  "source_sha256": "c2fc37cacd8945f161a464d8c77361a3a734f47a1d4a2c7cf08094660115d320",
+  "status": "PASS",
+  "trace_sha256": "89dd6742c03fdaaf1858ca9aa46fa77ad858fb305ce1493e8b59e205cd9df5cf",
+  "wait_histogram": {
+    "5": 264
+  },
+  "write_beats": 24
+}
