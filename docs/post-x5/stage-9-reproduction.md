@@ -8,7 +8,7 @@ Use the pinned Stage 7 environment and its original immutable references. The St
 
 Export the publicly identified Stage 6 scheduled executable using the [bridge export procedure](../../results/experiments/post-x5/integration-5-8/latency-bridge/REPRODUCTION.md). The exported ELF SHA-256 must be `74167b16afd184965b8ef7f1d1797078217f8e87ee57a01dfe250524caf70029`. The independently checked Spike capture is `b3d51862d158fbe4a4236f6d45c53a84b765e13bc226c6af3c77f699c3fdfe48`.
 
-Place the Stage 7 `build.py`, `fixtures.py`, `full.py` and `ram_bus.svh` beside Stage 9's `measure.py` in the private WSL `runner` directory. The original launch used the following paths.
+Place the Stage 7 `build.py`, `fixtures.py`, `full.py` and `ram_bus.svh` beside Stage 9's `measure.py` in the private WSL `runner` directory. Use `remote.py` from the Stage 7 reproduction workflow to upload these files. Verify the uploaded hashes with `sha256sum`. The private project needs read-only links to the same pinned `cvw`, `verilator` and `verilator-src` dependencies as the Stage 7 project. The original launch used the following paths.
 
 ```bash
 project=/home/mat/code/arch_project-post-x5-s9-20261203-a01
