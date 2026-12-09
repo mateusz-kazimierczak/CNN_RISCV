@@ -43,6 +43,6 @@ Two additional full-model RTL runs at 16 KiB used seeds `42` and `0xDEADBEEF`. E
 
 ## Synopsys and qualification
 
-No new Synopsys synthesis was run in this round. The previously qualified 8 and 16 KiB standard-cell configurations have mapped area and reload timing at 25 ns. The 32 KiB geometry still requires a course-network run. The 64 KiB baseline's residual electrical failure remains recorded. A separate queued cohort covers matched tighter clocks and a future SRAM mapping test. The 64 KiB archived diagnostics identify 479 residual capacitance violations inside D-cache data arrays, 78 elsewhere in that cache and one separate return-stack predictor transition violation. [Deferred run list and diagnostic commands](stages-9-12-deferred-synthesis.md)
+The course-network follow-up qualified 32 KiB at 25 ns, expanding the scheduled-policy area comparison to 8, 16 and 32 KiB. Five tighter-clock trials failed timing closure and the sixth stopped at a file-size limit. The 64 KiB baseline retains its electrical failure, with 479 residual capacitance violations in D-cache data arrays, 78 elsewhere in that cache and a separate return-stack predictor transition violation. SRAM mapping remains pending. [Follow-up synthesis report](synopsys-follow-up.md) · [64 KiB and SRAM procedures](stages-9-12-deferred-synthesis.md#64-kib-electrical-diagnosis)
 
 [Complete cache sweep](stage-9.md) · [Combined reproduction procedure](stages-9-12-reproduction.md)

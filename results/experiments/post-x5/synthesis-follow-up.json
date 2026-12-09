@@ -1,0 +1,446 @@
+{
+  "jobs": [
+    {
+      "area": 6012997.606676,
+      "arrival_ns": 24.8216,
+      "blackbox_count": 0.0,
+      "cell_count": 1601913.0,
+      "checkpoints": {
+        "00-constrained": {
+          "bytes": 23805952,
+          "path": "checkpoints/00-constrained.ddc",
+          "sha256": "dc19813bc9ef7c1c51ad90a0afd3437923b1e65638b03356e13f439b981d6f54"
+        },
+        "10-mapped": {
+          "bytes": 81338368,
+          "path": "checkpoints/10-mapped.ddc",
+          "sha256": "432564276eb55bf4fd8c4cd9b3e1fb7aa1cf47bafecefd6307f8e32074cf7d1b"
+        },
+        "15-drc": {
+          "bytes": 81412096,
+          "path": "checkpoints/15-drc.ddc",
+          "sha256": "29a4a69810630254f1b4a9500b8e9d6815b709e4238ba0f05d47e3da5711a764"
+        },
+        "20-final": {
+          "bytes": 81485824,
+          "path": "checkpoints/20-final.ddc",
+          "sha256": "bcbc450b6c12d9ffc5b114ff85338f7c8c471ff1096d3bd9990b40083b85e0a3"
+        }
+      },
+      "configuration_sha256": "a620cca983d96d1311867f750ca5f01420577b1809cf409364cfbe9e382bc030",
+      "constraint_violations": 0.0,
+      "ended_at_utc": "2026-12-04T17:08:06Z",
+      "exit_code": 0,
+      "files_sha256": {
+        "logs/dc.log": "4b1fa83d47e80f839fa9d8ad71715c14cd6b0dc507bafa768a023223683dee92",
+        "logs/input_hashes.log": "6fb5c42b04d328e66b1a79be2b37549135bfa62af1c8f2d89e0a3fc76c9faba7",
+        "manifest.json": "f66b9a09f2fb58153dc247972fd6d4a1353e628514cafa58f3ffd0c50acec307",
+        "reports/checkpoints.tsv": "77282682bb9f86a06e89c8da8e83f2b61819b5fe3dc0e61b605a07e1287a646a",
+        "reports/library.rpt": "a680c33f7ba6efb565180afba27f5b619b7b224cca55e1258c1cb167c27ea6db",
+        "reports/qor.rpt": "1ace1ba982165318aa21456437411987a427c070d8f55e8e90cf9bb5d798d712",
+        "reports/timing.rpt": "22d2aa09d85bdb8d42344855b4ac1931e475328b6205b213e6139fd2c2602587"
+      },
+      "hardware_sha256": "122bf4c8627be6594cad6ae02224648a4a34623a77cc1202a9e7b295a2f1b754",
+      "independent_reload": {
+        "area": 6012997.606676,
+        "fetched_summary_sha256": "90b5f87653d237c7a49e18dcfc431f5af8b5479d585d0399f92c4a28eb55ac0d",
+        "files_sha256": {
+          "diagnostics/stage8-reload-a01/after.log": "4141135bc45c2e8ab21c10b56af8fae941a3043fee68ac811f279b69cc1731e5",
+          "diagnostics/stage8-reload-a01/area_hierarchy.rpt": "b8ebc386213e7629e4d28f1594c1e19749bd850e3e4b8cd046b85a61ed474083",
+          "diagnostics/stage8-reload-a01/before.sha256": "a40c4adf90a252590095310c3a034d29feed9d7044f10fd0c4448561d569347d",
+          "diagnostics/stage8-reload-a01/check_design.rpt": "868200ce2d967ad049927d29632201bf1f989496ba242355c8e903c6fe00aa09",
+          "diagnostics/stage8-reload-a01/check_timing.rpt": "94bf7675a38cf2f7e109edbc8dc51e1112bf6d2b3427362c2e14197d434eaf38",
+          "diagnostics/stage8-reload-a01/constraints.rpt": "a1aa292ff87b5ff7ece59d4006078ba9ebb55007819f790ac5df82f24a0f217e",
+          "diagnostics/stage8-reload-a01/constraints_all.rpt": "324194a2b10fb1ecc1081330e10531edc741e1ea3ab4ce894ffd251a9ec5ba8d",
+          "diagnostics/stage8-reload-a01/dc.log": "3d57496a15a1fa62352314d37dcdb8a85fc28ca744fcc0ab94a5504947ec88b1",
+          "diagnostics/stage8-reload-a01/exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "diagnostics/stage8-reload-a01/logs/tool-limits.log": "89b46dc425c73ac07775569486e63f02a9ce5e473dbcfb0e036f106f5879170a",
+          "diagnostics/stage8-reload-a01/logs/version.log": "cc6131a8d556c8c377c569542ed3b1a72b9987f00471feed6938849d5842f15b",
+          "diagnostics/stage8-reload-a01/qor.rpt": "d30e466fdf3819c3428bb11103fc88ce010a97d455b6ab34fd0131f7f9e58448",
+          "diagnostics/stage8-reload-a01/reloaded.sdc": "e4938bf75f56ea5257d9e6c86b67d0987f9793d49cdd40c780afc7bdf517ac25",
+          "diagnostics/stage8-reload-a01/scripts/environment.csh": "f0a449ca9cf5e643c756ec221dee046cba892941efb983d211533a45fcd71f17",
+          "diagnostics/stage8-reload-a01/scripts/run_dc.tcl": "78ca708816ad064d63d72605141a0b2302b350525e6027b4a090b316b7d7cacf",
+          "diagnostics/stage8-reload-a01/timing_max.rpt": "13f0cb78a36c8aeddd09eabb0b707426938cf32c864ee1357f4a229a7988a4f6"
+        },
+        "final_ddc_sha256": "bcbc450b6c12d9ffc5b114ff85338f7c8c471ff1096d3bd9990b40083b85e0a3",
+        "input_manifest_sha256": "f66b9a09f2fb58153dc247972fd6d4a1353e628514cafa58f3ffd0c50acec307",
+        "job_id": "20261204T133323Z-eefc9a635074",
+        "sdc_command_count": 701,
+        "slack_ns": 0.045687,
+        "status": "PASS"
+      },
+      "job_id": "20261204T133323Z-eefc9a635074",
+      "label": "X4-d32k-w4-l64-25ns",
+      "period_ns": 25.0,
+      "required_ns": 24.8673,
+      "slack_ns": 0.0456867,
+      "started_at_utc": "2026-12-04T13:32:18Z",
+      "status": "QUALIFIED",
+      "wall_seconds": 12948
+    },
+    {
+      "checkpoints": {
+        "00-constrained": {
+          "bytes": 19812608,
+          "path": "checkpoints/00-constrained.ddc",
+          "sha256": "48de91d8111060b90a3b9a4e8ff8e256dcef6b9ce82d80063bd62dd87c209d96"
+        },
+        "10-mapped": {
+          "bytes": 60243968,
+          "path": "checkpoints/10-mapped.ddc",
+          "sha256": "6bd2d29795fd81c4f938f8454a7eed5bf717ef18d6bbc7aff0f0b3d40d3baf1f"
+        },
+        "15-drc": {
+          "bytes": 60325888,
+          "path": "checkpoints/15-drc.ddc",
+          "sha256": "469ec27288634bd4f146f7c08a26a7fb101d5079bcbe3ba4401b55b41115492a"
+        }
+      },
+      "configuration_sha256": "492989e18ecf6cd27aaed40f3f0ac0153c9dd41a2c336f9740c801e3cfdf4a21",
+      "ended_at_utc": "2026-12-04T20:40:32Z",
+      "exit_code": 2,
+      "files_sha256": {
+        "logs/dc.log": "0972edd3aae0e0d9b8459496a329892e5363bc4f42b7c3bd68c0d090af2ae5ad",
+        "logs/input_hashes.log": "75ed32109cf3a245ecc628184338056cb83df9f0a14799390ca6d88e50c0a45b",
+        "manifest.json": "d123059c179a8cbeb7d911328cebfdc0acccf510850cd61a4141a54eae73d4f5",
+        "reports/checkpoints.tsv": "99a4ab7e5836d7214556dbe125e25e8244dca2774895c8e255192909fd50856f",
+        "reports/library.rpt": "672bd1e8bb2b7ac06ed99b50da3725006bc0436a246089c4b4109a6256452526",
+        "reports/qor.rpt": "db715231a566689c73f2eee061850a0e37fee88a228e7c86ceaab539e3ac6331",
+        "reports/timing.rpt": "3bc8edf63b9a167ae41f14796b18c72b59181313cb2b45783600e5245b083682"
+      },
+      "hardware_sha256": "bb4e3bc1ca9b0218e197d25c9b6e177d83a91143535def7856db8cf8563f05d6",
+      "job_id": "20261204T134901Z-aca9d44d64be",
+      "label": "B0-d16k-w4-l64-22.5ns",
+      "max_capacitance_violations": 0,
+      "max_transition_violations": 0,
+      "period_ns": 22.5,
+      "setup_violating_paths": 69,
+      "slack_ns": -0.06,
+      "started_at_utc": "2026-12-04T17:12:16Z",
+      "status": "TIMING_CLOSURE_FAILED",
+      "wall_seconds": 12496
+    },
+    {
+      "checkpoints": {
+        "00-constrained": {
+          "bytes": 19292160,
+          "path": "checkpoints/00-constrained.ddc",
+          "sha256": "344125592d3359bff2d0526d605c5eb6919f266f5f64ad380a4acf993485c382"
+        },
+        "10-mapped": {
+          "bytes": 50888704,
+          "path": "checkpoints/10-mapped.ddc",
+          "sha256": "9b657e1fe8a4401bb41a40e456ddce13e60ec6067da20708afeaf695319d72b7"
+        },
+        "15-drc": {
+          "bytes": 50962432,
+          "path": "checkpoints/15-drc.ddc",
+          "sha256": "377ee2fc276c1ef0b8092c24deac907d63eaa468a35e4c342cc201b547ced1e1"
+        }
+      },
+      "configuration_sha256": "3acfcf2d099400c16cb3c0b7ae6cafa18b1f8cc85413627df3de74e41292e065",
+      "ended_at_utc": "2026-12-04T23:32:19Z",
+      "exit_code": 2,
+      "files_sha256": {
+        "logs/dc.log": "a631ed794167986cb8e1951100db8985bd216cc7e4c242a9efea7bad663f16ac",
+        "logs/input_hashes.log": "adcdf80e499ccf100118a92351f370d4fd049077c7e7a3c220aa79f252016679",
+        "manifest.json": "7cce8c753342b25a7354e7f4acd732b051907856ad68530f31c61183cafc58ca",
+        "reports/checkpoints.tsv": "6844a2ba543489e8e337479f00c99526faf3fed7edf9aa72d754d9982e940b2e",
+        "reports/library.rpt": "d02d5fa4fa619b65a1c3b52338f175ea34d6fdcf957bd99f9eb89de3b7730146",
+        "reports/qor.rpt": "65b4c9e86545873b13b1f9974d7de801e9ed34cdb8f9eb5b6c5d590ff89f49b6",
+        "reports/timing.rpt": "e772974efbd0525b1773bb51d6731d02f763e3ab5d4ee6d9be0e384e02cc1143"
+      },
+      "hardware_sha256": "ad599e684cb7a7ab91c09cd7c6ba3d1f5781f13b40be5ccaad581480da3e59e4",
+      "job_id": "20261204T134901Z-a24bf6c523c7",
+      "label": "X4-d8k-w4-l64-22.5ns",
+      "max_capacitance_violations": 0,
+      "max_transition_violations": 0,
+      "period_ns": 22.5,
+      "setup_violating_paths": 66,
+      "slack_ns": -0.07,
+      "started_at_utc": "2026-12-04T20:40:33Z",
+      "status": "TIMING_CLOSURE_FAILED",
+      "wall_seconds": 10306
+    },
+    {
+      "checkpoints": {
+        "00-constrained": {
+          "bytes": 20402432,
+          "path": "checkpoints/00-constrained.ddc",
+          "sha256": "b69b12da249730c97410ee2541ce058a3bdfb955d113e486ed47469df929ea37"
+        },
+        "10-mapped": {
+          "bytes": 60940288,
+          "path": "checkpoints/10-mapped.ddc",
+          "sha256": "b527b265e704d1b0930c6c019676bfc16f8f5c8b874387b09bba17dcdba4f9bd"
+        },
+        "15-drc": {
+          "bytes": 61038592,
+          "path": "checkpoints/15-drc.ddc",
+          "sha256": "3458febb0955d0c7ec3f0e190ccd9c1edc53d449989ba9ca494549ad5b05ec4c"
+        }
+      },
+      "configuration_sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+      "ended_at_utc": "2026-12-05T02:25:21Z",
+      "exit_code": 2,
+      "files_sha256": {
+        "logs/dc.log": "d298c29af1aac5ab2736e2820f86f2bd00ed44e375c49706b43e1d928905cd7c",
+        "logs/input_hashes.log": "8af47444991826e0c7af7baf91b6bea201a6b0eb09baf9e31343cb7ec1b6a4c9",
+        "manifest.json": "b410b7e163a873e03308080af78590dbff5dadf2899d35c805506d6938be6113",
+        "reports/checkpoints.tsv": "a941a24b984d625fdc22081497e135db80dcf2fea794adff7150f68c372e4b99",
+        "reports/library.rpt": "268feacc4f25e84d5ec052bf167b0cab2badc031fb39d4a56c9162f5187368b5",
+        "reports/qor.rpt": "2748aea0fb5c89c0e437298292b9cfe22c9ffdb3bbc1404fbab9e8977f93a9fe",
+        "reports/timing.rpt": "d6c5a3b6d0f83b4b7409bc538aa9e723279cc195fa2b88643888912d68d7e4fd"
+      },
+      "hardware_sha256": "b8f5e3f48a0f809bed1abd3e964f1ad705a06ae3c638d8e5119f96dd2d797ea6",
+      "job_id": "20261204T134901Z-df1c50d4873a",
+      "label": "X4-d16k-w4-l64-22.5ns",
+      "max_capacitance_violations": 0,
+      "max_transition_violations": 0,
+      "period_ns": 22.5,
+      "setup_violating_paths": 67,
+      "slack_ns": -0.12,
+      "started_at_utc": "2026-12-04T23:32:20Z",
+      "status": "TIMING_CLOSURE_FAILED",
+      "wall_seconds": 10381
+    },
+    {
+      "checkpoints": {
+        "00-constrained": {
+          "bytes": 19812608,
+          "path": "checkpoints/00-constrained.ddc",
+          "sha256": "e13b8a3abca9ac43735c5f18a5d0258b29c04ff591298f625f2ef5e87469ccdb"
+        },
+        "10-mapped": {
+          "bytes": 60170240,
+          "path": "checkpoints/10-mapped.ddc",
+          "sha256": "2394ce24ce26ead3a0a3e17daf05384100b41a01fe83f6988c6fb2ebf10b276c"
+        },
+        "15-drc": {
+          "bytes": 60268544,
+          "path": "checkpoints/15-drc.ddc",
+          "sha256": "b0b973b8ad04341b9e96fa9c010a101d05f518af8d7923a8e0ca77419632c31b"
+        }
+      },
+      "configuration_sha256": "492989e18ecf6cd27aaed40f3f0ac0153c9dd41a2c336f9740c801e3cfdf4a21",
+      "ended_at_utc": "2026-12-05T06:07:40Z",
+      "exit_code": 2,
+      "files_sha256": {
+        "logs/dc.log": "a4b3c3c69175710e374aa80249666d11a69a25abc9045ba2672c8f700b0c4375",
+        "logs/input_hashes.log": "75ed32109cf3a245ecc628184338056cb83df9f0a14799390ca6d88e50c0a45b",
+        "manifest.json": "257bf40dad90c6d087b1dd198063b6f02fa0ca62f4c5543015fbaa8e0a83f8cf",
+        "reports/checkpoints.tsv": "aa5270b12bd2abf27ccc7ff1c767e8645e1882b7ead3f0e71c0a8e7113be24e8",
+        "reports/library.rpt": "e97c63e5d81e29f718aebeee2450f9bb716e89f39fc7f50596a1f672475e6450",
+        "reports/qor.rpt": "57d7239c13530a127b68b211ba0325f90f0eb87de18e506f0d850954494611af",
+        "reports/timing.rpt": "410c2af7e44d4db842263680ce2f8f79a43af76adb142a560eb02fc9878a59b5"
+      },
+      "hardware_sha256": "bb4e3bc1ca9b0218e197d25c9b6e177d83a91143535def7856db8cf8563f05d6",
+      "job_id": "20261204T135013Z-cb4d8f050f64",
+      "label": "B0-d16k-w4-l64-20ns",
+      "max_capacitance_violations": 0,
+      "max_transition_violations": 0,
+      "period_ns": 20.0,
+      "setup_violating_paths": 261,
+      "slack_ns": -2.46,
+      "started_at_utc": "2026-12-05T02:25:22Z",
+      "status": "TIMING_CLOSURE_FAILED",
+      "wall_seconds": 13338
+    },
+    {
+      "checkpoints": {
+        "00-constrained": {
+          "bytes": 19292160,
+          "path": "checkpoints/00-constrained.ddc",
+          "sha256": "efb9e4d1e7406a3d313ac912aba1f93cf553b750b7e610d42cf21f1138a2d997"
+        },
+        "10-mapped": {
+          "bytes": 50880512,
+          "path": "checkpoints/10-mapped.ddc",
+          "sha256": "70f00d83da365ad866987e6f6b49c38137abb5bf25d2e2b6373b346398933cce"
+        },
+        "15-drc": {
+          "bytes": 50970624,
+          "path": "checkpoints/15-drc.ddc",
+          "sha256": "7bace3e75a9048db4c4a2f3294e0e728a14e967ac1a5512f9e6ea3313154ed2a"
+        }
+      },
+      "configuration_sha256": "3acfcf2d099400c16cb3c0b7ae6cafa18b1f8cc85413627df3de74e41292e065",
+      "ended_at_utc": "2026-12-05T08:47:04Z",
+      "exit_code": 2,
+      "files_sha256": {
+        "logs/dc.log": "381175f37b34bab62e107deeee6652a6a8a5e406dd3b2bc674b0b753572d59f4",
+        "logs/input_hashes.log": "adcdf80e499ccf100118a92351f370d4fd049077c7e7a3c220aa79f252016679",
+        "manifest.json": "35bf0b8fb0af24b0d34d34f2e7f60cc3c41514addc2ff114c21b315d2e8c8bb2",
+        "reports/checkpoints.tsv": "2f2aefbbad7f11571d744b24e2ce3e78656a0af8dcdadfa05a19fe2159ad7d2a",
+        "reports/library.rpt": "66896a4ff37cbf33444c25582325203172909f90bf1819b0ea2dd6754b406d8a",
+        "reports/qor.rpt": "531f0b8eb28df1d0e688f563cfad6ec9b7bfc3caf0fce5b03df7098e9342bbbd",
+        "reports/timing.rpt": "b972d9c58bafe9d198ab206dc01635e26932f65f7a9e63d603c64f868419a41c"
+      },
+      "hardware_sha256": "ad599e684cb7a7ab91c09cd7c6ba3d1f5781f13b40be5ccaad581480da3e59e4",
+      "job_id": "20261204T135016Z-ea2550e6f73f",
+      "label": "X4-d8k-w4-l64-20ns",
+      "max_capacitance_violations": 0,
+      "max_transition_violations": 0,
+      "period_ns": 20.0,
+      "setup_violating_paths": 4609,
+      "slack_ns": -2.51,
+      "started_at_utc": "2026-12-05T06:07:40Z",
+      "status": "TIMING_CLOSURE_FAILED",
+      "wall_seconds": 9564
+    },
+    {
+      "checkpoints": {
+        "00-constrained": {
+          "bytes": 20402432,
+          "path": "checkpoints/00-constrained.ddc",
+          "sha256": "525bc4267fe3ee107c97e200216b2a0a1fb7c6eda13db52987ccff4ffabdc329"
+        },
+        "10-mapped": {
+          "bytes": 60932096,
+          "path": "checkpoints/10-mapped.ddc",
+          "sha256": "a7b1c26c3d7efcc127c007276174de0d3848d5e5f091e58a8bf0f38fa37b3782"
+        }
+      },
+      "configuration_sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+      "ended_at_utc": "2026-12-05T11:09:35Z",
+      "exit_code": 1,
+      "files_sha256": {
+        "logs/dc.log": "753f5bd548e7369fc4700a006eaf7890d85644758ef99ba79c65a902eb87d343",
+        "logs/input_hashes.log": "8af47444991826e0c7af7baf91b6bea201a6b0eb09baf9e31343cb7ec1b6a4c9",
+        "manifest.json": "2e664b7c5d29d18c030f3c73fe1bc2cb81566157ccdb523e835b9af6a1de8bd8",
+        "reports/checkpoints.tsv": "c16841d6d111129f7adda3cfa7b25beb099dfd3479849d794ffebaea674af5cf",
+        "reports/library.rpt": "bb87fbb6964e9d4085ef3bcfef3708e11ee725080602271c810a5c5da3ae161c"
+      },
+      "hardware_sha256": "b8f5e3f48a0f809bed1abd3e964f1ad705a06ae3c638d8e5119f96dd2d797ea6",
+      "job_id": "20261204T135019Z-a5384f0e0588",
+      "label": "X4-d16k-w4-l64-20ns",
+      "period_ns": 20.0,
+      "slack_ns": null,
+      "started_at_utc": "2026-12-05T08:47:04Z",
+      "status": "FILE_SIZE_LIMIT",
+      "terminated_report": "reports/constraints_before_cleanup.rpt",
+      "terminated_report_bytes": 1073741824,
+      "wall_seconds": 8551
+    }
+  ],
+  "normalized_library_report_sha256": "055c1d07bf5f73e28a42612faef17eefcbdd532bb57bb7e97ba07cb61b3a53fa",
+  "progress_log": [
+    "2026-12-04T13:50:12Z 20261204T133323Z-eefc9a635074 RUNNING",
+    "2026-12-04T17:08:20Z 20261204T133323Z-eefc9a635074 SUCCEEDED",
+    "2026-12-04T17:08:20Z 20261204T133323Z-eefc9a635074 RELOADING",
+    "2026-12-04T17:12:16Z 20261204T133323Z-eefc9a635074 RELOAD_PASS",
+    "2026-12-04T17:12:16Z 20261204T134901Z-aca9d44d64be LAUNCH B0-d16k-w4-l64-22.5ns",
+    "2026-12-04T20:40:32Z 20261204T134901Z-aca9d44d64be FAILED",
+    "2026-12-04T20:40:32Z 20261204T134901Z-a24bf6c523c7 LAUNCH X4-d8k-w4-l64-22.5ns",
+    "2026-12-04T23:32:19Z 20261204T134901Z-a24bf6c523c7 FAILED",
+    "2026-12-04T23:32:19Z 20261204T134901Z-df1c50d4873a LAUNCH X4-d16k-w4-l64-22.5ns",
+    "2026-12-05T02:25:21Z 20261204T134901Z-df1c50d4873a FAILED",
+    "2026-12-05T02:25:21Z 20261204T135013Z-cb4d8f050f64 LAUNCH B0-d16k-w4-l64-20ns",
+    "2026-12-05T06:07:40Z 20261204T135013Z-cb4d8f050f64 FAILED",
+    "2026-12-05T06:07:40Z 20261204T135016Z-ea2550e6f73f LAUNCH X4-d8k-w4-l64-20ns",
+    "2026-12-05T08:47:04Z 20261204T135016Z-ea2550e6f73f FAILED",
+    "2026-12-05T08:47:04Z 20261204T135019Z-a5384f0e0588 LAUNCH X4-d16k-w4-l64-20ns",
+    "2026-12-05T11:09:35Z 20261204T135019Z-a5384f0e0588 FAILED",
+    "2026-12-05T11:09:35Z queue COMPLETE"
+  ],
+  "remote_queue": "synthesis_jobs/final-9-12-ws24-a01",
+  "scheduled_x5_cache_comparison": [
+    {
+      "area": 3543568.242297,
+      "dcache_kib": 8,
+      "inference_cycles": 212772128,
+      "seconds_at_25ns": 5.319303199999999,
+      "throughput_per_area_at_25ns": 5.3052328896440183e-08,
+      "wait_cycles_per_beat": 0
+    },
+    {
+      "area": 3543568.242297,
+      "dcache_kib": 8,
+      "inference_cycles": 321353123,
+      "seconds_at_25ns": 8.033828074999999,
+      "throughput_per_area_at_25ns": 3.51266445126518e-08,
+      "wait_cycles_per_beat": 5
+    },
+    {
+      "area": 3543568.242297,
+      "dcache_kib": 8,
+      "inference_cycles": 430070203,
+      "seconds_at_25ns": 10.751755075,
+      "throughput_per_area_at_25ns": 2.6247009990253774e-08,
+      "wait_cycles_per_beat": 10
+    },
+    {
+      "area": 3543568.242297,
+      "dcache_kib": 8,
+      "inference_cycles": 647504363,
+      "seconds_at_25ns": 16.187609075,
+      "throughput_per_area_at_25ns": 1.7433175063642728e-08,
+      "wait_cycles_per_beat": 20
+    },
+    {
+      "area": 4370805.708606,
+      "dcache_kib": 16,
+      "inference_cycles": 206417543,
+      "seconds_at_25ns": 5.160438575,
+      "throughput_per_area_at_25ns": 4.4335528047264984e-08,
+      "wait_cycles_per_beat": 0
+    },
+    {
+      "area": 4370805.708606,
+      "dcache_kib": 16,
+      "inference_cycles": 289389428,
+      "seconds_at_25ns": 7.2347357,
+      "throughput_per_area_at_25ns": 3.1623929147556924e-08,
+      "wait_cycles_per_beat": 5
+    },
+    {
+      "area": 4370805.708606,
+      "dcache_kib": 16,
+      "inference_cycles": 372476188,
+      "seconds_at_25ns": 9.3119047,
+      "throughput_per_area_at_25ns": 2.4569706901972553e-08,
+      "wait_cycles_per_beat": 10
+    },
+    {
+      "area": 4370805.708606,
+      "dcache_kib": 16,
+      "inference_cycles": 538649708,
+      "seconds_at_25ns": 13.466242699999999,
+      "throughput_per_area_at_25ns": 1.6989948441824878e-08,
+      "wait_cycles_per_beat": 20
+    },
+    {
+      "area": 6012997.606676,
+      "dcache_kib": 32,
+      "inference_cycles": 203258059,
+      "seconds_at_25ns": 5.081451475,
+      "throughput_per_area_at_25ns": 3.272812960700541e-08,
+      "wait_cycles_per_beat": 0
+    },
+    {
+      "area": 6012997.606676,
+      "dcache_kib": 32,
+      "inference_cycles": 273547228,
+      "seconds_at_25ns": 6.838680699999999,
+      "throughput_per_area_at_25ns": 2.4318492083642503e-08,
+      "wait_cycles_per_beat": 5
+    },
+    {
+      "area": 6012997.606676,
+      "dcache_kib": 32,
+      "inference_cycles": 343949828,
+      "seconds_at_25ns": 8.5987457,
+      "throughput_per_area_at_25ns": 1.934077460454596e-08,
+      "wait_cycles_per_beat": 10
+    },
+    {
+      "area": 6012997.606676,
+      "dcache_kib": 32,
+      "inference_cycles": 484755028,
+      "seconds_at_25ns": 12.1188757,
+      "throughput_per_area_at_25ns": 1.3722923362066399e-08,
+      "wait_cycles_per_beat": 20
+    }
+  ],
+  "workstation": "ws24"
+}

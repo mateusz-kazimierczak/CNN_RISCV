@@ -360,6 +360,7 @@ def submit(args, site):
     resume_job = getattr(args, "resume_job", None)
     resume_path = getattr(args, "resume_checkpoint", None)
     drc_only = getattr(args, "drc_only", False)
+    stage_only = getattr(args, "stage_only", False)
     if bool(resume_job) != bool(resume_path):
         raise ValueError("--resume-job and --resume-checkpoint must be provided together")
     if drc_only and not resume_job:
@@ -406,7 +407,8 @@ def submit(args, site):
                     "transfer": "auto prefers mutually available rsync; fallback tar over SSH",
                     "tar_stage_argv": ssh.argv(stage),
                     "tar_stage_script": stage,
-                    "launch_argv": ssh.argv(launch_script(ssh, job)) if site["execution"] != "unconfigured" else None,
+                    "launch_argv": ssh.argv(launch_script(ssh, job))
+                    if not stage_only and site["execution"] != "unconfigured" else None,
                     "blocked_until": ["site library/execution attestations", "foreground connection or approved detached/scheduler mode"],
                     "dc_command": "/usr/bin/tcsh -f scripts/environment.csh"}))
         return
@@ -456,6 +458,9 @@ def submit(args, site):
                     f"printf '%s\\n' {Q(origin['sha256'] + '  checkpoints/resume.ddc.tmp')} | sha256sum -c -; "
                     "mv checkpoints/resume.ddc.tmp checkpoints/resume.ddc")
             ssh.call(copy, timeout=300)
+        if stage_only:
+            print("STAGED")
+            return
         timeout = RESOURCE_LIMITS["wall_seconds"] + 60 if site["execution"] == "foreground" else 30
         print(ssh.call(launch_script(ssh, job), timeout=timeout).stdout.decode().strip())
     except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
@@ -808,6 +813,8 @@ def main(argv=None):
     submit_parser = sub.add_parser("submit", help="package explicit synthesis inputs and launch an isolated job")
     submit_parser.add_argument("--config", required=True, type=Path)
     submit_parser.add_argument("--dry-run", action="store_true", help="show hashes, uploads and commands; no SSH or writes")
+    submit_parser.add_argument("--stage-only", action="store_true",
+                               help="upload and record a job without starting its worker")
     submit_parser.add_argument("--allow-full-core", action="store_true", help="explicitly authorize this full core synthesis")
     submit_parser.add_argument("--smoke-job", help="successful fetched smoke with same library/tool/flow")
     submit_parser.add_argument("--resume-job", help="terminal source job with identical RTL/tool/constraints")

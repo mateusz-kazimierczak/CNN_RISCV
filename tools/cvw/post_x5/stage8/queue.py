@@ -51,17 +51,35 @@ def find_job(log):
         return ids[0]
 
 
-def supervise(attempt, archive, smoke, optional):
+def check_serialized_constraints(label, local, archive):
+    from .prepare import JOBS
+
+    reference = commands(archive / "synth/results" / JOBS["X4"] / "outputs/mapped.sdc")
+    actual = commands(local / "outputs/mapped.sdc")
+    period = float(label.rsplit("-", 1)[1][:-2])
+    if period == 25:
+        require(actual == reference, "serialized constraints differ from historical control")
+        return
+    clocks = [line for line in actual if line.startswith("create_clock ")]
+    actual_clock = re.search(r"-period\s+([\d.]+)", clocks[0]) if len(clocks) == 1 else None
+    require(actual_clock and float(actual_clock[1]) == period
+            and len(actual) == len(reference)
+            and [line for line in actual if not line.startswith("create_clock ")]
+            == [line for line in reference if not line.startswith("create_clock ")],
+            "clock trial changed unrelated constraints or has the wrong period")
+
+
+def supervise(attempt, archive, smoke, optional, *, primary=PRIMARY, sweep=SWEEP):
     attempt.mkdir(exist_ok=True, parents=True)
     state = attempt / "queue.json"
     records = read(state)["rows"] if state.exists() else {}
     def update(label, status, **other):
         records[label] = {**records.get(label, {}), "status": status, **other}
         save(state, {"updated_utc": stamp(), "smoke_job": smoke, "pid": os.getpid(), "rows": records})
-    for label in PRIMARY + SWEEP:
+    for label in (*primary, *sweep):
         if records.get(label, {}).get("status") in {"PASS", "FAIL"}:
             continue
-        if label in SWEEP and (not optional or any(records[n]["status"] != "PASS" for n in PRIMARY)):
+        if label in sweep and (not optional or any(records[n]["status"] != "PASS" for n in primary)):
             update(label, "SKIPPED", reason="sweep requires enabled budget and fully qualified primary rows")
             continue
         cfg = check_inputs(label, smoke)
@@ -116,11 +134,7 @@ def supervise(attempt, archive, smoke, optional):
                 metrics["slack_ns"] >= 0 and metrics["blackbox_count"] == 0, "closure gates failed")
         update(label, "RELOADING", job_id=job)
         review(job, archive, label)
-        if label in PRIMARY:
-            from .prepare import JOBS
-            reference = archive / "synth/results" / JOBS["X4"] / "outputs/mapped.sdc"
-            require(commands(local / "outputs/mapped.sdc") == commands(reference),
-                    "serialized constraints differ from historical control")
+        check_serialized_constraints(label, local, archive)
         update(label, "PASS", job_id=job, area=metrics["area"], slack_ns=metrics["slack_ns"])
 
 
