@@ -20,6 +20,8 @@ The existing store/load interlock protects the synchronous cache-data path, incl
 
 ## Combined full inference
 
+The table below records the initial 8 and 16 KiB endpoint campaign. In the completed follow-up, 32 KiB had the lowest cycles and 8 KiB had the highest throughput per area at every sampled wait. The 32 KiB endpoints repeated at 192,839,416 cycles and 456,202,223 cycles. [Final 12-cell combined cache matrix](final-cache-matrix.md)
+
 | Added RAM wait per beat | D-cache | Scheduled control cycles | Combined cycles | Cycle reduction | Throughput per area vs 16 KiB at 25 ns |
 |---:|---:|---:|---:|---:|---:|
 | 0 | 8 KiB | 212,772,128 | 203,002,550 | 4.59% | 1.191327× |

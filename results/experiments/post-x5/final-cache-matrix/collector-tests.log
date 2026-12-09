@@ -1,0 +1,22 @@
+test_area_rejects_wrong_geometry_identity (tools.cvw.post_x5.final_round.test_matrix.MatrixEvidenceTests.test_area_rejects_wrong_geometry_identity) ... ok
+test_mismatched_counters (tools.cvw.post_x5.final_round.test_matrix.MatrixEvidenceTests.test_mismatched_counters) ... ok
+test_mismatched_elf (tools.cvw.post_x5.final_round.test_matrix.MatrixEvidenceTests.test_mismatched_elf) ... ok
+test_missing_and_duplicate_cells (tools.cvw.post_x5.final_round.test_matrix.MatrixEvidenceTests.test_missing_and_duplicate_cells) ... ok
+test_repeat_payload_mismatch (tools.cvw.post_x5.final_round.test_matrix.MatrixEvidenceTests.test_repeat_payload_mismatch) ... ok
+test_wrong_reference_for_32_kib (tools.cvw.post_x5.final_round.test_matrix.MatrixEvidenceTests.test_wrong_reference_for_32_kib) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.037s
+
+OK
+test_bad_wait_even_with_updated_hashes (__main__.FixtureTests.test_bad_wait_even_with_updated_hashes) ... ok
+test_negative_exit (__main__.ReceiptTests.test_negative_exit) ... ok
+test_oracle_byte (__main__.ReceiptTests.test_oracle_byte) ... ok
+test_wrong_hardware (__main__.ReceiptTests.test_wrong_hardware) ... ok
+test_wrong_unit_even_with_updated_payload_digests (__main__.ReceiptTests.test_wrong_unit_even_with_updated_payload_digests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.038s
+
+OK
+Legacy four-cell outputs reproduced byte-for-byte.

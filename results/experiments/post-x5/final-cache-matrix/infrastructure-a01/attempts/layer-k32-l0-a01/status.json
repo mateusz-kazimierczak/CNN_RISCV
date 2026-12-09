@@ -1,0 +1,7 @@
+{
+  "capacity_kib": 32,
+  "delay": 0,
+  "hardware": "X5-k32-l0",
+  "policy": "layer",
+  "status": "RUNNING"
+}

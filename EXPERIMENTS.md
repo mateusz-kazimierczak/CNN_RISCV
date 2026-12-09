@@ -108,5 +108,6 @@ The final round starts from the integrated Stages 5–8 baseline. It adds schedu
 | Residual kernels | [Stage 10 replay and full inference](docs/post-x5/stage-10.md) | [Stage 10 procedure](docs/post-x5/stage-10-reproduction.md) |
 | Cache-level blocking | [Stage 11 trace and matched measurements](docs/post-x5/stage-11.md) | [Stage 11 procedure](docs/post-x5/stage-11-reproduction.md) |
 | Pinned Wally feasibility | [Stage 12 probes and decision](docs/post-x5/stage-12.md) | [Directed probes](docs/post-x5/stage-12.md#reproduction) |
-| Combined policy | [Final report](docs/post-x5/stages-9-12-integrated.md) | [Combined procedure](docs/post-x5/stages-9-12-reproduction.md) |
+| Combined policy integration | [Initial endpoint measurements](docs/post-x5/stages-9-12-integrated.md) | [Combined procedure](docs/post-x5/stages-9-12-reproduction.md) |
 | Synthesis on the course network | [32 KiB qualification and clock sweep](docs/post-x5/synopsys-follow-up.md) | [Workstation queue and remaining experiments](docs/post-x5/stages-9-12-deferred-synthesis.md) |
+| Final combined cache matrix | [Latency, area and traffic results](docs/post-x5/final-cache-matrix.md) | [Final matrix procedure](docs/post-x5/final-cache-matrix-reproduction.md) |

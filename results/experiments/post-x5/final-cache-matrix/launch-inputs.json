@@ -1,0 +1,67 @@
+{
+  "export": {
+    "X5.elf": "6b23041942380b9bd23f5b8f8150048a6ecc18256d01e81ae9ed5bb1ade1bb23",
+    "capture.json": "eaf06afeb0fabae60cb2d3c002c243db18b6f01836d5f231d6b9e2056fcd24d8",
+    "contract.json": "954cb746cf557d7cf40bf23198fe934bcf1df005f1ee2efd83d8c0e3bf6d86ea",
+    "expected-output.bin": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+    "units.json": "da8a83152785aef0ce9df00625052325e2bf2e6b33058882d0db74dbc3e87d73",
+    "units.txt": "74f56d12dc0e181c4d00328d90ddf993d8dfc920bc106599638f062af5e6c799"
+  },
+  "hardware": {
+    "X5-k16-l0": {
+      "build": "cff6897348962a18af05788d3b2200d0ead37989c040881bcd4a38e45ac4e96c",
+      "qualification": "262bb61dae7e4d089354149f763a4dd094ea21fb448e872cefb7c03fd528b83a"
+    },
+    "X5-k16-l10": {
+      "build": "46e6644c3b0ec4c845caffccaa8013d5c7bf111b4a7ea5c539a80407d47dd0b9",
+      "qualification": "ef61400d19102d10853d795b766725084315ad2a4249688028f41c6bec30088f"
+    },
+    "X5-k16-l20": {
+      "build": "897b5f942cd7f634d384ea315f7c0c5beac0092330fb05f9ac999e9e6fdd9f34",
+      "qualification": "f7af8104379d1687af7f5537bc6572555d612555f209d0be53c776c469605924"
+    },
+    "X5-k16-l5": {
+      "build": "55df97757ff15bba3773850fca7f867f24dd170d1aea0d9663837f763f4715a8",
+      "qualification": "170ca97a99dd51d268a6d8cef2119c87ea32dada13b4f89738f53c89cc43adf1"
+    },
+    "X5-k32-l0": {
+      "build": "4ad3a7dc8bf44c9787a2490a2f7a58829ddf7f844246cd895c5638fbac0efc2f",
+      "qualification": "bb1b04c1f9e28009d668e2afa0b883ac5d617ff5552c4ca641d193e3ab3b26e0"
+    },
+    "X5-k32-l10": {
+      "build": "76bb942e93da8f1145213b641ad391fb2dfa785b3ab591dfe0a08b4d6061bb04",
+      "qualification": "0ca42a16d682c4eb9080cdb67a9d84a2fae5f9e4f195e1a3a144697a73dd20e6"
+    },
+    "X5-k32-l20": {
+      "build": "eb8a2db17a1372a36c223ead411b563eaf8ff75ab846a552541ba84bca101ab6",
+      "qualification": "9e55eab32ec380752b172c555fc37e952fd9cb95f79a89c80c69877b4f522ce2"
+    },
+    "X5-k32-l5": {
+      "build": "24fec8cc44f24eccb4c6cd8d35c4b46ee32e1982e72e6faa8f05122cba359abf",
+      "qualification": "bead04dfff428473137d59f4ea14d4191aebceaf17312de464ea983b35329540"
+    },
+    "X5-k8-l0": {
+      "build": "75c4400c6bfcedd87289cb665cc989a8bcd38eb7e3e36c29f0ef99f956c93c57",
+      "qualification": "430a5487a8df9ab50117ee531c06aca696e4c4738ba45e37c78f27ba1433fdbb"
+    },
+    "X5-k8-l10": {
+      "build": "1508d92612d16b3c82567a4a633f2d49ec8fb9c7432a9afdad373f05ed7475e5",
+      "qualification": "cad141684baf1993cacadecf6eb88b98fb5af89b5b713b69179b279abbc3cf05"
+    },
+    "X5-k8-l20": {
+      "build": "d14e5d8a822e7a6107a7b8344a36d89db7bb506ce1e22c40bebbb692c5df74ec",
+      "qualification": "359ad59e80fb619cb9cb87a17081b802b667733650be0accdcdb2e309ed15c21"
+    },
+    "X5-k8-l5": {
+      "build": "7a0dafadb070d115826b1a382b33367763bc7246e37fc7a31f8c29e81c3a8d3f",
+      "qualification": "14859e8c3d4f6ad83bd988499920061b38bec938a2340b77fcf598b4966f89c3"
+    }
+  },
+  "runner": {
+    "build.py": "2591cc4a036df16213d79243a578264e8cd4b856f291c65b680a4da9ccb9c0dc",
+    "full.py": "d0e72dab2fce4080e5a4845833904738cb8d08643626a6ae32e21ad42b5a9f3c",
+    "matrix_run.py": "0d289d5424a32fb315c9025cb94e03ccabcbe3157ad7271bfb76084f4567ebcf"
+  },
+  "source_revision": "6c02ea99b0e2d6b1e4b42ddbc3229bf76cf42ce0",
+  "zero_baseline_events_sha256": "aa1930218eab624ae356de2ada960be974c165b0d44aa0078fc940b6425abbac"
+}

@@ -1,0 +1,23 @@
+{
+  "capture_id": "59800125c8d27e38e98a560e744dbeb6cb8a84e8d0b42eeca4a7dcde1508fae9",
+  "common_synthesis_period_ns": 25,
+  "elf_sha256": "6b23041942380b9bd23f5b8f8150048a6ecc18256d01e81ae9ed5bb1ade1bb23",
+  "external_inputs": "Original exact X5.elf and the retained Stage 7/9 WSL simulator overlays are required for new RTL executions.",
+  "input_seed": 1,
+  "new_nominal_cells": 8,
+  "nominal_cells": 12,
+  "output_sha256": "6df1afb3691f347c05e8e671989c0c2121a6a295ec52a38b11c1422db03e070e",
+  "repeats_passed": 3,
+  "reproduction": "python3 -m tools.cvw.post_x5.final_round.matrix_collect",
+  "retired_instructions": 159899002,
+  "software": {
+    "final-9-12/software/contract.json": "954cb746cf557d7cf40bf23198fe934bcf1df005f1ee2efd83d8c0e3bf6d86ea",
+    "final-9-12/software/rv64/build.json": "f4079c3e2f752c0f47bebf79cbfe3d79841624307bd2ce387db364edb4b4e4f3",
+    "final-9-12/software/spike/manifest.json": "59800125c8d27e38e98a560e744dbeb6cb8a84e8d0b42eeca4a7dcde1508fae9",
+    "stage-10/selected_residual_policy.json": "acf18e7e1c04b466a336e5a844395214724fd45c41607d8060620c4ce52b5f8a",
+    "stage-11/selection.json": "778eb1638eea897474a71baca6dc3bf75b4a18234a284d8ebf8675f2f7ec695c"
+  },
+  "source_revision": "6c02ea99b0e2d6b1e4b42ddbc3229bf76cf42ce0",
+  "status": "COMPLETE",
+  "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+}

@@ -18,3 +18,5 @@ All 32 directed fixtures passed local verification across 8 and 32 KiB. The eigh
 ![Scheduled cache cycles and 25 ns throughput per area](../../results/experiments/post-x5/stage-9/scheduled-cache-matrix.png)
 
 The course-network synthesis runs are deferred. The 32 KiB geometry is awaiting a qualified mapped checkpoint. The prior 64 KiB run failed electrical closure. [Deferred Synopsys run list](stages-9-12-deferred-synthesis.md)
+
+**Follow-up.** The 32 KiB status above reflects the Stage 9 archive. A later Synopsys run qualified that geometry at 25 ns. The final cache study joins that area to measurements of the combined software policy. [32 KiB qualification](synopsys-follow-up.md) · [Final combined cache matrix](final-cache-matrix.md)

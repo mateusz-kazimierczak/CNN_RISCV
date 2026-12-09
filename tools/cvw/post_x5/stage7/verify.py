@@ -220,7 +220,7 @@ def verify_fixture_set(core, cap, delay, evidence=None):
     return rows
 
 
-def verify_run(path, workloads, evidence=None):
+def verify_run(path, workloads, evidence=None, *, historical_zero=True):
     evidence = OUT if evidence is None else evidence
     row = read(path / "validation.json")
     policy, cap, delay = row["policy"], row["capacity_kib"], row["delay"]
@@ -349,7 +349,7 @@ def verify_run(path, workloads, evidence=None):
         and row["write_strobe_bytes"] == total["ahb_write_bytes"],
         "application, observer or byte-strobe evidence",
     )
-    if cap == 16 and delay == 0:
+    if historical_zero and cap == 16 and delay == 0:
         origin = (
             HIST / "stage-4/full-rtl/mixed-wsl-a01/runs"
             if policy == "mixed"

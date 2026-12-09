@@ -1,0 +1,140 @@
+{
+  "8": {
+    "area": "3543568.242297",
+    "configuration_sha256": "3acfcf2d099400c16cb3c0b7ae6cafa18b1f8cc85413627df3de74e41292e065",
+    "final_ddc_sha256": "65e13b46808e010bf6da5fe0419eb7e2d4e56a1dca89546269d31ca8d8056be0",
+    "geometry": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 8192,
+      "capacity_kib": 8,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 32,
+        "d_ways": 4,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 5,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 4,
+        "DCACHE_WAYSIZEINBYTES": 2048
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 32,
+      "tag_bits": 45,
+      "way_bytes": 2048,
+      "ways": 4
+    },
+    "geometry_source": "stage-8/inputs/X4-d8k-w4-l64.json",
+    "geometry_source_sha256": "0a5fa4487cb016b673b4683bab49a627ad05b0bc8d322b0a07b426e3ca7cc9f8",
+    "hardware_sha256": "ad599e684cb7a7ab91c09cd7c6ba3d1f5781f13b40be5ccaad581480da3e59e4",
+    "job_id": "20261202T131500Z-51b69a0208a4",
+    "period_ns": 25,
+    "source": "stage-8/cache_synthesis.csv",
+    "source_sha256": "c8c0a02cd6ce099770eac7209f5ad1a7f0ba18da986ece973a3a1ec3258bc66f",
+    "status": "QUALIFIED",
+    "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+  },
+  "16": {
+    "area": "4370805.708606",
+    "configuration_sha256": "9129b418c009d958ce61c267ddcbfaa4678188a7894b263a3cf603f8578d060e",
+    "final_ddc_sha256": "b28a3c71082336604c9d70bbc535163eb0c978f782736ba2da2de7a6bf06a03d",
+    "geometry": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 16384,
+      "capacity_kib": 16,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 64,
+        "d_ways": 4,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 6,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 4,
+        "DCACHE_WAYSIZEINBYTES": 4096
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 64,
+      "tag_bits": 44,
+      "way_bytes": 4096,
+      "ways": 4
+    },
+    "geometry_source": "stage-8/inputs/X4-d16k-w4-l64.json",
+    "geometry_source_sha256": "31e4b49c20dda61454e68fc4514a21507c6e6ca848c03e52808bb6d19ec3fa18",
+    "hardware_sha256": "b8f5e3f48a0f809bed1abd3e964f1ad705a06ae3c638d8e5119f96dd2d797ea6",
+    "job_id": "20261119T003058Z-126ad3376ab5",
+    "period_ns": 25,
+    "source": "stage-8/cache_synthesis.csv",
+    "source_sha256": "c8c0a02cd6ce099770eac7209f5ad1a7f0ba18da986ece973a3a1ec3258bc66f",
+    "status": "QUALIFIED",
+    "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+  },
+  "32": {
+    "area": "6012997.606676",
+    "configuration_sha256": "a620cca983d96d1311867f750ca5f01420577b1809cf409364cfbe9e382bc030",
+    "final_ddc_sha256": "bcbc450b6c12d9ffc5b114ff85338f7c8c471ff1096d3bd9990b40083b85e0a3",
+    "geometry": {
+      "ahb_beats_per_d_line": 8,
+      "capacity_bytes": 32768,
+      "capacity_kib": 32,
+      "elaborated": {
+        "ahb_bits": 64,
+        "bpred": 1,
+        "d_line_bytes": 64,
+        "d_sets": 128,
+        "d_ways": 4,
+        "i_line_bytes": 64,
+        "i_sets": 64,
+        "i_ways": 4,
+        "ram_base": 2147483648,
+        "ram_bytes": 134217728,
+        "ram_latency": 0
+      },
+      "index_bits": 7,
+      "line_bytes": 64,
+      "offset_bits": 6,
+      "parameters": {
+        "DCACHE_LINELENINBITS": 512,
+        "DCACHE_NUMWAYS": 4,
+        "DCACHE_WAYSIZEINBYTES": 8192
+      },
+      "physical_address_bits": 56,
+      "replacement": "tree pseudo-LRU",
+      "sets": 128,
+      "tag_bits": 43,
+      "way_bytes": 8192,
+      "ways": 4
+    },
+    "geometry_source": "stage-8/inputs/X4-d32k-w4-l64.json",
+    "geometry_source_sha256": "f492f2ea87120641839d687bc30823fc6718e77561db67c61e0148e84872d57c",
+    "hardware_sha256": "122bf4c8627be6594cad6ae02224648a4a34623a77cc1202a9e7b295a2f1b754",
+    "job_id": "20261204T133323Z-eefc9a635074",
+    "period_ns": 25.0,
+    "source": "synthesis-follow-up.json",
+    "source_sha256": "b4e9ee2b378022ec37e7ce1edfab23a18bcaa7e78b80efb35ddb4463d07cc6c1",
+    "status": "QUALIFIED",
+    "wally_revision": "712ee9719467e9e9987cebd55926ae8e01b08770"
+  }
+}
